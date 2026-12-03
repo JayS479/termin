@@ -12,4 +12,4 @@ Portalseite von Sabo Finanzen (statisch, GitHub Pages).
 
 **Wichtig:** Ruft jemand `/` mit Parametern auf (`?p=…`, `?t=…`, `?art=…`, `?portal=1` …), zeigt die Seite wie früher nur das Buchungstool im Vollbild und reicht den kompletten Query-String durch. Alle Links aus Mails und alle Partner-Links funktionieren deshalb unverändert.
 
-Neue Google-Bereitstellung oder anderer Call-Typ: nur `konfig.js` ändern.
+„1-Stunde-Call anfragen“ führt auf /buchen/?art=C (Businesspartner-Call). Neue Google-Bereitstellung oder anderer Call-Typ: nur `konfig.js` ändern.
