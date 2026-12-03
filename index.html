@@ -3,22 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Termin buchen · Sabo Finanzen</title>
-<meta name="description" content="Termin mit Justin Sabo online buchen.">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>Sabo Finanzen · Termine, Partner & Exposés</title>
+<meta name="description" content="Termin buchen, sich als Partner eintragen oder mein Angebot für Businesspartner ansehen – alles bei Justin Sabo, Sabo Finanzen.">
+<link rel="icon" type="image/png" href="/bilder/favicon.png">
+<script src="/konfig.js"></script>
+<script>
+  // WICHTIG: Alle Links aus dem Buchungstool (Mails, Partner-Links, Absagen, ?portal=1 …) kommen mit Parametern
+  // an diese Adresse. Dann wie bisher NUR das Buchungstool im Vollbild zeigen und den kompletten Query-String durchreichen.
+  var SF_EINBETTUNG = window.location.search.length > 1;
+  if (SF_EINBETTUNG) document.documentElement.className = 'einbettung';
+</script>
 <style>
-  html, body { margin: 0; height: 100%; background: #f6f4ef; }
-  iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+  .einbettung, .einbettung body { margin: 0; height: 100%; background: #f6f4ef; overflow: hidden; }
+  .einbettung body > * { display: none !important; }
+  .einbettung body > #einbettung { display: block !important; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+  #einbettung { display: none; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/stil.css">
+<style>
+  /* ---------- Startseite ---------- */
+  .held { position: relative; overflow: hidden; padding: clamp(70px, 11vw, 130px) 0 clamp(56px, 8vw, 90px); background: radial-gradient(1200px 500px at 85% -10%, #f6e7b4 0%, rgba(246, 231, 180, 0) 60%), var(--creme); }
+  .held .ss { position: absolute; right: -40px; top: 50%; width: min(42vw, 420px); opacity: .05; transform: translateY(-50%) rotate(-6deg); pointer-events: none; animation: schweben 9s ease-in-out infinite; }
+  @keyframes schweben { 50% { transform: translateY(-53%) rotate(-3deg); } }
+  .held h1 { max-width: 820px; }
+  .held h1 em { font-style: italic; color: var(--gold); }
+  .held .lead { margin-top: 22px; }
+  .wort { display: inline-block; opacity: 0; transform: translateY(.5em); animation: rein .9s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(var(--i) * 90ms + 150ms); }
+  @keyframes rein { to { opacity: 1; transform: none; } }
+
+  .wege { margin-top: -34px; position: relative; z-index: 2; }
+  .weg { display: flex; flex-direction: column; text-decoration: none; color: var(--text); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; min-height: 100%; }
+  .weg:hover { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(70, 52, 0, .16); }
+  .weg .symbol { width: 54px; height: 54px; border-radius: 14px; background: var(--flaeche); display: grid; place-items: center; margin-bottom: 22px; transition: background .3s, transform .4s; }
+  .weg:hover .symbol { background: var(--gold); transform: rotate(-6deg) scale(1.06); }
+  .weg .symbol svg { width: 26px; height: 26px; stroke: var(--gold-dunkel); transition: stroke .3s; }
+  .weg:hover .symbol svg { stroke: var(--text); }
+  .weg .fuer { font: 700 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 10px; }
+  .weg p { flex: 1; }
+  .weg .mehr { font-weight: 700; display: inline-flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .weg .mehr span { transition: transform .25s; }
+  .weg:hover .mehr span { transform: translateX(5px); }
+  .unterlinks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .unterlinks a { font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--rand); padding: 7px 12px; border-radius: 999px; background: var(--creme); transition: border-color .2s, background .2s; }
+  .unterlinks a:hover { border-color: var(--gold); background: var(--flaeche); }
+
+  .callband { display: grid; grid-template-columns: 1fr auto; gap: 26px; align-items: center; background: #15130e; color: #f3eee0; border-radius: 22px; padding: clamp(28px, 4vw, 46px); position: relative; overflow: hidden; }
+  .callband::after { content: ''; position: absolute; width: 360px; height: 360px; right: -120px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(204, 155, 0, .35), rgba(204, 155, 0, 0) 70%); animation: atmen 6s ease-in-out infinite; }
+  @keyframes atmen { 50% { transform: scale(1.18); opacity: .7; } }
+  .callband p { color: #c9c1ad; margin: 10px 0 0; }
+  .callband .knopf { position: relative; z-index: 1; }
+  @media (max-width: 700px) { .callband { grid-template-columns: 1fr; } }
 </style>
 </head>
-<body>
-<!-- Buchungstool "Sabo Finanzen – beruflich" (Google Apps Script). Neue Bereitstellung = nur diese Adresse ändern. -->
-<iframe id="seite" title="Termin buchen" allow="clipboard-write"></iframe>
+<body data-seite="start">
+<iframe id="einbettung" title="Termin buchen" allow="clipboard-write"></iframe>
 <script>
-  var BUCHUNGSTOOL = 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbzvh3MKr4IZ522yXozyjEmViZobEhAd02vyzC5xHeCqNFCV-3k3wTcL8Iv3dO_J-exz/exec';
-  // ?art=B1, ?p=…, ?f=…, ?t=… werden an das Buchungstool weitergegeben
-  document.getElementById('seite').src = BUCHUNGSTOOL + window.location.search;
+  if (SF_EINBETTUNG) document.getElementById('einbettung').src = SF.BUCHUNGSTOOL + window.location.search;
 </script>
 <noscript><p><a href="https://script.google.com/a/macros/koenigswege.com/s/AKfycbzvh3MKr4IZ522yXozyjEmViZobEhAd02vyzC5xHeCqNFCV-3k3wTcL8Iv3dO_J-exz/exec">Zur Terminbuchung</a></p></noscript>
+
+<header id="kopf"></header>
+
+<main>
+  <section class="held">
+    <img class="ss" src="/bilder/logo-ss.png" alt="">
+    <div class="weite">
+      <div class="augenbraue">Justin Sabo · Freier Makler für Finanzen, Versicherungen und Immobilien</div>
+      <h1 id="titel">Schön, dass Sie da sind. Wählen Sie <em>Ihren Weg.</em></h1>
+      <p class="lead zeigen" style="--v:.6s">Ob Sie einen Termin buchen, Ihre Kunden von mir beraten lassen oder als Führungskraft mein Angebot für Ihr Team kennenlernen möchten: Hier finden Sie alles an einem Ort.</p>
+    </div>
+  </section>
+
+  <section class="wege">
+    <div class="weite raster r3">
+      <a class="karte weg linie zeigen" href="/buchen/" style="--v:.1s">
+        <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 14.5l2.2 2.2 4.8-4.8"/></svg></div>
+        <div class="fuer">Für Kunden</div>
+        <h3>Termin buchen</h3>
+        <p>Ersttermin, Folgetermin oder Servicetermin direkt online buchen, vor Ort in Karlsruhe oder per Video.</p>
+        <span class="mehr">Zur Terminbuchung <span>→</span></span>
+      </a>
+      <a class="karte weg linie zeigen" href="/partner/" style="--v:.22s">
+        <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M2.8 19.5c.6-3.3 3-5.2 5.7-5.2s5.1 1.9 5.7 5.2M14.2 14.7c.7-.3 1.5-.5 2.3-.5 2.3 0 4.2 1.6 4.7 4.3"/></svg></div>
+        <div class="fuer">Für Partner</div>
+        <h3>Partner</h3>
+        <p>Sie bringen den Kontakt, ich übernehme die Beratung. Tragen Sie sich ein und Sie erhalten sofort Ihren persönlichen Buchungslink.</p>
+        <span class="mehr">Jetzt eintragen <span>→</span></span>
+      </a>
+      <div class="karte weg linie zeigen" style="--v:.34s">
+        <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-5.5h6V20"/><path d="M12 4v-1.5"/></svg></div>
+        <div class="fuer">Für Führungskräfte &amp; B2B</div>
+        <h3>Businesspartner</h3>
+        <p>Wie ich Ihr Team entlaste: bei den Kundenterminen Ihrer Berater oder bei der Einarbeitung neuer Leute.</p>
+        <div class="unterlinks">
+          <a href="/businesspartner/#beratung">Beratung</a>
+          <a href="/businesspartner/#partnerentwicklung">Partnerentwicklung</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="weite">
+      <div class="callband zeigen">
+        <div>
+          <div class="augenbraue">Fragen vorab?</div>
+          <h2>Lassen Sie uns eine Stunde sprechen.</h2>
+          <p>Im Call klären wir, was Sie brauchen, und Sie wissen danach genau, wie es weitergeht.</p>
+        </div>
+        <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="fuss"></footer>
+
+<script>
+  // Überschrift Wort für Wort einblenden
+  (function () {
+    var h = document.getElementById('titel'), i = 0;
+    if (SF_EINBETTUNG || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function teilen(knoten) {
+      Array.prototype.slice.call(knoten.childNodes).forEach(function (k) {
+        if (k.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          k.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            var s = document.createElement('span'); s.className = 'wort'; s.style.setProperty('--i', i++); s.textContent = t; frag.appendChild(s);
+          });
+          knoten.replaceChild(frag, k);
+        } else teilen(k);
+      });
+    }
+    teilen(h);
+  })();
+</script>
+<script src="/seite.js"></script>
 </body>
 </html>
