@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner · Sabo Finanzen</title>
+<meta name="description" content="Als Partner eintragen und den persönlichen Buchungslink für Ihre Kunden erhalten.">
+<link rel="icon" type="image/png" href="/bilder/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/stil.css">
+<style>
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; }
+  .rahmen { flex: 1; position: relative; }
+  .rahmen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--hg); }
+</style>
+<script src="/konfig.js"></script>
+</head>
+<body data-seite="partner">
+<header id="kopf"></header>
+<div class="rahmen"><iframe id="tool" title="Partnerportal" allow="clipboard-write"></iframe></div>
+<noscript><p style="padding:16px"><a href="https://script.google.com/a/macros/koenigswege.com/s/AKfycbzvh3MKr4IZ522yXozyjEmViZobEhAd02vyzC5xHeCqNFCV-3k3wTcL8Iv3dO_J-exz/exec?portal=1">Zum Partnerportal</a></p></noscript>
+<script>
+  // Partnerportal des Buchungstools (Selbst-Anmeldung, persönlicher Link per Mail).
+  document.getElementById('tool').src = SF.BUCHUNGSTOOL + '?portal=1' + (window.location.search ? '&' + window.location.search.slice(1) : '');
+</script>
+<script src="/seite.js"></script>
+</body>
+</html>
