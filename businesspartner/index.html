@@ -248,6 +248,7 @@
   .baustein input:focus-visible ~ .haken { outline: 3px solid var(--gold-hell); outline-offset: 2px; }
   .baustein h3 { padding-right: 36px; margin-bottom: 14px; }
   .baustein .liste { gap: 8px; font-size: 14.5px; }
+  .baustein-satz { font-weight: 600; margin: -6px 0 12px; }
   .status { display: inline-flex; align-items: center; gap: 7px; font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #1f7d45; margin-bottom: 12px; }
   .status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; }
   .auswahl { margin-top: 24px; display: flex; gap: 14px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--weiss); border: 1px dashed var(--gold); border-radius: 16px; padding: 18px 22px; }
@@ -312,7 +313,7 @@
     <div class="ansicht" data-ansicht="automatisierung">
       <div class="augenbraue">Exposé · Automatisierung für Ihr Business</div>
       <h1>Ihr Business läuft weiter, <em>während Sie beraten.</em></h1>
-      <p class="lead">Ich automatisiere Abläufe mit Skripten, die in Ihrem eigenen Google-Konto laufen: Terminbuchung, Erinnerungen, Follow-ups, Wiedervorlagen, Posteingang und Akquise. Kein Server, kein Abo, keine KI-Blackbox. Alles, was ich anbiete, nutze ich jeden Tag selbst.</p>
+      <p class="lead">Ich automatisiere Abläufe mit Skripten, die in Ihrem eigenen Google-Konto laufen: Terminbuchung, Erinnerungen, Follow-ups, Wiedervorlagen, Posteingang und ein Kalender, der sich selbst plant. Kein Server, kein Abo, keine KI-Blackbox. Alles, was ich anbiete, nutze ich jeden Tag selbst.</p>
       <div class="knoepfe">
         <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
         <a class="knopf hell" href="#a-bausteine">Die Bausteine</a>
@@ -407,7 +408,7 @@
         <div class="karte teaser zeigen" style="--v:.12s">
           <div class="augenbraue">Mehr gewünscht?</div>
           <h3>Das komplette System</h3>
-          <p>Wiedervorlagen, ein Posteingang, der sich selbst sortiert, eigene Terminbuchung mit Partnerportal, Akquise-Board und eine Admin-Zentrale: Das gibt es im Paket Automatisierung.</p>
+          <p>Wiedervorlagen, ein Posteingang, der sich selbst sortiert, eigene Terminbuchung mit Partnerportal, ein dynamischer Kalender und eine Admin-Zentrale: Das gibt es im Paket Automatisierung.</p>
           <button class="wechsel-link" data-ziel="automatisierung">Paket Automatisierung ansehen →</button>
         </div>
       </div>
@@ -682,14 +683,15 @@
           </ul>
         </label>
         <label class="karte baustein zeigen" style="--v:.08s">
-          <input type="checkbox" value="Akquise-Board">
+          <input type="checkbox" value="Dynamischer Kalender">
           <span class="haken" aria-hidden="true"></span>
           <div class="status">Läuft täglich</div>
-          <h3>WhatsApp-Akquise-Board</h3>
+          <h3>Dynamischer Kalender</h3>
+          <p class="baustein-satz">Passt sich an Ihre Gewohnheiten und Ihre Termine an.</p>
           <ul class="liste">
-            <li>Board-App am Handy: wer heute dran ist, mit fertigem Text per Klick</li>
-            <li>Fester Rhythmus, bis jemand antwortet oder abgehakt ist</li>
-            <li>Wochenbericht für das CRM jeden Freitag</li>
+            <li>Sport, Pausen und Fokuszeit sind verschiebbar und rücken automatisch zur Seite, wenn ein Termin kommt</li>
+            <li>Wiedervorlagen mit Dauer und Priorität werden selbst in freie Lücken eingeplant: heute, in drei Tagen, diese Woche oder wenn Zeit ist</li>
+            <li>Ihre festen Einträge bleiben unangetastet</li>
           </ul>
         </label>
         <label class="karte baustein zeigen" style="--v:.16s">
@@ -718,13 +720,11 @@
         <h2>Das System wächst weiter</h2>
         <p class="lead">Was gerade entsteht, bekommen Sie als Kunde später ebenfalls.</p>
       </div>
-      <div class="raster r3 fahrplan">
-        <div class="karte zeigen"><span class="phase arbeit">In Arbeit</span><h3>Dynamischer Kalender</h3><p>Verschiebbare Blöcke für Sport, Pausen und Fokuszeit ordnen sich automatisch um die Termine herum, individuell pro Wochentag.</p></div>
-        <div class="karte zeigen" style="--v:.08s"><span class="phase arbeit">In Arbeit</span><h3>Wiedervorlagen mit Dauer und Priorität</h3><p>Dauer und Priorität 1 bis 5 eintragen, der Kalender plant die Aufgabe selbst ein: heute, in drei Tagen, diese Woche, nächste Woche oder wenn Zeit ist.</p></div>
-        <div class="karte zeigen" style="--v:.16s"><span class="phase arbeit">In Arbeit</span><h3>Portal in der Admin-Zentrale</h3><p>Buchungsportal und Partnerseite direkt in der Admin-Zentrale bearbeiten.</p></div>
+      <div class="raster r4 fahrplan">
+        <div class="karte zeigen"><span class="phase arbeit">In Arbeit</span><h3>Portal in der Admin-Zentrale</h3><p>Buchungsportal und Partnerseite direkt in der Admin-Zentrale bearbeiten.</p></div>
         <div class="karte zeigen"><span class="phase plan">Geplant</span><h3>WhatsApp-Kurzerinnerung</h3><p>Ein Satz per WhatsApp zusätzlich zur Erinnerungsmail vor dem Termin.</p></div>
         <div class="karte zeigen" style="--v:.08s"><span class="phase plan">Geplant</span><h3>Konzepte berechnen</h3><p>Beratungskonzepte schneller berechnen und übersichtlich für den Kunden darstellen.</p></div>
-        <div class="karte zeigen" style="--v:.16s"><span class="phase plan">Geplant</span><h3>Login für Businesspartner</h3><p>Ein eigener Bereich, in dem Businesspartner ihren Stand und ihre Termine sehen.</p></div>
+        <div class="karte zeigen" style="--v:.16s"><span class="phase arbeit">In Arbeit</span><h3>Login für Businesspartner</h3><p>Ein eigener Bereich, in dem Businesspartner ihren Stand und ihre Termine sehen.</p></div>
       </div>
     </div>
   </section>
