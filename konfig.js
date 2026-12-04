@@ -1,5 +1,5 @@
 /*
- * Zentrale Einstellungen der Seite termin.sabo-finanzen.de
+ * Zentrale Einstellungen der Seite portal.sabo-finanzen.de
  * Neue Bereitstellung des Buchungstools = nur BUCHUNGSTOOL ändern.
  */
 var SF = {
@@ -9,4 +9,7 @@ var SF = {
   CALL_ART: 'C',               // C = Businesspartner-Call (1 Std.), nur über ?art=C erreichbar
   TELEFON: '0160 7942633',
   MAIL: 'justin.sabo@koenigswege.com',
+  // Rechtliches liegt auf der Hauptwebsite (Strato) und gilt auch für dieses Portal
+  IMPRESSUM: 'https://sabo-finanzen.de/impressum/',
+  DATENSCHUTZ: 'https://sabo-finanzen.de/datenschutzerklarung/',
 };
