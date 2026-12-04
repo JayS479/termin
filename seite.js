@@ -28,9 +28,15 @@
       '</div>';
   }
 
-  // ---------- Fußzeile ----------
+  // ---------- Fußzeile (auf jeder Seite, mit Impressum + Datenschutz der Hauptwebsite) ----------
   var fuss = document.getElementById('fuss');
-  if (fuss) {
+  var schmal = !!document.querySelector('.rahmen > iframe');   // Termin buchen / Partner: Buchungstool füllt die Seite
+  if (!fuss) { fuss = document.createElement('footer'); fuss.id = 'fuss'; document.body.appendChild(fuss); }
+  var recht = '<a href="' + SF.IMPRESSUM + '">Impressum</a><a href="' + SF.DATENSCHUTZ + '">Datenschutz</a>';
+  if (schmal) {
+    fuss.className = 'fuss schmal';
+    fuss.innerHTML = '<div class="weite"><div class="links">' + recht + '<a href="https://sabo-finanzen.de">sabo-finanzen.de</a></div></div>';
+  } else {
     fuss.className = 'fuss';
     fuss.innerHTML =
       '<div class="weite">' +
@@ -38,8 +44,9 @@
       '<div class="links">' +
       '<a href="tel:' + SF.TELEFON.replace(/\s/g, '') + '">' + SF.TELEFON + '</a>' +
       '<a href="mailto:' + SF.MAIL + '">' + SF.MAIL + '</a>' +
-      '<a href="https://www.sabo-finanzen.de">sabo-finanzen.de</a>' +
+      '<a href="https://sabo-finanzen.de">sabo-finanzen.de</a>' +
       '</div>' +
+      '<div class="links recht">' + recht + '</div>' +
       '<span class="powered">powered by <img src="/bilder/koenigswege.png" alt="Königswege" width="114" height="17"></span>' +
       '</div>';
   }

@@ -110,6 +110,8 @@ p { margin: 0 0 12px; }
 .fuss .marke img { filter: invert(1); height: 28px; }
 .fuss .powered { color: #a9a291; }
 .fuss .links { display: flex; gap: 18px; flex-wrap: wrap; }
+.fuss.schmal { padding: 9px 0; font-size: 12.5px; }
+.fuss.schmal .weite { justify-content: center; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
