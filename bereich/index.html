@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Bereich · Sabo Finanzen</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/bilder/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/stil.css">
+<script src="/konfig.js"></script>
+<style>
+  body { background: var(--hg); }
+  .demo-band { background: var(--text); color: #f3eee0; font-size: 13.5px; text-align: center; padding: 9px 16px; }
+  .demo-band b { color: var(--gold-hell); letter-spacing: .14em; font-size: 11px; margin-right: 8px; }
+  .rahmen { display: grid; grid-template-columns: 250px 1fr; gap: 28px; padding-top: 28px; padding-bottom: 80px; align-items: start; }
+  @media (max-width: 900px) { .rahmen { grid-template-columns: 1fr; gap: 18px; } }
+  .rahmen > *, .zwei > * { min-width: 0; }
+  .seitenleiste { position: sticky; top: calc(var(--kopf) + 20px); background: var(--weiss); border: 1px solid var(--rand); border-radius: 18px; padding: 18px; box-shadow: var(--schatten); }
+  @media (max-width: 900px) { .seitenleiste { position: static; padding: 10px; } }
+  .profil { display: flex; gap: 12px; align-items: center; padding: 6px 6px 16px; border-bottom: 1px solid var(--rand); margin-bottom: 12px; }
+  .profil .bild { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-hell)); display: grid; place-items: center; font: 600 18px/1 var(--serif); color: var(--text); flex-shrink: 0; }
+  .profil b { display: block; font-size: 14.5px; }
+  .profil span { font-size: 12.5px; color: var(--grau); }
+  @media (max-width: 900px) { .profil { display: none; } }
+  .menue { display: grid; gap: 4px; }
+  @media (max-width: 900px) { .menue { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; scrollbar-width: none; } }
+  .menue button { display: flex; align-items: center; gap: 10px; border: 0; background: none; text-align: left; padding: 11px 12px; border-radius: 12px; font: 600 14.5px/1 var(--sans); color: var(--text); cursor: pointer; transition: background .2s; white-space: nowrap; }
+  .menue button:hover { background: var(--flaeche); }
+  .menue button.an { background: var(--text); color: var(--weiss); }
+  .menue button i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .menue button i.aus { background: none; border: 1.5px solid var(--grau); }
+  .abmelden { margin-top: 14px; border-top: 1px solid var(--rand); padding-top: 12px; }
+  .abmelden button { border: 0; background: none; color: var(--grau); font: 600 13.5px var(--sans); cursor: pointer; padding: 6px 12px; }
+  @media (max-width: 900px) { .abmelden { display: none; } }
+
+  .ansicht { display: none; }
+  .ansicht.an { display: block; animation: rein .5s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes rein { from { opacity: 0; transform: translateY(10px); } }
+  .titel { display: flex; justify-content: space-between; gap: 14px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 22px; }
+  .titel h1 { font-size: clamp(32px, 4vw, 44px); }
+  .titel p { margin: 6px 0 0; color: var(--grau); }
+  .stand { font-size: 12.5px; color: var(--grau); background: var(--weiss); border: 1px solid var(--rand); border-radius: 999px; padding: 7px 12px; }
+
+  .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  @media (max-width: 600px) { .kacheln { grid-template-columns: 1fr 1fr; gap: 10px; } .kachel { padding: 14px; } .kachel .k-wert { font-size: 26px; } }
+  .kachel { background: var(--weiss); border: 1px solid var(--rand); border-radius: 16px; padding: 18px 18px 16px; }
+  .kachel .k-titel { font-size: 12.5px; font-weight: 600; color: var(--grau); }
+  .kachel .k-wert { font: 600 34px/1.1 var(--serif); font-variant-numeric: lining-nums; margin: 8px 0 4px; }
+  .kachel .k-info { font-size: 12.5px; color: var(--grau); }
+  .kachel.gold { background: #15130e; border-color: #15130e; color: #f3eee0; }
+  .kachel.gold .k-titel, .kachel.gold .k-info { color: #c9c1ad; }
+  .kachel.gold .k-wert { color: var(--gold-hell); }
+  .gut { color: #1f7d45; } .schlecht { color: #b3261e; }
+
+  .box { background: var(--weiss); border: 1px solid var(--rand); border-radius: 18px; padding: 22px; margin-bottom: 22px; }
+  .box h2 { font-size: 26px; margin-bottom: 4px; }
+  .box .unter { color: var(--grau); font-size: 14px; margin-bottom: 18px; }
+  .zwei { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; }
+  @media (max-width: 1100px) { .zwei { grid-template-columns: 1fr; } }
+
+  .tabelle { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+  th { text-align: left; font: 700 11px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); padding: 10px 10px; border-bottom: 1px solid var(--rand); white-space: nowrap; }
+  td { padding: 12px 10px; border-bottom: 1px solid #f1ecdf; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  td.r, th.r { text-align: right; }
+  tfoot td { font-weight: 700; border-top: 1.5px solid var(--rand); }
+  .name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .ini { width: 30px; height: 30px; border-radius: 50%; background: var(--flaeche); display: grid; place-items: center; font: 600 13px/1 var(--sans); color: var(--gold-text); flex-shrink: 0; }
+
+  /* Trichter */
+  .trichter { display: grid; gap: 16px 32px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .t-zeile .t-kopf { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .t-zeile .t-kopf span { color: var(--grau); font-weight: 500; }
+  .t-balken { display: grid; gap: 4px; }
+  .t-balken div { height: 10px; border-radius: 0 6px 6px 0; width: 0; transition: width 1.1s cubic-bezier(.2, .8, .2, 1); }
+  .t-balken .b1 { background: var(--gold); } .t-balken .b2 { background: #ddb84a; } .t-balken .b3 { background: var(--gold-hell); }
+  .legende { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--grau); margin-top: 14px; }
+  .legende i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .liste-termine { display: grid; gap: 10px; }
+  .termin { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--rand); border-radius: 12px; }
+  .termin .datum { text-align: center; line-height: 1.1; }
+  .termin .datum b { display: block; font: 600 22px/1 var(--serif); font-variant-numeric: lining-nums; }
+  .termin .datum span { font-size: 11px; color: var(--grau); text-transform: uppercase; letter-spacing: .1em; }
+  .termin .was { font-size: 14px; }
+  .termin .was small { display: block; color: var(--grau); }
+  .pill { font: 700 10.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; background: var(--flaeche); color: var(--gold-text); white-space: nowrap; }
+  .pill.gruen { background: #e7f4ec; color: #1f7d45; }
+  .pill.grau { background: #f1efe9; color: var(--grau); }
+
+  /* Partner */
+  .partner-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .partner { background: var(--weiss); border: 1px solid var(--rand); border-radius: 18px; padding: 22px; }
+  .p-kopf { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .ring { position: relative; width: 62px; height: 62px; flex-shrink: 0; }
+  .ring svg { width: 62px; height: 62px; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 6; }
+  .ring .bg { stroke: #f1ecdf; }
+  .ring .vg { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 163.4; stroke-dashoffset: 163.4; transition: stroke-dashoffset 1.2s cubic-bezier(.2, .8, .2, 1); }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 600 16px/1 var(--sans); font-variant-numeric: tabular-nums; }
+  .p-kopf h3 { font-size: 24px; }
+  .p-kopf .paket { font-size: 12.5px; color: var(--gold-text); font-weight: 700; }
+  .faehigkeiten { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; }
+  .faehigkeiten li { display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 14px; }
+  .naechstes { background: var(--flaeche); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  .naechstes b { display: block; font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 6px; }
+
+  /* Automatisierung */
+  .gebucht { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .modul { border: 1px solid var(--rand); border-radius: 14px; padding: 16px; }
+  .modul h3 { font-size: 21px; margin: 8px 0 4px; }
+  .modul p { font-size: 13.5px; color: var(--grau); margin: 0; }
+  .modul .zahl-klein { font: 600 26px/1 var(--serif); font-variant-numeric: lining-nums; margin-top: 12px; }
+  .shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .artikel { border: 1px solid var(--rand); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; transition: border-color .25s, box-shadow .25s; }
+  .artikel:hover { border-color: var(--gold); box-shadow: var(--schatten); }
+  .artikel h3 { font-size: 22px; margin-bottom: 6px; }
+  .artikel p { font-size: 13.5px; color: var(--grau); flex: 1; }
+  .artikel .preis { font: 600 18px/1 var(--serif); margin: 8px 0 14px; }
+  .artikel button { border: 0; border-radius: 999px; padding: 11px 14px; font: 700 14px/1 var(--sans); cursor: pointer; background: var(--gold); color: var(--text); transition: background .2s; }
+  .artikel button.angefragt { background: #e7f4ec; color: #1f7d45; cursor: default; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: var(--text); color: #f3eee0; padding: 14px 20px; border-radius: 14px; font-size: 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, .25); transition: transform .4s cubic-bezier(.2, .9, .3, 1.2), opacity .3s; z-index: 80; max-width: calc(100% - 32px); opacity: 0; pointer-events: none; }
+  .toast.da { transform: translate(-50%, 0); opacity: 1; }
+</style>
+</head>
+<body data-seite="bereich">
+<header id="kopf"></header>
+<div class="demo-band"><b>DEMO</b>Alle Zahlen und Namen auf dieser Seite sind Beispieldaten.</div>
+
+<div class="weite rahmen">
+  <aside class="seitenleiste">
+    <div class="profil"><div class="bild">MF</div><div><b>Muster-Führungskraft</b><span>Businesspartner seit 2026</span></div></div>
+    <nav class="menue" aria-label="Bausteine">
+      <button data-ziel="uebersicht" class="an"><i></i>Übersicht</button>
+      <button data-ziel="beratung"><i></i>Beratung</button>
+      <button data-ziel="partnerentwicklung"><i></i>Partnerentwicklung</button>
+      <button data-ziel="automatisierung"><i></i>Automatisierung</button>
+    </nav>
+    <div class="abmelden"><button id="abmelden">Abmelden</button></div>
+  </aside>
+
+  <main>
+    <!-- ================= Übersicht ================= -->
+    <section class="ansicht an" data-ansicht="uebersicht">
+      <div class="titel"><div><h1>Guten Tag, Muster-Führungskraft.</h1><p>Das ist der Stand Ihrer Leute auf einen Blick.</p></div><span class="stand" data-stand></span></div>
+      <div class="kacheln" id="ueb-kacheln"></div>
+      <div class="zwei">
+        <div class="box"><h2>Nächste Termine</h2><div class="unter">Ihre Berater und Partner bei Justin Sabo</div><div class="liste-termine" id="termine"></div></div>
+        <div class="box"><h2>Ihre Bausteine</h2><div class="unter">Was Sie gebucht haben</div>
+          <div class="liste-termine">
+            <div class="termin"><div class="datum"><b>4</b><span>Berater</span></div><div class="was"><b>Beratung</b><small>100 € pro Ersttermin, 15 % bei Erfolg</small></div><span class="pill gruen">Aktiv</span></div>
+            <div class="termin"><div class="datum"><b>3</b><span>Partner</span></div><div class="was"><b>Partnerentwicklung</b><small>Pakete 1, 2 und 3</small></div><span class="pill gruen">Aktiv</span></div>
+            <div class="termin"><div class="datum"><b>1</b><span>Paket</span></div><div class="was"><b>Automatisierung</b><small>Kleines Automatisierungspaket</small></div><span class="pill gruen">Aktiv</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Beratung ================= -->
+    <section class="ansicht" data-ansicht="beratung">
+      <div class="titel"><div><h1>Beratung</h1><p>Die Kundentermine Ihrer Berater, die ich übernehme.</p></div><span class="stand" data-stand></span></div>
+      <div class="kacheln" id="ber-kacheln"></div>
+      <div>
+        <div class="box"><h2>Pro Berater</h2><div class="unter">Umsatz wird nach der Umsetzung eingetragen. Kosten und Ergebnis rechnen sich automatisch.</div>
+          <div class="tabelle"><table id="ber-tabelle"></table></div>
+        </div>
+        <div class="box"><h2>Vom Ersttermin zur Umsetzung</h2><div class="unter">Termine pro Berater</div>
+          <div class="trichter" id="trichter"></div>
+          <div class="legende"><span><i style="background:var(--gold)"></i>Ersttermin</span><span><i style="background:#ddb84a"></i>Konzept</span><span><i style="background:var(--gold-hell)"></i>Umsetzung</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Partnerentwicklung ================= -->
+    <section class="ansicht" data-ansicht="partnerentwicklung">
+      <div class="titel"><div><h1>Partnerentwicklung</h1><p>Paket, Fähigkeiten und Bearbeitungsstand jedes Partners.</p></div><span class="stand" data-stand></span></div>
+      <div class="partner-raster" id="partner"></div>
+    </section>
+
+    <!-- ================= Automatisierung ================= -->
+    <section class="ansicht" data-ansicht="automatisierung">
+      <div class="titel"><div><h1>Automatisierung</h1><p>Was bei Ihren Leuten läuft, und was Sie dazubuchen können.</p></div><span class="stand" data-stand></span></div>
+      <div class="box"><h2>Gebucht: Kleines Automatisierungspaket</h2><div class="unter">Läuft im Google-Konto Ihrer Berater · diesen Monat</div>
+        <div class="gebucht">
+          <div class="modul"><span class="pill gruen">Läuft</span><h3>Terminerinnerungen</h3><p>zwei Tage vor jedem Termin vorbereitet</p><div class="zahl-klein">46 Mails</div></div>
+          <div class="modul"><span class="pill gruen">Läuft</span><h3>Adressen &amp; Meet-Links</h3><p>automatisch in jeder Erinnerung</p><div class="zahl-klein">46 Termine</div></div>
+          <div class="modul"><span class="pill gruen">Läuft</span><h3>Follow-up-Mails</h3><p>als fertige Entwürfe nach dem Termin</p><div class="zahl-klein">21 Entwürfe</div></div>
+        </div>
+      </div>
+      <div class="box"><h2>Bausteine dazubuchen</h2><div class="unter">Abrechnung auf Rechnung. Nach der Anfrage melde ich mich mit einem Festangebot und wir richten alles gemeinsam ein.</div>
+        <div class="shop" id="shop"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  // ===================== Beispieldaten =====================
+  var berater = [
+    { name: 'Lena Kraus', b1: 8, abgesagt: 1, b2: 6, b3: 4, umsatz: 9600 },
+    { name: 'Tim Becker', b1: 5, abgesagt: 2, b2: 3, b3: 2, umsatz: 4200 },
+    { name: 'Sara Yilmaz', b1: 6, abgesagt: 0, b2: 5, b3: 3, umsatz: 7300 },
+    { name: 'Jonas Weber', b1: 3, abgesagt: 1, b2: 1, b3: 0, umsatz: 0 },
+  ];
+  var partner = [
+    { name: 'Max Hoffmann', paket: 'Paket 1 · Auto zum Laufen bringen', punkte: [
+      ['Das eigene Warum finden', 'fertig'], ['Ziele tiefgründig erarbeiten', 'fertig'], ['Reale Kosten ausarbeiten', 'arbeit'],
+      ['Jahresplanung, Basics, Potenzialarbeit', 'offen'], ['Ängste und Ausreden ansprechen', 'offen'], ['Emotionale Standfestigkeit', 'offen'] ],
+      naechstes: 'Reale Kosten mit Methode fertig ausarbeiten', termin: 'Di, 15.12., 14:00' },
+    { name: 'Julia Schmitt', paket: 'Paket 2 · Leitplanken stellen', punkte: [
+      ['Probleme selbst lösen durch gezielte Fragen', 'fertig'], ['Kalender-Coaching und Wochenplanung', 'fertig'], ['Akquisestandards anpassen und üben', 'arbeit'],
+      ['Telefonansätze und Einwandbehandlung', 'arbeit'], ['Kommunikation und Auftreten', 'offen'] ],
+      naechstes: 'Telefonansatz für Feedback-Kontakte üben', termin: 'Do, 10.12., 16:30' },
+    { name: 'David Klein', paket: 'Paket 3 · Reviewen (Variante A)', punkte: [
+      ['Ergebnis-Review Oktober', 'fertig'], ['Ergebnis-Review November', 'fertig'], ['Testberatung nacharbeiten', 'arbeit'], ['Ergebnis-Review Dezember', 'offen'] ],
+      naechstes: 'Zweite Testberatung abnehmen', termin: 'Mo, 14.12., 13:30' },
+  ];
+  var termine = [
+    ['08', 'Dez', 'Ersttermin mit Kunde von Lena Kraus', 'online', 'Beratung'],
+    ['09', 'Dez', 'Konzeptvorstellung, Kunde von Sara Yilmaz', 'Büro Karlsruhe', 'Beratung'],
+    ['10', 'Dez', 'Julia Schmitt: Telefonansätze', 'online', 'Partner'],
+    ['11', 'Dez', 'Umsetzung, Kunde von Tim Becker', 'online', 'Beratung'],
+    ['14', 'Dez', 'David Klein: Review Testberatung', 'Büro Karlsruhe', 'Partner'],
+  ];
+  var shop = [
+    ['Wiedervorlagen', 'Jede Mail an Kunden wird nach 4 Tagen wieder vorgelegt, gebündelt in einem Termin pro Tag.'],
+    ['Posteingang sortieren', 'Ordner für Kunden, Gesellschaften, Vertrieb und Sonstiges, ganz automatisch.'],
+    ['Eigene Terminbuchung', 'Buchungsseite mit Ihren Regeln, Bestätigung, Absage- und Umbuchungslink.'],
+    ['WhatsApp-Akquise-Board', 'Wer heute dran ist, mit fertigem Text per Klick und Wochenbericht.'],
+    ['Dynamischer Kalender', 'Fokuszeiten und Pausen ordnen sich automatisch um die Termine.', 'In Arbeit'],
+    ['Admin-Zentrale', 'Alle Einstellungen und Texte ohne Code anpassen.'],
+  ];
+
+  // ===================== Hilfen =====================
+  var eur = function (n) { return Math.round(n).toLocaleString('de-DE') + ' €'; };
+  var proz = function (n) { return Math.round(n * 100) + ' %'; };
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var ini = function (n) { return n.split(' ').map(function (t) { return t[0]; }).join(''); };
+  function kosten(b) { return b.b1 * 100 + b.umsatz * 0.15; }
+  function kachel(titel, wert, info, gold) {
+    return '<div class="kachel' + (gold ? ' gold' : '') + '"><div class="k-titel">' + titel + '</div><div class="k-wert">' + wert + '</div><div class="k-info">' + info + '</div></div>';
+  }
+  var heute = new Date();
+  document.querySelectorAll('[data-stand]').forEach(function (s) { s.textContent = 'Stand: ' + heute.toLocaleDateString('de-DE') + ' · Beispieldaten'; });
+
+  // ===================== Beratung =====================
+  var s = berater.reduce(function (a, b) { a.b1 += b.b1; a.abg += b.abgesagt; a.b2 += b.b2; a.b3 += b.b3; a.umsatz += b.umsatz; a.kosten += kosten(b); return a; }, { b1: 0, abg: 0, b2: 0, b3: 0, umsatz: 0, kosten: 0 });
+  var ergebnis = s.umsatz - s.kosten, roi = ergebnis / s.kosten;
+  document.getElementById('ber-kacheln').innerHTML =
+    kachel('Ersttermine gehalten', s.b1, 'von ' + (s.b1 + s.abg) + ' gebuchten') +
+    kachel('Absagequote', proz(s.abg / (s.b1 + s.abg)), s.abg + ' Absagen') +
+    kachel('Umwandlung', proz(s.b3 / s.b1), 'Ersttermin bis Umsetzung') +
+    kachel('Umsatz', eur(s.umsatz), 'aus umgesetzten Konzepten') +
+    kachel('Ihre Kosten', eur(s.kosten), '100 € je Ersttermin + 15 %') +
+    kachel('Ergebnis für Sie', eur(ergebnis), 'Return on Invest: ' + proz(roi), true);
+  var zeilen = berater.map(function (b) {
+    var k = kosten(b), e = b.umsatz - k;
+    return '<tr><td><span class="name"><span class="ini">' + ini(b.name) + '</span>' + esc(b.name) + '</span></td>' +
+      '<td class="r">' + b.b1 + '</td><td class="r">' + proz(b.abgesagt / (b.b1 + b.abgesagt)) + '</td><td class="r">' + proz(b.b3 / b.b1) + '</td>' +
+      '<td class="r">' + eur(b.umsatz) + '</td><td class="r">' + eur(k) + '</td><td class="r ' + (e >= 0 ? 'gut' : 'schlecht') + '">' + eur(e) + '</td></tr>';
+  }).join('');
+  document.getElementById('ber-tabelle').innerHTML =
+    '<thead><tr><th>Berater</th><th class="r">Ersttermine</th><th class="r">Absagen</th><th class="r">Umwandlung</th><th class="r">Umsatz</th><th class="r">Kosten</th><th class="r">Ergebnis</th></tr></thead>' +
+    '<tbody>' + zeilen + '</tbody>' +
+    '<tfoot><tr><td>Gesamt</td><td class="r">' + s.b1 + '</td><td class="r">' + proz(s.abg / (s.b1 + s.abg)) + '</td><td class="r">' + proz(s.b3 / s.b1) + '</td><td class="r">' + eur(s.umsatz) + '</td><td class="r">' + eur(s.kosten) + '</td><td class="r gut">' + eur(ergebnis) + '</td></tr></tfoot>';
+  var max = Math.max.apply(null, berater.map(function (b) { return b.b1; }));
+  document.getElementById('trichter').innerHTML = berater.map(function (b) {
+    return '<div class="t-zeile"><div class="t-kopf">' + esc(b.name) + '<span>' + b.b1 + ' · ' + b.b2 + ' · ' + b.b3 + '</span></div><div class="t-balken">' +
+      '<div class="b1" data-w="' + (b.b1 / max * 100) + '"></div><div class="b2" data-w="' + (b.b2 / max * 100) + '"></div><div class="b3" data-w="' + (b.b3 / max * 100) + '"></div></div></div>';
+  }).join('');
+
+  // ===================== Partnerentwicklung =====================
+  var status = { fertig: ['Erledigt', 'gruen'], arbeit: ['In Arbeit', ''], offen: ['Offen', 'grau'] };
+  var pSumme = { fertig: 0, alle: 0 };
+  document.getElementById('partner').innerHTML = partner.map(function (p) {
+    var fertig = p.punkte.filter(function (x) { return x[1] === 'fertig'; }).length;
+    var halb = p.punkte.filter(function (x) { return x[1] === 'arbeit'; }).length;
+    var anteil = (fertig + halb * 0.5) / p.punkte.length;
+    pSumme.fertig += fertig; pSumme.alle += p.punkte.length;
+    return '<div class="partner"><div class="p-kopf"><div class="ring" data-anteil="' + anteil + '"><svg viewBox="0 0 62 62"><circle class="bg" cx="31" cy="31" r="26"/><circle class="vg" cx="31" cy="31" r="26"/></svg><b>' + Math.round(anteil * 100) + '%</b></div>' +
+      '<div><h3>' + esc(p.name) + '</h3><div class="paket">' + esc(p.paket) + '</div></div></div>' +
+      '<ul class="faehigkeiten">' + p.punkte.map(function (x) { return '<li>' + esc(x[0]) + '<span class="pill ' + status[x[1]][1] + '">' + status[x[1]][0] + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="naechstes"><b>Nächster Schritt</b>' + esc(p.naechstes) + '<br><small>Nächster Termin: ' + esc(p.termin) + '</small></div></div>';
+  }).join('');
+
+  // ===================== Übersicht =====================
+  document.getElementById('ueb-kacheln').innerHTML =
+    kachel('Berater in der Beratung', berater.length, s.b1 + ' Ersttermine gehalten') +
+    kachel('Umwandlung', proz(s.b3 / s.b1), 'Ersttermin bis Umsetzung') +
+    kachel('Partner in Entwicklung', partner.length, pSumme.fertig + ' von ' + pSumme.alle + ' Punkten erledigt') +
+    kachel('Ergebnis für Sie', eur(ergebnis), 'Return on Invest: ' + proz(roi), true);
+  document.getElementById('termine').innerHTML = termine.map(function (t) {
+    return '<div class="termin"><div class="datum"><b>' + t[0] + '</b><span>' + t[1] + '</span></div><div class="was">' + esc(t[2]) + '<small>' + esc(t[3]) + '</small></div><span class="pill">' + t[4] + '</span></div>';
+  }).join('');
+
+  // ===================== Automatisierung: Shop =====================
+  document.getElementById('shop').innerHTML = shop.map(function (a, i) {
+    return '<div class="artikel"><h3>' + esc(a[0]) + '</h3><p>' + esc(a[1]) + '</p><div class="preis">' + (a[2] ? 'In Arbeit · bald buchbar' : 'Preis nach Umfang') + '</div>' +
+      '<button data-i="' + i + '"' + (a[2] ? ' disabled style="opacity:.5;cursor:default"' : '') + '>Auf Rechnung anfragen</button></div>';
+  }).join('');
+  var toast = document.getElementById('toast'), tz;
+  document.getElementById('shop').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled || b.classList.contains('angefragt')) return;
+    b.classList.add('angefragt'); b.textContent = 'Angefragt ✓';
+    toast.textContent = 'Demo: Im echten Bereich geht Ihre Anfrage für „' + shop[b.getAttribute('data-i')][0] + '“ jetzt an Justin Sabo.';
+    toast.classList.add('da'); clearTimeout(tz); tz = setTimeout(function () { toast.classList.remove('da'); }, 4200);
+  });
+
+  // ===================== Navigation =====================
+  function animieren(wurzel) {
+    requestAnimationFrame(function () {
+      wurzel.querySelectorAll('[data-w]').forEach(function (d) { d.style.width = d.getAttribute('data-w') + '%'; });
+      wurzel.querySelectorAll('.ring[data-anteil]').forEach(function (r) { r.querySelector('.vg').style.strokeDashoffset = 163.4 * (1 - parseFloat(r.getAttribute('data-anteil'))); });
+    });
+  }
+  function zeige(ziel) {
+    var gibt = document.querySelector('[data-ansicht="' + ziel + '"]'); if (!gibt) ziel = 'uebersicht';
+    document.querySelectorAll('.ansicht').forEach(function (a) { a.classList.toggle('an', a.getAttribute('data-ansicht') === ziel); });
+    document.querySelectorAll('.menue button').forEach(function (b) { b.classList.toggle('an', b.getAttribute('data-ziel') === ziel); });
+    if (location.hash !== '#' + ziel) history.replaceState(null, '', '#' + ziel);
+    animieren(document.querySelector('[data-ansicht="' + ziel + '"]'));
+  }
+  document.querySelectorAll('.menue button').forEach(function (b) { b.addEventListener('click', function () { zeige(b.getAttribute('data-ziel')); window.scrollTo({ top: 0, behavior: 'smooth' }); }); });
+  zeige(location.hash.replace('#', '') || 'uebersicht');
+
+  try { localStorage.setItem('sf_demo_login', '1'); } catch (e) { /* egal */ }
+  document.getElementById('abmelden').addEventListener('click', function () {
+    try { localStorage.removeItem('sf_demo_login'); } catch (e) { /* egal */ }
+    location.href = '/login/';
+  });
+})();
+</script>
+<script src="/seite.js"></script>
+</body>
+</html>

@@ -3,6 +3,10 @@
   var seite = document.body.getAttribute('data-seite') || '';
   var callLink = '/buchen/?art=' + encodeURIComponent(SF.CALL_ART);
 
+  // Demo-Anmeldung (nur in diesem Browser, keine echten Daten)
+  var angemeldet = false;
+  try { angemeldet = localStorage.getItem('sf_demo_login') === '1'; } catch (e) { /* privat / gesperrt */ }
+
   // ---------- Kopfzeile ----------
   var kopf = document.getElementById('kopf');
   if (kopf) {
@@ -20,6 +24,7 @@
         return '<a href="' + p[1] + '"' + (p[0] === seite ? ' class="an" aria-current="page"' : '') + '>' + p[2] + '</a>';
       }).join('') + '</nav>' +
       '<span class="powered">powered by <img src="/bilder/koenigswege.png" alt="Königswege" width="114" height="17"></span>' +
+      (angemeldet ? '<a class="login-knopf an" href="/bereich/">Mein Bereich</a>' : '<a class="login-knopf' + (seite === 'login' ? ' an' : '') + '" href="/login/">Login</a>') +
       '</div>';
   }
 

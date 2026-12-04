@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login · Sabo Finanzen</title>
+<meta name="description" content="Login für Businesspartner von Sabo Finanzen.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/bilder/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/stil.css">
+<script src="/konfig.js"></script>
+<style>
+  .buehne { min-height: calc(100vh - var(--kopf)); display: grid; grid-template-columns: 1fr 1fr; background: radial-gradient(900px 500px at 0% 0%, #f6e7b4 0%, rgba(246, 231, 180, 0) 60%), var(--creme); }
+  @media (max-width: 860px) { .buehne { grid-template-columns: 1fr; } .links-seite { display: none; } }
+  .links-seite { padding: clamp(40px, 7vw, 90px); display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+  .links-seite .ss { position: absolute; right: -60px; bottom: -40px; width: 340px; opacity: .06; transform: rotate(-8deg); }
+  .links-seite h1 { font-size: clamp(38px, 4.4vw, 56px); }
+  .links-seite h1 em { color: var(--gold); }
+  .vorteil { display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; max-width: 460px; }
+  .vorteil i { flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px; background: var(--weiss); border: 1px solid var(--rand); display: grid; place-items: center; font-style: normal; font: 600 18px/1 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-dunkel); }
+  .vorteil b { display: block; }
+  .vorteil span { color: var(--grau); font-size: 15px; }
+  .rechts-seite { display: grid; place-items: center; padding: 40px 16px; }
+  .anmeldung { width: 100%; max-width: 430px; background: var(--weiss); border: 1px solid var(--rand); border-radius: 22px; box-shadow: 0 24px 60px rgba(70, 52, 0, .12); padding: 32px clamp(20px, 4vw, 34px); }
+  .anmeldung .kopfbild { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .anmeldung .kopfbild img { height: 34px; }
+  .anmeldung .kopfbild span { font: 500 22px/1 var(--serif); }
+  .reiter { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--hg); border-radius: 999px; padding: 4px; margin-bottom: 24px; }
+  .reiter button { position: relative; z-index: 1; border: 0; background: none; padding: 10px; font: 700 14.5px/1 var(--sans); color: var(--grau); cursor: pointer; border-radius: 999px; transition: color .3s; }
+  .reiter button[aria-selected="true"] { color: var(--text); }
+  .reiter .pille { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: var(--weiss); border-radius: 999px; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+  .reiter[data-an="registrieren"] .pille { transform: translateX(100%); }
+  form { display: grid; gap: 14px; }
+  form[hidden] { display: none; }
+  label { font-size: 13.5px; font-weight: 600; display: grid; gap: 6px; }
+  input[type=email], input[type=password], input[type=text] { font: 500 16px/1.2 var(--sans); padding: 13px 14px; border: 1.5px solid var(--rand); border-radius: 12px; background: var(--creme); transition: border-color .2s, background .2s; }
+  input:focus { outline: none; border-color: var(--gold); background: var(--weiss); }
+  form .knopf { justify-content: center; margin-top: 6px; }
+  .klein { font-size: 13px; color: var(--grau); }
+  .oder { display: flex; align-items: center; gap: 12px; color: var(--grau); font-size: 13px; margin: 18px 0 14px; }
+  .oder::before, .oder::after { content: ''; flex: 1; height: 1px; background: var(--rand); }
+  .demo-knopf { width: 100%; justify-content: center; }
+  .meldung { border-radius: 14px; padding: 16px 18px; font-size: 14.5px; animation: wechsel .5s cubic-bezier(.2, .8, .2, 1); }
+  .meldung.gepruef { background: var(--flaeche); border: 1px solid var(--gold-hell); }
+  .meldung b { display: block; font: 600 20px/1.2 var(--serif); margin-bottom: 4px; }
+  .meldung .uhr { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--gold); border-radius: 50%; position: relative; vertical-align: -3px; margin-right: 8px; }
+  .meldung .uhr::after { content: ''; position: absolute; left: 7px; top: 2px; width: 2px; height: 6px; background: var(--gold); transform-origin: bottom; animation: zeiger 2s linear infinite; }
+  @keyframes zeiger { to { transform: rotate(360deg); } }
+  @keyframes wechsel { from { opacity: 0; transform: translateY(8px); } }
+  .hinweis-demo { margin-top: 18px; font-size: 12.5px; color: var(--grau); text-align: center; }
+</style>
+</head>
+<body data-seite="login">
+<header id="kopf"></header>
+<main class="buehne">
+  <section class="links-seite">
+    <img class="ss" src="/bilder/logo-ss.png" alt="">
+    <div class="augenbraue">Bereich für Businesspartner</div>
+    <h1>Ihr Team, <em>Ihre Zahlen.</em> Jederzeit.</h1>
+    <div class="vorteil"><i>1</i><div><b>Beratung</b><span>Termine, Absagequote, Umwandlung, Umsatz und Ihr Ergebnis pro Berater.</span></div></div>
+    <div class="vorteil"><i>2</i><div><b>Partnerentwicklung</b><span>Paket, Fähigkeiten und Bearbeitungsstand jedes Partners.</span></div></div>
+    <div class="vorteil"><i>3</i><div><b>Automatisierung</b><span>Ihre gebuchten Bausteine und neue Bausteine zum Dazubuchen.</span></div></div>
+  </section>
+
+  <section class="rechts-seite">
+    <div class="anmeldung">
+      <div class="kopfbild"><img src="/bilder/logo-ss.png" alt=""><span>Sabo Finanzen</span></div>
+      <div class="reiter" role="tablist" data-an="anmelden">
+        <span class="pille"></span>
+        <button role="tab" aria-selected="true" data-reiter="anmelden">Anmelden</button>
+        <button role="tab" aria-selected="false" data-reiter="registrieren">Registrieren</button>
+      </div>
+
+      <form id="f-anmelden" novalidate>
+        <label>E-Mail<input type="email" autocomplete="username" placeholder="name@firma.de" required></label>
+        <label>Passwort<input type="password" autocomplete="current-password" placeholder="••••••••" required></label>
+        <button class="knopf dunkel" type="submit">Anmelden</button>
+        <div id="m-anmelden" aria-live="polite"></div>
+      </form>
+
+      <form id="f-registrieren" novalidate hidden>
+        <label>Name<input type="text" autocomplete="name" placeholder="Vor- und Nachname" required></label>
+        <label>E-Mail<input type="email" autocomplete="email" placeholder="name@firma.de" required></label>
+        <label>Passwort festlegen<input type="password" autocomplete="new-password" placeholder="mindestens 8 Zeichen" required></label>
+        <button class="knopf dunkel" type="submit">Freischaltung beantragen</button>
+        <p class="klein">Nach der Registrierung prüft Justin Sabo Ihre Anfrage und schaltet Sie frei.</p>
+        <div id="m-registrieren" aria-live="polite"></div>
+      </form>
+
+      <div class="oder">oder</div>
+      <a class="knopf demo-knopf" id="demo" href="/bereich/">Demo mit Beispieldaten ansehen <span class="pfeil">→</span></a>
+      <p class="hinweis-demo">Vorschau: Der Login ist im Aufbau. Eingaben werden noch nicht gespeichert oder gesendet.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var reiter = document.querySelector('.reiter');
+  function zeige(r) {
+    reiter.setAttribute('data-an', r);
+    reiter.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-reiter') === r); });
+    document.getElementById('f-anmelden').hidden = r !== 'anmelden';
+    document.getElementById('f-registrieren').hidden = r !== 'registrieren';
+  }
+  reiter.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { zeige(b.getAttribute('data-reiter')); }); });
+  if (location.hash === '#registrieren') zeige('registrieren');
+
+  document.getElementById('f-anmelden').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('m-anmelden').innerHTML = '<div class="meldung gepruef"><b>Bald verfügbar</b>Die Anmeldung mit eigenem Zugang startet in Kürze. Bis dahin können Sie den Bereich in der Demo ansehen.</div>';
+  });
+  document.getElementById('f-registrieren').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('m-registrieren').innerHTML = '<div class="meldung gepruef"><b><span class="uhr"></span>Freischaltung wird geprüft</b>So sieht es nach der Registrierung aus. In der Vorschau wird noch nichts gesendet. Für einen Zugang melden Sie sich bitte direkt bei Justin Sabo: <a href="mailto:' + SF.MAIL + '">' + SF.MAIL + '</a></div>';
+  });
+  document.getElementById('demo').addEventListener('click', function () {
+    try { localStorage.setItem('sf_demo_login', '1'); } catch (err) { /* egal */ }
+  });
+})();
+</script>
+<script src="/seite.js"></script>
+</body>
+</html>
