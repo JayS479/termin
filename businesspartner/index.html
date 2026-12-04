@@ -15,13 +15,14 @@
   /* ---------- Umschalter ---------- */
   .held { position: relative; overflow: hidden; padding: clamp(46px, 7vw, 80px) 0 clamp(60px, 8vw, 96px); background: radial-gradient(1100px 520px at 90% -10%, #f6e7b4 0%, rgba(246, 231, 180, 0) 62%), var(--creme); border-bottom: 1px solid var(--rand); }
   .held .ss { position: absolute; right: -50px; bottom: -60px; width: min(40vw, 380px); opacity: .05; pointer-events: none; transform: rotate(-8deg); }
-  .schalter { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--weiss); border: 1px solid var(--rand); border-radius: 999px; padding: 5px; box-shadow: var(--schatten); margin-bottom: clamp(34px, 5vw, 52px); max-width: 100%; }
+  .schalter { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr 1fr; background: var(--weiss); border: 1px solid var(--rand); border-radius: 999px; padding: 5px; box-shadow: var(--schatten); margin-bottom: clamp(34px, 5vw, 52px); max-width: 100%; }
   .schalter button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; padding: 12px clamp(14px, 3vw, 28px); border-radius: 999px; font: 700 15px/1.2 var(--sans); color: var(--grau); transition: color .35s; text-align: center; }
   .schalter button small { display: block; font-weight: 500; font-size: 11.5px; margin-top: 3px; opacity: .8; }
   .schalter button[aria-selected="true"] { color: var(--weiss); }
-  .schalter .pille { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--text); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+  .schalter .pille { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px; background: var(--text); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
   .schalter[data-an="partnerentwicklung"] .pille { transform: translateX(100%); }
-  @media (max-width: 480px) { .schalter { display: grid; width: 100%; } .schalter button { font-size: 14px; padding: 11px 8px; } .schalter button small { font-size: 10.5px; } }
+  .schalter[data-an="automatisierung"] .pille { transform: translateX(200%); }
+  @media (max-width: 480px) { .schalter { display: grid; width: 100%; } .schalter button { font-size: 13px; padding: 11px 4px; } .schalter button small { display: none; } }
 
   .ansicht { display: none; }
   .ansicht.an { display: block; animation: wechsel .7s cubic-bezier(.2, .8, .2, 1); }
@@ -187,6 +188,75 @@
   .kontakt { display: flex; gap: 12px 26px; justify-content: center; flex-wrap: wrap; margin-top: 26px; color: var(--grau); }
   .kontakt a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold-hell); }
   .wechsel-link { border: 0; background: none; padding: 0; font: inherit; color: var(--gold-text); text-decoration: underline; cursor: pointer; }
+
+  /* ---------- Automatisierung ---------- */
+  .dunkel .wechsel-link { color: var(--gold-hell); }
+  .teaser { border-color: var(--gold) !important; }
+  .teaser .wechsel-link { font-weight: 700; text-decoration: none; margin-top: 6px; }
+  .tageslauf { position: relative; display: grid; gap: 0; padding-left: 8px; }
+  .tageslauf::before, .tageslauf::after { content: ''; position: absolute; left: 126px; top: 10px; bottom: 10px; width: 2px; background: var(--rand); }
+  .tageslauf::after { background: var(--gold); transform: scaleY(0); transform-origin: top; transition: transform 2.6s cubic-bezier(.4, 0, .2, 1); }
+  .tageslauf.sichtbar::after { transform: scaleY(1); }
+  .ereignis { display: grid; grid-template-columns: 100px 1fr; gap: 0 38px; padding: 16px 0; position: relative; opacity: .35; transition: opacity .6s; transition-delay: var(--v); }
+  .tageslauf.sichtbar .ereignis { opacity: 1; }
+  .ereignis::before { content: ''; position: absolute; left: 111px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--weiss); border: 2px solid var(--rand); z-index: 1; transition: background .4s, border-color .4s, box-shadow .4s; transition-delay: var(--v); }
+  .tageslauf.sichtbar .ereignis::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(204, 155, 0, .16); }
+  .ereignis time { font: 600 22px/1.2 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-dunkel); text-align: right; padding-top: 2px; }
+  .ereignis h3 { font-size: 23px; margin-bottom: 4px; }
+  .ereignis p { color: var(--grau); margin: 0; max-width: 640px; }
+  @media (max-width: 620px) {
+    .tageslauf::before, .tageslauf::after { left: 7px; }
+    .ereignis { grid-template-columns: 1fr; padding-left: 30px; }
+    .ereignis::before { left: 1px; top: 20px; }
+    .ereignis time { text-align: left; font-size: 18px; }
+  }
+  .posteingang-raster { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(30px, 5vw, 64px); align-items: center; }
+  @media (max-width: 860px) { .posteingang-raster { grid-template-columns: 1fr; } }
+  .posteingang { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+  @media (max-width: 480px) { .posteingang { grid-template-columns: 1fr; } }
+  .eingang { background: #1f1c14; border: 1px solid #3a3424; border-radius: 16px; overflow: hidden; }
+  .eingang-kopf { padding: 12px 16px; font: 700 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hell); border-bottom: 1px solid #3a3424; }
+  .strom { position: relative; height: 230px; overflow: hidden; }
+  .post { position: absolute; left: 12px; right: 12px; top: 12px; background: #2a261c; border: 1px solid #3f3826; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #eee6cf; display: flex; justify-content: space-between; align-items: center; gap: 10px; animation: postlauf 3.4s cubic-bezier(.4, 0, .2, 1) forwards; }
+  .post small { display: block; color: #a9a291; font-size: 12px; }
+  .post > div { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .post em { font-style: normal; font: 700 10.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; background: var(--gold); color: var(--text); padding: 5px 8px; border-radius: 6px; white-space: nowrap; opacity: 0; transform: scale(.6); animation: etikett .4s .9s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+  @keyframes postlauf { 0% { transform: translateY(-70px); opacity: 0; } 15% { transform: none; opacity: 1; } 70% { transform: translateY(0); opacity: 1; } 100% { transform: translateX(110%); opacity: 0; } }
+  @keyframes etikett { to { opacity: 1; transform: none; } }
+  .post.unten { animation-name: postlauf2; }
+  @keyframes postlauf2 { 0% { transform: translateY(-70px); opacity: 0; } 15% { transform: translateY(74px); opacity: 1; } 70% { transform: translateY(74px); opacity: 1; } 100% { transform: translate(110%, 74px); opacity: 0; } }
+  .ordner { display: grid; gap: 8px; align-content: center; }
+  .ordner div { display: flex; justify-content: space-between; align-items: center; background: #1f1c14; border: 1px solid #3a3424; border-radius: 12px; padding: 11px 14px; color: #e9e1c8; font-weight: 600; font-size: 14px; transition: border-color .3s, background .3s, transform .3s; }
+  .ordner div.ping { border-color: var(--gold); background: #2d2716; transform: translateX(-4px); }
+  .ordner b { font: 600 20px/1 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-hell); min-width: 24px; text-align: right; }
+  .demo { display: grid; grid-template-columns: auto 1fr auto; gap: 18px 26px; align-items: center; margin-bottom: 22px; border-color: var(--gold); background: linear-gradient(120deg, #fff, var(--flaeche)); }
+  .demo .live { font: 700 10.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; background: var(--text); color: var(--weiss); padding: 8px 12px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center; }
+  .demo .live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; animation: puls 2s infinite; }
+  .demo h3 { margin-bottom: 4px; }
+  .demo p { margin: 0; }
+  .demo-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .demo-links .knopf { padding: 11px 16px; font-size: 14px; box-shadow: inset 0 0 0 1.5px var(--gold); }
+  @media (max-width: 860px) { .demo { grid-template-columns: 1fr; } .demo .live { justify-self: start; } }
+  .baustein { cursor: pointer; display: block; transition: transform .3s, box-shadow .3s, border-color .3s; }
+  .baustein:hover { transform: translateY(-4px); }
+  .baustein input { position: absolute; opacity: 0; pointer-events: none; }
+  .baustein .haken { position: absolute; top: 22px; right: 22px; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--rand); background: var(--weiss); transition: background .25s, border-color .25s, transform .3s; }
+  .baustein .haken::after { content: ''; position: absolute; left: 8px; top: 3px; width: 7px; height: 13px; border: solid var(--text); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .baustein:has(input:checked) { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(204, 155, 0, .22), var(--schatten); }
+  .baustein:has(input:checked) .haken { background: var(--gold); border-color: var(--gold); transform: rotate(-6deg); }
+  .baustein:has(input:checked) .haken::after { transform: rotate(45deg) scale(1); }
+  .baustein input:focus-visible ~ .haken { outline: 3px solid var(--gold-hell); outline-offset: 2px; }
+  .baustein h3 { padding-right: 36px; margin-bottom: 14px; }
+  .baustein .liste { gap: 8px; font-size: 14.5px; }
+  .status { display: inline-flex; align-items: center; gap: 7px; font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #1f7d45; margin-bottom: 12px; }
+  .status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; }
+  .auswahl { margin-top: 24px; display: flex; gap: 14px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--weiss); border: 1px dashed var(--gold); border-radius: 16px; padding: 18px 22px; }
+  .auswahl-text { color: var(--grau); }
+  .auswahl-text b { color: var(--text); }
+  .phase { display: inline-block; font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; margin-bottom: 14px; }
+  .phase.arbeit { background: var(--gold); color: var(--text); }
+  .phase.plan { background: var(--flaeche); color: var(--gold-text); border: 1px solid var(--gold-hell); }
+  @media (prefers-reduced-motion: reduce) { .post { animation: none; } .post em { opacity: 1; transform: none; } }
 </style>
 </head>
 <body data-seite="business">
@@ -201,6 +271,7 @@
       <span class="pille" aria-hidden="true"></span>
       <button role="tab" id="tab-beratung" aria-controls="beratung" aria-selected="true" data-ziel="beratung">Beratung<small>Ich berate die Kunden Ihrer Berater</small></button>
       <button role="tab" id="tab-partnerentwicklung" aria-controls="partnerentwicklung" aria-selected="false" data-ziel="partnerentwicklung">Partnerentwicklung<small>Führung, Einarbeitung &amp; Mentoring</small></button>
+      <button role="tab" id="tab-automatisierung" aria-controls="automatisierung" aria-selected="false" data-ziel="automatisierung">Automatisierung<small>Ihr Business per Skript</small></button>
     </div>
 
     <div class="ansicht an" data-ansicht="beratung">
@@ -217,7 +288,7 @@
         <div><h3>Lernen am echten Fall</h3><p>Ihre Berater sitzen mit am Tisch und bereiten das Konzept aktiv mit vor.</p>
           <div class="unten"><div class="zahl" data-zahl="15" data-nach=" %">15 %</div><div class="zahl-text">auf Erfolgsbasis, per Rechnung</div></div></div>
         <div><h3>Planbares Risiko</h3><p>Fester Betrag pro Ersttermin, Beteiligung nur bei Erfolg.</p>
-          <div class="unten"><div class="zahl" data-zahl="5" data-vor="ab ">ab 5</div><div class="zahl-text">Beratern: E-Mail-Automatisierung inklusive</div></div></div>
+          <div class="unten"><div class="zahl" data-zahl="5" data-vor="ab ">ab 5</div><div class="zahl-text">Beratern: kleines Automatisierungspaket inklusive</div></div></div>
       </div>
     </div>
 
@@ -234,8 +305,25 @@
           <div class="unten"><div class="zahl" data-zahl="3" data-nach=" Pakete">3 Pakete</div><div class="zahl-text">einzeln oder kombiniert buchbar</div></div></div>
         <div><h3>Klare Zuordnung</h3><p>Für jede Person ein Paket mit festem Ziel und klarem Ergebnis.</p>
           <div class="unten"><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><div class="zahl-text">brutto pro Stunde</div></div></div>
-        <div><h3>Automatisierung inklusive</h3><p>Jedes Paket enthält mein Skript-System für Termine, Erinnerungen und Follow-ups.</p>
+        <div><h3>Kleines Automatisierungspaket</h3><p>In jedem Paket: Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails per Skript.</p>
           <div class="unten"><div class="zahl" data-zahl="800" data-vor="ab " data-nach=" €">ab 800 €</div><div class="zahl-text">Workshop vor Ort, 1 oder 2 Tage</div></div></div>
+      </div>
+    </div>
+    <div class="ansicht" data-ansicht="automatisierung">
+      <div class="augenbraue">Exposé · Automatisierung für Ihr Business</div>
+      <h1>Ihr Business läuft weiter, <em>während Sie beraten.</em></h1>
+      <p class="lead">Ich automatisiere Abläufe mit Skripten, die in Ihrem eigenen Google-Konto laufen: Terminbuchung, Erinnerungen, Follow-ups, Wiedervorlagen, Posteingang und Akquise. Kein Server, kein Abo, keine KI-Blackbox. Alles, was ich anbiete, nutze ich jeden Tag selbst.</p>
+      <div class="knoepfe">
+        <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
+        <a class="knopf hell" href="#a-bausteine">Die Bausteine</a>
+      </div>
+      <div class="blick">
+        <div><h3>Eigene Plattform</h3><p>Läuft in Ihrem Google-Konto mit Gmail, Kalender und Drive. Ihre Daten bleiben bei Ihnen.</p>
+          <div class="unten"><div class="zahl" data-zahl="0" data-nach=" €">0 €</div><div class="zahl-text">zusätzliche Lizenz- und Abokosten</div></div></div>
+        <div><h3>Bewährt im Alltag</h3><p>Jeder Baustein läuft zuerst in meinem eigenen Geschäft, bevor Sie ihn bekommen.</p>
+          <div class="unten"><div class="zahl" data-zahl="6" data-nach=" Bausteine">6 Bausteine</div><div class="zahl-text">im täglichen Einsatz</div></div></div>
+        <div><h3>Selbst anpassbar</h3><p>Texte, Zeiten und Regeln ändern Sie in der Admin-Zentrale, ohne eine Zeile Code.</p>
+          <div class="unten"><div class="zahl" data-zahl="15" data-vor="alle " data-nach=" Min.">alle 15 Min.</div><div class="zahl-text">prüft das System, was zu tun ist</div></div></div>
       </div>
     </div>
   </div>
@@ -287,7 +375,7 @@
         <div class="karte linie zeigen"><h3>Erstgespräch</h3><p>Mit dem Kunden, gemeinsam mit Ihrem Berater.</p></div>
         <div class="karte linie zeigen" style="--v:.1s"><h3>Konzepterstellung</h3><p>Zusammen mit Ihrem Berater.</p></div>
         <div class="karte linie zeigen" style="--v:.2s"><h3>Vorstellung &amp; Umsetzung</h3><p>Konzeptvorstellung und Umsetzung beim Kunden. Optional: Empfehlungstermin.</p></div>
-        <div class="karte linie zeigen" style="--v:.3s"><h3>E-Mail-Automatisierung</h3><p>Ab 5 Beratern: Kurzlehrgang mit gemeinsamer Einrichtung.</p></div>
+        <div class="karte linie zeigen" style="--v:.3s"><h3>Kleines Automatisierungspaket</h3><p>Ab 5 Beratern: Kurzlehrgang mit gemeinsamer Einrichtung.</p></div>
       </div>
     </div>
   </section>
@@ -296,7 +384,7 @@
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Inklusive ab 5 Beratern</div>
-        <h2>Kurzlehrgang: der komplette E-Mail-Verlauf per Skript</h2>
+        <h2>Kurzlehrgang: das kleine Automatisierungspaket</h2>
         <p class="lead">Nutzen mindestens fünf Berater aus Ihrem Team das Beratungsangebot, zeige ich ihnen in einem kurzen Lehrgang, wie sie ihre Kundenkommunikation automatisieren. Die Einrichtung machen wir gemeinsam. Es ist dasselbe System, mit dem ich selbst arbeite.</p>
       </div>
       <div class="augenbraue zeigen">Erinnerungskette vor jedem Termin</div>
@@ -313,15 +401,15 @@
         <ul class="liste zeigen">
           <li>Terminerinnerungen an Kunden, automatisch vorbereitet</li>
           <li>Adresse, Wegbeschreibung oder Google-Meet-Link zwei Tage vor dem Termin</li>
-          <li>Kundenordner und Notiz-Dokument werden pro Kunde automatisch angelegt</li>
           <li>Follow-up-Mails nach dem Termin als fertige Entwürfe: Konzept, Angebote, Dank</li>
-        </ul>
-        <ul class="liste zeigen" style="--v:.12s">
-          <li>Wiedervorlagen für unbeantwortete Mails, gebündelt in einem Termin pro Tag</li>
-          <li>Posteingang sortiert sich selbst nach Kunden, Gesellschaften, Vertrieb und Sonstigem</li>
-          <li>Kontakte gepflegt: neue Gäste werden automatisch als Kontakt angelegt</li>
           <li>Läuft im eigenen Google-Konto mit Gmail, Kalender und Drive, ohne Zusatzsoftware</li>
         </ul>
+        <div class="karte teaser zeigen" style="--v:.12s">
+          <div class="augenbraue">Mehr gewünscht?</div>
+          <h3>Das komplette System</h3>
+          <p>Wiedervorlagen, ein Posteingang, der sich selbst sortiert, eigene Terminbuchung mit Partnerportal, Akquise-Board und eine Admin-Zentrale: Das gibt es im Paket Automatisierung.</p>
+          <button class="wechsel-link" data-ziel="automatisierung">Paket Automatisierung ansehen →</button>
+        </div>
       </div>
     </div>
   </section>
@@ -332,7 +420,7 @@
       <div class="raster r3">
         <div class="karte preis zeigen"><div class="augenbraue">Ersttermin</div><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><p>pro Ersttermin mit einem Kunden</p></div>
         <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Erfolgsbeteiligung</div><div class="zahl" data-zahl="15" data-nach=" %">15 %</div><p>auf Erfolgsbasis für das umgesetzte Gesamtkonzept, abgerechnet per Rechnung</p></div>
-        <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">E-Mail-Automatisierung</div><div class="zahl">inklusive</div><p>ab 5 Beratern, die das Angebot nutzen</p></div>
+        <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Kleines Automatisierungspaket</div><div class="zahl">inklusive</div><p>ab 5 Beratern, die das Angebot nutzen</p></div>
       </div>
       <div class="hinweis zeigen">
         <b>Absagen von Ersttermin­en</b>
@@ -407,12 +495,12 @@
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Rundum sorglos</div>
         <h2>Immer dabei, und was Sie dazubuchen können</h2>
-        <p class="lead">Die Automatisierung gehört zu jedem Paket. Alles Weitere stellen Sie sich nach Bedarf als Extra dazu.</p>
+        <p class="lead">Das kleine Automatisierungspaket gehört zu jedem Paket. Alles Weitere stellen Sie sich nach Bedarf als Extra dazu.</p>
       </div>
       <div class="karte zeigen" style="margin-bottom:20px; border-color: var(--gold)">
         <div class="augenbraue">In jedem Paket enthalten</div>
-        <h3>Automatisierung</h3>
-        <p>Ihre Berater erhalten mein Skript-System für Terminerinnerungen, Adressen und Meet-Links, Follow-up-Mails, Wiedervorlagen und einen sortierten Posteingang. Wir richten es gemeinsam ein.</p>
+        <h3>Kleines Automatisierungspaket</h3>
+        <p>Ihre Berater erhalten mein Skript-System für Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails. Wir richten es gemeinsam ein. Das komplette System für Ihr ganzes Team finden Sie im <button class="wechsel-link" data-ziel="automatisierung">Paket Automatisierung</button>.</p>
       </div>
       <div class="augenbraue zeigen" style="margin-top:34px">Extras, zu jedem Paket buchbar</div>
       <div class="raster r3">
@@ -462,7 +550,7 @@
       <div class="ablauf anim">
         <div class="schritt" style="--v:0s"><div class="nr">1</div><div><h3>Erstgespräch</h3><p>Sie erzählen mir, wen Sie einarbeiten und wo Ihre Leute gerade stehen.</p></div></div>
         <div class="schritt" style="--v:.45s"><div class="nr">2</div><div><h3>Zuordnung</h3><p>Wir ordnen jede Person einem Paket oder Format zu und legen Termine fest.</p></div></div>
-        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Umsetzung</h3><p>Ich arbeite mit Ihren Leuten, einzeln oder im Workshop, inklusive Automatisierung und der gebuchten Extras.</p></div></div>
+        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Umsetzung</h3><p>Ich arbeite mit Ihren Leuten, einzeln oder im Workshop, inklusive kleinem Automatisierungspaket und der gebuchten Extras.</p></div></div>
         <div class="schritt" style="--v:1.35s"><div class="nr">4</div><div><h3>Stand halten</h3><p>Reviews aus Paket 3 und auf Wunsch Stand-Calls als Extra, damit Sie wissen, wo jeder steht.</p></div></div>
       </div>
     </div>
@@ -491,6 +579,188 @@
   </section>
 </div>
 
+<!-- ======================= AUTOMATISIERUNG ======================= -->
+<div class="ansicht" data-ansicht="automatisierung" id="automatisierung">
+
+  <section class="abschnitt">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Ein Tag mit dem System</div>
+        <h2>Was im Hintergrund passiert, während Sie arbeiten</h2>
+        <p class="lead">So sieht ein ganz normaler Tag in meinem Geschäft aus. Nichts davon muss ich anstoßen.</p>
+      </div>
+      <div class="tageslauf anim">
+        <div class="ereignis" style="--v:.1s"><time>08:00</time><div><h3>Erinnerungen liegen bereit</h3><p>Für die Termine in zwei Tagen sind die Mails an die Kunden fertig, mit Adresse und Wegbeschreibung oder Meet-Link.</p></div></div>
+        <div class="ereignis" style="--v:.5s"><time>09:00</time><div><h3>Ein Sammeltermin Wiedervorlagen</h3><p>Alle Mails ohne Antwort stehen gebündelt in einem Termin. Kommt eine Antwort, fliegt die Mail von selbst raus.</p></div></div>
+        <div class="ereignis" style="--v:.9s"><time>10:42</time><div><h3>Neue Buchung über das Portal</h3><p>Ein Kunde bucht selbst. Der Termin steht im Kalender, die Bestätigung mit Absage- und Umbuchungslink ist raus.</p></div></div>
+        <div class="ereignis" style="--v:1.3s"><time>laufend</time><div><h3>Posteingang sortiert sich</h3><p>Kunden, Gesellschaften, Vertrieb, automatische Mails und Sonstiges landen sofort im richtigen Ordner.</p></div></div>
+        <div class="ereignis" style="--v:1.7s"><time>nach dem Termin</time><div><h3>Follow-up als fertiger Entwurf</h3><p>Aus dem Notiz-Dokument wird die Follow-up-Mail mit Konzept und Angeboten als Anhang. Ich prüfe nur noch und sende.</p></div></div>
+        <div class="ereignis" style="--v:2.1s"><time>21:30</time><div><h3>Abendübersicht</h3><p>Nur wenn sich etwas geändert hat: neue Buchungen, Absagen und Konflikte auf einen Blick.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt dunkel">
+    <div class="weite posteingang-raster">
+      <div class="zeigen">
+        <div class="augenbraue">Live-Beispiel</div>
+        <h2>Ein Posteingang, der sich selbst aufräumt</h2>
+        <p class="lead">Jede neue Mail bekommt sofort ihren Ordner. Es wird nichts gelöscht oder versteckt. Sie sehen nur auf einen Blick, was wichtig ist.</p>
+      </div>
+      <div class="posteingang anim" aria-hidden="true">
+        <div class="eingang"><div class="eingang-kopf">Posteingang</div><div class="strom"></div></div>
+        <div class="ordner">
+          <div data-o="Kunden"><span>Kunden</span><b>0</b></div>
+          <div data-o="Gesellschaften"><span>Gesellschaften</span><b>0</b></div>
+          <div data-o="Vertrieb"><span>Vertrieb</span><b>0</b></div>
+          <div data-o="Automatisch"><span>Automatisch</span><b>0</b></div>
+          <div data-o="Sonstige"><span>Sonstige</span><b>0</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="a-bausteine">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Die Bausteine</div>
+        <h2>Was heute schon läuft, und wie ich es nutze</h2>
+        <p class="lead">Markieren Sie, was für Sie interessant ist. Ihre Auswahl besprechen wir im Call.</p>
+      </div>
+      <div class="karte demo zeigen">
+        <span class="live">Live-Demo</span>
+        <div>
+          <h3>Sie sind gerade mittendrin.</h3>
+          <p>Dieses Portal ist selbst gebaut: Terminbuchung statt Calendly, Partner tragen sich selbst ein und erhalten ihren eigenen Link, alles landet automatisch in meinem Kalender.</p>
+        </div>
+        <div class="demo-links"><a class="knopf hell" href="/buchen/">Buchung ansehen</a><a class="knopf hell" href="/partner/">Partnerportal ansehen</a></div>
+      </div>
+      <div class="raster r3 bausteine-auto">
+        <label class="karte baustein zeigen">
+          <input type="checkbox" value="Terminbuchung">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Terminbuchung &amp; Partnerportal</h3>
+          <ul class="liste">
+            <li>Eigene Buchungsseite mit Ihren Regeln: Zeitfenster, Puffer, Tageslimits, Vorlauf</li>
+            <li>Bestätigung mit Absage- und Umbuchungslink</li>
+            <li>Partner melden sich selbst an und buchen über ihren persönlichen Link</li>
+            <li>Protokoll und monatliche Abrechnung pro Partner</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen" style="--v:.08s">
+          <input type="checkbox" value="Terminerinnerungen">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Terminerinnerungen &amp; Follow-ups</h3>
+          <ul class="liste">
+            <li>Erinnerung zwei Tage vorher mit Adresse, Wegbeschreibung oder Meet-Link</li>
+            <li>Kundenordner und Notiz-Dokument pro Kunde, automatisch angelegt</li>
+            <li>Follow-up nach dem Termin als fertiger Entwurf, mit Anhängen</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen" style="--v:.16s">
+          <input type="checkbox" value="Wiedervorlagen">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Wiedervorlagen</h3>
+          <ul class="liste">
+            <li>Jede Mail an Kunden oder Gesellschaften wird nach 4 Tagen wieder vorgelegt</li>
+            <li>Ein Sammeltermin pro Tag statt vieler Einzeltermine</li>
+            <li>Kommt eine Antwort, verschwindet die Wiedervorlage von selbst</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen">
+          <input type="checkbox" value="Posteingang">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Posteingang sortieren</h3>
+          <ul class="liste">
+            <li>Ordner für Kunden, Gesellschaften, Vertrieb, automatische Mails und Sonstiges</li>
+            <li>Regeln frei erweiterbar, zum Beispiel um weitere Gesellschaften</li>
+            <li>Nichts wird gelöscht, archiviert oder als gelesen markiert</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen" style="--v:.08s">
+          <input type="checkbox" value="Akquise-Board">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>WhatsApp-Akquise-Board</h3>
+          <ul class="liste">
+            <li>Board-App am Handy: wer heute dran ist, mit fertigem Text per Klick</li>
+            <li>Fester Rhythmus, bis jemand antwortet oder abgehakt ist</li>
+            <li>Wochenbericht für das CRM jeden Freitag</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen" style="--v:.16s">
+          <input type="checkbox" value="Admin-Zentrale">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Admin-Zentrale</h3>
+          <ul class="liste">
+            <li>Eine Oberfläche für alle Einstellungen und Texte</li>
+            <li>Änderungen ohne Code, jederzeit zurücksetzbar</li>
+            <li>Sie behalten die Kontrolle über Ihr System</li>
+          </ul>
+        </label>
+      </div>
+      <div class="auswahl" aria-live="polite">
+        <span class="auswahl-text">Noch nichts markiert. Tippen Sie Bausteine an, die Sie interessieren.</span>
+        <a class="knopf" data-call href="/buchen/">Auswahl im Call besprechen <span class="pfeil">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt creme">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">In Arbeit und in Planung</div>
+        <h2>Das System wächst weiter</h2>
+        <p class="lead">Was gerade entsteht, bekommen Sie als Kunde später ebenfalls.</p>
+      </div>
+      <div class="raster r3 fahrplan">
+        <div class="karte zeigen"><span class="phase arbeit">In Arbeit</span><h3>Dynamischer Kalender</h3><p>Verschiebbare Blöcke für Sport, Pausen und Fokuszeit ordnen sich automatisch um die Termine herum, individuell pro Wochentag.</p></div>
+        <div class="karte zeigen" style="--v:.08s"><span class="phase arbeit">In Arbeit</span><h3>Wiedervorlagen mit Dauer und Priorität</h3><p>Dauer und Priorität 1 bis 5 eintragen, der Kalender plant die Aufgabe selbst ein: heute, in drei Tagen, diese Woche, nächste Woche oder wenn Zeit ist.</p></div>
+        <div class="karte zeigen" style="--v:.16s"><span class="phase arbeit">In Arbeit</span><h3>Portal in der Admin-Zentrale</h3><p>Buchungsportal und Partnerseite direkt in der Admin-Zentrale bearbeiten.</p></div>
+        <div class="karte zeigen"><span class="phase plan">Geplant</span><h3>WhatsApp-Kurzerinnerung</h3><p>Ein Satz per WhatsApp zusätzlich zur Erinnerungsmail vor dem Termin.</p></div>
+        <div class="karte zeigen" style="--v:.08s"><span class="phase plan">Geplant</span><h3>Konzepte berechnen</h3><p>Beratungskonzepte schneller berechnen und übersichtlich für den Kunden darstellen.</p></div>
+        <div class="karte zeigen" style="--v:.16s"><span class="phase plan">Geplant</span><h3>Login für Businesspartner</h3><p>Ein eigener Bereich, in dem Businesspartner ihren Stand und ihre Termine sehen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Ihre Vorteile</div><h2>Warum eigene Skripte statt noch einer Software</h2></div>
+      <div class="raster r3">
+        <div class="karte linie zeigen"><h3>Ihre Plattform</h3><p>Alles läuft in Ihrem eigenen Google-Konto. Keine fremden Server, Ihre Daten bleiben bei Ihnen.</p></div>
+        <div class="karte linie zeigen" style="--v:.08s"><h3>Selbst anpassen</h3><p>Übersichtliche Admin-Zentrale: Texte, Zeiten und Regeln ändern Sie selbst, ohne Programmieren.</p></div>
+        <div class="karte linie zeigen" style="--v:.16s"><h3>Keine Abokosten</h3><p>Keine Lizenz pro Nutzer und Monat. Sie zahlen die Einrichtung, das System gehört Ihnen.</p></div>
+        <div class="karte linie zeigen"><h3>Nachvollziehbar</h3><p>Klare Regeln statt KI-Blackbox. Mails an Kunden liegen als Entwurf bereit, bis Sie selbst senden wollen.</p></div>
+        <div class="karte linie zeigen" style="--v:.08s"><h3>Baukasten</h3><p>Starten Sie mit einem Baustein und erweitern Sie, wenn Ihr Team wächst.</p></div>
+        <div class="karte linie zeigen" style="--v:.16s"><h3>Aus der Praxis</h3><p>Gebaut von einem Makler für Makler. Jeder Baustein löst ein Problem, das ich selbst hatte.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt creme">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Preis je nach Größe und Umfang der Einrichtung</h2><p class="lead">Nach dem Analyse-Call erhalten Sie ein Festangebot. Sie wissen vorher genau, was Sie bekommen und was es kostet.</p></div>
+      <div class="raster r3">
+        <div class="karte preis zeigen"><div class="augenbraue">Kleines Paket</div><div class="zahl">inklusive</div><p>Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails. Enthalten in den Paketen Beratung und Partnerentwicklung.</p></div>
+        <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Paket Automatisierung</div><div class="zahl">Festpreis</div><p>Die Bausteine Ihrer Wahl, eingerichtet in Ihrem Konto. Der Preis richtet sich nach Anzahl der Nutzer und Bausteine.</p></div>
+        <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Ganzes Team</div><div class="zahl">individuell</div><p>Automatisierung für alle Teambereiche, gemeinsame Vorlagen, Einrichtung im Workshop und auf Wunsch laufende Betreuung.</p></div>
+      </div>
+      <div class="ablauf anim" style="margin-top:56px">
+        <div class="schritt" style="--v:0s"><div class="nr">1</div><div><h3>Analyse-Call</h3><p>Eine Stunde: Wo verlieren Sie heute Zeit, und was soll automatisch laufen?</p></div></div>
+        <div class="schritt" style="--v:.45s"><div class="nr">2</div><div><h3>Festangebot</h3><p>Bausteine, Umfang und Preis schwarz auf weiß.</p></div></div>
+        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Einrichtung</h3><p>Wir richten alles gemeinsam in Ihrem Konto ein, einzeln oder im Workshop.</p></div></div>
+        <div class="schritt" style="--v:1.35s"><div class="nr">4</div><div><h3>Übergabe</h3><p>Sie passen selbst an, und ich bin für Fragen und Erweiterungen da.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ======================= Gemeinsam: Warum ich + nächster Schritt ======================= -->
 <section class="abschnitt dunkel">
   <div class="weite warum">
@@ -500,7 +770,7 @@
         <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="90"/><circle class="vg" cx="100" cy="100" r="90"/></svg>
         <div class="mitte"><div><b>13 <em>von 15</em></b><small>direkt auf einen Ersttermin</small></div></div>
       </div>
-      <p style="color:#c9c1ad; margin-top:22px; max-width:420px">Altersvorsorgedepot-Termine: 15 Personen in einem 15-Minuten-Call gepitcht, 13 davon direkt auf einen Ersttermin (B1) gelegt. <span data-text="beratung">Diese Gesprächserfahrung bringe ich in jeden Ersttermin mit den Kunden Ihrer Berater ein.</span><span data-text="partnerentwicklung" hidden>Genau das gebe ich an Ihre Trainees weiter: wie sie Kontakte, zum Beispiel aus Feedback, in echte Ersttermine verwandeln.</span></p>
+      <p style="color:#c9c1ad; margin-top:22px; max-width:420px">Altersvorsorgedepot-Termine: 15 Personen in einem 15-Minuten-Call gepitcht, 13 davon direkt auf einen Ersttermin (B1) gelegt. <span data-text="beratung">Diese Gesprächserfahrung bringe ich in jeden Ersttermin mit den Kunden Ihrer Berater ein.</span><span data-text="automatisierung" hidden>Was nach so einem Call kommt, läuft bei mir automatisch: Termin, Erinnerung, Follow-up. Genau diese Abläufe richte ich Ihnen ein.</span><span data-text="partnerentwicklung" hidden>Genau das gebe ich an Ihre Trainees weiter: wie sie Kontakte, zum Beispiel aus Feedback, in echte Ersttermine verwandeln.</span></p>
     </div>
     <div class="zeigen" style="--v:.15s">
       <div class="person">
@@ -555,7 +825,7 @@
     ['Testberatungen nacharbeiten und Ergebnisse abnehmen', '', '', '1'],
     ['Laufende Übersicht pro Berater für die Führungskraft', '', '', '1'],
     ['In jedem Paket'],
-    ['Automatisierung per Skript, gemeinsam eingerichtet', '1', '1', '1'],
+    ['Kleines Automatisierungspaket per Skript, gemeinsam eingerichtet', '1', '1', '1'],
     ['Extras, zu jedem Paket buchbar'],
     ['Onboarding in Systeme und Start-Hürden', '+', '+', '+'],
     ['Regelmäßige Stand-Calls', '+', '+', '+'],
@@ -608,7 +878,7 @@
 
   // ---------- Umschalter Beratung / Partnerentwicklung ----------
   var schalter = document.querySelector('.schalter');
-  var namen = { beratung: 'Beratung', partnerentwicklung: 'Partnerentwicklung' };
+  var namen = { beratung: 'Beratung', partnerentwicklung: 'Partnerentwicklung', automatisierung: 'Automatisierung' };
   function zeige(ziel, scrollen) {
     if (!namen[ziel]) ziel = 'beratung';
     schalter.setAttribute('data-an', ziel);
@@ -628,7 +898,8 @@
   });
   schalter.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var neu = schalter.getAttribute('data-an') === 'beratung' ? 'partnerentwicklung' : 'beratung';
+    var reihe = ['beratung', 'partnerentwicklung', 'automatisierung'];
+    var neu = reihe[(reihe.indexOf(schalter.getAttribute('data-an')) + (e.key === 'ArrowRight' ? 1 : 2)) % 3];
     zeige(neu); document.getElementById('tab-' + neu).focus();
   });
   function ausHash() {
@@ -638,6 +909,52 @@
   }
   window.addEventListener('hashchange', ausHash);
   ausHash();
+
+  // ---------- Automatisierung: Posteingang sortiert sich ----------
+  (function () {
+    var box = document.querySelector('.posteingang'); if (!box) return;
+    var strom = box.querySelector('.strom');
+    var mails = [
+      ['Kundin', 'Frage zu meinem Vertrag', 'Kunden'],
+      ['Versicherer', 'Ihre Policenänderung', 'Gesellschaften'],
+      ['Vertrieb', 'Teammeeting Donnerstag', 'Vertrieb'],
+      ['Benachrichtigung', 'Neue Freigabe in Drive', 'Automatisch'],
+      ['Kunde', 'Unterlagen für Termin', 'Kunden'],
+      ['Newsletter', 'Neuigkeiten im Dezember', 'Sonstige'],
+      ['Gesellschaft', 'Antrag angenommen', 'Gesellschaften'],
+    ];
+    var i = 0, laeuft = false, unten = false;
+    var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    function naechste() {
+      if (document.hidden || !document.querySelector('[data-ansicht="automatisierung"].an')) return;
+      var m = mails[i++ % mails.length];
+      var el = document.createElement('div');
+      el.className = 'post' + (unten ? ' unten' : ''); unten = !unten;
+      el.innerHTML = '<div><small>' + esc(m[0]) + '</small>' + esc(m[1]) + '</div><em>' + esc(m[2]) + '</em>';
+      strom.appendChild(el);
+      setTimeout(function () {
+        var o = box.querySelector('[data-o="' + m[2] + '"]');
+        o.querySelector('b').textContent = +o.querySelector('b').textContent + 1;
+        o.classList.add('ping'); setTimeout(function () { o.classList.remove('ping'); }, 700);
+      }, 2600);
+      setTimeout(function () { el.remove(); }, 3500);
+    }
+    var start = function () { if (laeuft) return; laeuft = true; naechste(); setInterval(naechste, 1700); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e, b) { if (e[0].isIntersecting) { start(); b.disconnect(); } }).observe(box);
+    else start();
+  })();
+
+  // ---------- Automatisierung: Baukasten-Auswahl ----------
+  (function () {
+    var boxen = document.querySelectorAll('.baustein input'), text = document.querySelector('.auswahl-text');
+    if (!text) return;
+    boxen.forEach(function (b) {
+      b.addEventListener('change', function () {
+        var an = Array.prototype.filter.call(boxen, function (x) { return x.checked; }).map(function (x) { return x.value; });
+        text.innerHTML = an.length ? 'Ihre Auswahl: <b>' + an.length + (an.length === 1 ? ' Baustein' : ' Bausteine') + '</b> (' + an.join(', ') + ')' : 'Noch nichts markiert. Tippen Sie Bausteine an, die Sie interessieren.';
+      });
+    });
+  })();
 
   // Kontakt
   document.getElementById('tel').href = 'tel:' + SF.TELEFON.replace(/\s/g, '');
