@@ -41,6 +41,9 @@
   .oder { display: flex; align-items: center; gap: 12px; color: var(--grau); font-size: 13px; margin: 18px 0 14px; }
   .oder::before, .oder::after { content: ''; flex: 1; height: 1px; background: var(--rand); }
   .demo-knopf { width: 100%; justify-content: center; }
+  .google-knopf { width: 100%; justify-content: center; margin: 4px 0 10px; }
+  .google-knopf .g { width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #4285f4; display: grid; place-items: center; font: 800 14px/1 Arial, sans-serif; }
+  #f-anmelden .klein, #f-registrieren .klein { color: var(--grau); font-size: 14px; }
   .meldung { border-radius: 14px; padding: 16px 18px; font-size: 14.5px; animation: wechsel .5s cubic-bezier(.2, .8, .2, 1); }
   .meldung.gepruef { background: var(--flaeche); border: 1px solid var(--gold-hell); }
   .meldung b { display: block; font: 600 20px/1.2 var(--serif); margin-bottom: 4px; }
@@ -72,25 +75,21 @@
         <button role="tab" aria-selected="false" data-reiter="registrieren">Registrieren</button>
       </div>
 
-      <form id="f-anmelden" novalidate>
-        <label>E-Mail<input type="email" autocomplete="username" placeholder="name@firma.de" required></label>
-        <label>Passwort<input type="password" autocomplete="current-password" placeholder="••••••••" required></label>
-        <button class="knopf dunkel" type="submit">Anmelden</button>
-        <div id="m-anmelden" aria-live="polite"></div>
-      </form>
+      <div id="f-anmelden">
+        <p class="klein">Melden Sie sich mit Ihrem Königswege-Google-Konto an (vorname.nachname@koenigswege.com). Ein eigenes Passwort brauchen Sie nicht.</p>
+        <a class="knopf dunkel google-knopf" data-bereich href="#"><span class="g" aria-hidden="true">G</span>Mit Google anmelden</a>
+      </div>
 
-      <form id="f-registrieren" novalidate hidden>
-        <label>Name<input type="text" autocomplete="name" placeholder="Vor- und Nachname" required></label>
-        <label>E-Mail<input type="email" autocomplete="email" placeholder="name@firma.de" required></label>
-        <label>Passwort festlegen<input type="password" autocomplete="new-password" placeholder="mindestens 8 Zeichen" required></label>
-        <button class="knopf dunkel" type="submit">Freischaltung beantragen</button>
-        <p class="klein">Nach der Registrierung prüft Justin Sabo Ihre Anfrage und schaltet Sie frei.</p>
-        <div id="m-registrieren" aria-live="polite"></div>
-      </form>
+      <div id="f-registrieren" hidden>
+        <p class="klein">Neu hier? Öffnen Sie den Partnerbereich mit Ihrem Königswege-Konto und klicken Sie auf „Partnerbereich anlegen“. Justin Sabo wird automatisch informiert.</p>
+        <a class="knopf dunkel google-knopf" data-bereich href="#"><span class="g" aria-hidden="true">G</span>Mit Google registrieren</a>
+        <p class="klein">Ihre Berater können Sie auch bei ihrer Anmeldung im Partnerportal als Führungskraft angeben. Dann bekommen Sie den Link per Mail.</p>
+      </div>
+      <div id="m-anmelden" aria-live="polite"></div>
 
       <div class="oder">oder</div>
       <a class="knopf demo-knopf" id="demo" href="/bereich/">Demo mit Beispieldaten ansehen <span class="pfeil">→</span></a>
-      <p class="hinweis-demo">Vorschau: Der Login ist im Aufbau. Eingaben werden noch nicht gespeichert oder gesendet.</p>
+      <p class="hinweis-demo">Die Demo zeigt den Bereich mit Beispieldaten.</p>
     </div>
   </section>
 </main>
@@ -107,13 +106,13 @@
   reiter.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { zeige(b.getAttribute('data-reiter')); }); });
   if (location.hash === '#registrieren') zeige('registrieren');
 
-  document.getElementById('f-anmelden').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('m-anmelden').innerHTML = '<div class="meldung gepruef"><b>Bald verfügbar</b>Die Anmeldung mit eigenem Zugang startet in Kürze. Bis dahin können Sie den Bereich in der Demo ansehen.</div>';
-  });
-  document.getElementById('f-registrieren').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('m-registrieren').innerHTML = '<div class="meldung gepruef"><b><span class="uhr"></span>Freischaltung wird geprüft</b>So sieht es nach der Registrierung aus. In der Vorschau wird noch nichts gesendet. Für einen Zugang melden Sie sich bitte direkt bei Justin Sabo: <a href="mailto:' + SF.MAIL + '">' + SF.MAIL + '</a></div>';
+  // Echter Login: Partnerbereich (Apps-Script-Web-App, Google-Anmeldung, nur koenigswege.com)
+  document.querySelectorAll('[data-bereich]').forEach(function (k) {
+    if (SF.PARTNERBEREICH) { k.href = SF.PARTNERBEREICH; return; }
+    k.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('m-anmelden').innerHTML = '<div class="meldung gepruef"><b>Gleich verfügbar</b>Der Login wird gerade freigeschaltet. Bis dahin können Sie den Bereich in der Demo ansehen.</div>';
+    });
   });
   document.getElementById('demo').addEventListener('click', function () {
     try { localStorage.setItem('sf_demo_login', '1'); } catch (err) { /* egal */ }
