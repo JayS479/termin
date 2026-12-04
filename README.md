@@ -9,6 +9,7 @@ Portalseite von Sabo Finanzen (statisch, GitHub Pages).
 | `/partner/` | Partnerportal des Buchungstools (`?portal=1`): eintragen, persönlichen Link erhalten |
 | `/businesspartner/#beratung` | Exposé Beratung |
 | `/businesspartner/#partnerentwicklung` | Exposé Partnerentwicklung (Führung, Einarbeitung & Mentoring) |
+| `/businesspartner/#automatisierung` | Exposé Automatisierung (Bausteine, Planung, Pricing) |
 
 **Wichtig:** Ruft jemand `/` mit Parametern auf (`?p=…`, `?t=…`, `?art=…`, `?portal=1` …), zeigt die Seite wie früher nur das Buchungstool im Vollbild und reicht den kompletten Query-String durch. Alle Links aus Mails und alle Partner-Links funktionieren deshalb unverändert.
 
