@@ -81,8 +81,8 @@
       </div>
 
       <div id="f-registrieren" hidden>
-        <p class="klein">Neu hier? Öffnen Sie den Partnerbereich mit Ihrem Königswege-Konto und klicken Sie auf „Partnerbereich anlegen“. Justin Sabo wird automatisch informiert.</p>
-        <a class="knopf dunkel google-knopf" data-bereich href="#"><span class="g" aria-hidden="true">G</span>Mit Google registrieren</a>
+        <p class="klein">Neu hier? Melden Sie sich mit Ihrem Königswege-Google-Konto an. Vor- und Nachname übernehmen wir aus Ihrer Mail-Adresse, Sie prüfen sie nur kurz und klicken auf „Partnerbereich anlegen“. Justin Sabo wird automatisch informiert.</p>
+        <a class="knopf dunkel google-knopf" data-bereich="registrieren" href="#"><span class="g" aria-hidden="true">G</span>Mit Google registrieren</a>
         <p class="klein">Ihre Berater können Sie auch bei ihrer Anmeldung im Partnerportal als Führungskraft angeben. Dann bekommen Sie den Link per Mail.</p>
       </div>
       <div id="m-anmelden" aria-live="polite"></div>
@@ -108,7 +108,7 @@
 
   // Echter Login: Partnerbereich (Apps-Script-Web-App, Google-Anmeldung, nur koenigswege.com)
   document.querySelectorAll('[data-bereich]').forEach(function (k) {
-    if (SF.PARTNERBEREICH) { k.href = SF.PARTNERBEREICH; return; }
+    if (SF.PARTNERBEREICH) { k.href = SF.PARTNERBEREICH + (k.getAttribute('data-bereich') === 'registrieren' ? '?registrieren=1' : ''); return; }
     k.addEventListener('click', function (e) {
       e.preventDefault();
       document.getElementById('m-anmelden').innerHTML = '<div class="meldung gepruef"><b>Gleich verfügbar</b>Der Login wird gerade freigeschaltet. Bis dahin können Sie den Bereich in der Demo ansehen.</div>';
