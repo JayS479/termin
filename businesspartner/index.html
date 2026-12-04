@@ -258,6 +258,33 @@
   .phase.arbeit { background: var(--gold); color: var(--text); }
   .phase.plan { background: var(--flaeche); color: var(--gold-text); border: 1px solid var(--gold-hell); }
   @media (prefers-reduced-motion: reduce) { .post { animation: none; } .post em { opacity: 1; transform: none; } }
+
+  .spart { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--gold-text); background: var(--flaeche); border-radius: 999px; padding: 5px 10px; margin: -4px 0 14px; }
+  .spart::before { content: '⏱'; }
+  .rechner { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 4vw, 48px); background: #1f1c14; border: 1px solid #3a3424; border-radius: 22px; padding: clamp(20px, 4vw, 40px); }
+  @media (max-width: 900px) { .rechner { grid-template-columns: 1fr; } }
+  .regler { display: grid; gap: 10px; margin-bottom: 22px; color: #e9e1c8; font-weight: 600; font-size: 14.5px; }
+  .regler span { display: flex; justify-content: space-between; align-items: baseline; }
+  .regler b { font: 600 26px/1 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-hell); }
+  .regler input { width: 100%; accent-color: var(--gold); height: 22px; }
+  .r-wahl { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+  .r-wahl label { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: #e9e1c8; border: 1px solid #3f3826; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .r-wahl label:has(input:checked) { border-color: var(--gold); background: #2d2716; }
+  .r-wahl input { accent-color: var(--gold); }
+  .r-hinweis { font-size: 12.5px; color: #a9a291; margin: 0; }
+  .ergebnisse { display: grid; gap: 16px; align-content: start; }
+  .r-gross { background: linear-gradient(135deg, #2d2716, #1f1c14); border: 1px solid var(--gold); border-radius: 18px; padding: 22px; }
+  .r-gross span, .r-reihe span { display: block; font-size: 13px; color: #c9c1ad; font-weight: 600; }
+  .r-gross b { display: block; font: 600 clamp(44px, 5vw, 60px)/1.1 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-hell); margin: 6px 0 2px; }
+  .r-gross small, .r-reihe small { color: #c9c1ad; font-size: 13.5px; }
+  .r-reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .r-reihe > div { background: #15130e; border: 1px solid #3a3424; border-radius: 16px; padding: 18px; }
+  .r-reihe b { display: block; font: 600 30px/1.1 var(--serif); font-variant-numeric: lining-nums; color: #f8f1dc; margin: 6px 0 2px; }
+  .r-balken { display: grid; gap: 8px; }
+  .r-balken div { display: grid; grid-template-columns: 150px 1fr 60px; gap: 10px; align-items: center; font-size: 13px; color: #e9e1c8; }
+  .r-balken i { display: block; height: 8px; border-radius: 6px; background: var(--gold); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+  .r-balken em { font-style: normal; text-align: right; color: #c9c1ad; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .r-reihe { grid-template-columns: 1fr; } .r-balken div { grid-template-columns: 110px 1fr 52px; } }
 </style>
 </head>
 <body data-seite="business">
@@ -642,6 +669,7 @@
           <span class="haken" aria-hidden="true"></span>
           <div class="status">Läuft täglich</div>
           <h3>Terminbuchung &amp; Partnerportal</h3>
+          <div class="spart">spart ca. 10 Min. pro Termin</div>
           <ul class="liste">
             <li>Eigene Buchungsseite mit Ihren Regeln: Zeitfenster, Puffer, Tageslimits, Vorlauf</li>
             <li>Bestätigung mit Absage- und Umbuchungslink</li>
@@ -654,6 +682,7 @@
           <span class="haken" aria-hidden="true"></span>
           <div class="status">Läuft täglich</div>
           <h3>Terminerinnerungen &amp; Follow-ups</h3>
+          <div class="spart">spart ca. 20 Min. pro Termin</div>
           <ul class="liste">
             <li>Erinnerung zwei Tage vorher mit Adresse, Wegbeschreibung oder Meet-Link</li>
             <li>Kundenordner und Notiz-Dokument pro Kunde, automatisch angelegt</li>
@@ -665,6 +694,7 @@
           <span class="haken" aria-hidden="true"></span>
           <div class="status">Läuft täglich</div>
           <h3>Wiedervorlagen</h3>
+          <div class="spart">spart ca. 30 Min. pro Woche</div>
           <ul class="liste">
             <li>Jede Mail an Kunden oder Gesellschaften wird nach 4 Tagen wieder vorgelegt</li>
             <li>Ein Sammeltermin pro Tag statt vieler Einzeltermine</li>
@@ -676,6 +706,7 @@
           <span class="haken" aria-hidden="true"></span>
           <div class="status">Läuft täglich</div>
           <h3>Posteingang sortieren</h3>
+          <div class="spart">spart ca. 15 Min. pro Woche</div>
           <ul class="liste">
             <li>Ordner für Kunden, Gesellschaften, Vertrieb, automatische Mails und Sonstiges</li>
             <li>Regeln frei erweiterbar, zum Beispiel um weitere Gesellschaften</li>
@@ -687,6 +718,7 @@
           <span class="haken" aria-hidden="true"></span>
           <div class="status">Läuft täglich</div>
           <h3>Dynamischer Kalender</h3>
+          <div class="spart">spart ca. 30 Min. pro Woche</div>
           <p class="baustein-satz">Passt sich an Ihre Gewohnheiten und Ihre Termine an.</p>
           <ul class="liste">
             <li>Sport, Pausen und Fokuszeit sind verschiebbar und rücken automatisch zur Seite, wenn ein Termin kommt</li>
@@ -699,6 +731,7 @@
           <span class="haken" aria-hidden="true"></span>
           <div class="status">Läuft täglich</div>
           <h3>Admin-Zentrale</h3>
+          <div class="spart">Änderungen in Minuten statt Stunden</div>
           <ul class="liste">
             <li>Eine Oberfläche für alle Einstellungen und Texte</li>
             <li>Änderungen ohne Code, jederzeit zurücksetzbar</li>
@@ -709,6 +742,40 @@
       <div class="auswahl" aria-live="polite">
         <span class="auswahl-text">Noch nichts markiert. Tippen Sie Bausteine an, die Sie interessieren.</span>
         <a class="knopf" data-call href="/buchen/">Auswahl im Call besprechen <span class="pfeil">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt dunkel" id="a-rechner">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Rechnet sich das?</div>
+        <h2>Ihre Zeit ist mehr wert als jedes Tool</h2>
+        <p class="lead">Tragen Sie ein, was Ihre Stunde wert ist. Der Rechner zeigt, wie viel Zeit die Bausteine sparen und ab wann sich die Einrichtung bezahlt gemacht hat.</p>
+      </div>
+      <div class="rechner zeigen">
+        <div class="eingaben">
+          <label class="regler"><span>Ihr Stundenwert<b id="r-satz-w">100 €</b></span><input type="range" id="r-satz" min="30" max="300" step="5" value="100"></label>
+          <label class="regler"><span>Kundentermine pro Woche<b id="r-termine-w">6</b></span><input type="range" id="r-termine" min="1" max="25" step="1" value="6"></label>
+          <label class="regler"><span>Einrichtung (Beispielwert)<b id="r-preis-w">1.500 €</b></span><input type="range" id="r-preis" min="300" max="6000" step="100" value="1500"></label>
+          <div class="r-wahl" role="group" aria-label="Bausteine im Rechner">
+            <label><input type="checkbox" data-termin="10" checked> Terminbuchung</label>
+            <label><input type="checkbox" data-termin="20" checked> Erinnerungen &amp; Follow-ups</label>
+            <label><input type="checkbox" data-woche="30" checked> Wiedervorlagen</label>
+            <label><input type="checkbox" data-woche="15" checked> Posteingang</label>
+            <label><input type="checkbox" data-woche="30" checked> Dynamischer Kalender</label>
+          </div>
+          <p class="r-hinweis">Pauschalwerte pro Termin: Termin abstimmen, eintragen und bestätigen ca. 10 Min. Erinnerung mit Adresse oder Meet-Link schreiben und Follow-up mit Unterlagen zusammensuchen, hochladen und anhängen ca. 20 Min. Pro Woche: Wiedervorlagen nachhalten ca. 30 Min., Posteingang sortieren ca. 15 Min., Kalender umplanen ca. 30 Min. Der Preis ist ein Beispielwert, Ihr Festangebot erhalten Sie nach dem Call.</p>
+        </div>
+        <div class="ergebnisse" aria-live="polite">
+          <div class="r-gross"><span>Sie sparen pro Monat</span><b id="r-std">0 Std.</b><small id="r-wert">im Wert von 0 €</small></div>
+          <div class="r-reihe">
+            <div><span>Lohnt sich nach</span><b id="r-break">0 Terminen</b><small id="r-wochen">ca. 0 Wochen</small></div>
+            <div><span>Return on Invest im 1. Jahr</span><b id="r-roi">0 %</b><small id="r-jahr">0 € Zeitwert pro Jahr</small></div>
+          </div>
+          <div class="r-balken" id="r-balken"></div>
+          <a class="knopf" data-call href="/buchen/">Mit diesen Zahlen Call anfragen <span class="pfeil">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -745,7 +812,7 @@
 
   <section class="abschnitt creme">
     <div class="weite">
-      <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Preis je nach Größe und Umfang der Einrichtung</h2><p class="lead">Nach dem Analyse-Call erhalten Sie ein Festangebot. Sie wissen vorher genau, was Sie bekommen und was es kostet.</p></div>
+      <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Preis je nach Größe und Umfang der Einrichtung</h2><p class="lead">Nach dem Analyse-Call erhalten Sie ein Festangebot. Sie wissen vorher genau, was Sie bekommen und was es kostet. Was Ihnen das bringt, zeigt Ihnen <a href="#a-rechner">der Rechner</a>.</p></div>
       <div class="raster r3">
         <div class="karte preis zeigen"><div class="augenbraue">Kleines Paket</div><div class="zahl">inklusive</div><p>Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails. Enthalten in den Paketen Beratung und Partnerentwicklung.</p></div>
         <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Paket Automatisierung</div><div class="zahl">Festpreis</div><p>Die Bausteine Ihrer Wahl, eingerichtet in Ihrem Konto. Der Preis richtet sich nach Anzahl der Nutzer und Bausteine.</p></div>
@@ -954,6 +1021,46 @@
         text.innerHTML = an.length ? 'Ihre Auswahl: <b>' + an.length + (an.length === 1 ? ' Baustein' : ' Bausteine') + '</b> (' + an.join(', ') + ')' : 'Noch nichts markiert. Tippen Sie Bausteine an, die Sie interessieren.';
       });
     });
+  })();
+
+  // ---------- Automatisierung: ROI-Rechner ----------
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    if (!$('r-satz')) return;
+    var eur = function (n) { return Math.round(n).toLocaleString('de-DE') + ' €'; };
+    var WOCHEN_MONAT = 4.33;
+    function rechnen() {
+      var satz = +$('r-satz').value, termine = +$('r-termine').value, preis = +$('r-preis').value;
+      $('r-satz-w').textContent = eur(satz); $('r-termine-w').textContent = termine; $('r-preis-w').textContent = eur(preis);
+      var teile = [];
+      document.querySelectorAll('.r-wahl input').forEach(function (c) {
+        if (!c.checked) return;
+        var min = c.dataset.termin ? +c.dataset.termin * termine : +c.dataset.woche;
+        teile.push([c.parentNode.textContent.trim(), min]);
+      });
+      var minWoche = teile.reduce(function (a, t) { return a + t[1]; }, 0);
+      var wertWoche = minWoche / 60 * satz;
+      var stdMonat = minWoche * WOCHEN_MONAT / 60;
+      $('r-std').textContent = stdMonat.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Std.';
+      $('r-wert').textContent = 'im Wert von ' + eur(wertWoche * WOCHEN_MONAT) + ' bei ' + eur(satz) + ' pro Stunde';
+      if (wertWoche > 0) {
+        var wochen = preis / wertWoche;
+        var nTermine = Math.ceil(wochen * termine);
+        $('r-break').textContent = nTermine + (nTermine === 1 ? ' Termin' : ' Terminen');
+        $('r-wochen').textContent = 'ca. ' + Math.max(1, Math.ceil(wochen)) + (Math.ceil(wochen) <= 1 ? ' Woche' : ' Wochen');
+        var jahr = wertWoche * 52;
+        $('r-roi').textContent = Math.round((jahr - preis) / preis * 100).toLocaleString('de-DE') + ' %';
+        $('r-jahr').textContent = eur(jahr) + ' Zeitwert pro Jahr';
+      } else {
+        $('r-break').textContent = '–'; $('r-wochen').textContent = 'Baustein wählen'; $('r-roi').textContent = '–'; $('r-jahr').textContent = '';
+      }
+      var max = Math.max.apply(null, teile.map(function (t) { return t[1]; }).concat([1]));
+      $('r-balken').innerHTML = teile.map(function (t) {
+        return '<div><span>' + t[0] + '</span><i style="width:' + (t[1] / max * 100) + '%"></i><em>' + Math.round(t[1]) + ' Min.</em></div>';
+      }).join('') + (teile.length ? '<div><span></span><span style="font-size:12px;color:#a9a291">Ersparnis pro Woche</span><em></em></div>' : '');
+    }
+    document.querySelectorAll('.rechner input').forEach(function (i) { i.addEventListener('input', rechnen); i.addEventListener('change', rechnen); });
+    rechnen();
   })();
 
   // Kontakt

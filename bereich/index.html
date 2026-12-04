@@ -115,7 +115,9 @@
   .modul h3 { font-size: 21px; margin: 8px 0 4px; }
   .modul p { font-size: 13.5px; color: var(--grau); margin: 0; }
   .modul .zahl-klein { font: 600 26px/1 var(--serif); font-variant-numeric: lining-nums; margin-top: 12px; }
-  .shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 1100px) { .shop { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .shop { grid-template-columns: 1fr; } }
   .artikel { border: 1px solid var(--rand); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; transition: border-color .25s, box-shadow .25s; }
   .artikel:hover { border-color: var(--gold); box-shadow: var(--schatten); }
   .artikel h3 { font-size: 22px; margin-bottom: 6px; }
@@ -228,10 +230,12 @@
     ['11', 'Dez', 'Umsetzung, Kunde von Tim Becker', 'online', 'Beratung'],
     ['14', 'Dez', 'David Klein: Review Testberatung', 'Büro Karlsruhe', 'Partner'],
   ];
+  // Gleiche 6 Bausteine in gleicher Reihenfolge wie auf /businesspartner/#automatisierung
   var shop = [
+    ['Terminbuchung & Partnerportal', 'Eigene Buchungsseite mit Ihren Regeln, Bestätigung mit Absage- und Umbuchungslink, Partner buchen über ihren eigenen Link.'],
+    ['Terminerinnerungen & Follow-ups', 'Komplett-Version: Kundenordner und Notiz-Dokument pro Kunde, Follow-ups mit Anhängen.', 'teil'],
     ['Wiedervorlagen', 'Jede Mail an Kunden wird nach 4 Tagen wieder vorgelegt, gebündelt in einem Termin pro Tag.'],
     ['Posteingang sortieren', 'Ordner für Kunden, Gesellschaften, Vertrieb und Sonstiges, ganz automatisch.'],
-    ['Eigene Terminbuchung', 'Buchungsseite mit Ihren Regeln, Bestätigung, Absage- und Umbuchungslink.'],
     ['Dynamischer Kalender', 'Passt sich an Ihre Gewohnheiten und Termine an: Sport, Pausen und Wiedervorlagen planen sich selbst ein.'],
     ['Admin-Zentrale', 'Alle Einstellungen und Texte ohne Code anpassen.'],
   ];
@@ -300,8 +304,9 @@
 
   // ===================== Automatisierung: Shop =====================
   document.getElementById('shop').innerHTML = shop.map(function (a, i) {
-    return '<div class="artikel"><h3>' + esc(a[0]) + '</h3><p>' + esc(a[1]) + '</p><div class="preis">' + (a[2] ? 'In Arbeit · bald buchbar' : 'Preis nach Umfang') + '</div>' +
-      '<button data-i="' + i + '"' + (a[2] ? ' disabled style="opacity:.5;cursor:default"' : '') + '>Auf Rechnung anfragen</button></div>';
+    return '<div class="artikel">' + (a[2] === 'teil' ? '<span class="pill gruen" style="align-self:flex-start;margin-bottom:10px">Teilweise gebucht</span>' : '') +
+      '<h3>' + esc(a[0]) + '</h3><p>' + esc(a[1]) + '</p><div class="preis">Preis nach Umfang</div>' +
+      '<button data-i="' + i + '">' + (a[2] === 'teil' ? 'Komplett anfragen' : 'Auf Rechnung anfragen') + '</button></div>';
   }).join('');
   var toast = document.getElementById('toast'), tz;
   document.getElementById('shop').addEventListener('click', function (e) {
