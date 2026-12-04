@@ -21,7 +21,7 @@
       '<div class="weite">' +
       '<a class="marke" href="/"><img src="/bilder/logo-ss.png" alt="" width="22" height="34"><span>Sabo Finanzen</span></a>' +
       '<nav class="nav" aria-label="Bereiche">' + punkte.map(function (p) {
-        return '<a href="' + p[1] + '"' + (p[0] === seite ? ' class="an" aria-current="page"' : '') + '>' + p[2] + '</a>';
+        return '<a data-punkt="' + p[0] + '" href="' + p[1] + '"' + (p[0] === seite ? ' class="an" aria-current="page"' : '') + '>' + p[2] + '</a>';
       }).join('') + '</nav>' +
       '<span class="powered">powered by <img src="/bilder/koenigswege.png" alt="Königswege" width="114" height="17"></span>' +
       (angemeldet ? '<a class="login-knopf an" href="/bereich/">Mein Bereich</a>' : '<a class="login-knopf' + (seite === 'login' ? ' an' : '') + '" href="/login/">Login</a>') +
@@ -60,9 +60,86 @@
     pruefen();
   }
 
-  // ---------- Animationen ----------
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ---------- Handy: Kopfzeile beim Runterscrollen ausblenden, beim Hochscrollen zeigen ----------
+  var handy = window.matchMedia('(max-width: 760px)');
+  var wurzel = document.documentElement, letztesY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (!handy.matches || y < 140) wurzel.classList.remove('kopf-weg');
+    else if (y > letztesY + 6) wurzel.classList.add('kopf-weg');
+    else if (y < letztesY - 6) wurzel.classList.remove('kopf-weg');
+    if (Math.abs(y - letztesY) > 6 || y < 140) letztesY = y;
+  }, { passive: true });
+
+  // ---------- Karussell (Handy): Punkte + Zähler unter jeder .karussell-Reihe ----------
+  window.sfKarussell = function (bereich) {
+    (bereich || document).querySelectorAll('.karussell:not([data-karussell])').forEach(function (k) {
+      k.setAttribute('data-karussell', '1');
+      var kinder = Array.prototype.slice.call(k.children), n = kinder.length;
+      if (n < 2) return;
+      var leiste = document.createElement('div');
+      leiste.className = 'karussell-leiste';
+      leiste.innerHTML = '<div class="karussell-punkte">' + kinder.map(function (_, i) {
+        return '<button type="button" aria-label="Karte ' + (i + 1) + ' von ' + n + '"' + (i ? '' : ' class="an"') + '></button>';
+      }).join('') + '</div><span class="karussell-zahl">1 / ' + n + ' · wischen</span>';
+      k.parentNode.insertBefore(leiste, k.nextSibling);
+      var punkte = leiste.querySelectorAll('button'), zahl = leiste.querySelector('.karussell-zahl'), jetzt = 0, wartet = false;
+      var gehe = function (i) { k.scrollTo({ left: kinder[i].offsetLeft - kinder[0].offsetLeft, behavior: ruhig ? 'auto' : 'smooth' }); };
+      punkte.forEach(function (b, i) { b.addEventListener('click', function () { gehe(i); }); });
+      k.addEventListener('scroll', function () {
+        if (wartet) return; wartet = true;
+        requestAnimationFrame(function () {
+          wartet = false;
+          var schritt = (kinder[1].offsetLeft - kinder[0].offsetLeft) || 1;
+          var i = k.scrollLeft >= k.scrollWidth - k.clientWidth - 4 ? n - 1 : Math.round(k.scrollLeft / schritt);
+          i = Math.max(0, Math.min(n - 1, i));
+          if (i === jetzt) return;
+          jetzt = i;
+          punkte.forEach(function (b, j) { b.classList.toggle('an', j === i); });
+          zahl.textContent = (i + 1) + ' / ' + n;
+          k.dispatchEvent(new CustomEvent('karussell', { detail: { index: i, karte: kinder[i] } }));
+        });
+      }, { passive: true });
+    });
+  };
+
+  // ---------- Sprungleiste (Handy): Kapitel der Seite als quer wischbare Knöpfe ----------
+  var sprung = document.querySelector('.sprung');
+  var kapitel = [];
+  window.sfSprung = function () {
+    if (!sprung) return;
+    kapitel = Array.prototype.filter.call(document.querySelectorAll('[data-kapitel]'), function (el) { return el.offsetParent !== null || el.getClientRects().length; });
+    var oben = sprung.getAttribute('data-oben');
+    sprung.innerHTML = (oben ? '<a href="#" data-i="-1" class="oben">↑ ' + oben + '</a>' : '') +
+      kapitel.map(function (el, i) { return '<a href="#" data-i="' + i + '">' + el.getAttribute('data-kapitel') + '</a>'; }).join('');
+    spion();
+  };
+  function spion() {
+    if (!sprung || !kapitel.length) return;
+    var grenze = sprung.getBoundingClientRect().bottom + 60, an = -1;
+    kapitel.forEach(function (el, i) { if (el.getBoundingClientRect().top <= grenze) an = i; });
+    sprung.querySelectorAll('a').forEach(function (a) {
+      var ist = +a.getAttribute('data-i') === an;
+      if (ist && !a.classList.contains('an')) sprung.scrollTo({ left: a.offsetLeft - 16, behavior: ruhig ? 'auto' : 'smooth' });
+      a.classList.toggle('an', ist);
+    });
+  }
+  if (sprung) {
+    sprung.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return;
+      e.preventDefault();
+      var i = +a.getAttribute('data-i');
+      if (i < 0) { window.scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); return; }
+      var y = kapitel[i].getBoundingClientRect().top + window.scrollY;
+      var abstand = sprung.offsetHeight + (y < window.scrollY ? document.getElementById('kopf').offsetHeight : 0) + 4;
+      window.scrollTo({ top: y - abstand, behavior: ruhig ? 'auto' : 'smooth' });
+    });
+    window.addEventListener('scroll', function () { requestAnimationFrame(spion); }, { passive: true });
+  }
+
+  // ---------- Animationen ----------
   function zaehlen(el) {
     var ziel = parseFloat(el.getAttribute('data-zahl'));
     var vor = el.getAttribute('data-vor') || '', nach = el.getAttribute('data-nach') || '';
@@ -95,4 +172,6 @@
     });
   };
   window.sfAnimieren();
+  window.sfKarussell();
+  window.sfSprung();
 })();

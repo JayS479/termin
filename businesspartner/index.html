@@ -20,7 +20,7 @@
   .schalter .pille { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px; background: var(--text); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
   .schalter[data-an="partnerentwicklung"] .pille { transform: translateX(100%); }
   .schalter[data-an="automatisierung"] .pille { transform: translateX(200%); }
-  @media (max-width: 480px) { .schalter { display: grid; width: 100%; } .schalter button { font-size: 13px; padding: 11px 4px; } .schalter button small { display: none; } }
+  @media (max-width: 480px) { .schalter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .schalter button { font-size: 13px; padding: 10px 4px; min-height: 48px; hyphens: manual; } .schalter button small { display: none; } }
 
   .ansicht { display: none; }
   .ansicht.an { display: block; animation: wechsel .7s cubic-bezier(.2, .8, .2, 1); }
@@ -283,6 +283,34 @@
   .r-balken i { display: block; height: 8px; border-radius: 6px; background: var(--gold); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
   .r-balken em { font-style: normal; text-align: right; color: #c9c1ad; font-variant-numeric: tabular-nums; }
   @media (max-width: 480px) { .r-reihe { grid-template-columns: 1fr; } .r-balken div { grid-template-columns: 110px 1fr 52px; } }
+
+  /* ---------- Handy: kompakter, Karten als Karussell ---------- */
+  @media (max-width: 620px) {
+    .abschnitt { padding: 52px 0; }
+    .kopfzeile { margin-bottom: 24px; }
+    .held { padding: 26px 0 44px; }
+    .held .lead { margin: 16px 0 22px; font-size: 16px; }
+    .held .knoepfe .knopf { flex: 1 1 auto; justify-content: center; }
+    .blick.karussell { background: none; border: 0; border-radius: 0; box-shadow: none; margin-top: 30px; }
+    .blick.karussell > div { background: var(--weiss); border: 1px solid var(--rand) !important; border-radius: 18px; box-shadow: var(--schatten); overflow: hidden; display: flex; flex-direction: column; }
+    .blick.karussell > div > p { flex: 1; }
+    .karussell .karte { padding: 22px; }
+    .karussell .preis:hover, .pakete .paket:hover, .baustein:hover { transform: none; }
+    .karussell.pakete > .paket.an { box-shadow: 0 0 0 3px rgba(204, 155, 0, .22); }
+    .strasse { margin-bottom: 18px; }
+    .lebenslauf.karussell > li { padding: 18px 18px 18px 40px; background: #1f1c14; border: 1px solid #3a3424; border-radius: 16px; }
+    .lebenslauf.karussell > li::before { left: 18px; top: 25px; }
+    .warum { gap: 26px; }
+    .warum > * { min-width: 0; }
+    .ring { width: 150px; height: 150px; }
+    .ring .mitte b { font-size: 46px; }
+    .ring .mitte b em { font-size: 18px; }
+    .zitat { margin-bottom: 20px; }
+    .rechner { padding: 18px; border-radius: 18px; }
+    .ereignis { padding: 11px 0 11px 30px; }
+    .hinweis { padding: 16px 18px; gap: 8px 20px; }
+    .kontakt { flex-direction: column; align-items: center; gap: 8px; }
+  }
 </style>
 </head>
 <body data-seite="business">
@@ -296,7 +324,7 @@
     <div class="schalter" role="tablist" aria-label="Exposé wählen" data-an="beratung">
       <span class="pille" aria-hidden="true"></span>
       <button role="tab" id="tab-beratung" aria-controls="beratung" aria-selected="true" data-ziel="beratung">Beratung<small>Ich berate die Kunden Ihrer Berater</small></button>
-      <button role="tab" id="tab-partnerentwicklung" aria-controls="partnerentwicklung" aria-selected="false" data-ziel="partnerentwicklung">Partnerentwicklung<small>Führung, Einarbeitung &amp; Mentoring</small></button>
+      <button role="tab" id="tab-partnerentwicklung" aria-controls="partnerentwicklung" aria-selected="false" data-ziel="partnerentwicklung">Partner&shy;entwicklung<small>Führung, Einarbeitung &amp; Mentoring</small></button>
       <button role="tab" id="tab-automatisierung" aria-controls="automatisierung" aria-selected="false" data-ziel="automatisierung">Automatisierung<small>Ihr Business per Skript</small></button>
     </div>
 
@@ -308,7 +336,7 @@
         <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
         <a class="knopf hell" href="#b-ablauf">So läuft es ab</a>
       </div>
-      <div class="blick">
+      <div class="blick karussell">
         <div><h3>Zeit zurück</h3><p>Sie begleiten keine Kundentermine Ihrer Berater mehr selbst. Die Beratung übernehme ich.</p>
           <div class="unten"><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><div class="zahl-text">pro Ersttermin</div></div></div>
         <div><h3>Lernen am echten Fall</h3><p>Ihre Berater sitzen mit am Tisch und bereiten das Konzept aktiv mit vor.</p>
@@ -326,7 +354,7 @@
         <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
         <a class="knopf hell" href="#f-pakete">Die drei Pakete</a>
       </div>
-      <div class="blick">
+      <div class="blick karussell">
         <div><h3>Entlastung</h3><p>Die operative Einarbeitung Ihrer Trainees und Associates liegt bei mir, nicht bei Ihnen.</p>
           <div class="unten"><div class="zahl" data-zahl="3" data-nach=" Pakete">3 Pakete</div><div class="zahl-text">einzeln oder kombiniert buchbar</div></div></div>
         <div><h3>Klare Zuordnung</h3><p>Für jede Person ein Paket mit festem Ziel und klarem Ergebnis.</p>
@@ -343,7 +371,7 @@
         <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
         <a class="knopf hell" href="#a-bausteine">Die Bausteine</a>
       </div>
-      <div class="blick">
+      <div class="blick karussell">
         <div><h3>Eigene Plattform</h3><p>Läuft in Ihrem Google-Konto mit Gmail, Kalender und Drive. Ihre Daten bleiben bei Ihnen.</p>
           <div class="unten"><div class="zahl" data-zahl="0" data-nach=" €">0 €</div><div class="zahl-text">zusätzliche Lizenz- und Abokosten</div></div></div>
         <div><h3>Bewährt im Alltag</h3><p>Jeder Baustein läuft zuerst in meinem eigenen Geschäft, bevor Sie ihn bekommen.</p>
@@ -355,17 +383,20 @@
   </div>
 </section>
 
+<!-- Handy: Kapitel des gewählten Exposés als Knöpfe zum Springen (seite.js baut sie auf) -->
+<nav class="sprung" aria-label="Kapitel"></nav>
+
 <!-- ======================= BERATUNG ======================= -->
 <div class="ansicht an" data-ansicht="beratung" id="beratung">
 
-  <section class="abschnitt">
+  <section data-kapitel="Angebot" class="abschnitt">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Das Angebot</div>
         <h2>Rundum sorglos vom ersten Termin bis zur Umsetzung</h2>
         <p class="lead">Viele neue Berater haben Kontakte, aber noch nicht die Sicherheit, ein ganzes Konzept allein zu beraten. Genau hier setze ich an. Sie als Führungskraft müssen sich um diese Termine nicht selbst kümmern.</p>
       </div>
-      <div class="raster r2">
+      <div class="raster r2 karussell">
         <div class="karte linie zeigen"><h3>Für wen ist das?</h3>
           <ul class="liste">
             <li>Führungskräfte im Finanz- und Versicherungsvertrieb, die Berater haben oder gerade einstellen</li>
@@ -382,7 +413,7 @@
     </div>
   </section>
 
-  <section class="abschnitt creme" id="b-ablauf">
+  <section data-kapitel="Ablauf" class="abschnitt creme" id="b-ablauf">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Ablauf</div><h2>So läuft ein Kunde durch die Beratung</h2></div>
       <div class="ablauf anim">
@@ -394,10 +425,10 @@
     </div>
   </section>
 
-  <section class="abschnitt">
+  <section data-kapitel="Leistungen" class="abschnitt">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Was enthalten ist</div><h2>Leistungen im Überblick</h2></div>
-      <div class="raster r4">
+      <div class="raster r4 karussell">
         <div class="karte linie zeigen"><h3>Erstgespräch</h3><p>Mit dem Kunden, gemeinsam mit Ihrem Berater.</p></div>
         <div class="karte linie zeigen" style="--v:.1s"><h3>Konzepterstellung</h3><p>Zusammen mit Ihrem Berater.</p></div>
         <div class="karte linie zeigen" style="--v:.2s"><h3>Vorstellung &amp; Umsetzung</h3><p>Konzeptvorstellung und Umsetzung beim Kunden. Optional: Empfehlungstermin.</p></div>
@@ -406,7 +437,7 @@
     </div>
   </section>
 
-  <section class="abschnitt dunkel">
+  <section data-kapitel="Inklusive" class="abschnitt dunkel">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Inklusive ab 5 Beratern</div>
@@ -440,10 +471,10 @@
     </div>
   </section>
 
-  <section class="abschnitt">
+  <section data-kapitel="Preise" class="abschnitt">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Klare Preise, Beteiligung nur bei Erfolg</h2></div>
-      <div class="raster r3">
+      <div class="raster r3 karussell">
         <div class="karte preis zeigen"><div class="augenbraue">Ersttermin</div><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><p>pro Ersttermin mit einem Kunden</p></div>
         <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Erfolgsbeteiligung</div><div class="zahl" data-zahl="15" data-nach=" %">15 %</div><p>auf Erfolgsbasis für das umgesetzte Gesamtkonzept, abgerechnet per Rechnung</p></div>
         <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Kleines Automatisierungspaket</div><div class="zahl">inklusive</div><p>ab 5 Beratern, die das Angebot nutzen</p></div>
@@ -456,7 +487,7 @@
     </div>
   </section>
 
-  <section class="abschnitt creme">
+  <section data-kapitel="Nicht enthalten" class="abschnitt creme">
     <div class="weite raster r2">
       <div class="zeigen"><div class="augenbraue">Abgrenzung</div><h2>Was nicht enthalten ist</h2></div>
       <ul class="liste nein zeigen" style="--v:.12s">
@@ -472,7 +503,7 @@
 <!-- ======================= PARTNERENTWICKLUNG ======================= -->
 <div class="ansicht" data-ansicht="partnerentwicklung" id="partnerentwicklung">
 
-  <section class="abschnitt" id="f-pakete">
+  <section data-kapitel="Pakete" class="abschnitt" id="f-pakete">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Die drei Pakete</div>
@@ -488,7 +519,7 @@
         <span class="lupe" style="left:91%">🔍</span>
         <div class="auto" style="left:16.66%"><svg viewBox="0 0 46 32"><rect x="3" y="11" width="40" height="13" rx="5" fill="#cc9b00"/><path d="M11 11l5-7h13l6 7z" fill="#a87f00"/><path d="M17.5 6h5v5h-7.5zM24.5 6h4l4.2 5h-8.2z" fill="#fbf5e2"/><circle cx="12" cy="25" r="4.5" fill="#161616"/><circle cx="34" cy="25" r="4.5" fill="#161616"/><circle cx="12" cy="25" r="1.6" fill="#efd98f"/><circle cx="34" cy="25" r="1.6" fill="#efd98f"/><rect x="40" y="14" width="3" height="3" rx="1" fill="#fff6cf"/></svg></div>
       </div>
-      <div class="raster r3 pakete">
+      <div class="raster r3 pakete karussell">
         <div class="karte paket an zeigen" data-stufe="1" tabindex="0" role="button" aria-pressed="true">
           <div class="kopfzeile-p"><span class="nr">1</span><div><div class="klein">Paket 1</div><h3>Auto zum Laufen bringen</h3></div></div>
           <p class="ziel"><b>Ziel:</b> Ihr Berater ist fahrbereit und auf der Straße. Er kennt sein Warum, hat einen Grund zu handeln, steht morgens dafür auf und legt los.</p>
@@ -516,7 +547,7 @@
     </div>
   </section>
 
-  <section class="abschnitt dunkel">
+  <section data-kapitel="Extras" class="abschnitt dunkel">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Rundum sorglos</div>
@@ -529,7 +560,7 @@
         <p>Ihre Berater erhalten mein Skript-System für Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails. Wir richten es gemeinsam ein. Das komplette System für Ihr ganzes Team finden Sie im <button class="wechsel-link" data-ziel="automatisierung">Paket Automatisierung</button>.</p>
       </div>
       <div class="augenbraue zeigen" style="margin-top:34px">Extras, zu jedem Paket buchbar</div>
-      <div class="raster r3">
+      <div class="raster r3 karussell">
         <div class="karte zeigen"><h3>Onboarding</h3><p>Einstieg in die Systeme (z. B. KWU, Thronblick, Intranet, Gmail, Gemini), Aufbau eines eigenen Arbeitssystems und Hilfe bei Start-Hürden wie der Befreiung von der gesetzlichen Rentenversicherung oder dem Fragebogen zur steuerlichen Erfassung.</p></div>
         <div class="karte zeigen" style="--v:.12s"><h3>Regelmäßige Stand-Calls</h3><p>Kurze, feste Calls, in denen wir den Stand halten: Was ist passiert, wo hakt es, was ist der nächste Schritt.</p></div>
         <div class="karte zeigen" style="--v:.24s"><h3>Direkter Ansprechpartner</h3><p>Ich bin für Ihre Berater bei Fragen im Alltag zu Abläufen und Tools da, damit diese Fragen nicht bei Ihnen landen.</p></div>
@@ -537,7 +568,7 @@
     </div>
   </section>
 
-  <section class="abschnitt">
+  <section data-kapitel="Leistungen" class="abschnitt">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Leistungsübersicht</div><h2>Was genau in den Paketen enthalten ist</h2></div>
       <div class="filter zeigen" role="group" aria-label="Paket hervorheben">
@@ -556,10 +587,10 @@
     </div>
   </section>
 
-  <section class="abschnitt creme">
+  <section data-kapitel="Formate" class="abschnitt creme">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Formate</div><h2>Einzeln, im Paket oder als individueller Workshop</h2></div>
-      <div class="raster r2" style="margin-bottom:34px">
+      <div class="raster r2 karussell" style="margin-bottom:34px">
         <div class="karte linie zeigen"><h3>1:1-Begleitung</h3><p>Einzeltermine mit Ihren Beratern zu den Paketinhalten, abgerechnet nach Stunden. Für regelmäßige Begleitung oder mehrere geblockte Termine vereinbaren wir einen eigenen Preis.</p></div>
         <div class="karte linie zeigen" style="--v:.12s"><h3>Individueller Workshop</h3><p>Sie stellen den Workshop aus den Bausteinen aller drei Pakete zusammen. Ich berate Sie dabei, welche Bereiche für Ihre Leute sinnvoll sind. Ein Tag mit 6 Stunden oder ein Wochenende mit 2 × 6 Stunden, vor Ort.</p></div>
       </div>
@@ -570,7 +601,7 @@
     </div>
   </section>
 
-  <section class="abschnitt">
+  <section data-kapitel="Ablauf" class="abschnitt">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Ablauf</div><h2>So starten wir</h2></div>
       <div class="ablauf anim">
@@ -582,10 +613,10 @@
     </div>
   </section>
 
-  <section class="abschnitt creme">
+  <section data-kapitel="Preise" class="abschnitt creme">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Transparente Preise</h2><p class="lead">Pakete und Extras werden nach Aufwand im Stundensatz abgerechnet.</p></div>
-      <div class="raster r3">
+      <div class="raster r3 karussell">
         <div class="karte preis zeigen"><div class="augenbraue">1:1 und Pakete</div><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><p>brutto pro Stunde. Bei mehreren geblockten Terminen oder regelmäßiger Zusammenarbeit Preis auf Verhandlungsbasis.</p></div>
         <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Workshop · 1 Tag</div><div class="zahl" data-zahl="800" data-nach=" €">800 €</div><p>6 Stunden vor Ort, inklusive Anreise und Vorbereitung.</p></div>
         <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Workshop · 2 Tage</div><div class="zahl" data-zahl="1200" data-nach=" €">1.200 €</div><p>12 Stunden vor Ort: Samstag und Sonntag je 6 Stunden.</p></div>
@@ -593,7 +624,7 @@
     </div>
   </section>
 
-  <section class="abschnitt">
+  <section data-kapitel="Nicht enthalten" class="abschnitt">
     <div class="weite raster r2">
       <div class="zeigen"><div class="augenbraue">Abgrenzung</div><h2>Was in keinem Paket enthalten ist</h2></div>
       <ul class="liste nein zeigen" style="--v:.12s">
@@ -608,7 +639,7 @@
 <!-- ======================= AUTOMATISIERUNG ======================= -->
 <div class="ansicht" data-ansicht="automatisierung" id="automatisierung">
 
-  <section class="abschnitt">
+  <section data-kapitel="Ein Tag" class="abschnitt">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Ein Tag mit dem System</div>
@@ -626,7 +657,7 @@
     </div>
   </section>
 
-  <section class="abschnitt dunkel">
+  <section data-kapitel="Posteingang" class="abschnitt dunkel">
     <div class="weite posteingang-raster">
       <div class="zeigen">
         <div class="augenbraue">Live-Beispiel</div>
@@ -646,7 +677,7 @@
     </div>
   </section>
 
-  <section class="abschnitt" id="a-bausteine">
+  <section data-kapitel="Bausteine" class="abschnitt" id="a-bausteine">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Die Bausteine</div>
@@ -661,7 +692,7 @@
         </div>
         <div class="demo-links"><a class="knopf hell" href="/buchen/">Buchung ansehen</a><a class="knopf hell" href="/partner/">Partnerportal ansehen</a></div>
       </div>
-      <div class="raster r3 bausteine-auto">
+      <div class="raster r3 bausteine-auto karussell">
         <label class="karte baustein zeigen">
           <input type="checkbox" value="Terminbuchung">
           <span class="haken" aria-hidden="true"></span>
@@ -744,7 +775,7 @@
     </div>
   </section>
 
-  <section class="abschnitt dunkel" id="a-rechner">
+  <section data-kapitel="Rechner" class="abschnitt dunkel" id="a-rechner">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Rechnet sich das?</div>
@@ -778,14 +809,14 @@
     </div>
   </section>
 
-  <section class="abschnitt creme">
+  <section data-kapitel="In Arbeit" class="abschnitt creme">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">In Arbeit und in Planung</div>
         <h2>Das System wächst weiter</h2>
         <p class="lead">Was gerade entsteht, bekommen Sie als Kunde später ebenfalls.</p>
       </div>
-      <div class="raster r4 fahrplan">
+      <div class="raster r4 fahrplan karussell">
         <div class="karte zeigen"><span class="phase arbeit">In Arbeit</span><h3>Portal in der Admin-Zentrale</h3><p>Buchungsportal und Partnerseite direkt in der Admin-Zentrale bearbeiten.</p></div>
         <div class="karte zeigen"><span class="phase plan">Geplant</span><h3>WhatsApp-Kurzerinnerung</h3><p>Ein Satz per WhatsApp zusätzlich zur Erinnerungsmail vor dem Termin.</p></div>
         <div class="karte zeigen" style="--v:.08s"><span class="phase plan">Geplant</span><h3>Konzepte berechnen</h3><p>Beratungskonzepte schneller berechnen und übersichtlich für den Kunden darstellen.</p></div>
@@ -794,10 +825,10 @@
     </div>
   </section>
 
-  <section class="abschnitt">
+  <section data-kapitel="Vorteile" class="abschnitt">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Ihre Vorteile</div><h2>Warum eigene Skripte statt noch einer Software</h2></div>
-      <div class="raster r3">
+      <div class="raster r3 karussell">
         <div class="karte linie zeigen"><h3>Ihre Plattform</h3><p>Alles läuft in Ihrem eigenen Google-Konto. Keine fremden Server, Ihre Daten bleiben bei Ihnen.</p></div>
         <div class="karte linie zeigen" style="--v:.08s"><h3>Selbst anpassen</h3><p>Übersichtliche Admin-Zentrale: Texte, Zeiten und Regeln ändern Sie selbst, ohne Programmieren.</p></div>
         <div class="karte linie zeigen" style="--v:.16s"><h3>Keine Abokosten</h3><p>Keine Lizenz pro Nutzer und Monat. Sie zahlen die Einrichtung, das System gehört Ihnen.</p></div>
@@ -808,10 +839,10 @@
     </div>
   </section>
 
-  <section class="abschnitt creme">
+  <section data-kapitel="Preise" class="abschnitt creme">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Preis je nach Größe und Umfang der Einrichtung</h2><p class="lead">Nach dem Analyse-Call erhalten Sie ein Festangebot. Sie wissen vorher genau, was Sie bekommen und was es kostet. Was Ihnen das bringt, zeigt Ihnen <a href="#a-rechner">der Rechner</a>.</p></div>
-      <div class="raster r3">
+      <div class="raster r3 karussell">
         <div class="karte preis zeigen"><div class="augenbraue">Kleines Paket</div><div class="zahl">inklusive</div><p>Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails. Enthalten in den Paketen Beratung und Partnerentwicklung.</p></div>
         <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Paket Automatisierung</div><div class="zahl">Festpreis</div><p>Die Bausteine Ihrer Wahl, eingerichtet in Ihrem Konto. Der Preis richtet sich nach Anzahl der Nutzer und Bausteine.</p></div>
         <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Ganzes Team</div><div class="zahl">individuell</div><p>Automatisierung für alle Teambereiche, gemeinsame Vorlagen, Einrichtung im Workshop und auf Wunsch laufende Betreuung.</p></div>
@@ -827,7 +858,7 @@
 </div>
 
 <!-- ======================= Gemeinsam: Warum ich + nächster Schritt ======================= -->
-<section class="abschnitt dunkel">
+<section data-kapitel="Über mich" class="abschnitt dunkel">
   <div class="weite warum">
     <div class="zeigen">
       <div class="augenbraue">Warum ich</div>
@@ -842,7 +873,7 @@
         <div><h3>Justin Sabo</h3><p>Freier Makler für Finanzen, Versicherungen und Immobilien · seit Januar 2024</p></div>
       </div>
       <p class="zitat">„Ich biete nichts an, was ich nicht selbst nutze. Alles, was Ihre Leute von mir bekommen, läuft zuerst in meinem eigenen Geschäft.“</p>
-      <ul class="lebenslauf">
+      <ul class="lebenslauf karussell">
         <li><b>Duales Studium Wirtschaftsinformatik</b>eigene Programme und Automatisierungen entwickelt, Schulungen im Betrieb gehalten und Kunden beim Automatisieren ihrer Systeme unterstützt</li>
         <li><b>Seit Januar 2024 freier Makler</b>selbstständig für Finanzen, Versicherungen und Immobilien</li>
         <li><b>Automatisierung aus der Praxis</b>Was in meinem Geschäft funktioniert, übertrage ich einfach und ohne KI auf Ihr Team.</li>
@@ -852,7 +883,7 @@
   </div>
 </section>
 
-<section class="abschnitt creme abschluss">
+<section data-kapitel="Kontakt" class="abschnitt creme abschluss">
   <div class="weite zeigen">
     <div class="augenbraue">Nächster Schritt</div>
     <h2>Lassen Sie uns kurz sprechen.</h2>
@@ -935,6 +966,8 @@
       k.classList.toggle('an', an); k.setAttribute('aria-pressed', an);
     });
   }
+  // Handy: Wischen im Paket-Karussell bewegt das Auto mit
+  document.querySelector('.pakete').addEventListener('karussell', function (e) { paket(+e.detail.karte.getAttribute('data-stufe')); });
   document.querySelectorAll('.paket').forEach(function (k) {
     var los = function () { paket(+k.getAttribute('data-stufe')); };
     k.addEventListener('click', los);
@@ -956,6 +989,8 @@
     document.querySelectorAll('[data-text]').forEach(function (t) { t.hidden = t.getAttribute('data-text') !== ziel; });
     document.title = 'Exposé ' + namen[ziel] + ' · Sabo Finanzen';
     if (location.hash !== '#' + ziel) history.replaceState(null, '', '#' + ziel);
+    var sprung = document.querySelector('.sprung');
+    if (sprung) { sprung.setAttribute('data-oben', namen[ziel]); window.sfSprung && window.sfSprung(); }
     if (scrollen) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.querySelectorAll('[data-ziel]').forEach(function (b) {
