@@ -40,10 +40,15 @@ p { margin: 0 0 12px; }
 .powered { display: flex; align-items: center; gap: 8px; font: 700 10px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--grau); flex-shrink: 0; text-decoration: none; }
 .powered img { height: 17px; width: auto; }
 @media (max-width: 1020px) { .kopf .powered { display: none; } }
+.login-knopf { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--text); padding: 8px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--gold); transition: background .2s; }
+.login-knopf::before { content: ''; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.login-knopf:hover, .login-knopf.an { background: var(--flaeche); }
+@media (min-width: 761px) { .nav { margin-left: auto; } }
 @media (max-width: 760px) {
   :root { --kopf: 112px; }
   .kopf .weite { flex-wrap: wrap; align-content: center; gap: 8px 12px; }
   .nav { margin-left: 0; width: 100%; order: 3; }
+  .login-knopf { margin-left: auto; padding: 6px 12px; font-size: 13px; }
   .nav a { padding: 7px 12px; font-size: 14px; }
 }
 
