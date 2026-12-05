@@ -25,11 +25,6 @@
   .anmeldung .kopfbild { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
   .anmeldung .kopfbild img { height: 34px; }
   .anmeldung .kopfbild span { font: 500 22px/1 var(--serif); }
-  .reiter { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--hg); border-radius: 999px; padding: 4px; margin-bottom: 24px; }
-  .reiter button { position: relative; z-index: 1; border: 0; background: none; padding: 10px; font: 700 14.5px/1 var(--sans); color: var(--grau); cursor: pointer; border-radius: 999px; transition: color .3s; }
-  .reiter button[aria-selected="true"] { color: var(--text); }
-  .reiter .pille { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: var(--weiss); border-radius: 999px; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
-  .reiter[data-an="registrieren"] .pille { transform: translateX(100%); }
   form { display: grid; gap: 14px; }
   form[hidden] { display: none; }
   label { font-size: 13.5px; font-weight: 600; display: grid; gap: 6px; }
@@ -42,7 +37,7 @@
   .demo-knopf { width: 100%; justify-content: center; }
   .google-knopf { width: 100%; justify-content: center; margin: 4px 0 10px; }
   .google-knopf .g { width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #4285f4; display: grid; place-items: center; font: 800 14px/1 Arial, sans-serif; }
-  #f-anmelden .klein, #f-registrieren .klein { color: var(--grau); font-size: 14px; }
+  #f-anmelden .klein { color: var(--grau); font-size: 14px; }
   .meldung { border-radius: 14px; padding: 16px 18px; font-size: 14.5px; animation: wechsel .5s cubic-bezier(.2, .8, .2, 1); }
   .meldung.gepruef { background: var(--flaeche); border: 1px solid var(--gold-hell); }
   .meldung b { display: block; font: 600 20px/1.2 var(--serif); margin-bottom: 4px; }
@@ -51,7 +46,7 @@
   @keyframes zeiger { to { transform: rotate(360deg); } }
   @keyframes wechsel { from { opacity: 0; transform: translateY(8px); } }
   /* Login gesperrt (SF.LOGIN_AN = false): nur Demo */
-  .gesperrt .reiter, .gesperrt #f-anmelden, .gesperrt #f-registrieren, .gesperrt .oder, .gesperrt .hinweis-demo { display: none !important; }
+  .gesperrt #f-anmelden, .gesperrt .oder, .gesperrt .hinweis-demo { display: none !important; }
   #login-aus { display: none; }
   .gesperrt #login-aus { display: block; margin-bottom: 18px; }
   .gesperrt .demo-knopf { padding-top: 15px; padding-bottom: 15px; }
@@ -82,22 +77,11 @@
     <div class="anmeldung">
       <div class="kopfbild"><img src="/bilder/logo-ss.png" alt=""><span>Sabo Finanzen</span></div>
       <div id="login-aus" class="meldung gepruef"><b>Login bald verfügbar</b>Der Bereich für Businesspartner wird gerade freigeschaltet. Bis dahin können Sie ihn in der Demo-Version mit Beispieldaten ansehen.</div>
-      <div class="reiter" role="tablist" data-an="anmelden">
-        <span class="pille"></span>
-        <button role="tab" aria-selected="true" data-reiter="anmelden">Anmelden</button>
-        <button role="tab" aria-selected="false" data-reiter="registrieren">Registrieren</button>
-      </div>
-
       <div id="f-anmelden">
-        <p class="klein">Melden Sie sich mit Ihrem Königswege-Google-Konto an (vorname.nachname@koenigswege.com). Ein eigenes Passwort brauchen Sie nicht.</p>
+        <p class="klein">Melden Sie sich mit Ihrem Königswege-Google-Konto an (vorname.nachname@koenigswege.com). Ein eigenes Passwort brauchen Sie nicht. Beim ersten Mal bestätigen Sie einmal kurz Ihren Namen, danach sind Sie mit jedem Klick direkt in Ihrem Bereich.</p>
         <a class="knopf dunkel google-knopf" data-bereich href="#"><span class="g" aria-hidden="true">G</span>Mit Google anmelden</a>
       </div>
 
-      <div id="f-registrieren" hidden>
-        <p class="klein">Neu hier? Melden Sie sich mit Ihrem Königswege-Google-Konto an. Vor- und Nachname übernehmen wir aus Ihrer Mail-Adresse, Sie prüfen sie nur kurz und klicken auf „Partnerbereich anlegen“. Justin Sabo wird automatisch informiert.</p>
-        <a class="knopf dunkel google-knopf" data-bereich="registrieren" href="#"><span class="g" aria-hidden="true">G</span>Mit Google registrieren</a>
-        <p class="klein">Ihre Berater können Sie auch bei ihrer Anmeldung im Partnerportal als Führungskraft angeben. Dann bekommen Sie den Link per Mail.</p>
-      </div>
       <div id="m-anmelden" aria-live="polite"></div>
 
       <div class="oder">oder</div>
@@ -116,20 +100,11 @@
     document.getElementById('demo').innerHTML = 'Demo-Version ansehen <span class="pfeil">→</span>';
     document.getElementById('demo').classList.add('dunkel');
   }
-  var reiter = document.querySelector('.reiter');
-  function zeige(r) {
-    reiter.setAttribute('data-an', r);
-    reiter.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-reiter') === r); });
-    document.getElementById('f-anmelden').hidden = r !== 'anmelden';
-    document.getElementById('f-registrieren').hidden = r !== 'registrieren';
-  }
-  reiter.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { zeige(b.getAttribute('data-reiter')); }); });
-  if (location.hash === '#registrieren') zeige('registrieren');
-
   // Echter Login: Partnerbereich (Apps-Script-Web-App, Google-Anmeldung, nur koenigswege.com)
   document.querySelectorAll('[data-bereich]').forEach(function (k) {
     if (!loginAn) { k.removeAttribute('href'); return; }
-    if (SF.PARTNERBEREICH) { k.href = SF.PARTNERBEREICH + (k.getAttribute('data-bereich') === 'registrieren' ? '?registrieren=1' : ''); return; }
+    // ein Knopf: unbekanntes Konto landet einmal auf der Registrierung, danach direkt im Bereich
+    if (SF.PARTNERBEREICH) { k.href = SF.PARTNERBEREICH; return; }
     k.addEventListener('click', function (e) {
       e.preventDefault();
       document.getElementById('m-anmelden').innerHTML = '<div class="meldung gepruef"><b>Gleich verfügbar</b>Der Login wird gerade freigeschaltet. Bis dahin können Sie den Bereich in der Demo ansehen.</div>';
