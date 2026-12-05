@@ -14,6 +14,8 @@ var SF = {
   PARTNERBEREICH: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbywYlXwXwx3zDaG5DVgzFw-r3oa4DiqDD_RA0YzUyh9n3gPiHMq0o-XSR1kzNmaMG7m-g/exec',
   // Muster-Partnerbereich (nur Justin, zum Testen). Wird über portal.sabo-finanzen.de/muster/ benutzt.
   PARTNERBEREICH_MUSTER: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxv6HJ2bGX-lTO9Ijscr7jLiwpB4k5vA1_j9diq4HPVk_tUzgwOgNKKfxOxQkBDap4_lg/exec',
+  // Demo-Partnerbereich (Klon des Musters, zum Vorführen und Testen). Wird über portal.sabo-finanzen.de/demo/ benutzt.
+  PARTNERBEREICH_DEMO: '',
   // Steuerzentrale und „Meine Systeme“ (Google-Web-Apps, Zugriff nur Justin) unter sauberen Adressen:
   // /admin/, /admin/portal/, /admin/kalender/, /admin/schwaerzen/, /systeme/ zeigen diese Web-Apps im Vollbild.
   // Neue Bereitstellung mit neuer Adresse = nur hier ändern.
@@ -23,7 +25,9 @@ var SF = {
     kalender: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbzRn9D9dm2UdNMt8VR3NBKI5swdJaEYRiEWxCjlMQ6UjC9t6UOjuR4_6z4UBgRTl_tn/exec',
     schwaerzen: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycby4vE8xWOgoqGylrAzzjL_QPPupmat9PYUWJw4Uxs4SYg_9vdKDz5vNPrwd__PgvU8bCw/exec?schwaerzen=1',
     // Steuerzentrale des Muster-Partnerbereichs (/admin/muster/). Der Muster-Partnerbereich selbst: /muster/partnerbereich/
-    muster: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxv6HJ2bGX-lTO9Ijscr7jLiwpB4k5vA1_j9diq4HPVk_tUzgwOgNKKfxOxQkBDap4_lg/exec?admin=1'
+    muster: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxv6HJ2bGX-lTO9Ijscr7jLiwpB4k5vA1_j9diq4HPVk_tUzgwOgNKKfxOxQkBDap4_lg/exec?admin=1',
+    // Steuerzentrale des Demo-Partnerbereichs (/admin/demo/). Leer, bis die Demo bereitgestellt ist.
+    demo: ''
   },
   // Partner-Steuerzentrale (eine Web-App für alle Partner, läuft im Konto des Partners): /zentrale/
   // Projekt „Partner-Steuerzentrale“ (Script-ID 1Rk6nBBLrn0USnYuBMnCGJwTl8pexEIMvwaJawJvtmFk_wVGC_zJEeQ5H), Version 1.
