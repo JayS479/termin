@@ -13,7 +13,7 @@ var SF = {
   LOGIN_AN: false,
   PARTNERBEREICH: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbywYlXwXwx3zDaG5DVgzFw-r3oa4DiqDD_RA0YzUyh9n3gPiHMq0o-XSR1kzNmaMG7m-g/exec',
   // Muster-Partnerbereich (nur Justin, zum Testen). Wird über portal.sabo-finanzen.de/muster/ benutzt.
-  PARTNERBEREICH_MUSTER: '',
+  PARTNERBEREICH_MUSTER: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxv6HJ2bGX-lTO9Ijscr7jLiwpB4k5vA1_j9diq4HPVk_tUzgwOgNKKfxOxQkBDap4_lg/exec',
   TELEFON: '0160 7942633',
   MAIL: 'justin.sabo@koenigswege.com',
   // Rechtliches liegt auf der Hauptwebsite (Strato) und gilt auch für dieses Portal
