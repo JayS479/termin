@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Muster-Portal · Sabo Finanzen</title>
+<script>
+  // Schaltet das Muster-Portal für diesen Browser-Tab an und öffnet die Login-Seite.
+  try { sessionStorage.setItem('sf_system', 'muster'); } catch (e) { /* egal */ }
+  location.replace('/login/');
+</script>
+</head>
+<body>Weiter zur <a href="/login/">Login-Seite</a> …</body>
+</html>
