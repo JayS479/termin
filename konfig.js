@@ -21,7 +21,9 @@ var SF = {
     mail: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycby4vE8xWOgoqGylrAzzjL_QPPupmat9PYUWJw4Uxs4SYg_9vdKDz5vNPrwd__PgvU8bCw/exec',
     portal: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbzvh3MKr4IZ522yXozyjEmViZobEhAd02vyzC5xHeCqNFCV-3k3wTcL8Iv3dO_J-exz/exec?admin=1',
     kalender: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbzRn9D9dm2UdNMt8VR3NBKI5swdJaEYRiEWxCjlMQ6UjC9t6UOjuR4_6z4UBgRTl_tn/exec',
-    schwaerzen: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycby4vE8xWOgoqGylrAzzjL_QPPupmat9PYUWJw4Uxs4SYg_9vdKDz5vNPrwd__PgvU8bCw/exec?schwaerzen=1'
+    schwaerzen: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycby4vE8xWOgoqGylrAzzjL_QPPupmat9PYUWJw4Uxs4SYg_9vdKDz5vNPrwd__PgvU8bCw/exec?schwaerzen=1',
+    // Steuerzentrale des Muster-Partnerbereichs (/admin/muster/). Der Muster-Partnerbereich selbst: /muster/partnerbereich/
+    muster: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxv6HJ2bGX-lTO9Ijscr7jLiwpB4k5vA1_j9diq4HPVk_tUzgwOgNKKfxOxQkBDap4_lg/exec?admin=1'
   },
   SYSTEME: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbwrgOyonTxeaEQyeW2zLhEV3H16pAdMF4CP1l7TOuT7FW03-Rvth1ruWBG5C9b6TQkUdA/exec',
   TELEFON: '0160 7942633',
@@ -41,7 +43,7 @@ var SF = {
   if (document.documentElement.hasAttribute('data-rahmen')) return;   // /admin/, /systeme/: kein Muster-Band
   SF.SYSTEM = 'muster';
   SF.LOGIN_AN = true;
-  SF.PARTNERBEREICH = SF.PARTNERBEREICH_MUSTER;   // nie ins Aktiv: leer = Hinweis "Gleich verfügbar"
+  SF.PARTNERBEREICH = '/muster/partnerbereich/';   // Muster-Partnerbereich unter sauberer Adresse (nie ins Aktiv)
   document.addEventListener('DOMContentLoaded', function () {
     var b = document.createElement('div');
     b.style.cssText = 'position:sticky;top:0;z-index:9999;background:#f5c518;color:#1a1a1a;font:700 13px/1.3 sans-serif;text-align:center;padding:7px 12px';
