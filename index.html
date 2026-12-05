@@ -112,7 +112,7 @@
         <p>Sie bringen den Kontakt, ich übernehme die Beratung. Tragen Sie sich ein und Sie erhalten sofort Ihren persönlichen Buchungslink.</p>
         <span class="mehr">Jetzt eintragen <span>→</span></span>
       </a>
-      <div class="karte weg linie zeigen" style="--v:.34s">
+      <div class="karte weg linie zeigen" id="weg-business" style="--v:.34s">
         <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-5.5h6V20"/><path d="M12 4v-1.5"/></svg></div>
         <div class="fuer">Für Führungskräfte &amp; B2B</div>
         <h3>Businesspartner</h3>
@@ -122,6 +122,7 @@
           <a href="/businesspartner/#partnerentwicklung">Partnerentwicklung</a>
           <a href="/businesspartner/#automatisierung">Automatisierung</a>
         </div>
+        <span class="mehr nur-handy">Zum Angebot <span>→</span></span>
       </div>
     </div>
   </section>
@@ -162,6 +163,13 @@
     }
     teilen(h);
   })();
+</script>
+<script>
+  // Handy: die ganze Businesspartner-Karte führt direkt zur Businesspartner-Seite (wie Termin buchen und Partner)
+  document.getElementById('weg-business').addEventListener('click', function (e) {
+    if (e.target.closest('a') || !window.matchMedia('(max-width: 620px)').matches) return;
+    window.location.href = '/businesspartner/';
+  });
 </script>
 <script src="/seite.js"></script>
 </body>
