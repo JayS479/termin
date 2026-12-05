@@ -8,6 +8,9 @@ var SF = {
   // Wohin der Knopf "1-Stunde-Call anfragen" führt (Terminart im Buchungstool)
   CALL_ART: 'C',               // C = Businesspartner-Call (1 Std.), nur über ?art=C erreichbar
   // Partnerbereich für Führungskräfte (Apps-Script-Web-App, Google-Anmeldung). Leer = Login zeigt Hinweis.
+  // Login-Schalter: false = Login-Knopf bleibt sichtbar, die Login-Seite zeigt nur "Demo-Version ansehen".
+  // Google-Anmeldung und Registrierung sind dann aus (Code bleibt drin). Wieder einschalten: true.
+  LOGIN_AN: false,
   PARTNERBEREICH: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbywYlXwXwx3zDaG5DVgzFw-r3oa4DiqDD_RA0YzUyh9n3gPiHMq0o-XSR1kzNmaMG7m-g/exec',
   TELEFON: '0160 7942633',
   MAIL: 'justin.sabo@koenigswege.com',

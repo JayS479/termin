@@ -50,6 +50,11 @@
   .meldung .uhr::after { content: ''; position: absolute; left: 7px; top: 2px; width: 2px; height: 6px; background: var(--gold); transform-origin: bottom; animation: zeiger 2s linear infinite; }
   @keyframes zeiger { to { transform: rotate(360deg); } }
   @keyframes wechsel { from { opacity: 0; transform: translateY(8px); } }
+  /* Login gesperrt (SF.LOGIN_AN = false): nur Demo */
+  .gesperrt .reiter, .gesperrt #f-anmelden, .gesperrt #f-registrieren, .gesperrt .oder, .gesperrt .hinweis-demo { display: none !important; }
+  #login-aus { display: none; }
+  .gesperrt #login-aus { display: block; margin-bottom: 18px; }
+  .gesperrt .demo-knopf { padding-top: 15px; padding-bottom: 15px; }
   /* Handy: Anmeldung zuerst, die drei Bereiche darunter kompakt */
   @media (max-width: 860px) {
     .buehne { grid-template-columns: 1fr; min-height: 0; }
@@ -76,6 +81,7 @@
   <section class="rechts-seite">
     <div class="anmeldung">
       <div class="kopfbild"><img src="/bilder/logo-ss.png" alt=""><span>Sabo Finanzen</span></div>
+      <div id="login-aus" class="meldung gepruef"><b>Login bald verfügbar</b>Der Bereich für Businesspartner wird gerade freigeschaltet. Bis dahin können Sie ihn in der Demo-Version mit Beispieldaten ansehen.</div>
       <div class="reiter" role="tablist" data-an="anmelden">
         <span class="pille"></span>
         <button role="tab" aria-selected="true" data-reiter="anmelden">Anmelden</button>
@@ -103,6 +109,13 @@
 
 <script>
 (function () {
+  // Login-Schalter (konfig.js): aus = nur Demo-Version, Google-Anmeldung/Registrierung ausgeblendet und ohne Ziel
+  var loginAn = SF.LOGIN_AN === true;
+  if (!loginAn) {
+    document.querySelector('.anmeldung').classList.add('gesperrt');
+    document.getElementById('demo').innerHTML = 'Demo-Version ansehen <span class="pfeil">→</span>';
+    document.getElementById('demo').classList.add('dunkel');
+  }
   var reiter = document.querySelector('.reiter');
   function zeige(r) {
     reiter.setAttribute('data-an', r);
@@ -115,6 +128,7 @@
 
   // Echter Login: Partnerbereich (Apps-Script-Web-App, Google-Anmeldung, nur koenigswege.com)
   document.querySelectorAll('[data-bereich]').forEach(function (k) {
+    if (!loginAn) { k.removeAttribute('href'); return; }
     if (SF.PARTNERBEREICH) { k.href = SF.PARTNERBEREICH + (k.getAttribute('data-bereich') === 'registrieren' ? '?registrieren=1' : ''); return; }
     k.addEventListener('click', function (e) {
       e.preventDefault();
