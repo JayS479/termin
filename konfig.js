@@ -25,6 +25,9 @@ var SF = {
     // Steuerzentrale des Muster-Partnerbereichs (/admin/muster/). Der Muster-Partnerbereich selbst: /muster/partnerbereich/
     muster: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxv6HJ2bGX-lTO9Ijscr7jLiwpB4k5vA1_j9diq4HPVk_tUzgwOgNKKfxOxQkBDap4_lg/exec?admin=1'
   },
+  // Partner-Steuerzentrale (eine Web-App für alle Partner, läuft im Konto des Partners): /zentrale/
+  // Projekt „Partner-Steuerzentrale“ (Script-ID 1Rk6nBBLrn0USnYuBMnCGJwTl8pexEIMvwaJawJvtmFk_wVGC_zJEeQ5H), Version 1.
+  PARTNER_ZENTRALE: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbwp0TnmXqV3aQKrJfbGFx5aCN3uFcdgdhx9yZjLNyNvpIHwSs_RbsktYbh46h7xAFoT/exec',
   SYSTEME: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbwrgOyonTxeaEQyeW2zLhEV3H16pAdMF4CP1l7TOuT7FW03-Rvth1ruWBG5C9b6TQkUdA/exec',
   TELEFON: '0160 7942633',
   MAIL: 'justin.sabo@koenigswege.com',
