@@ -202,6 +202,7 @@
   .ereignis time { font: 600 22px/1.2 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-dunkel); text-align: right; padding-top: 2px; }
   .ereignis h3 { font-size: 23px; margin-bottom: 4px; }
   .ereignis p { color: var(--grau); margin: 0; max-width: 640px; }
+  .abstand-pc { margin-top: 56px; }
   @media (max-width: 620px) {
     .tageslauf::before, .tageslauf::after { left: 7px; }
     .ereignis { grid-template-columns: 1fr; padding-left: 30px; }
@@ -309,6 +310,14 @@
     .rechner { padding: 18px; border-radius: 18px; }
     .ereignis { padding: 11px 0 11px 30px; }
     .hinweis { padding: 16px 18px; gap: 8px 20px; }
+    /* Handy = großes Ganzes: Pakete nur mit Ziel und Ergebnis, kurzer Ablauf ohne Uhrzeiten */
+    .pakete .paket .titelchen, .pakete .paket .liste, .pakete .paket .titelchen + p { display: none; }
+    .weg-kurz time { display: none; }
+    .weg-kurz .ereignis h3 { font-size: 21px; }
+    .abstand-pc { margin-top: 0; }
+    .inklusive { border-color: var(--gold) !important; }
+    .inklusive .augenbraue { margin-bottom: 8px; }
+    .extras-kurz { color: #c9c1ad; font-size: 14.5px; margin: 14px 0 0; }
     .kontakt { flex-direction: column; align-items: center; gap: 8px; }
   }
 </style>
@@ -357,9 +366,9 @@
       <div class="blick karussell">
         <div><h3>Entlastung</h3><p>Die operative Einarbeitung Ihrer Trainees und Associates liegt bei mir, nicht bei Ihnen.</p>
           <div class="unten"><div class="zahl" data-zahl="3" data-nach=" Pakete">3 Pakete</div><div class="zahl-text">einzeln oder kombiniert buchbar</div></div></div>
-        <div><h3>Klare Zuordnung</h3><p>Für jede Person ein Paket mit festem Ziel und klarem Ergebnis.</p>
+        <div><h3><span class="nur-pc">Klare Zuordnung</span><span class="nur-handy">1:1-Coaching</span></h3><p class="nur-pc">Für jede Person ein Paket mit festem Ziel und klarem Ergebnis.</p><p class="nur-handy">Einzeltermine mit Ihren Beratern, genau dort, wo es gerade hakt.</p>
           <div class="unten"><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><div class="zahl-text">brutto pro Stunde</div></div></div>
-        <div><h3>Kleines Automatisierungspaket</h3><p>In jedem Paket: Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails per Skript.</p>
+        <div><h3><span class="nur-pc">Kleines Automatisierungspaket</span><span class="nur-handy">Workshops</span></h3><p class="nur-pc">In jedem Paket: Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails per Skript.</p><p class="nur-handy">Ihr ganzes Team auf einmal, Inhalte aus allen drei Paketen.</p>
           <div class="unten"><div class="zahl" data-zahl="800" data-vor="ab " data-nach=" €">ab 800 €</div><div class="zahl-text">Workshop vor Ort, 1 oder 2 Tage</div></div></div>
       </div>
     </div>
@@ -369,7 +378,7 @@
       <p class="lead">Ich automatisiere Abläufe mit Skripten, die in Ihrem eigenen Google-Konto laufen: Terminbuchung, Erinnerungen, Follow-ups, Wiedervorlagen, Posteingang und ein Kalender, der sich selbst plant. Kein Server, kein Abo, keine KI-Blackbox. Alles, was ich anbiete, nutze ich jeden Tag selbst.</p>
       <div class="knoepfe">
         <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
-        <a class="knopf hell" href="#a-bausteine">Die Bausteine</a>
+        <a class="knopf hell nur-pc" href="#a-bausteine">Die Bausteine</a>
       </div>
       <div class="blick karussell">
         <div><h3>Eigene Plattform</h3><p>Läuft in Ihrem Google-Konto mit Gmail, Kalender und Drive. Ihre Daten bleiben bei Ihnen.</p>
@@ -425,7 +434,7 @@
     </div>
   </section>
 
-  <section data-kapitel="Leistungen" class="abschnitt">
+  <section data-kapitel="Leistungen" class="abschnitt nur-pc">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Was enthalten ist</div><h2>Leistungen im Überblick</h2></div>
       <div class="raster r4 karussell">
@@ -508,7 +517,8 @@
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Die drei Pakete</div>
         <h2>Welche Ihrer Leute passen in welches Paket?</h2>
-        <p class="lead">Stellen Sie sich jeden neuen Berater als Auto vor. Erst muss es fahrbereit sein, dann braucht es eine Straße mit Leitplanken, und unterwegs schaut regelmäßig jemand auf den Kurs. Tippen Sie ein Paket an.</p>
+        <p class="lead nur-pc">Stellen Sie sich jeden neuen Berater als Auto vor. Erst muss es fahrbereit sein, dann braucht es eine Straße mit Leitplanken, und unterwegs schaut regelmäßig jemand auf den Kurs. Tippen Sie ein Paket an.</p>
+        <p class="lead nur-handy">Ein Paket pro Berater, je nachdem, wo er gerade steht. Tippen Sie ein Paket an.</p>
       </div>
       <div class="strasse" data-stufe="1" aria-hidden="true">
         <span class="halt an" style="left:16.66%">Fahrbereit machen</span>
@@ -547,8 +557,19 @@
     </div>
   </section>
 
-  <section data-kapitel="Extras" class="abschnitt dunkel">
-    <div class="weite">
+  <section data-kapitel="Immer dabei" class="abschnitt dunkel">
+    <div class="weite nur-handy">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Rundum sorglos</div>
+        <h2>Immer dabei</h2>
+      </div>
+      <div class="raster r2 karussell">
+        <div class="karte inklusive"><div class="augenbraue">Ab 5 Beratern kostenfrei</div><h3>Automatisierungspaket</h3><p>Allen voran die Terminerinnerungen: Ihre Kunden bekommen ihre Erinnerung mit Adresse oder Meet-Link automatisch, ohne dass jemand daran denken muss.</p></div>
+        <div class="karte inklusive"><div class="augenbraue">Für Sie</div><h3>Eigener Bereich</h3><p>Paket, Fortschritt und Stand jedes Beraters auf einen Blick, jederzeit online.</p></div>
+      </div>
+      <p class="extras-kurz">Dazubuchbar: Onboarding, regelmäßige Stand-Calls und ich als direkter Ansprechpartner für Ihre Berater.</p>
+    </div>
+    <div class="weite nur-pc">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Rundum sorglos</div>
         <h2>Immer dabei, und was Sie dazubuchen können</h2>
@@ -568,7 +589,7 @@
     </div>
   </section>
 
-  <section data-kapitel="Leistungen" class="abschnitt">
+  <section data-kapitel="Leistungen" class="abschnitt nur-pc">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Leistungsübersicht</div><h2>Was genau in den Paketen enthalten ist</h2></div>
       <div class="filter zeigen" role="group" aria-label="Paket hervorheben">
@@ -587,7 +608,7 @@
     </div>
   </section>
 
-  <section data-kapitel="Formate" class="abschnitt creme">
+  <section data-kapitel="Formate" class="abschnitt creme nur-pc">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Formate</div><h2>Einzeln, im Paket oder als individueller Workshop</h2></div>
       <div class="raster r2 karussell" style="margin-bottom:34px">
@@ -624,7 +645,7 @@
     </div>
   </section>
 
-  <section data-kapitel="Nicht enthalten" class="abschnitt">
+  <section data-kapitel="Nicht enthalten" class="abschnitt nur-pc">
     <div class="weite raster r2">
       <div class="zeigen"><div class="augenbraue">Abgrenzung</div><h2>Was in keinem Paket enthalten ist</h2></div>
       <ul class="liste nein zeigen" style="--v:.12s">
@@ -644,9 +665,17 @@
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Ein Tag mit dem System</div>
         <h2>Was im Hintergrund passiert, während Sie arbeiten</h2>
-        <p class="lead">So sieht ein ganz normaler Tag in meinem Geschäft aus. Nichts davon muss ich anstoßen.</p>
+        <p class="lead nur-pc">So sieht ein ganz normaler Tag in meinem Geschäft aus. Nichts davon muss ich anstoßen.</p>
+        <p class="lead nur-handy">Schritt für Schritt, was bei mir heute schon von selbst läuft.</p>
       </div>
-      <div class="tageslauf anim">
+      <div class="tageslauf weg-kurz anim nur-handy">
+        <div class="ereignis" style="--v:.1s"><time>1</time><div><h3>Kunde bucht selbst</h3><p>Termin steht im Kalender, Bestätigung ist raus.</p></div></div>
+        <div class="ereignis" style="--v:.45s"><time>2</time><div><h3>Kalender plant sich</h3><p>Sport, Fahrten und Pausen rücken von selbst um die Termine.</p></div></div>
+        <div class="ereignis" style="--v:.8s"><time>3</time><div><h3>Erinnerung geht raus</h3><p>Zwei Tage vorher, mit Adresse oder Meet-Link.</p></div></div>
+        <div class="ereignis" style="--v:1.15s"><time>4</time><div><h3>Posteingang sortiert sich</h3><p>Jede neue Mail landet sofort im richtigen Ordner.</p></div></div>
+        <div class="ereignis" style="--v:1.5s"><time>5</time><div><h3>Follow-up liegt bereit</h3><p>Nach dem Termin als fertiger Entwurf. Nur noch prüfen und senden.</p></div></div>
+      </div>
+      <div class="tageslauf anim nur-pc">
         <div class="ereignis" style="--v:.1s"><time>08:00</time><div><h3>Erinnerungen liegen bereit</h3><p>Für die Termine in zwei Tagen sind die Mails an die Kunden fertig, mit Adresse und Wegbeschreibung oder Meet-Link.</p></div></div>
         <div class="ereignis" style="--v:.5s"><time>09:00</time><div><h3>Ein Sammeltermin Wiedervorlagen</h3><p>Alle Mails ohne Antwort stehen gebündelt in einem Termin. Kommt eine Antwort, fliegt die Mail von selbst raus.</p></div></div>
         <div class="ereignis" style="--v:.9s"><time>10:42</time><div><h3>Neue Buchung über das Portal</h3><p>Ein Kunde bucht selbst. Der Termin steht im Kalender, die Bestätigung mit Absage- und Umbuchungslink ist raus.</p></div></div>
@@ -677,7 +706,7 @@
     </div>
   </section>
 
-  <section data-kapitel="Bausteine" class="abschnitt" id="a-bausteine">
+  <section data-kapitel="Bausteine" class="abschnitt nur-pc" id="a-bausteine">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Die Bausteine</div>
@@ -775,7 +804,7 @@
     </div>
   </section>
 
-  <section data-kapitel="Rechner" class="abschnitt dunkel" id="a-rechner">
+  <section data-kapitel="Rechner" class="abschnitt dunkel nur-pc" id="a-rechner">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Rechnet sich das?</div>
@@ -818,14 +847,14 @@
       </div>
       <div class="raster r4 fahrplan karussell">
         <div class="karte zeigen"><span class="phase arbeit">In Arbeit</span><h3>Portal in der Admin-Zentrale</h3><p>Buchungsportal und Partnerseite direkt in der Admin-Zentrale bearbeiten.</p></div>
-        <div class="karte zeigen"><span class="phase plan">Geplant</span><h3>WhatsApp-Kurzerinnerung</h3><p>Ein Satz per WhatsApp zusätzlich zur Erinnerungsmail vor dem Termin.</p></div>
-        <div class="karte zeigen" style="--v:.08s"><span class="phase plan">Geplant</span><h3>Konzepte berechnen</h3><p>Beratungskonzepte schneller berechnen und übersichtlich für den Kunden darstellen.</p></div>
+        <div class="karte zeigen"><span class="phase arbeit">Im Test</span><h3>Unterlagen schwärzen</h3><p>Kundendokumente per Klick sauber schwärzen, direkt im Browser und ohne KI.</p></div>
+        <div class="karte zeigen" style="--v:.08s"><span class="phase arbeit">In Arbeit</span><h3>Wiedervorlagen einplanen</h3><p>Eigene Aufgaben mit Priorität landen von selbst in freien Lücken im Kalender.</p></div>
         <div class="karte zeigen" style="--v:.16s"><span class="phase arbeit">In Arbeit</span><h3>Login für Businesspartner</h3><p>Ein eigener Bereich, in dem Businesspartner ihren Stand und ihre Termine sehen.</p></div>
       </div>
     </div>
   </section>
 
-  <section data-kapitel="Vorteile" class="abschnitt">
+  <section data-kapitel="Vorteile" class="abschnitt nur-pc">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Ihre Vorteile</div><h2>Warum eigene Skripte statt noch einer Software</h2></div>
       <div class="raster r3 karussell">
@@ -839,15 +868,16 @@
     </div>
   </section>
 
-  <section data-kapitel="Preise" class="abschnitt creme">
+  <section data-kapitel="Start" class="abschnitt creme">
     <div class="weite">
-      <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Preis je nach Größe und Umfang der Einrichtung</h2><p class="lead">Nach dem Analyse-Call erhalten Sie ein Festangebot. Sie wissen vorher genau, was Sie bekommen und was es kostet. Was Ihnen das bringt, zeigt Ihnen <a href="#a-rechner">der Rechner</a>.</p></div>
-      <div class="raster r3 karussell">
+      <div class="kopfzeile nur-handy"><div class="augenbraue">So starten wir</div><h2>Vom Call zum fertigen System</h2></div>
+      <div class="kopfzeile zeigen nur-pc"><div class="augenbraue">Investition</div><h2>Preis je nach Größe und Umfang der Einrichtung</h2><p class="lead">Nach dem Analyse-Call erhalten Sie ein Festangebot. Sie wissen vorher genau, was Sie bekommen und was es kostet. Was Ihnen das bringt, zeigt Ihnen <a href="#a-rechner">der Rechner</a>.</p></div>
+      <div class="raster r3 karussell nur-pc">
         <div class="karte preis zeigen"><div class="augenbraue">Kleines Paket</div><div class="zahl">inklusive</div><p>Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails. Enthalten in den Paketen Beratung und Partnerentwicklung.</p></div>
         <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Paket Automatisierung</div><div class="zahl">Festpreis</div><p>Die Bausteine Ihrer Wahl, eingerichtet in Ihrem Konto. Der Preis richtet sich nach Anzahl der Nutzer und Bausteine.</p></div>
         <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Ganzes Team</div><div class="zahl">individuell</div><p>Automatisierung für alle Teambereiche, gemeinsame Vorlagen, Einrichtung im Workshop und auf Wunsch laufende Betreuung.</p></div>
       </div>
-      <div class="ablauf anim" style="margin-top:56px">
+      <div class="ablauf anim abstand-pc">
         <div class="schritt" style="--v:0s"><div class="nr">1</div><div><h3>Analyse-Call</h3><p>Eine Stunde: Wo verlieren Sie heute Zeit, und was soll automatisch laufen?</p></div></div>
         <div class="schritt" style="--v:.45s"><div class="nr">2</div><div><h3>Festangebot</h3><p>Bausteine, Umfang und Preis schwarz auf weiß.</p></div></div>
         <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Einrichtung</h3><p>Wir richten alles gemeinsam in Ihrem Konto ein, einzeln oder im Workshop.</p></div></div>

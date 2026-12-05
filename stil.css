@@ -123,6 +123,10 @@ p { margin: 0 0 12px; }
   .dunkel .karussell-zahl { color: #a9a291; }
 }
 
+/* ---------- Nur Handy / nur Desktop: Handy zeigt das große Ganze, Desktop bleibt ausführlich ---------- */
+@media (min-width: 621px) { .nur-handy { display: none !important; } }
+@media (max-width: 620px) { .nur-pc, .nur-pc + .karussell-leiste { display: none !important; } }
+
 /* ---------- Sprungleiste (Handy): Kapitel als Knöpfe oben, bleibt beim Scrollen stehen ---------- */
 .sprung { display: none; }
 @media (max-width: 760px) {
