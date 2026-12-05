@@ -5,9 +5,11 @@
 <meta name="robots" content="noindex">
 <title>Muster-Portal · Sabo Finanzen</title>
 <script>
-  // Schaltet das Muster-Portal für diesen Browser-Tab an und öffnet die Login-Seite.
+  // Schaltet das Muster-Portal für diesen Browser-Tab an.
   try { sessionStorage.setItem('sf_system', 'muster'); } catch (e) { /* egal */ }
-  location.replace('/login/');
+  // ?zu=/pfad/ öffnet eine bestimmte Seite im Muster (Links aus dem Muster-Partnerbereich), sonst den Login.
+  var zu = new URLSearchParams(location.search).get('zu') || '';
+  location.replace(/^\/(?!\/)/.test(zu) ? zu + location.hash : '/login/');
 </script>
 </head>
 <body>Weiter zur <a href="/login/">Login-Seite</a> …</body>
