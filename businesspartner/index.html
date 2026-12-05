@@ -786,7 +786,7 @@
         <div class="eingaben">
           <label class="regler"><span>Ihr Stundenwert<b id="r-satz-w">100 €</b></span><input type="range" id="r-satz" min="30" max="300" step="5" value="100"></label>
           <label class="regler"><span>Kundentermine pro Woche<b id="r-termine-w">6</b></span><input type="range" id="r-termine" min="1" max="25" step="1" value="6"></label>
-          <label class="regler"><span>Einrichtung (Beispielwert)<b id="r-preis-w">1.500 €</b></span><input type="range" id="r-preis" min="300" max="6000" step="100" value="1500"></label>
+          <label class="regler"><span>Preis pro Automatisierung (Beispiel)<b id="r-preis-w">200 €</b></span><input type="range" id="r-preis" min="50" max="1000" step="10" value="200"></label>
           <div class="r-wahl" role="group" aria-label="Bausteine im Rechner">
             <label><input type="checkbox" data-termin="10" checked> Terminbuchung</label>
             <label><input type="checkbox" data-termin="20" checked> Erinnerungen &amp; Follow-ups</label>
@@ -794,7 +794,7 @@
             <label><input type="checkbox" data-woche="15" checked> Posteingang</label>
             <label><input type="checkbox" data-woche="30" checked> Dynamischer Kalender</label>
           </div>
-          <p class="r-hinweis">Pauschalwerte pro Termin: Termin abstimmen, eintragen und bestätigen ca. 10 Min. Erinnerung mit Adresse oder Meet-Link schreiben und Follow-up mit Unterlagen zusammensuchen, hochladen und anhängen ca. 20 Min. Pro Woche: Wiedervorlagen nachhalten ca. 30 Min., Posteingang sortieren ca. 15 Min., Kalender umplanen ca. 30 Min. Der Preis ist ein Beispielwert, Ihr Festangebot erhalten Sie nach dem Call.</p>
+          <p class="r-hinweis">Pauschalwerte pro Termin: Termin abstimmen, eintragen und bestätigen ca. 10 Min. Erinnerung mit Adresse oder Meet-Link schreiben und Follow-up mit Unterlagen zusammensuchen, hochladen und anhängen ca. 20 Min. Pro Woche: Wiedervorlagen nachhalten ca. 30 Min., Posteingang sortieren ca. 15 Min., Kalender umplanen ca. 30 Min. Beispiel: 200 € pro Automatisierung, einmalig. Den Wert können Sie mit dem Regler anpassen. Ihr Festangebot erhalten Sie nach dem Call.</p>
         </div>
         <div class="ergebnisse" aria-live="polite">
           <div class="r-gross"><span>Sie sparen pro Monat</span><b id="r-std">0 Std.</b><small id="r-wert">im Wert von 0 €</small></div>
@@ -1063,14 +1063,15 @@
     var eur = function (n) { return Math.round(n).toLocaleString('de-DE') + ' €'; };
     var WOCHEN_MONAT = 4.33;
     function rechnen() {
-      var satz = +$('r-satz').value, termine = +$('r-termine').value, preis = +$('r-preis').value;
-      $('r-satz-w').textContent = eur(satz); $('r-termine-w').textContent = termine; $('r-preis-w').textContent = eur(preis);
+      var satz = +$('r-satz').value, termine = +$('r-termine').value, proStueck = +$('r-preis').value;
+      $('r-satz-w').textContent = eur(satz); $('r-termine-w').textContent = termine; $('r-preis-w').textContent = eur(proStueck);
       var teile = [];
       document.querySelectorAll('.r-wahl input').forEach(function (c) {
         if (!c.checked) return;
         var min = c.dataset.termin ? +c.dataset.termin * termine : +c.dataset.woche;
         teile.push([c.parentNode.textContent.trim(), min]);
       });
+      var preis = proStueck * teile.length;
       var minWoche = teile.reduce(function (a, t) { return a + t[1]; }, 0);
       var wertWoche = minWoche / 60 * satz;
       var stdMonat = minWoche * WOCHEN_MONAT / 60;
@@ -1083,7 +1084,7 @@
         $('r-wochen').textContent = 'ca. ' + Math.max(1, Math.ceil(wochen)) + (Math.ceil(wochen) <= 1 ? ' Woche' : ' Wochen');
         var jahr = wertWoche * 52;
         $('r-roi').textContent = Math.round((jahr - preis) / preis * 100).toLocaleString('de-DE') + ' %';
-        $('r-jahr').textContent = eur(jahr) + ' Zeitwert pro Jahr';
+        $('r-jahr').textContent = eur(jahr) + ' Zeitwert pro Jahr bei ' + eur(preis) + ' Einrichtung';
       } else {
         $('r-break').textContent = '–'; $('r-wochen').textContent = 'Baustein wählen'; $('r-roi').textContent = '–'; $('r-jahr').textContent = '';
       }
