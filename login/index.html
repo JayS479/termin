@@ -12,7 +12,6 @@
 <script src="/konfig.js"></script>
 <style>
   .buehne { min-height: calc(100vh - var(--kopf)); display: grid; grid-template-columns: 1fr 1fr; background: radial-gradient(900px 500px at 0% 0%, #f6e7b4 0%, rgba(246, 231, 180, 0) 60%), var(--creme); }
-  @media (max-width: 860px) { .buehne { grid-template-columns: 1fr; } .links-seite { display: none; } }
   .links-seite { padding: clamp(40px, 7vw, 90px); display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
   .links-seite .ss { position: absolute; right: -60px; bottom: -40px; width: 340px; opacity: .06; transform: rotate(-8deg); }
   .links-seite h1 { font-size: clamp(38px, 4.4vw, 56px); }
@@ -56,6 +55,14 @@
   #login-aus { display: none; }
   .gesperrt #login-aus { display: block; margin-bottom: 18px; }
   .gesperrt .demo-knopf { padding-top: 15px; padding-bottom: 15px; }
+  /* Handy: Anmeldung zuerst, die drei Bereiche darunter kompakt */
+  @media (max-width: 860px) {
+    .buehne { grid-template-columns: 1fr; min-height: 0; }
+    .rechts-seite { order: -1; padding: 24px 16px 8px; }
+    .links-seite { padding: 26px 20px 40px; }
+    .links-seite h1 { font-size: 32px; }
+    .vorteil { margin-top: 14px; }
+  }
   .hinweis-demo { margin-top: 18px; font-size: 12.5px; color: var(--grau); text-align: center; }
 </style>
 </head>

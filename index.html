@@ -54,6 +54,27 @@
   .callband p { color: #c9c1ad; margin: 10px 0 0; }
   .callband .knopf { position: relative; z-index: 1; }
   @media (max-width: 700px) { .callband { grid-template-columns: 1fr; } }
+
+  /* ---------- Handy: alle drei Wege auf einen Blick, weniger Scrollen ---------- */
+  @media (max-width: 620px) {
+    .held { padding: 34px 0 52px; }
+    .held .lead { margin-top: 14px; font-size: 16px; }
+    .wege { margin-top: -26px; }
+    .wege .raster { gap: 12px; }
+    .weg { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; padding: 18px; }
+    .weg > * { grid-column: 2; }
+    .weg .symbol { grid-column: 1; grid-row: 1 / span 3; width: 44px; height: 44px; border-radius: 12px; margin: 0; }
+    .weg .symbol svg { width: 22px; height: 22px; }
+    .weg .fuer { margin-bottom: 4px; font-size: 10px; }
+    .weg h3 { font-size: 22px; margin-bottom: 4px; }
+    .weg p { font-size: 14.5px; line-height: 1.5; margin-bottom: 6px; }
+    .weg .mehr { margin-top: 2px; font-size: 14.5px; }
+    .unterlinks { margin-top: 6px; gap: 6px; }
+    .unterlinks a { padding: 7px 11px; font-size: 13px; }
+    .abschnitt { padding: 40px 0; }
+    .callband { gap: 18px; }
+    .callband .knopf { justify-content: center; }
+  }
 </style>
 </head>
 <body data-seite="start">
