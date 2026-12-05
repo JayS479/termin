@@ -37,5 +37,20 @@ var SF = {
     b.innerHTML = 'MUSTER-Portal · Login an, führt in den Muster-Partnerbereich · <a href="#" style="color:inherit">Muster beenden</a>';
     b.querySelector('a').addEventListener('click', function (ev) { ev.preventDefault(); try { sessionStorage.removeItem('sf_system'); } catch (e) { /* egal */ } location.reload(); });
     document.body.insertBefore(b, document.body.firstChild);
+
+    // Im Muster wird nichts echt gebucht: Buchungstool/Partnerportal nur ansehen (Klicks gesperrt).
+    var tool = document.getElementById('tool') || (document.documentElement.className.indexOf('einbettung') !== -1 && document.getElementById('einbettung'));
+    if (!tool) return;
+    var st = document.createElement('style');
+    st.textContent = '#muster-sperre{position:absolute;inset:0;z-index:50;cursor:not-allowed;background:rgba(246,244,239,.08)}' +
+      '.einbettung body > #muster-sperre{display:block !important;position:fixed}' +
+      '#muster-sperre div{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(560px,calc(100% - 32px));background:#1a1a1a;color:#fff;' +
+      'font:500 14px/1.45 sans-serif;padding:14px 18px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);text-align:center}' +
+      '#muster-sperre b{color:#f5c518}';
+    document.head.appendChild(st);
+    var s = document.createElement('div'); s.id = 'muster-sperre';
+    s.innerHTML = '<div><b>MUSTER</b> · So sieht ' + (tool.id === 'tool' && /partner/.test(location.pathname) ? 'das Partnerportal' : 'die Terminbuchung') +
+      ' aus. Im Muster ist nichts klickbar und nichts wird gebucht.</div>';
+    if (tool.id === 'tool') tool.parentNode.appendChild(s); else document.body.appendChild(s);
   });
 })();
