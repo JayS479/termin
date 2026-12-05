@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Demo-Portal · Sabo Finanzen</title>
+<script>
+  // Schaltet das Demo-Portal für diesen Browser-Tab an.
+  try { sessionStorage.setItem('sf_system', 'demo'); } catch (e) { /* egal */ }
+  // ?zu=/pfad/ öffnet eine bestimmte Seite in der Demo (Links aus dem Demo-Partnerbereich), sonst den Login.
+  var zu = new URLSearchParams(location.search).get('zu') || '';
+  location.replace(/^\/(?!\/)/.test(zu) ? zu + location.hash : '/login/');
+</script>
+</head>
+<body>Weiter zur <a href="/login/">Login-Seite</a> …</body>
+</html>

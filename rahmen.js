@@ -26,9 +26,10 @@
   });
   function zuordnung() {
     var z = {}, S = SF.STEUERZENTRALE || {};
-    var pfade = { mail: '/admin/', portal: '/admin/portal/', kalender: '/admin/kalender/', schwaerzen: '/admin/schwaerzen/', muster: '/admin/muster/' };
+    var pfade = { mail: '/admin/', portal: '/admin/portal/', kalender: '/admin/kalender/', schwaerzen: '/admin/schwaerzen/', muster: '/admin/muster/', demo: '/admin/demo/' };
     Object.keys(pfade).forEach(function (k) { if (S[k]) z[new URL(S[k]).href] = pfade[k]; });
     if (SF.PARTNERBEREICH_MUSTER) z[new URL(SF.PARTNERBEREICH_MUSTER).href] = '/muster/partnerbereich/';
+    if (SF.PARTNERBEREICH_DEMO) z[new URL(SF.PARTNERBEREICH_DEMO).href] = '/demo/partnerbereich/';
     if (SF.SYSTEME) z[new URL(SF.SYSTEME).href] = '/systeme/';
     if (SF.PARTNER_ZENTRALE) z[new URL(SF.PARTNER_ZENTRALE).href] = '/zentrale/';
     return z;
