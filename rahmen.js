@@ -20,7 +20,16 @@
   window.addEventListener('message', function (e) {
     if (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin) && e.data === 'sf-geladen') {
       geladen = true; a.classList.remove('zeigen');
+      // Zuordnung Google-Adresse → saubere Adresse zurückschicken, damit Reiter-Links im Portal bleiben.
+      try { e.source.postMessage({ sfZiele: zuordnung() }, e.origin); } catch (x) { /* egal */ }
     }
   });
+  function zuordnung() {
+    var z = {}, S = SF.STEUERZENTRALE || {};
+    var pfade = { mail: '/admin/', portal: '/admin/portal/', kalender: '/admin/kalender/', schwaerzen: '/admin/schwaerzen/' };
+    Object.keys(pfade).forEach(function (k) { if (S[k]) z[new URL(S[k]).href] = pfade[k]; });
+    if (SF.SYSTEME) z[new URL(SF.SYSTEME).href] = '/systeme/';
+    return z;
+  }
   setTimeout(function () { if (!geladen) a.classList.add('zeigen'); }, 20000);
 })();
