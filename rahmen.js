@@ -1,0 +1,26 @@
+/*
+ * Zeigt eine Google-Web-App im Vollbild unter einer sauberen Adresse (z. B. portal.sabo-finanzen.de/admin/).
+ * Ziel steht in konfig.js. Parameter der Adresse (?…) werden durchgereicht.
+ * Lädt die Web-App nicht (z. B. Safari blockiert die Google-Anmeldung im Rahmen),
+ * erscheint unten rechts „Direkt öffnen“.
+ */
+(function () {
+  var skript = document.currentScript;
+  var ziel = skript.getAttribute('data-ziel').split('.').reduce(function (o, k) { return o && o[k]; }, window);
+  var app = document.getElementById('app');
+  if (!ziel) { document.body.textContent = 'Adresse fehlt in konfig.js.'; return; }
+  var such = location.search.replace(/^\?/, '');
+  var url = ziel + (such ? (ziel.indexOf('?') === -1 ? '?' : '&') + such : '');
+  app.src = url;
+  // Notausgang: Die Web-App meldet sich per postMessage ("sf-geladen"), sonst nach 20 Sek. Link einblenden.
+  var a = document.createElement('a');
+  a.id = 'notweg'; a.href = url; a.target = '_top'; a.textContent = 'Lädt nicht? Direkt öffnen ↗';
+  document.body.appendChild(a);
+  var geladen = false;
+  window.addEventListener('message', function (e) {
+    if (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin) && e.data === 'sf-geladen') {
+      geladen = true; a.classList.remove('zeigen');
+    }
+  });
+  setTimeout(function () { if (!geladen) a.classList.add('zeigen'); }, 20000);
+})();

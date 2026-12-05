@@ -1,0 +1,6 @@
+/* Vollbild-Rahmen für Justins Google-Web-Apps (/admin/…, /systeme/) */
+html, body { margin: 0; height: 100%; background: #f6f3ee; overflow: hidden; }
+#app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+#notweg { position: fixed; right: 10px; bottom: 10px; font: 12px/1.3 system-ui, sans-serif; color: #6b6257;
+  background: rgba(255,255,255,.9); border: 1px solid #e3dccf; border-radius: 6px; padding: 6px 9px; text-decoration: none; display: none; }
+#notweg.zeigen { display: block; }
