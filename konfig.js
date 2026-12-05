@@ -14,6 +14,16 @@ var SF = {
   PARTNERBEREICH: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbywYlXwXwx3zDaG5DVgzFw-r3oa4DiqDD_RA0YzUyh9n3gPiHMq0o-XSR1kzNmaMG7m-g/exec',
   // Muster-Partnerbereich (nur Justin, zum Testen). Wird über portal.sabo-finanzen.de/muster/ benutzt.
   PARTNERBEREICH_MUSTER: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxv6HJ2bGX-lTO9Ijscr7jLiwpB4k5vA1_j9diq4HPVk_tUzgwOgNKKfxOxQkBDap4_lg/exec',
+  // Steuerzentrale und „Meine Systeme“ (Google-Web-Apps, Zugriff nur Justin) unter sauberen Adressen:
+  // /admin/, /admin/portal/, /admin/kalender/, /admin/schwaerzen/, /systeme/ zeigen diese Web-Apps im Vollbild.
+  // Neue Bereitstellung mit neuer Adresse = nur hier ändern.
+  STEUERZENTRALE: {
+    mail: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycby4vE8xWOgoqGylrAzzjL_QPPupmat9PYUWJw4Uxs4SYg_9vdKDz5vNPrwd__PgvU8bCw/exec',
+    portal: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbzvh3MKr4IZ522yXozyjEmViZobEhAd02vyzC5xHeCqNFCV-3k3wTcL8Iv3dO_J-exz/exec?admin=1',
+    kalender: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbzRn9D9dm2UdNMt8VR3NBKI5swdJaEYRiEWxCjlMQ6UjC9t6UOjuR4_6z4UBgRTl_tn/exec',
+    schwaerzen: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycby4vE8xWOgoqGylrAzzjL_QPPupmat9PYUWJw4Uxs4SYg_9vdKDz5vNPrwd__PgvU8bCw/exec?schwaerzen=1'
+  },
+  SYSTEME: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbwrgOyonTxeaEQyeW2zLhEV3H16pAdMF4CP1l7TOuT7FW03-Rvth1ruWBG5C9b6TQkUdA/exec',
   TELEFON: '0160 7942633',
   MAIL: 'justin.sabo@koenigswege.com',
   // Rechtliches liegt auf der Hauptwebsite (Strato) und gilt auch für dieses Portal
@@ -28,6 +38,7 @@ var SF = {
  */
 (function () {
   try { if (sessionStorage.getItem('sf_system') !== 'muster') return; } catch (e) { return; }
+  if (document.documentElement.hasAttribute('data-rahmen')) return;   // /admin/, /systeme/: kein Muster-Band
   SF.SYSTEM = 'muster';
   SF.LOGIN_AN = true;
   SF.PARTNERBEREICH = SF.PARTNERBEREICH_MUSTER;   // nie ins Aktiv: leer = Hinweis "Gleich verfügbar"

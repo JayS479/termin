@@ -19,6 +19,8 @@ Portalseite von Sabo Finanzen (statisch, GitHub Pages).
 | `/login/` | Login: zurzeit gesperrt (`LOGIN_AN: false` in `konfig.js`), zeigt nur „Demo-Version ansehen“ |
 | `/bereich/` | Demo: Bereich für Businesspartner mit Beispieldaten (Beratung, Partnerentwicklung, Automatisierung) |
 | `/muster/` | Muster-Portal zum Testen: Login an, führt in den Muster-Partnerbereich (nur für Jay) |
+| `/admin/` | Steuerzentrale (nur Justin): Mail-Automatik-Admin im Vollbild; `/admin/portal/`, `/admin/kalender/`, `/admin/schwaerzen/` für die anderen Reiter. Ziele in `konfig.js` (`STEUERZENTRALE`) |
+| `/systeme/` | „Meine Systeme“ (nur Justin) im Vollbild. Ziel in `konfig.js` (`SYSTEME`) |
 
 **Wichtig:** Ruft jemand `/` mit Parametern auf (`?p=…`, `?t=…`, `?art=…`, `?portal=1` …), zeigt die Seite wie früher nur das Buchungstool im Vollbild und reicht den kompletten Query-String durch. Alle Links aus Mails und alle Partner-Links funktionieren deshalb unverändert.
 
