@@ -39,15 +39,20 @@ var SF = {
  * Gelbes Band oben, „Muster beenden“ schaltet zurück. Andere Besucher sehen davon nichts.
  */
 (function () {
-  try { if (sessionStorage.getItem('sf_system') !== 'muster') return; } catch (e) { return; }
+  // Demo (portal…/demo/) läuft genauso, nur mit blauem Band und dem Demo-Partnerbereich.
+  var sys; try { sys = sessionStorage.getItem('sf_system'); } catch (e) { return; }
+  if (sys !== 'muster' && sys !== 'demo') return;
   if (document.documentElement.hasAttribute('data-rahmen')) return;   // /admin/, /systeme/: kein Muster-Band
-  SF.SYSTEM = 'muster';
+  var demo = sys === 'demo';
+  SF.SYSTEM = sys;
   SF.LOGIN_AN = true;
-  SF.PARTNERBEREICH = '/muster/partnerbereich/';   // Muster-Partnerbereich unter sauberer Adresse (nie ins Aktiv)
+  SF.PARTNERBEREICH = '/' + sys + '/partnerbereich/';   // Muster-/Demo-Partnerbereich unter sauberer Adresse (nie ins Aktiv)
   document.addEventListener('DOMContentLoaded', function () {
     var b = document.createElement('div');
-    b.style.cssText = 'position:sticky;top:0;z-index:9999;background:#f5c518;color:#1a1a1a;font:700 13px/1.3 sans-serif;text-align:center;padding:7px 12px';
-    b.innerHTML = 'MUSTER-Portal · Login an, führt in den Muster-Partnerbereich · <a href="#" style="color:inherit">Muster beenden</a>';
+    b.style.cssText = 'position:sticky;top:0;z-index:9999;background:' + (demo ? '#2f6fde;color:#fff' : '#f5c518;color:#1a1a1a') + ';font:700 13px/1.3 sans-serif;text-align:center;padding:7px 12px';
+    b.innerHTML = demo
+      ? 'DEMO-Portal · zum Vorführen und Testen, nichts wird echt gebucht · <a href="#" style="color:inherit">Demo beenden</a>'
+      : 'MUSTER-Portal · Login an, führt in den Muster-Partnerbereich · <a href="#" style="color:inherit">Muster beenden</a>';
     b.querySelector('a').addEventListener('click', function (ev) { ev.preventDefault(); try { sessionStorage.removeItem('sf_system'); } catch (e) { /* egal */ } location.reload(); });
     document.body.insertBefore(b, document.body.firstChild);
 
@@ -62,8 +67,22 @@ var SF = {
       '#muster-sperre b{color:#f5c518}';
     document.head.appendChild(st);
     var s = document.createElement('div'); s.id = 'muster-sperre';
-    s.innerHTML = '<div><b>MUSTER</b> · So sieht ' + (tool.id === 'tool' && /partner/.test(location.pathname) ? 'das Partnerportal' : 'die Terminbuchung') +
-      ' aus. Im Muster ist nichts klickbar und nichts wird gebucht.</div>';
+    s.innerHTML = '<div><b>' + (demo ? 'DEMO' : 'MUSTER') + '</b> · So sieht ' + (tool.id === 'tool' && /partner/.test(location.pathname) ? 'das Partnerportal' : 'die Terminbuchung') +
+      ' aus. Im ' + (demo ? 'Demo-System' : 'Muster') + ' ist nichts klickbar und nichts wird gebucht.</div>';
     if (tool.id === 'tool') tool.parentNode.appendChild(s); else document.body.appendChild(s);
   });
+})();
+
+/*
+ * Stift-Änderungen (Muster → Demo → Live): lädt vor dem Anzeigen die Änderungen des Systems
+ * (/inhalte/live.js, muster.js oder demo.js) und wendet sie an. In Muster und Demo kommt der Stift dazu.
+ * SF.BEARBEITEN = Adresse des Dienstes „Bearbeiten“ (Apps Script, nur Justin). Leer = Stift im Testmodus.
+ */
+SF.BEARBEITEN = '';
+(function () {
+  if (document.documentElement.hasAttribute('data-rahmen') || document.readyState !== 'loading') return;
+  var sys = SF.SYSTEM || 'live';
+  var v = '?v=1', frisch = '?t=' + Math.floor(Date.now() / 60000);   // Änderungen höchstens 1 Min. aus dem Zwischenspeicher
+  document.write('<script src="/inhalte/' + sys + '.js' + frisch + '"><\/script><script src="/inhalte/anwenden.js' + v + '"><\/script>' +
+    (sys === 'muster' || sys === 'demo' ? '<script src="/bearbeiten/bearbeiten.js' + v + '"><\/script>' : ''));
 })();
