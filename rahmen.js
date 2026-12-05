@@ -30,6 +30,7 @@
     Object.keys(pfade).forEach(function (k) { if (S[k]) z[new URL(S[k]).href] = pfade[k]; });
     if (SF.PARTNERBEREICH_MUSTER) z[new URL(SF.PARTNERBEREICH_MUSTER).href] = '/muster/partnerbereich/';
     if (SF.SYSTEME) z[new URL(SF.SYSTEME).href] = '/systeme/';
+    if (SF.PARTNER_ZENTRALE) z[new URL(SF.PARTNER_ZENTRALE).href] = '/zentrale/';
     return z;
   }
   setTimeout(function () { if (!geladen) a.classList.add('zeigen'); }, 20000);
