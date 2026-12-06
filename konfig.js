@@ -85,7 +85,7 @@ var SF = {
  * (/inhalte/live.js, muster.js oder demo.js) und wendet sie an. In Muster und Demo kommt der Stift dazu.
  * SF.BEARBEITEN = Adresse des Dienstes „Bearbeiten“ (Apps Script, nur Justin). Leer = Stift im Testmodus.
  */
-SF.BEARBEITEN = '';
+SF.BEARBEITEN = 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxJc1JE_4keMIZF7-9F6KNSHHYApRlZvisW33-0Oh80_O_441pzw-mBbPnoGUhjFo8A/exec';
 (function () {
   if (document.documentElement.hasAttribute('data-rahmen') || document.readyState !== 'loading') return;
   var sys = SF.SYSTEM || 'live';
