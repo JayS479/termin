@@ -65,7 +65,8 @@
   function zahlText(el) {
     return (el.getAttribute('data-vor') || '') + Math.round(parseFloat(el.getAttribute('data-zahl'))).toLocaleString('de-DE') + (el.getAttribute('data-nach') || '');
   }
-  SFI.textVon = function (el) { return el.hasAttribute('data-zahl') ? norm(zahlText(el)) : norm(el.innerHTML); };
+  // Vergleich ohne technische Attribute (data-sf-k, contenteditable …), nur mit dem, was der Stift speichert.
+  SFI.textVon = function (el) { return el.hasAttribute('data-zahl') ? norm(zahlText(el)) : norm(SFI.sauber(el.innerHTML)); };
   // Block wiedererkennen: Anfang des Textes ohne Ziffern (Zahlen animieren oder ändern sich).
   SFI.blockKennung = function (el) { return norm(el.textContent.replace(/[0-9.,%€+−-]+/g, ' ')).slice(0, 80); };
   function zahlSetzen(el, html) {
@@ -113,8 +114,8 @@
   SFI.anwenden = function (a) {
     var el = SFI.finden(a.schluessel);
     if (a.art === 'text') {
-      var alt = norm(a.alt);
-      if (!el || (SFI.textVon(el) !== alt && SFI.textVon(el) !== norm(a.neu))) el = suchePerText(alt) || null;
+      var alt = norm(SFI.sauber(a.alt));
+      if (!el || (SFI.textVon(el) !== alt && SFI.textVon(el) !== norm(SFI.sauber(a.neu)))) el = suchePerText(alt) || null;
       if (!el) return false;
       if (el.hasAttribute('data-zahl')) zahlSetzen(el, a.neu); else el.innerHTML = SFI.sauber(a.neu);
       el.setAttribute('data-sf-geaendert', a.id);
