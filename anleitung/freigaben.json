@@ -1,0 +1,13 @@
+{
+ "hinweis": "Wird nur über den Dienst „Bearbeiten“ geschrieben (Schalter am Ende jeder Doku auf portal.sabo-finanzen.de/anleitung/ im Muster-Portal), nicht von Hand.",
+ "automatisierungen": {
+  "posteingang": {
+   "doku": false,
+   "live": false
+  },
+  "oberflaeche": {
+   "doku": false,
+   "live": false
+  }
+ }
+}

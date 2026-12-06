@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System-Testweg · Sabo Finanzen</title>
+<meta name="description" content="System-Testweg: Schritt für Schritt durch die Oberfläche und die Automatisierungen von Sabo Finanzen.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/bilder/favicon.png">
+<link rel="stylesheet" href="/schriften/schriften.css">
+<link rel="stylesheet" href="/stil.css">
+<script src="/konfig.js"></script>
+<script src="/anleitung/daten.js?v=2"></script>
+<style>
+  .an-wrap { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 4vw, 56px) var(--seitenrand) 70px; }
+  .an-reiter { display: inline-flex; gap: 4px; background: var(--weiss); border: 1px solid var(--rand); border-radius: 14px; padding: 4px; margin-bottom: 22px; }
+  .an-reiter button { border: 0; background: transparent; border-radius: 10px; padding: 10px 16px; font: 700 14px/1 var(--sans); cursor: pointer; min-height: 42px; color: var(--text); }
+  .an-reiter button.an { background: var(--text); color: var(--weiss); }
+  .an-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; margin-bottom: 18px; }
+  .an-kopf h1 { font-size: clamp(34px, 4.6vw, 52px); margin: 0; }
+  .an-kopf p { color: var(--grau); margin: 8px 0 0; max-width: 62ch; }
+  .an-stand { text-align: right; }
+  .an-stand b { display: block; font: 800 clamp(38px, 5vw, 56px)/1 var(--sans); font-variant-numeric: tabular-nums; }
+  .an-stand span { color: var(--grau); font-size: 14px; white-space: nowrap; }
+  .an-balken { height: 8px; border-radius: 4px; background: var(--rand); overflow: hidden; margin-top: 6px; min-width: 160px; }
+  .an-balken i { display: block; height: 100%; background: var(--gold); transition: width .3s; }
+  .an-wahl { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .an-wahl button { border: 1.5px solid var(--rand); background: var(--weiss); border-radius: 999px; padding: 10px 18px; font: 700 14.5px/1 var(--sans); cursor: pointer; min-height: 44px; }
+  .an-wahl button.an { border-color: var(--text); background: var(--text); color: var(--weiss); }
+  .an-raster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; }
+  .an-station { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; text-align: left; background: var(--weiss); border: 1px solid var(--rand); border-left: 6px solid var(--gold); border-radius: 14px; padding: 10px 14px 10px 10px; margin: 0 0 8px; cursor: pointer; min-height: 62px; position: relative; font: inherit; color: var(--text); }
+  .an-station:hover { border-color: var(--gold); }
+  .an-station .nr { font: 800 26px/1 var(--sans); text-align: center; font-variant-numeric: tabular-nums; }
+  .an-station .st { font-weight: 700; display: block; }
+  .an-station small { color: var(--grau); font-size: 13px; }
+  .an-station.erste { background: var(--flaeche); border-color: var(--gold); }
+  .an-station.gesehen { opacity: .6; }
+  .an-station.gesehen .nr { font-size: 20px; color: var(--grau); }
+  .an-station.offen { outline: 2px solid var(--text); outline-offset: 1px; opacity: 1; }
+  .an-station:focus-visible, .an-reiter button:focus-visible, .an-wahl button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .an-jetzt { position: absolute; right: 12px; top: -9px; background: var(--gold); color: var(--text); font-size: 12px; font-weight: 800; border-radius: 6px; padding: 1px 8px; }
+  .an-panel { position: sticky; top: calc(var(--kopf) + 16px); background: var(--weiss); border: 1px solid var(--rand); border-radius: 18px; padding: clamp(18px, 2.4vw, 30px); }
+  .an-panel h3, .an-unter h3 { font: 600 clamp(26px, 3vw, 34px)/1.1 var(--serif); margin: 8px 0 4px; }
+  .an-ort { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 6px; padding: 2px 9px; background: var(--flaeche); border: 1px solid var(--gold-hell); }
+  .an-block { margin-top: 16px; }
+  .an-block > b { display: block; font-size: 13px; color: var(--grau); margin-bottom: 4px; }
+  .an-check { background: var(--flaeche); border-radius: 12px; padding: 12px 14px; }
+  .an-hinter { border: 1px dashed var(--rand); border-radius: 12px; padding: 12px 14px; }
+  .an-zeile { font: 800 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text, #8a6a00); margin: 0 0 8px; }
+  .an-leiste { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .an-leiste .knopf { padding: 13px 20px; font-size: 15px; }
+  .an-unter { background: var(--weiss); border: 1px solid var(--rand); border-radius: 14px; padding: 16px; margin: -4px 0 12px; }
+  .an-leer { background: var(--weiss); border: 1px solid var(--rand); border-radius: 18px; padding: 28px; max-width: 640px; }
+  .an-leer h2 { margin: 0 0 8px; }
+  /* Freigabe (nur Justin im Muster) */
+  .fg { background: var(--weiss); border: 2px solid #f5c518; border-radius: 16px; padding: 16px 18px; margin: 18px 0 22px; }
+  .fg h2 { font: 600 24px/1.1 var(--serif); margin: 0 0 4px; }
+  .fg p { margin: 0 0 10px; color: var(--grau); font-size: 14.5px; }
+  .fg-zeile { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+  .regler { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; min-height: 44px; }
+  .regler input { appearance: none; width: 50px; height: 28px; border-radius: 14px; background: var(--rand); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
+  .regler input::after { content: ''; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+  .regler input:checked { background: #1a7f37; }
+  .regler input:checked::after { transform: translateX(22px); }
+  .regler input:disabled { opacity: .45; cursor: not-allowed; }
+  .regler input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .fg-info { font-size: 13.5px; color: var(--grau); margin-top: 8px; }
+  .fg-meldung { font-size: 14px; margin-top: 8px; min-height: 1em; }
+  .fg-meldung.fehler { color: #a40e0e; }
+  .fg-dialog { margin-top: 12px; background: var(--flaeche); border-radius: 12px; padding: 14px; }
+  .fg-dialog label { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; margin: 6px 0; }
+  .fg-dialog input[type=checkbox] { width: 20px; height: 20px; margin-top: 1px; flex: none; }
+  /* schriftliche Version */
+  .an-schrift { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .an-inhalt { position: sticky; top: calc(var(--kopf) + 16px); font-size: 14px; background: var(--weiss); border: 1px solid var(--rand); border-radius: 14px; padding: 16px; }
+  .an-inhalt b { display: block; font: 600 22px/1 var(--serif); margin-bottom: 8px; }
+  .an-inhalt ol { list-style: none; padding: 0; margin: 0; }
+  .an-inhalt ol ol { padding-left: 12px; }
+  .an-inhalt a { display: block; padding: 3px 6px; border-radius: 6px; text-decoration: none; color: var(--text); }
+  .an-inhalt a:hover { background: var(--flaeche); }
+  .an-text { max-width: 760px; }
+  .an-text h2 { font-size: 32px; margin: 0 0 6px; }
+  .an-text h3 { font: 600 23px/1.2 var(--serif); margin: 26px 0 6px; }
+  .an-text p { margin: 6px 0; }
+  .an-text .grau { color: var(--grau); }
+  @media (max-width: 860px) { .an-raster, .an-schrift { grid-template-columns: minmax(0, 1fr); } .an-panel { display: none; } .an-inhalt { position: static; } }
+  @media (min-width: 861px) { .an-unter { display: none !important; } }
+  @media (max-width: 600px) { .an-kopf { grid-template-columns: minmax(0, 1fr); } .an-stand { text-align: left; } }
+  @media (prefers-reduced-motion: reduce) { .an-balken i, .regler input, .regler input::after { transition: none; } }
+</style>
+</head>
+<body data-seite="anleitung">
+<header id="kopf"></header>
+<main class="an-wrap">
+  <div class="an-reiter" role="tablist">
+    <button id="r-weg" class="an" role="tab" aria-selected="true">Schritt für Schritt</button>
+    <button id="r-schrift" role="tab" aria-selected="false">Schriftliche Version</button>
+  </div>
+  <div id="v-weg">
+    <div class="an-kopf">
+      <div><p class="an-zeile" id="an-zeile">System-Testweg</p><h1 id="an-titel">System-Testweg</h1><p id="an-kurz">Tipp eine Station an. Angesehene Stationen werden abgehakt und alle übrigen rücken eine Nummer vor. Die nächste ist immer die 1.</p></div>
+      <div class="an-stand" id="an-stand"></div>
+    </div>
+    <div class="an-wahl" id="an-wahl"></div>
+    <div class="an-raster"><div><div id="an-strecke"></div><div id="freigabe"></div></div><aside class="an-panel" id="an-panel" aria-live="polite"></aside></div>
+  </div>
+  <div id="v-schrift" hidden><div class="an-schrift"><nav class="an-inhalt" id="an-inhalt" aria-label="Inhaltsverzeichnis"></nav><article class="an-text" id="an-text"></article></div></div>
+</main>
+<footer id="fuss"></footer>
+<script src="/seite.js"></script>
+<script>
+(function () {
+  var ALLE = window.SF_ANLEITUNG || [];
+  var MUSTER = window.SF && SF.SYSTEM === 'muster';   // nur Justin im Muster-Portal sieht alles und die Schalter
+  var FREI = {};
+  var wahl = null, gesehen = {}, offen = null;          // nur im Speicher: Neuladen = zurückgesetzt
+  var $ = function (id) { return document.getElementById(id); };
+  var breit = function () { return window.matchMedia('(min-width:861px)').matches; };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  function sichtbar() { return ALLE.filter(function (a) { return MUSTER || (FREI[a.key] && FREI[a.key].doku); }); }
+  function aktuell() { return sichtbar().filter(function (a) { return a.key === wahl; })[0] || null; }
+  function rest(a) { return a.stationen.filter(function (s, i) { return !gesehen[a.key + i]; }); }
+
+  function laden() {
+    fetch('/anleitung/freigaben.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; })
+      .then(function (j) { FREI = (j && j.automatisierungen) || {}; if (!aktuell()) wahl = (sichtbar()[0] || {}).key || null; alles(); });
+  }
+
+  function alles() { weg(); schrift(); }
+
+  // ---------- Schritt für Schritt ----------
+  function stationHtml(a, s, i) {
+    return '<span class="an-ort">' + esc(s.wo) + '</span><h3>' + esc(s.titel) + '</h3>' +
+      '<p class="grau" style="margin:0">' + esc(a.name) + ' · Schritt ' + (i + 1) + ' von ' + a.stationen.length + '</p>' +
+      '<div class="an-block"><b>Was du tust</b>' + esc(s.tust) + '</div>' +
+      (s.hinter ? '<div class="an-block an-hinter"><b>Was im Hintergrund passiert</b>' + esc(s.hinter) + '</div>' : '') +
+      '<div class="an-block an-check"><b>So siehst du, dass es geklappt hat</b>' + esc(s.check) + '</div>' +
+      '<div class="an-leiste"><button class="knopf" data-geh="weiter">' + (rest(a).length ? 'Weiter zur nächsten Station' : 'Fertig') + '</button>' +
+      '<button class="knopf dunkel" data-geh="reset">Von vorn beginnen</button></div>';
+  }
+  function weg() {
+    var liste = sichtbar(), a = aktuell();
+    if (!a) {
+      $('an-titel').textContent = 'System-Testweg';
+      $('an-kurz').textContent = 'Hier findest du bald Schritt-für-Schritt-Anleitungen zur Oberfläche und zu den Automatisierungen. Fragen? Schreib an ' + SF.MAIL + '.';
+      $('an-stand').innerHTML = ''; $('an-wahl').innerHTML = ''; $('an-strecke').innerHTML = ''; $('an-panel').innerHTML = '';
+      return;
+    }
+    $('an-zeile').textContent = (MUSTER ? 'Muster · ' : '') + 'System-Testweg';
+    $('an-titel').textContent = a.name;
+    $('an-kurz').textContent = a.kurz + ' ' + a.dauer + '. Tipp eine Station an: angesehene werden abgehakt, alle übrigen rücken eine Nummer vor.';
+    var r = rest(a), n = a.stationen.length;
+    $('an-stand').innerHTML = '<b>' + r.length + '</b><span>' + (r.length === 1 ? 'Station offen' : r.length ? 'Stationen offen' : 'alles angesehen') + '</span><div class="an-balken"><i style="width:' + Math.round((n - r.length) / n * 100) + '%"></i></div>';
+    $('an-wahl').innerHTML = liste.length > 1 ? liste.map(function (x) { return '<button data-wahl="' + esc(x.key) + '"' + (x.key === a.key ? ' class="an"' : '') + '>' + esc(x.name) + '</button>'; }).join('') : '';
+    $('an-strecke').innerHTML = a.stationen.map(function (s, i) {
+      var g = !!gesehen[a.key + i], nr = r.indexOf(s) + 1;
+      var cls = 'an-station' + (nr === 1 ? ' erste' : '') + (g ? ' gesehen' : '') + (offen === i ? ' offen' : '');
+      return '<button class="' + cls + '" data-i="' + i + '" aria-expanded="' + (offen === i) + '">' + (nr === 1 ? '<span class="an-jetzt">jetzt dran</span>' : '') +
+        '<span class="nr">' + (g ? '✓' : nr) + '</span><span><span class="st">' + esc(s.titel) + '</span><small>' + (g ? 'angesehen · ' : '') + esc(s.wo) + '</small></span></button>' +
+        (offen === i ? '<div class="an-unter">' + stationHtml(a, s, i) + '</div>' : '');
+    }).join('');
+    $('an-panel').innerHTML = offen !== null ? stationHtml(a, a.stationen[offen], offen)
+      : '<h3>Bei der markierten Station anfangen</h3><p>Die markierte Station ist die nächste. Sobald du sie angesehen hast, bekommt sie einen Haken und die übrigen rücken eine Nummer vor.</p><div class="an-leiste"><button class="knopf" data-geh="weiter">Station 1 öffnen</button></div>';
+  }
+  function oeffne(i) {
+    var a = aktuell(); offen = i; gesehen[a.key + i] = true; weg(); freigabeZeichnen();
+    var el = document.querySelector('.an-station[data-i="' + i + '"]');
+    if (el && !breit()) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  // ---------- Schriftliche Version ----------
+  function schrift() {
+    var liste = sichtbar();
+    $('an-inhalt').innerHTML = '<b>Inhalt</b>' + (liste.length ? '<ol>' + liste.map(function (a, k) {
+      return '<li><a href="#a-' + esc(a.key) + '">' + (k + 1) + '. ' + esc(a.name) + '</a><ol>' + a.stationen.map(function (s, i) {
+        return '<li><a href="#a-' + esc(a.key) + '-' + (i + 1) + '">' + (k + 1) + '.' + (i + 1) + ' ' + esc(s.titel) + '</a></li>'; }).join('') + '</ol></li>'; }).join('') + '</ol>' : '<p class="grau">Noch keine Anleitung freigegeben.</p>');
+    $('an-text').innerHTML = liste.map(function (a, k) {
+      return '<h2 id="a-' + esc(a.key) + '">' + (k + 1) + '. ' + esc(a.name) + '</h2><p class="grau">' + esc(a.kurz) + ' ' + esc(a.dauer) + '.</p>' +
+        a.stationen.map(function (s, i) {
+          return '<h3 id="a-' + esc(a.key) + '-' + (i + 1) + '">' + (k + 1) + '.' + (i + 1) + ' ' + esc(s.titel) + '</h3><p class="grau">' + esc(s.wo) + '</p>' +
+            '<p><b>Was du tust:</b> ' + esc(s.tust) + '</p>' + (s.hinter ? '<p><b>Was im Hintergrund passiert:</b> ' + esc(s.hinter) + '</p>' : '') +
+            '<p><b>So siehst du, dass es geklappt hat:</b> ' + esc(s.check) + '</p>'; }).join('') +
+          (MUSTER ? '<div class="fg-platz" data-fg="' + esc(a.key) + '"></div>' : ''); }).join('');
+    freigabeZeichnen();
+  }
+
+  // ---------- Freigabe (nur Justin im Muster) ----------
+  // Schalter am Ende jeder Doku (Schritt für Schritt: unter den Stationen; schriftlich: am Ende des Abschnitts).
+  // „Doku freigegeben“ = öffentlich auf portal.sabo-finanzen.de/anleitung/ sichtbar.
+  // „Live“ (nur Automatisierungen) = im Live-Partnerbereich buchbar. Live geht erst mit freigegebener Doku,
+  // ganz durchgegangenem Testweg (alle Stationen angesehen) und bestätigtem grünen „Prüfen“.
+  var fg = { offen: null, meldung: {}, fehler: {} };
+  function dienst() { return window.SF_DIENST && window.SF_DIENST.echt ? window.SF_DIENST : null; }
+  function finde(key) { return ALLE.filter(function (x) { return x.key === key; })[0]; }
+  function fgHtml(a) {
+    var f = FREI[a.key] || {}, weg = !rest(a).length, auto = a.art !== 'oberflaeche', k = esc(a.key);
+    var info = !f.doku ? 'Noch nicht freigegeben: nur du siehst diese Doku.'
+      : !auto ? 'Freigegeben: steht öffentlich im System-Testweg.'
+      : f.live ? 'Live seit ' + esc((f.liveZeit || '–').slice(0, 16).replace('T', ' ')) + ' (UTC).'
+      : weg ? 'Testweg komplett angesehen. Live schalten ist möglich.'
+      : 'Für Live zuerst den Testweg ganz durchgehen (' + rest(a).length + ' Stationen offen).';
+    return '<div class="fg"><h2>Freigabe: ' + esc(a.name) + '</h2><p>Nur du siehst diesen Kasten (Muster-Portal). „Doku freigegeben“ zeigt diese Doku im öffentlichen System-Testweg' +
+      (auto ? '. „Live“ macht die Automatisierung im Live-Partnerbereich buchbar.' : '.') + '</p>' +
+      '<div class="fg-zeile"><label class="regler"><input type="checkbox" data-fg-doku="' + k + '"' + (f.doku ? ' checked' : '') + '> Doku freigegeben</label>' +
+      (auto ? '<label class="regler"><input type="checkbox" data-fg-live="' + k + '"' + (f.live ? ' checked' : '') + (!f.doku && !f.live ? ' disabled' : '') + '> Live</label>' : '') + '</div>' +
+      '<div class="fg-info">' + info + '</div>' +
+      (fg.offen === a.key ? '<div class="fg-dialog"><b>Live schalten?</b><label><input type="checkbox" id="fg-c1"> Ich bin den Testweg ganz durchgegangen.</label><label><input type="checkbox" id="fg-c2"> „Prüfen“ in meiner Test-Steuerzentrale war grün.</label>' +
+        '<div class="an-leiste" style="margin-top:10px"><button class="knopf" data-fg-ja="' + k + '">Jetzt Live schalten</button><button class="knopf dunkel" data-fg-nein="1">Abbrechen</button></div></div>' : '') +
+      '<div class="fg-meldung' + (fg.fehler[a.key] ? ' fehler' : '') + '">' + esc(fg.meldung[a.key] || '') + '</div></div>';
+  }
+  function freigabeZeichnen() {
+    var box = $('freigabe'), a = aktuell();
+    box.innerHTML = MUSTER && a ? fgHtml(a) : '';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fg]'), function (el) { var x = finde(el.getAttribute('data-fg')); el.innerHTML = x ? fgHtml(x) : ''; });
+  }
+  function melden(key, text, fehler) { fg.meldung[key] = text; fg.fehler[key] = !!fehler; freigabeZeichnen(); }
+  document.addEventListener('change', function (e) {
+    var t = e.target, key;
+    if ((key = t.getAttribute('data-fg-doku'))) { setzen(key, { doku: t.checked, live: t.checked ? !!(FREI[key] || {}).live : false }); return; }
+    if ((key = t.getAttribute('data-fg-live'))) {
+      if (!t.checked) { setzen(key, { doku: true, live: false }); return; }
+      t.checked = false;
+      if (rest(finde(key)).length) { melden(key, 'Erst alle Stationen im Reiter „Schritt für Schritt“ ansehen.', true); return; }
+      fg.offen = key; melden(key, '');
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-fg-nein]')) { fg.offen = null; freigabeZeichnen(); return; }
+    var ja = e.target.closest('[data-fg-ja]'); if (!ja) return;
+    var key = ja.getAttribute('data-fg-ja');
+    if (!$('fg-c1').checked || !$('fg-c2').checked) { melden(key, 'Bitte beide Punkte bestätigen.', true); return; }
+    fg.offen = null; setzen(key, { doku: true, live: true, testweg: true });
+  });
+  function setzen(key, w) {
+    var d = dienst();
+    if (!d) { melden(key, 'Der Dienst „Bearbeiten“ ist nicht erreichbar. Bist du im Muster-Portal mit deinem Königswege-Konto angemeldet?', true); return; }
+    melden(key, 'Wird gespeichert …');
+    d.rufe('freigabe', { key: key, doku: !!w.doku, live: !!w.live, testweg: !!w.testweg }).then(function (j) {
+      FREI = (j && j.automatisierungen) || FREI;
+      fg.meldung[key] = 'Gespeichert. Die öffentliche Seite zeigt es in 1–2 Minuten.'; fg.fehler[key] = false; alles();
+    }).catch(function (err) { melden(key, err.message, true); });
+  }
+
+  // ---------- Bedienung ----------
+  document.addEventListener('click', function (e) {
+    var st = e.target.closest('.an-station');
+    if (st) { var i = +st.getAttribute('data-i'); if (offen === i && !breit()) { offen = null; weg(); } else oeffne(i); return; }
+    var w = e.target.closest('[data-wahl]');
+    if (w) { wahl = w.getAttribute('data-wahl'); offen = null; alles(); return; }
+    var g = e.target.closest('[data-geh]');
+    if (!g) return;
+    var a = aktuell(); if (!a) return;
+    if (g.getAttribute('data-geh') === 'reset') { a.stationen.forEach(function (s, i) { delete gesehen[a.key + i]; }); offen = null; alles(); window.scrollTo(0, 0); return; }
+    var r = rest(a);
+    if (r.length) oeffne(a.stationen.indexOf(r[0])); else { offen = null; weg(); }
+  });
+  function ansicht(s) {
+    $('v-weg').hidden = s; $('v-schrift').hidden = !s;
+    $('r-weg').classList.toggle('an', !s); $('r-schrift').classList.toggle('an', s);
+    $('r-weg').setAttribute('aria-selected', String(!s)); $('r-schrift').setAttribute('aria-selected', String(s));
+  }
+  $('r-weg').addEventListener('click', function () { ansicht(false); });
+  $('r-schrift').addEventListener('click', function () { ansicht(true); });
+  window.matchMedia('(min-width:861px)').addEventListener('change', weg);
+  laden();
+})();
+</script>
+</body>
+</html>

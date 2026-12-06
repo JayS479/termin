@@ -58,6 +58,7 @@
       }
     };
   })();
+  window.SF_DIENST = dienst;
 
   // Testmodus: dieselben Aktionen, gespeichert nur in diesem Browser (localStorage).
   function testDienst() {
