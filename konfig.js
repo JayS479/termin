@@ -89,7 +89,7 @@ SF.BEARBEITEN = 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxJc1
 (function () {
   if (document.documentElement.hasAttribute('data-rahmen') || document.readyState !== 'loading') return;
   var sys = SF.SYSTEM || 'live';
-  var v = '?v=1', frisch = '?t=' + Math.floor(Date.now() / 60000);   // Änderungen höchstens 1 Min. aus dem Zwischenspeicher
+  var v = '?v=2', frisch = '?t=' + Math.floor(Date.now() / 60000);   // Änderungen höchstens 1 Min. aus dem Zwischenspeicher
   document.write('<script src="/inhalte/' + sys + '.js' + frisch + '"><\/script><script src="/inhalte/anwenden.js' + v + '"><\/script>' +
     (sys === 'muster' || sys === 'demo' ? '<script src="/bearbeiten/bearbeiten.js' + v + '"><\/script>' : ''));
 })();
