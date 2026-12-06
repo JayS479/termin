@@ -68,7 +68,27 @@
   // Vergleich ohne technische Attribute (data-sf-k, contenteditable …), nur mit dem, was der Stift speichert.
   SFI.textVon = function (el) { return el.hasAttribute('data-zahl') ? norm(zahlText(el)) : norm(SFI.sauber(el.innerHTML)); };
   // Block wiedererkennen: Anfang des Textes ohne Ziffern (Zahlen animieren oder ändern sich).
-  SFI.blockKennung = function (el) { return norm(el.textContent.replace(/[0-9.,%€+−-]+/g, ' ')).slice(0, 80); };
+  // Text mit Leerzeichen zwischen den Stücken (sonst wird aus „Beratung“ + „Termine“ „BeratungTermine“).
+  SFI.lesbar = function (el) {
+    var teile = [];
+    (function sammeln(k) {
+      for (var c = k.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) teile.push(c.nodeValue);
+        else if (c.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(c.tagName)) { teile.push(' '); sammeln(c); teile.push(' '); }
+      }
+    })(el);
+    return norm(teile.join(''));
+  };
+  SFI.blockKennung = function (el) { return norm(SFI.lesbar(el).replace(/[0-9.,%€+−-]+/g, ' ')).slice(0, 80); };
+  // Welche Änderungen auf dieser Seite schon greifen (auch wenn eine spätere Änderung dieselbe Stelle noch einmal ändert).
+  SFI.angewendet = {};
+  function markieren(el, id) {
+    var alt = (el.getAttribute('data-sf-geaendert') || '').split(' ').filter(function (x) { return x && x !== id; });
+    alt.push(id);
+    el.setAttribute('data-sf-geaendert', alt.join(' '));
+    SFI.angewendet[id] = true;
+  }
+  SFI.geaendertes = function (id) { return document.querySelector('[data-sf-geaendert~="' + String(id).replace(/["\\]/g, '\\$&') + '"]'); };
   function zahlSetzen(el, html) {
     var t = norm(html.replace(/<[^>]*>/g, ''));
     var m = /^(\D*?)(\d[\d.]*)(\D*)$/.exec(t);
@@ -118,17 +138,17 @@
       if (!el || (SFI.textVon(el) !== alt && SFI.textVon(el) !== norm(SFI.sauber(a.neu)))) el = suchePerText(alt) || null;
       if (!el) return false;
       if (el.hasAttribute('data-zahl')) zahlSetzen(el, a.neu); else el.innerHTML = SFI.sauber(a.neu);
-      el.setAttribute('data-sf-geaendert', a.id);
+      markieren(el, a.id);
       return true;
     }
     if (!el || (a.block && SFI.blockKennung(el) !== a.block)) return false;
-    if (a.art === 'aus') { el.classList.add('sf-aus'); el.setAttribute('data-sf-geaendert', a.id); return true; }
+    if (a.art === 'aus') { el.classList.add('sf-aus'); markieren(el, a.id); return true; }
     if (a.art === 'pos') {
       var eltern = el.parentElement, kinder = Array.prototype.filter.call(eltern.children, function (k) { return !k.matches('script,style'); });
       var ziel = Math.max(0, Math.min(kinder.length - 1, +a.neu));
       var ohne = kinder.filter(function (k) { return k !== el; });
       if (ziel >= ohne.length) eltern.appendChild(el); else eltern.insertBefore(el, ohne[ziel]);
-      el.setAttribute('data-sf-geaendert', a.id);
+      markieren(el, a.id);
       return true;
     }
     return false;

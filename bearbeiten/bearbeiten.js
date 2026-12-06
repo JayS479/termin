@@ -271,12 +271,15 @@
     var s = el.closest('[data-kapitel]');
     if (s) return vorne + s.getAttribute('data-kapitel');
     var abschnitt = el.closest('section'), ueber = abschnitt && abschnitt.querySelector('h1, h2');
-    return vorne + (ueber ? kurz(W.norm(ueber.textContent)).slice(0, 40) : 'Seite');
+    return vorne + (ueber && !ueber.contains(el) ? kurz(W.lesbar(ueber)).slice(0, 40) : 'Seite');
   }
   function beschreibung(a) {
     var el = W.finden(a.schluessel);
     var wo = a.wo || bereichName(el);
-    if (a.art === 'text') return wo + ' · Text';
+    if (a.art === 'text') {
+      var t = kurz(textOhneTags(a.alt)).slice(0, 50);
+      return 'Text „' + t + (textOhneTags(a.alt).length > 50 ? ' …' : '') + '“' + (wo && wo !== 'Seite' && wo !== t && textOhneTags(a.alt).indexOf(wo) !== 0 ? ' · ' + wo : '');
+    }
     if (a.art === 'aus') return wo + ' · Block ausgeblendet' + (a.block ? ': „' + kurz(a.block).slice(0, 40) + '“' : '');
     if (a.art === 'pos') return wo + ' · Block ' + (+a.neu < +a.alt ? 'nach oben' : 'nach unten') + ' verschoben';
     return wo;
@@ -291,7 +294,7 @@
     ids.forEach(function (id) {
       var a = alle.filter(function (x) { return x.id === id; })[0];
       if (!a) return;
-      var el = document.querySelector('[data-sf-geaendert="' + id + '"]') || W.finden(a.schluessel);
+      var el = W.geaendertes(id) || W.finden(a.schluessel);
       if (!el) return;
       el.classList.add('sf-pruefen');
       if (!erste) erste = { el: el, a: a };
@@ -385,10 +388,11 @@
     var r = b.getBoundingClientRect();
     var aus = b.classList.contains('sf-aus');
     leiste.innerHTML = '<span class="sf-name"></span><button data-t="hoch" title="Nach oben">↑</button><button data-t="runter" title="Nach unten">↓</button><button data-t="aus">' + (aus ? 'Einblenden' : 'Ausblenden') + '</button>';
-    leiste.querySelector('.sf-name').textContent = b.getAttribute('data-kapitel') || (b.tagName === 'SECTION' ? 'Abschnitt' : 'Block');
+    leiste.querySelector('.sf-name').textContent = b.getAttribute('data-kapitel') || (b.tagName === 'SECTION' ? 'Abschnitt' : 'Block') + (W.blockKennung(b) ? ' „' + W.blockKennung(b).slice(0, 24) + '…“' : '');
     leiste.style.display = 'flex';
     leiste.style.left = (r.right + window.scrollX - 250) + 'px';
-    leiste.style.top = (r.top + window.scrollY + 6) + 'px';
+    // Leiste ÜBER den Block setzen, nicht auf seinen Text (sonst trifft ein Klick auf den Text die Leiste statt den Text).
+    leiste.style.top = (r.top + window.scrollY - (r.top > 44 ? 30 : -6)) + 'px';
   }
   function geschwister(el) { return Array.prototype.filter.call(el.parentElement.children, function (k) { return !k.matches('script,style'); }); }
   leiste.addEventListener('click', function (ev) {
@@ -425,7 +429,8 @@
       meldung('');
       // Frischester Stand aus dem Dienst (die Datei im Portal kommt erst ~1 Min. nach dem Mergen an).
       var fest = SYSTEM === 'muster' ? stand.muster : stand.demo;
-      W.alleAnwenden(fest.filter(function (a) { return !document.querySelector('[data-sf-geaendert="' + a.id + '"]'); }));
+      // Nur, was beim Laden noch nicht gegriffen hat (sonst würde eine ältere Änderung eine spätere an derselben Stelle überschreiben).
+      W.alleAnwenden(fest.filter(function (a) { return !W.angewendet[a.id]; }));
       if (SYSTEM === 'muster') {
         texteVorbereiten();   // Originale merken, bevor Entwürfe drüberliegen
         var konflikte = W.alleAnwenden(stand.entwuerfe);
