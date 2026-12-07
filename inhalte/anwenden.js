@@ -168,9 +168,42 @@
     return konflikte;
   };
 
+  // ---------- Abschnitte (inhalte/abschnitte.js): Muster/Demo zeigen alles, Live nur gepushte ----------
+  // Läuft sofort im <head>, damit im Live nichts kurz aufblitzt. Fehlt die Liste, blendet Live sicherheitshalber
+  // alle markierten Abschnitte aus.
+  var SYS = (window.SF && SF.SYSTEM) || 'live';
+  var AB = window.SF_ABSCHNITTE;
+  SFI.system = SYS;
+  SFI.abschnitte = AB || {};
+  SFI.nichtLive = AB ? Object.keys(AB).filter(function (k) { return !AB[k].live; }) : null;
+  var abCss = '';
+  if (SYS === 'live') {
+    if (!AB) abCss += '[data-abschnitt]{display:none !important}';
+    (SFI.nichtLive || []).forEach(function (k) {
+      abCss += '[data-abschnitt~="' + k + '"]{display:none !important}';
+      document.documentElement.classList.add('sf-ohne-' + k);
+    });
+  }
+  Object.keys(SFI.abschnitte).forEach(function (k) {
+    if (SYS !== 'live' || SFI.abschnitte[k].live) abCss += '[data-ohne~="' + k + '"]{display:none !important}';
+  });
+  // Für die Seiten: ist ein Abschnitt (Name) bzw. ein Element hier ausgeblendet?
+  window.sfAbschnittAus = function (k) {
+    return SYS === 'live' && (SFI.nichtLive ? SFI.nichtLive.indexOf(k) !== -1 : true);
+  };
+  window.sfAus = function (el) {
+    if (!el || SYS !== 'live') return false;
+    var m = el.closest && el.closest('[data-abschnitt]');
+    while (m) {
+      if (m.getAttribute('data-abschnitt').split(/\s+/).some(window.sfAbschnittAus)) return true;
+      m = m.parentElement && m.parentElement.closest('[data-abschnitt]');
+    }
+    return false;
+  };
+
   // ---------- Beim Laden ----------
   var st = document.createElement('style');
-  st.textContent = '.sf-aus{display:none !important}html.sf-warten body{opacity:0}';
+  st.textContent = '.sf-aus{display:none !important}html.sf-warten body{opacity:0}' + abCss;
   document.head.appendChild(st);
 
   var I = window.SF_INHALTE;

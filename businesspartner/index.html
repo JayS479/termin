@@ -20,7 +20,14 @@
   .schalter .pille { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px; background: var(--text); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
   .schalter[data-an="partnerentwicklung"] .pille { transform: translateX(100%); }
   .schalter[data-an="automatisierung"] .pille { transform: translateX(200%); }
-  @media (max-width: 480px) { .schalter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .schalter button { font-size: 13px; padding: 10px 4px; min-height: 48px; hyphens: manual; } .schalter button small { display: none; } }
+  /* Live ohne Automatisierung (inhalte/abschnitte.js): Umschalter mit 2 Tabs, Raster eine Spalte schmaler */
+  .sf-ohne-automatisierung .schalter { grid-template-columns: 1fr 1fr; }
+  .sf-ohne-automatisierung .schalter .pille { width: calc((100% - 10px) / 2); }
+  .sf-ohne-automatisierung .raster[data-live-r3] { grid-template-columns: repeat(3, 1fr); }
+  .sf-ohne-automatisierung .raster[data-live-r2] { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 900px) { .sf-ohne-automatisierung .raster[data-live-r3] { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .sf-ohne-automatisierung .raster[data-live-r3], .sf-ohne-automatisierung .raster[data-live-r2] { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .schalter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .sf-ohne-automatisierung .schalter { grid-template-columns: repeat(2, minmax(0, 1fr)); } .schalter button { font-size: 13px; padding: 10px 4px; min-height: 48px; hyphens: manual; } .schalter button small { display: none; } }
 
   .ansicht { display: none; }
   .ansicht.an { display: block; animation: wechsel .7s cubic-bezier(.2, .8, .2, 1); }
@@ -334,7 +341,7 @@
       <span class="pille" aria-hidden="true"></span>
       <button role="tab" id="tab-beratung" aria-controls="beratung" aria-selected="true" data-ziel="beratung">Beratung<small>Ich berate die Kunden Ihrer Berater</small></button>
       <button role="tab" id="tab-partnerentwicklung" aria-controls="partnerentwicklung" aria-selected="false" data-ziel="partnerentwicklung">Partner&shy;entwicklung<small>Führung, Einarbeitung &amp; Mentoring</small></button>
-      <button role="tab" id="tab-automatisierung" aria-controls="automatisierung" aria-selected="false" data-ziel="automatisierung">Automatisierung<small>Ihr Business per Skript</small></button>
+      <button role="tab" data-abschnitt="automatisierung" id="tab-automatisierung" aria-controls="automatisierung" aria-selected="false" data-ziel="automatisierung">Automatisierung<small>Ihr Business per Skript</small></button>
     </div>
 
     <div class="ansicht an" data-ansicht="beratung">
@@ -351,7 +358,8 @@
         <div><h3>Lernen am echten Fall</h3><p>Ihre Berater sitzen mit am Tisch und bereiten das Konzept aktiv mit vor.</p>
           <div class="unten"><div class="zahl" data-zahl="15" data-nach=" %">15 %</div><div class="zahl-text">auf Erfolgsbasis, per Rechnung</div></div></div>
         <div><h3>Planbares Risiko</h3><p>Fester Betrag pro Ersttermin, Beteiligung nur bei Erfolg.</p>
-          <div class="unten"><div class="zahl" data-zahl="5" data-vor="ab ">ab 5</div><div class="zahl-text">Beratern: kleines Automatisierungspaket inklusive</div></div></div>
+          <div class="unten" data-abschnitt="automatisierung"><div class="zahl" data-zahl="5" data-vor="ab ">ab 5</div><div class="zahl-text">Beratern: kleines Automatisierungspaket inklusive</div></div>
+          <div class="unten" data-ohne="automatisierung"><div class="zahl" data-zahl="0" data-nach=" €">0 €</div><div class="zahl-text">bei Absage mehr als 30 Stunden vorher</div></div></div>
       </div>
     </div>
 
@@ -368,11 +376,11 @@
           <div class="unten"><div class="zahl" data-zahl="3" data-nach=" Pakete">3 Pakete</div><div class="zahl-text">einzeln oder kombiniert buchbar</div></div></div>
         <div><h3><span class="nur-pc">Klare Zuordnung</span><span class="nur-handy">1:1-Coaching</span></h3><p class="nur-pc">Für jede Person ein Paket mit festem Ziel und klarem Ergebnis.</p><p class="nur-handy">Einzeltermine mit Ihren Beratern, genau dort, wo es gerade hakt.</p>
           <div class="unten"><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><div class="zahl-text">brutto pro Stunde</div></div></div>
-        <div><h3><span class="nur-pc">Kleines Automatisierungspaket</span><span class="nur-handy">Workshops</span></h3><p class="nur-pc">In jedem Paket: Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails per Skript.</p><p class="nur-handy">Ihr ganzes Team auf einmal, Inhalte aus allen drei Paketen.</p>
+        <div><h3><span class="nur-pc" data-abschnitt="automatisierung">Kleines Automatisierungspaket</span><span class="nur-handy">Workshops</span><span class="nur-pc" data-ohne="automatisierung">Workshops</span></h3><p class="nur-pc" data-abschnitt="automatisierung">In jedem Paket: Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails per Skript.</p><p class="nur-pc" data-ohne="automatisierung">Ihr ganzes Team auf einmal, Inhalte aus allen drei Paketen.</p><p class="nur-handy">Ihr ganzes Team auf einmal, Inhalte aus allen drei Paketen.</p>
           <div class="unten"><div class="zahl" data-zahl="800" data-vor="ab " data-nach=" €">ab 800 €</div><div class="zahl-text">Workshop vor Ort, 1 oder 2 Tage</div></div></div>
       </div>
     </div>
-    <div class="ansicht" data-ansicht="automatisierung">
+    <div class="ansicht" data-abschnitt="automatisierung" data-ansicht="automatisierung">
       <div class="augenbraue">Exposé · Automatisierung für Ihr Business</div>
       <h1>Ihr Business läuft weiter, <em>während Sie beraten.</em></h1>
       <p class="lead">Ich automatisiere Abläufe mit Skripten, die in Ihrem eigenen Google-Konto laufen: Terminbuchung, Erinnerungen, Follow-ups, Wiedervorlagen, Posteingang und ein Kalender, der sich selbst plant. Kein Server, kein Abo, keine KI-Blackbox. Alles, was ich anbiete, nutze ich jeden Tag selbst.</p>
@@ -437,16 +445,16 @@
   <section data-kapitel="Leistungen" class="abschnitt nur-pc">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Was enthalten ist</div><h2>Leistungen im Überblick</h2></div>
-      <div class="raster r4 karussell">
+      <div class="raster r4 karussell" data-live-r3>
         <div class="karte linie zeigen"><h3>Erstgespräch</h3><p>Mit dem Kunden, gemeinsam mit Ihrem Berater.</p></div>
         <div class="karte linie zeigen" style="--v:.1s"><h3>Konzepterstellung</h3><p>Zusammen mit Ihrem Berater.</p></div>
         <div class="karte linie zeigen" style="--v:.2s"><h3>Vorstellung &amp; Umsetzung</h3><p>Konzeptvorstellung und Umsetzung beim Kunden. Optional: Empfehlungstermin.</p></div>
-        <div class="karte linie zeigen" style="--v:.3s"><h3>Kleines Automatisierungspaket</h3><p>Ab 5 Beratern: Kurzlehrgang mit gemeinsamer Einrichtung.</p></div>
+        <div class="karte linie zeigen" data-abschnitt="automatisierung" style="--v:.3s"><h3>Kleines Automatisierungspaket</h3><p>Ab 5 Beratern: Kurzlehrgang mit gemeinsamer Einrichtung.</p></div>
       </div>
     </div>
   </section>
 
-  <section data-kapitel="Inklusive" class="abschnitt dunkel">
+  <section data-kapitel="Inklusive" class="abschnitt dunkel" data-abschnitt="automatisierung">
     <div class="weite">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Inklusive ab 5 Beratern</div>
@@ -483,10 +491,10 @@
   <section data-kapitel="Preise" class="abschnitt">
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Klare Preise, Beteiligung nur bei Erfolg</h2></div>
-      <div class="raster r3 karussell">
+      <div class="raster r3 karussell" data-live-r2>
         <div class="karte preis zeigen"><div class="augenbraue">Ersttermin</div><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><p>pro Ersttermin mit einem Kunden</p></div>
         <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Erfolgsbeteiligung</div><div class="zahl" data-zahl="15" data-nach=" %">15 %</div><p>auf Erfolgsbasis für das umgesetzte Gesamtkonzept, abgerechnet per Rechnung</p></div>
-        <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Kleines Automatisierungspaket</div><div class="zahl">inklusive</div><p>ab 5 Beratern, die das Angebot nutzen</p></div>
+        <div class="karte preis zeigen" data-abschnitt="automatisierung" style="--v:.24s"><div class="augenbraue">Kleines Automatisierungspaket</div><div class="zahl">inklusive</div><p>ab 5 Beratern, die das Angebot nutzen</p></div>
       </div>
       <div class="hinweis zeigen">
         <b>Absagen von Ersttermin­en</b>
@@ -564,7 +572,7 @@
         <h2>Immer dabei</h2>
       </div>
       <div class="raster r2 karussell">
-        <div class="karte inklusive"><div class="augenbraue">Ab 5 Beratern kostenfrei</div><h3>Automatisierungspaket</h3><p>Allen voran die Terminerinnerungen: Ihre Kunden bekommen ihre Erinnerung mit Adresse oder Meet-Link automatisch, ohne dass jemand daran denken muss.</p></div>
+        <div class="karte inklusive" data-abschnitt="automatisierung"><div class="augenbraue">Ab 5 Beratern kostenfrei</div><h3>Automatisierungspaket</h3><p>Allen voran die Terminerinnerungen: Ihre Kunden bekommen ihre Erinnerung mit Adresse oder Meet-Link automatisch, ohne dass jemand daran denken muss.</p></div>
         <div class="karte inklusive"><div class="augenbraue">Für Sie</div><h3>Eigener Bereich</h3><p>Paket, Fortschritt und Stand jedes Beraters auf einen Blick, jederzeit online.</p></div>
       </div>
       <p class="extras-kurz">Dazubuchbar: Onboarding, regelmäßige Stand-Calls und ich als direkter Ansprechpartner für Ihre Berater.</p>
@@ -572,10 +580,10 @@
     <div class="weite nur-pc">
       <div class="kopfzeile zeigen">
         <div class="augenbraue">Rundum sorglos</div>
-        <h2>Immer dabei, und was Sie dazubuchen können</h2>
-        <p class="lead">Das kleine Automatisierungspaket gehört zu jedem Paket. Alles Weitere stellen Sie sich nach Bedarf als Extra dazu.</p>
+        <h2 data-abschnitt="automatisierung">Immer dabei, und was Sie dazubuchen können</h2><h2 data-ohne="automatisierung">Was Sie dazubuchen können</h2>
+        <p class="lead" data-abschnitt="automatisierung">Das kleine Automatisierungspaket gehört zu jedem Paket. Alles Weitere stellen Sie sich nach Bedarf als Extra dazu.</p><p class="lead" data-ohne="automatisierung">Zu jedem Paket stellen Sie sich nach Bedarf Extras dazu.</p>
       </div>
-      <div class="karte zeigen" style="margin-bottom:20px; border-color: var(--gold)">
+      <div class="karte zeigen" data-abschnitt="automatisierung" style="margin-bottom:20px; border-color: var(--gold)">
         <div class="augenbraue">In jedem Paket enthalten</div>
         <h3>Kleines Automatisierungspaket</h3>
         <p>Ihre Berater erhalten mein Skript-System für Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails. Wir richten es gemeinsam ein. Das komplette System für Ihr ganzes Team finden Sie im <button class="wechsel-link" data-ziel="automatisierung">Paket Automatisierung</button>.</p>
@@ -617,7 +625,7 @@
       </div>
       <div class="augenbraue zeigen">Beliebte Workshop-Bausteine</div>
       <div class="bausteine zeigen">
-        <span>Das eigene Warum</span><span>Ziele &amp; reale Kosten</span><span>Potenzialarbeit</span><span>Kalender-Coaching &amp; Wochenplanung</span><span>Telefonansätze</span><span>Feedback &amp; Einwandbehandlung</span><span>Saubere Kommunikation &amp; Auftreten</span><span>Emotionale Standfestigkeit</span><span>Systeme &amp; Tools im Alltag</span><span>Automatisierung</span>
+        <span>Das eigene Warum</span><span>Ziele &amp; reale Kosten</span><span>Potenzialarbeit</span><span>Kalender-Coaching &amp; Wochenplanung</span><span>Telefonansätze</span><span>Feedback &amp; Einwandbehandlung</span><span>Saubere Kommunikation &amp; Auftreten</span><span>Emotionale Standfestigkeit</span><span>Systeme &amp; Tools im Alltag</span><span data-abschnitt="automatisierung">Automatisierung</span>
       </div>
     </div>
   </section>
@@ -628,7 +636,7 @@
       <div class="ablauf anim">
         <div class="schritt" style="--v:0s"><div class="nr">1</div><div><h3>Erstgespräch</h3><p>Sie erzählen mir, wen Sie einarbeiten und wo Ihre Leute gerade stehen.</p></div></div>
         <div class="schritt" style="--v:.45s"><div class="nr">2</div><div><h3>Zuordnung</h3><p>Wir ordnen jede Person einem Paket oder Format zu und legen Termine fest.</p></div></div>
-        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Umsetzung</h3><p>Ich arbeite mit Ihren Leuten, einzeln oder im Workshop, inklusive kleinem Automatisierungspaket und der gebuchten Extras.</p></div></div>
+        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Umsetzung</h3><p>Ich arbeite mit Ihren Leuten, einzeln oder im Workshop, inklusive <span data-abschnitt="automatisierung">kleinem Automatisierungspaket und </span>der gebuchten Extras.</p></div></div>
         <div class="schritt" style="--v:1.35s"><div class="nr">4</div><div><h3>Stand halten</h3><p>Reviews aus Paket 3 und auf Wunsch Stand-Calls als Extra, damit Sie wissen, wo jeder steht.</p></div></div>
       </div>
     </div>
@@ -658,7 +666,7 @@
 </div>
 
 <!-- ======================= AUTOMATISIERUNG ======================= -->
-<div class="ansicht" data-ansicht="automatisierung" id="automatisierung">
+<div class="ansicht" data-abschnitt="automatisierung" data-ansicht="automatisierung" id="automatisierung">
 
   <section data-kapitel="Ein Tag" class="abschnitt">
     <div class="weite">
@@ -904,9 +912,10 @@
       </div>
       <p class="zitat">„Ich biete nichts an, was ich nicht selbst nutze. Alles, was Ihre Leute von mir bekommen, läuft zuerst in meinem eigenen Geschäft.“</p>
       <ul class="lebenslauf karussell">
-        <li><b>Duales Studium Wirtschaftsinformatik</b>eigene Programme und Automatisierungen entwickelt, Schulungen im Betrieb gehalten und Kunden beim Automatisieren ihrer Systeme unterstützt</li>
+        <li data-abschnitt="automatisierung"><b>Duales Studium Wirtschaftsinformatik</b>eigene Programme und Automatisierungen entwickelt, Schulungen im Betrieb gehalten und Kunden beim Automatisieren ihrer Systeme unterstützt</li>
+        <li data-ohne="automatisierung"><b>Duales Studium Wirtschaftsinformatik</b>eigene Programme entwickelt, Schulungen im Betrieb gehalten und Kunden bei ihren Systemen unterstützt</li>
         <li><b>Seit Januar 2024 freier Makler</b>selbstständig für Finanzen, Versicherungen und Immobilien</li>
-        <li><b>Automatisierung aus der Praxis</b>Was in meinem Geschäft funktioniert, übertrage ich einfach und ohne KI auf Ihr Team.</li>
+        <li data-abschnitt="automatisierung"><b>Automatisierung aus der Praxis</b>Was in meinem Geschäft funktioniert, übertrage ich einfach und ohne KI auf Ihr Team.</li>
         <li><b>Ausbildungen zu Mentorship, Leadership, Beratung und Kommunikation</b>Intensive Weiterbildung mit zahlreichen Büchern zu Persönlichkeitsentwicklung und Philosophie sowie eigenen Buchprojekten</li>
       </ul>
     </div>
@@ -950,8 +959,8 @@
     ['Review der Zielplanung (Variante B)', '', '', '1'],
     ['Testberatungen nacharbeiten und Ergebnisse abnehmen', '', '', '1'],
     ['Laufende Übersicht pro Berater für die Führungskraft', '', '', '1'],
-    ['In jedem Paket'],
-    ['Kleines Automatisierungspaket per Skript, gemeinsam eingerichtet', '1', '1', '1'],
+    ['In jedem Paket', 'automatisierung'],
+    ['Kleines Automatisierungspaket per Skript, gemeinsam eingerichtet', '1', '1', '1', 'automatisierung'],
     ['Extras, zu jedem Paket buchbar'],
     ['Onboarding in Systeme und Start-Hürden', '+', '+', '+'],
     ['Regelmäßige Stand-Calls', '+', '+', '+'],
@@ -960,8 +969,10 @@
   var tabelle = document.getElementById('leistungen');
   var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var nr = 0;
+  // 5. Feld bzw. 2. Feld bei Gruppen = Abschnitt (inhalte/abschnitte.js); im Live ohne diesen Abschnitt fehlt die Zeile.
+  zeilen = zeilen.filter(function (z) { var ab = z.length === 2 ? z[1] : z[4]; return !(ab && window.sfAbschnittAus && window.sfAbschnittAus(ab)); });
   tabelle.tBodies[0].innerHTML = zeilen.map(function (z) {
-    if (z.length === 1) return '<tr class="gruppe"><td colspan="4">' + esc(z[0]) + '</td></tr>';
+    if (z.length <= 2) return '<tr class="gruppe"><td colspan="4">' + esc(z[0]) + '</td></tr>';
     var zellen = [1, 2, 3].map(function (p) {
       var w = z[p], inhalt = '';
       if (w === '1') inhalt = '<i class="raute" style="transition-delay:' + (nr * 40) + 'ms" aria-label="Kerninhalt"></i>';
@@ -1008,7 +1019,7 @@
   var schalter = document.querySelector('.schalter');
   var namen = { beratung: 'Beratung', partnerentwicklung: 'Partnerentwicklung', automatisierung: 'Automatisierung' };
   function zeige(ziel, scrollen) {
-    if (!namen[ziel]) ziel = 'beratung';
+    if (!namen[ziel] || (window.sfAbschnittAus && window.sfAbschnittAus(ziel))) ziel = 'beratung';
     schalter.setAttribute('data-an', ziel);
     schalter.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-ziel') === ziel); });
     document.querySelectorAll('.ansicht').forEach(function (a) {
@@ -1028,8 +1039,8 @@
   });
   schalter.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var reihe = ['beratung', 'partnerentwicklung', 'automatisierung'];
-    var neu = reihe[(reihe.indexOf(schalter.getAttribute('data-an')) + (e.key === 'ArrowRight' ? 1 : 2)) % 3];
+    var reihe = ['beratung', 'partnerentwicklung', 'automatisierung'].filter(function (z) { return !(window.sfAbschnittAus && window.sfAbschnittAus(z)); });
+    var neu = reihe[(reihe.indexOf(schalter.getAttribute('data-an')) + (e.key === 'ArrowRight' ? 1 : reihe.length - 1)) % reihe.length];
     zeige(neu); document.getElementById('tab-' + neu).focus();
   });
   function ausHash() {

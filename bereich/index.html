@@ -138,7 +138,7 @@
       <button data-ziel="uebersicht" class="an"><i></i>Übersicht</button>
       <button data-ziel="beratung"><i></i>Beratung</button>
       <button data-ziel="partnerentwicklung"><i></i>Partnerentwicklung</button>
-      <button data-ziel="automatisierung"><i></i>Automatisierung</button>
+      <button data-abschnitt="automatisierung" data-ziel="automatisierung"><i></i>Automatisierung</button>
     </nav>
     <div class="abmelden"><button id="abmelden">Abmelden</button></div>
   </aside>
@@ -154,7 +154,7 @@
           <div class="liste-termine">
             <div class="termin"><div class="datum"><b>4</b><span>Berater</span></div><div class="was"><b>Beratung</b><small>100 € pro Ersttermin, 15 % bei Erfolg</small></div><span class="pill gruen">Aktiv</span></div>
             <div class="termin"><div class="datum"><b>3</b><span>Partner</span></div><div class="was"><b>Partnerentwicklung</b><small>Pakete 1, 2 und 3</small></div><span class="pill gruen">Aktiv</span></div>
-            <div class="termin"><div class="datum"><b>1</b><span>Paket</span></div><div class="was"><b>Automatisierung</b><small>Kleines Automatisierungspaket</small></div><span class="pill gruen">Aktiv</span></div>
+            <div class="termin" data-abschnitt="automatisierung"><div class="datum"><b>1</b><span>Paket</span></div><div class="was"><b>Automatisierung</b><small>Kleines Automatisierungspaket</small></div><span class="pill gruen">Aktiv</span></div>
           </div>
         </div>
       </div>
@@ -182,7 +182,7 @@
     </section>
 
     <!-- ================= Automatisierung ================= -->
-    <section class="ansicht" data-ansicht="automatisierung">
+    <section class="ansicht" data-abschnitt="automatisierung" data-ansicht="automatisierung">
       <div class="titel"><div><h1>Automatisierung</h1><p>Was bei Ihren Leuten läuft, und was Sie dazubuchen können.</p></div><span class="stand" data-stand></span></div>
       <div class="box"><h2>Gebucht: Kleines Automatisierungspaket</h2><div class="unter">Läuft im Google-Konto Ihrer Berater · diesen Monat</div>
         <div class="gebucht">
@@ -322,7 +322,7 @@
     });
   }
   function zeige(ziel) {
-    var gibt = document.querySelector('[data-ansicht="' + ziel + '"]'); if (!gibt) ziel = 'uebersicht';
+    var gibt = document.querySelector('[data-ansicht="' + ziel + '"]'); if (!gibt || (window.sfAus && window.sfAus(gibt))) ziel = 'uebersicht';
     document.querySelectorAll('.ansicht').forEach(function (a) { a.classList.toggle('an', a.getAttribute('data-ansicht') === ziel); });
     document.querySelectorAll('.menue button').forEach(function (b) { b.classList.toggle('an', b.getAttribute('data-ziel') === ziel); });
     if (location.hash !== '#' + ziel) history.replaceState(null, '', '#' + ziel);
