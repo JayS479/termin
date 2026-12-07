@@ -94,11 +94,17 @@
     if (aktion === 'loeschenMuster') { z.entwuerfe = ohne(z.entwuerfe); z.muster = z.muster.filter(function (a) { return ids.indexOf(a.id) === -1 || drin(z.demo, a.id); }); schreiben(z); return z; }
     if (aktion === 'loeschenDemo') { z.demo = z.demo.filter(function (a) { return ids.indexOf(a.id) === -1 || drin(z.live, a.id); }); schreiben(z); return z; }
     if (aktion === 'inLive') { z.demo.forEach(function (a) { if (ids.indexOf(a.id) !== -1 && !drin(z.live, a.id)) z.live.push(a); }); schreiben(z); return z; }
+    // Abschnitte (inhalte/abschnitte.js): im Testmodus nur in diesem Browser live gesetzt
+    if (aktion === 'abschnitteLaden') { var ab = JSON.parse(JSON.stringify(window.SF_ABSCHNITTE || {})); (z.abschnitteLive || []).forEach(function (n) { if (ab[n]) ab[n].live = true; }); return ab; }
+    if (aktion === 'abschnitteLive') { z.abschnitteLive = (z.abschnitteLive || []).concat(d.namen || []); schreiben(z); return logik('abschnitteLaden', {}, lesen, schreiben); }
     throw new Error('Unbekannte Aktion ' + aktion);
   }
 
   // ---------- Zustand ----------
   var stand = null;          // { entwuerfe, muster, demo, live }
+  var abschnitte = JSON.parse(JSON.stringify(window.SF_ABSCHNITTE || {}));   // { name: { name, live, wo, seiten } }
+  var SPRUNG_KEY = 'sf_stift_springen';
+  function nichtLiveAbschnitte() { return Object.keys(abschnitte).filter(function (k) { return !abschnitte[k].live; }); }
   var offen = false;
   var originale = {};        // Kennung → Original-HTML (vor Entwürfen)
 
@@ -111,7 +117,8 @@
         .concat(stand.muster.filter(function (a) { return inDemo.indexOf(a.id) === -1; }).map(function (a) { return { a: a, typ: 'muster' }; }));
     }
     var inLive = id(stand.live);
-    return stand.demo.filter(function (a) { return inLive.indexOf(a.id) === -1; }).map(function (a) { return { a: a, typ: 'demo' }; });
+    return nichtLiveAbschnitte().map(function (k) { return { a: { id: 'abschnitt-' + k, art: 'abschnitt', name: k, wo: abschnitte[k].wo, seiten: abschnitte[k].seiten || [] }, typ: 'abschnitt' }; })
+      .concat(stand.demo.filter(function (a) { return inLive.indexOf(a.id) === -1; }).map(function (a) { return { a: a, typ: 'demo' }; }));
   }
 
   // ---------- Oberfläche ----------
@@ -138,7 +145,14 @@
     '#sf-reiter ul{list-style:none;margin:0;padding:8px 10px;overflow:auto;flex:1}',
     '#sf-reiter li{display:flex;gap:10px;padding:10px 8px;border-radius:10px;align-items:flex-start;cursor:pointer}',
     '#sf-reiter li:hover{background:#f6f4ef}',
-    '#sf-reiter li input{margin-top:3px}',
+    '#sf-reiter li input{margin-top:3px;cursor:pointer;width:16px;height:16px;flex:none}',
+    '#sf-reiter li.sf-alle{cursor:default;padding:6px 8px;border-bottom:1px solid #eee;border-radius:0;margin-bottom:4px;align-items:center}',
+    '#sf-reiter li.sf-alle:hover{background:none}',
+    '#sf-reiter li.sf-alle label{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700;font-size:13px}',
+    '#sf-reiter .sf-marke.sf-grau{background:#d9d9d9;color:#333}',
+    'html.sf-bearbeiten .sf-nicht-live{background-color:rgba(110,110,110,.16) !important;outline:2px dashed #8a8a8a !important;outline-offset:3px;filter:grayscale(.85)}',
+    'html.sf-bearbeiten .sf-nicht-live.sf-nl-block{position:relative}',
+    'html.sf-bearbeiten .sf-nicht-live.sf-nl-block::before{content:"nicht live";position:absolute;left:8px;top:-11px;z-index:5;background:#6b6b6b;color:#fff;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:6px;pointer-events:none}',
     '#sf-reiter .sf-titel{font-weight:700}',
     '#sf-reiter .sf-alt{color:#999;text-decoration:line-through;word-break:break-word}',
     '#sf-reiter .sf-neu{color:#1a7f37;word-break:break-word}',
@@ -209,22 +223,37 @@
       ul.innerHTML = '<li class="sf-leer">' + (SYSTEM === 'muster' ? 'Noch keine Änderungen. Klick auf einen Text und tipp los, oder fahr über einen Block.' : 'Alles, was in der Demo ist, ist auch live.') + '</li>';
     }
     var konflikte = ((window.SF_INHALTE && SF_INHALTE.konflikte) || []).map(function (a) { return a.id; });
+    if (l.length) {
+      // Oben links: alle Häkchen auf einmal (Jay, 07.12.)
+      var alle = document.createElement('li'); alle.className = 'sf-alle';
+      alle.innerHTML = '<label><input type="checkbox" class="sf-alle-box">Alle auswählen</label>';
+      alle.querySelector('input').addEventListener('change', function (ev) {
+        ul.querySelectorAll('li:not(.sf-alle) input').forEach(function (c) { c.checked = ev.target.checked; });
+        zeichneKnoepfe();
+      });
+      ul.appendChild(alle);
+    }
     l.forEach(function (e) {
       var a = e.a, li = document.createElement('li');
-      var marke = e.typ === 'entwurf' ? 'Entwurf' : e.typ === 'muster' ? 'im Muster, nicht in Demo' : 'in Demo, nicht live';
+      var marke = e.typ === 'entwurf' ? 'Entwurf' : e.typ === 'muster' ? 'im Muster, nicht in Demo' : e.typ === 'abschnitt' ? 'Abschnitt, nicht live' : 'in Demo, nicht live';
       var andereSeite = a.seite && a.seite !== location.pathname;
       li.innerHTML = '<input type="checkbox" value="' + a.id + '"><div><div class="sf-titel"></div><div class="sf-info"></div></div>';
       li.querySelector('.sf-titel').textContent = beschreibung(a);
       var info = li.querySelector('.sf-info');
-      if (a.art === 'text') {
+      if (a.art === 'abschnitt') {
+        info.textContent = a.wo || '';
+      } else if (a.art === 'text') {
         info.innerHTML = '<div class="sf-alt"></div><div class="sf-neu"></div>';
         info.querySelector('.sf-alt').textContent = kurz(textOhneTags(a.alt));
         info.querySelector('.sf-neu').textContent = kurz(textOhneTags(a.neu));
       }
-      var m = document.createElement('span'); m.className = 'sf-marke'; m.textContent = marke; li.querySelector('.sf-titel').appendChild(m);
+      var m = document.createElement('span'); m.className = 'sf-marke' + (e.typ === 'abschnitt' || e.typ === 'demo' ? ' sf-grau' : ''); m.textContent = marke; li.querySelector('.sf-titel').appendChild(m);
       if (andereSeite) { var s = document.createElement('span'); s.className = 'sf-marke'; s.textContent = 'Seite ' + a.seite; li.querySelector('.sf-titel').appendChild(s); }
       if (konflikte.indexOf(a.id) !== -1) { var k = document.createElement('span'); k.className = 'sf-marke sf-konflikt'; k.textContent = 'Stelle hat sich geändert'; li.querySelector('.sf-titel').appendChild(k); }
-      li.addEventListener('click', function (ev) { if (ev.target.tagName !== 'INPUT') { var c = li.querySelector('input'); c.checked = !c.checked; } zeichneKnoepfe(); });
+      // Häkchen nur über das Kästchen. Klick auf den Text springt zur Stelle (Jay, 07.12.).
+      li.querySelector('input').addEventListener('change', function () { zeichneKnoepfe(); });
+      li.addEventListener('click', function (ev) { if (ev.target.tagName !== 'INPUT') springen(a); });
+      li.title = 'Zur Stelle springen';
       ul.appendChild(li);
     });
     zeichneKnoepfe();
@@ -232,19 +261,32 @@
     stift.innerHTML = stift.innerHTML.replace(/<span class="sf-zahl">.*?<\/span>/, '') + (zahl ? '<span class="sf-zahl">' + zahl + '</span>' : '');
   }
 
-  function gewaehlt() { return Array.prototype.map.call(reiter.querySelectorAll('ul input:checked'), function (c) { return c.value; }); }
+  function gewaehlt() { return Array.prototype.map.call(reiter.querySelectorAll('ul li:not(.sf-alle) input:checked'), function (c) { return c.value; }); }
 
   function zeichneKnoepfe() {
     var f = reiter.querySelector('footer'), ids = gewaehlt();
+    var boxen = reiter.querySelectorAll('ul li:not(.sf-alle) input'), alleBox = reiter.querySelector('.sf-alle-box');
+    if (alleBox) { alleBox.checked = boxen.length > 0 && ids.length === boxen.length; alleBox.indeterminate = ids.length > 0 && ids.length < boxen.length; }
+    var abIds = ids.filter(function (x) { return x.indexOf('abschnitt-') === 0; });
+    var aeIds = ids.filter(function (x) { return x.indexOf('abschnitt-') !== 0; });
     f.className = ids.length ? 'an' : '';
     f.innerHTML = '';
     if (!ids.length) return;
-    knopf(f, 'Änderung prüfen', '', function () { pruefen(ids); });
-    knopf(f, 'Änderung löschen', 'sf-weg', function () { aktion(SYSTEM === 'muster' ? 'loeschenMuster' : 'loeschenDemo', ids, 'Gelöscht.'); });
+    knopf(f, 'Änderung prüfen', '', function () { pruefen(aeIds.length ? aeIds : ids); });
+    if (aeIds.length) knopf(f, 'Änderung löschen', 'sf-weg', function () { aktion(SYSTEM === 'muster' ? 'loeschenMuster' : 'loeschenDemo', aeIds, 'Gelöscht.'); });
     if (SYSTEM === 'muster') knopf(f, 'In Demo mergen', 'sf-haupt', function () { aktion('inDemo', ids, 'In Muster und Demo übernommen. Die Demo zeigt es in etwa einer Minute.'); });
     else knopf(f, 'In Live mergen', 'sf-haupt', function () {
-      if (!confirm(ids.length + ' Änderung(en) wirklich live stellen? Alle Besucher sehen sie in etwa einer Minute.')) return;
-      aktion('inLive', ids, 'Live gestellt. Sichtbar in etwa einer Minute.');
+      var namen = abIds.map(function (x) { return x.slice('abschnitt-'.length); });
+      var text = (namen.length ? 'Abschnitt ' + namen.map(function (n) { return '„' + ((abschnitte[n] && abschnitte[n].name) || n) + '“'; }).join(', ') : '') +
+        (namen.length && aeIds.length ? ' und ' : '') + (aeIds.length ? aeIds.length + ' Änderung(en)' : '');
+      if (!confirm(text + ' wirklich live stellen? Alle Besucher sehen es in etwa einer Minute.')) return;
+      meldung('Einen Moment …');
+      var weiter = aeIds.length ? dienst.rufe('inLive', { ids: aeIds }).then(function (z) { stand = z; }) : Promise.resolve();
+      weiter.then(function () { return namen.length ? dienst.rufe('abschnitteLive', { namen: namen }).then(function (ab) { abschnitte = ab; }) : null; })
+        .then(function () { meldung('Live gestellt. Sichtbar in etwa einer Minute.'); markierenNichtLive(); zeichneReiter(); })
+        .catch(function (e) {
+          meldung(/Unbekannte Aktion/.test(e.message) ? 'Der Dienst „Bearbeiten“ kennt den Push für Abschnitte noch nicht (neue Version bereitstellen).' : e.message, true);
+        });
     });
   }
   function knopf(f, text, klasse, tun) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.className = klasse; b.addEventListener('click', tun); f.appendChild(b); }
@@ -275,6 +317,7 @@
     return vorne + (ueber && !ueber.contains(el) ? kurz(W.lesbar(ueber)).slice(0, 40) : 'Seite');
   }
   function beschreibung(a) {
+    if (a.art === 'abschnitt') return 'Abschnitt „' + ((abschnitte[a.name] && abschnitte[a.name].name) || a.name) + '“';
     var el = W.finden(a.schluessel);
     var wo = a.wo || bereichName(el);
     if (a.art === 'text') {
@@ -286,6 +329,61 @@
     return wo;
   }
 
+  // ---------- Zur Stelle springen (Klick auf einen Eintrag im Reiter) ----------
+  function sichtbar(el) { return el && el.getClientRects().length > 0; }
+  // Liegt die Stelle in einer zugeklappten Ansicht (z. B. Exposé-Reiter), erst die Ansicht öffnen.
+  function ansichtOeffnen(el) {
+    var an = el && el.closest('[data-ansicht]');
+    if (!an || an.classList.contains('an')) return;
+    var knopf = document.querySelector('.schalter [data-ziel="' + an.getAttribute('data-ansicht') + '"], .menue [data-ziel="' + an.getAttribute('data-ansicht') + '"]');
+    if (knopf) knopf.click();
+  }
+  function springen(a) {
+    if (a.art === 'abschnitt') {
+      var stellen = Array.prototype.slice.call(document.querySelectorAll('[data-abschnitt~="' + a.name + '"]'));
+      if (!stellen.length) {
+        var ziel = (a.seiten || [])[0];
+        if (!ziel) { meldung('Dieser Abschnitt kommt auf dieser Seite nicht vor.', true); return; }
+        sessionStorage.setItem(SPRUNG_KEY, a.id); sessionStorage.setItem(OFFEN_KEY, '1');
+        location.href = ziel; return;
+      }
+      var erste = stellen.filter(sichtbar)[0];
+      if (!erste) { ansichtOeffnen(stellen[0]); erste = stellen.filter(sichtbar)[0] || stellen[0]; }
+      markierenNichtLive();
+      erste.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      erste.classList.add('sf-pruefen');
+      setTimeout(function () { erste.classList.remove('sf-pruefen'); }, 4000);
+      meldung(stellen.length + ' Stelle(n) auf dieser Seite, grau markiert.');
+      return;
+    }
+    if (a.seite && a.seite !== location.pathname) {
+      sessionStorage.setItem(SPRUNG_KEY, a.id); sessionStorage.setItem(OFFEN_KEY, '1');
+      location.href = a.seite; return;
+    }
+    var el = W.geaendertes(a.id) || W.finden(a.schluessel);
+    if (el && !sichtbar(el)) ansichtOeffnen(el);
+    pruefen([a.id]);
+  }
+
+  // ---------- Demo: alles, was noch nicht live ist, grau hinterlegen (nur bei offenem Stift) ----------
+  function markierenNichtLive() {
+    if (SYSTEM !== 'demo') return;
+    document.querySelectorAll('.sf-nicht-live').forEach(function (el) { el.classList.remove('sf-nicht-live', 'sf-nl-block'); });
+    var setzen = function (el) {
+      if (!el || el.closest(W.AUSSEN)) return;
+      el.classList.add('sf-nicht-live');
+      if (getComputedStyle(el).display !== 'inline') el.classList.add('sf-nl-block');
+    };
+    nichtLiveAbschnitte().forEach(function (k) {
+      document.querySelectorAll('[data-abschnitt~="' + k + '"]').forEach(function (el) {
+        // Nur die äußerste Stelle markieren (nicht jede verschachtelte noch einmal).
+        if (el.parentElement && el.parentElement.closest('[data-abschnitt~="' + k + '"]')) return;
+        setzen(el);
+      });
+    });
+    liste().forEach(function (e) { if (e.typ === 'demo') setzen(W.geaendertes(e.a.id)); });
+  }
+
   // ---------- Prüfen ----------
   function pruefen(ids) {
     var alle = liste().map(function (e) { return e.a; });
@@ -294,7 +392,7 @@
     var alteBlase = document.getElementById('sf-blase'); if (alteBlase) alteBlase.remove();
     ids.forEach(function (id) {
       var a = alle.filter(function (x) { return x.id === id; })[0];
-      if (!a) return;
+      if (!a || a.art === 'abschnitt') return;
       var el = W.geaendertes(id) || W.finden(a.schluessel);
       if (!el) return;
       el.classList.add('sf-pruefen');
@@ -442,6 +540,18 @@
         document.addEventListener('mousemove', beiMaus, true);
       }
       zeichneReiter();
+      if (SYSTEM === 'demo') {
+        markierenNichtLive();
+        // Frischer Stand der Abschnitte vom Dienst (die Datei im Portal kommt erst ~1 Min. nach dem Push an).
+        dienst.rufe('abschnitteLaden').then(function (ab) { if (ab && typeof ab === 'object') { abschnitte = ab; markierenNichtLive(); zeichneReiter(); } })
+          .catch(function () { /* ältere Dienst-Version: Stand aus der Portal-Datei */ });
+      }
+      var sprung = sessionStorage.getItem(SPRUNG_KEY);
+      if (sprung) {
+        sessionStorage.removeItem(SPRUNG_KEY);
+        var e = liste().filter(function (x) { return x.a.id === sprung; })[0];
+        if (e) setTimeout(function () { springen(e.a); }, 300);
+      }
     }).catch(function (e) { meldung(e.message, true); });
   }
   function schliessen() {
@@ -456,6 +566,10 @@
     document.body.appendChild(leiste);
     document.body.appendChild(griff);
     stift.addEventListener('click', function () { offen ? schliessen() : (sessionStorage.setItem(OFFEN_KEY, '1'), oeffnen()); });
+    if (SYSTEM === 'demo' && nichtLiveAbschnitte().length) {
+      stift.innerHTML += '<span class="sf-zahl">' + nichtLiveAbschnitte().length + '</span>';
+      stift.title = 'Änderungen für Live (' + nichtLiveAbschnitte().length + ' Abschnitt(e) noch nicht live)';
+    }
     if (sessionStorage.getItem(OFFEN_KEY) === '1') setTimeout(oeffnen, 50);
   });
 

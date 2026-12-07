@@ -5,5 +5,10 @@
  * Wird später nur über den Push-Knopf im Demo-Stift geändert, nicht von Hand.
  */
 window.SF_ABSCHNITTE = {
-  "automatisierung": { "name": "Automatisierung", "live": false }
+  "automatisierung": {
+  "name": "Automatisierung",
+  "live": false,
+  "wo": "Startseite, Login, Beispiel-Bereich, Businesspartner (Exposé Automatisierung, Hinweise in Beratung und Partnerentwicklung, Über mich)",
+  "seiten": ["/businesspartner/", "/", "/login/", "/bereich/"]
+ }
 };
