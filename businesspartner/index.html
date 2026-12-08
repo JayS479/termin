@@ -107,7 +107,7 @@
   @keyframes fahrt { to { background-position: 34px 0; } }
   .strasse .leitplanke { position: absolute; left: 0; right: 0; height: 3px; background: var(--gold); opacity: 0; transition: opacity .6s; }
   .strasse .leitplanke.o { top: 30px; } .strasse .leitplanke.u { top: 64px; }
-  .strasse[data-stufe="2"] .leitplanke, .strasse[data-stufe="3"] .leitplanke { opacity: 1; }
+  .strasse[data-stufe="4"] .leitplanke, .strasse[data-stufe="5"] .leitplanke, .strasse[data-stufe="6"] .leitplanke { opacity: 1; }
   .strasse .halt { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font: 700 11px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--grau); transition: color .3s; }
   .strasse .halt.an { color: var(--gold-text); }
   .strasse .auto { position: absolute; top: 31px; left: 0; width: 46px; height: 32px; transform: translateX(-50%); transition: left 1.1s cubic-bezier(.6, 0, .25, 1); }
@@ -154,7 +154,7 @@
     th, td { padding: 9px 8px; }
     th.p, td.p { width: 52px; font-size: 9.5px; letter-spacing: .06em; }
     th:first-child, td:first-child { padding-left: 14px; }
-    .strasse .halt { font-size: 9.5px; letter-spacing: .06em; width: 30%; white-space: normal; }
+    .strasse .halt { font-size: 8px; letter-spacing: .02em; width: 16%; white-space: normal; }
   }
   .legende { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 14px; font-size: 13.5px; color: var(--grau); align-items: center; }
   .legende span { display: inline-flex; align-items: center; gap: 8px; }
@@ -365,19 +365,19 @@
 
     <div class="ansicht" data-ansicht="partnerentwicklung">
       <div class="augenbraue">Exposé · Führung, Einarbeitung &amp; Mentoring</div>
-      <h1>Das Rundum-sorglos-Paket für <em>die Einarbeitung Ihrer Berater.</em></h1>
-      <p class="lead">Ich übernehme für Führungskräfte den operativen Puffer bei der Einarbeitung von Trainees und Associates. Ich bringe Ihre Leute ins Handeln, gebe ihnen Leitplanken und prüfe regelmäßig, ob sie auf Kurs sind. Mit Vertrauen und gezielten Fragen statt mit Druck, damit Ihre Leute systematisch denken und Probleme selbst lösen.</p>
+      <h1>Ihre Leute schneller ans Ziel. <em>Ohne Ihre Zeit.</em></h1>
+      <p class="lead">Sie wachsen schneller, als Sie jeden Einzelnen auffangen können. Ich baue das System dahinter: Jeder Ihrer Leute fährt dieselbe Straße mit sechs Stationen, bis es läuft. Sie bekommen einen Report zu jeder Person und den Kopf frei.</p>
       <div class="knoepfe">
         <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
-        <a class="knopf hell" href="#f-pakete">Die drei Pakete</a>
+        <a class="knopf hell" href="#f-pakete">Der Weg: 6 Stationen</a>
       </div>
       <div class="blick karussell">
-        <div><h3>Entlastung</h3><p>Die operative Einarbeitung Ihrer Trainees und Associates liegt bei mir, nicht bei Ihnen.</p>
-          <div class="unten"><div class="zahl" data-zahl="3" data-nach=" Pakete">3 Pakete</div><div class="zahl-text">einzeln oder kombiniert buchbar</div></div></div>
-        <div><h3><span class="nur-pc">Klare Zuordnung</span><span class="nur-handy">1:1-Coaching</span></h3><p class="nur-pc">Für jede Person ein Paket mit festem Ziel und klarem Ergebnis.</p><p class="nur-handy">Einzeltermine mit Ihren Beratern, genau dort, wo es gerade hakt.</p>
-          <div class="unten"><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><div class="zahl-text">brutto pro Stunde</div></div></div>
-        <div><h3><span class="nur-pc" data-abschnitt="automatisierung">Kleines Automatisierungspaket</span><span class="nur-handy">Workshops</span><span class="nur-pc" data-ohne="automatisierung">Workshops</span></h3><p class="nur-pc" data-abschnitt="automatisierung">In jedem Paket: Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails per Skript.</p><p class="nur-pc" data-ohne="automatisierung">Ihr ganzes Team auf einmal, Inhalte aus allen drei Paketen.</p><p class="nur-handy">Ihr ganzes Team auf einmal, Inhalte aus allen drei Paketen.</p>
-          <div class="unten"><div class="zahl" data-zahl="800" data-vor="ab " data-nach=" €">ab 800 €</div><div class="zahl-text">Workshop vor Ort, 1 oder 2 Tage</div></div></div>
+        <div><h3>Tempo und Klarheit</h3><p>Sichtung, Gruppe oder 1:1. Vorbereitung 50 € pro Stunde, jede Minute wird mitprotokolliert.</p>
+          <div class="unten"><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><div class="zahl-text">pro Stunde</div></div></div>
+        <div><h3>Planbar</h3><p>Deckel 25 Stunden im Monat inklusive Vorbereitung. Ihre Leute tragen ihren Anteil.</p>
+          <div class="unten"><div class="zahl" data-zahl="2250" data-vor="max. " data-nach=" €">max. 2.250 €</div><div class="zahl-text">im Monat</div></div></div>
+        <div><h3>Erfolgsanteil</h3><p>Nur auf den Umsatz über der vereinbarten Benchmark, für die Laufzeit plus 6 Monate, insgesamt höchstens 7.500 € (3 Monate).</p>
+          <div class="unten"><div class="zahl" data-zahl="5" data-nach=" %">5 %</div><div class="zahl-text">auf den Mehrumsatz Ihrer Teilnehmer</div></div></div>
       </div>
     </div>
     <div class="ansicht" data-abschnitt="automatisierung" data-ansicht="automatisierung">
@@ -520,112 +520,108 @@
 <!-- ======================= PARTNERENTWICKLUNG ======================= -->
 <div class="ansicht" data-ansicht="partnerentwicklung" id="partnerentwicklung">
 
-  <section data-kapitel="Pakete" class="abschnitt" id="f-pakete">
+  <section data-kapitel="Der Weg" class="abschnitt" id="f-pakete">
     <div class="weite">
       <div class="kopfzeile zeigen">
-        <div class="augenbraue">Die drei Pakete</div>
-        <h2>Welche Ihrer Leute passen in welches Paket?</h2>
-        <p class="lead nur-pc">Stellen Sie sich jeden neuen Berater als Auto vor. Erst muss es fahrbereit sein, dann braucht es eine Straße mit Leitplanken, und unterwegs schaut regelmäßig jemand auf den Kurs. Tippen Sie ein Paket an.</p>
-        <p class="lead nur-handy">Ein Paket pro Berater, je nachdem, wo er gerade steht. Tippen Sie ein Paket an.</p>
+        <div class="augenbraue">Der Weg: 6 Schritte, 6 Stationen</div>
+        <h2>Jeder fährt dieselbe Straße, bis es läuft.</h2>
+        <p class="lead nur-pc">Sechs Schritte, immer in dieser Reihenfolge. Jeder Schritt gehört zu einer Station auf der Straße. Wer einen Schritt schon sauber erfüllt, geht direkt zum nächsten. Fertig ist ein Schritt erst, wenn er im Alltag läuft. Tippen Sie eine Station an.</p>
+        <p class="lead nur-handy">Sechs Stationen, immer in dieser Reihenfolge. Tippen Sie eine Station an.</p>
       </div>
       <div class="strasse" data-stufe="1" aria-hidden="true">
-        <span class="halt an" style="left:16.66%">Fahrbereit machen</span>
-        <span class="halt" style="left:50%">Richtung geben</span>
-        <span class="halt" style="left:83.33%">Kurs halten</span>
+        <span class="halt an" style="left:8.33%">Sichtung</span>
+        <span class="halt" style="left:25.00%">Fahrer</span>
+        <span class="halt" style="left:41.67%">TÜV</span>
+        <span class="halt" style="left:58.33%">Bord&shy;computer</span>
+        <span class="halt" style="left:75.00%">Beifahrer</span>
+        <span class="halt" style="left:91.67%">Werkstatt</span>
         <span class="leitplanke o"></span><span class="leitplanke u"></span>
         <div class="bahn"></div>
-        <span class="lupe" style="left:91%">🔍</span>
-        <div class="auto" style="left:16.66%"><svg viewBox="0 0 46 32"><rect x="3" y="11" width="40" height="13" rx="5" fill="#cc9b00"/><path d="M11 11l5-7h13l6 7z" fill="#a87f00"/><path d="M17.5 6h5v5h-7.5zM24.5 6h4l4.2 5h-8.2z" fill="#fbf5e2"/><circle cx="12" cy="25" r="4.5" fill="#161616"/><circle cx="34" cy="25" r="4.5" fill="#161616"/><circle cx="12" cy="25" r="1.6" fill="#efd98f"/><circle cx="34" cy="25" r="1.6" fill="#efd98f"/><rect x="40" y="14" width="3" height="3" rx="1" fill="#fff6cf"/></svg></div>
+        <span class="lupe" style="left:41.67%">🔍</span>
+        <div class="auto" style="left:8.33%"><svg viewBox="0 0 46 32"><rect x="3" y="11" width="40" height="13" rx="5" fill="#cc9b00"/><path d="M11 11l5-7h13l6 7z" fill="#a87f00"/><path d="M17.5 6h5v5h-7.5zM24.5 6h4l4.2 5h-8.2z" fill="#fbf5e2"/><circle cx="12" cy="25" r="4.5" fill="#161616"/><circle cx="34" cy="25" r="4.5" fill="#161616"/><circle cx="12" cy="25" r="1.6" fill="#efd98f"/><circle cx="34" cy="25" r="1.6" fill="#efd98f"/><rect x="40" y="14" width="3" height="3" rx="1" fill="#fff6cf"/></svg></div>
       </div>
       <div class="raster r3 pakete karussell">
         <div class="karte paket an zeigen" data-stufe="1" tabindex="0" role="button" aria-pressed="true">
-          <div class="kopfzeile-p"><span class="nr">1</span><div><div class="klein">Paket 1</div><h3>Auto zum Laufen bringen</h3></div></div>
-          <p class="ziel"><b>Ziel:</b> Ihr Berater ist fahrbereit und auf der Straße. Er kennt sein Warum, hat einen Grund zu handeln, steht morgens dafür auf und legt los.</p>
-          <div class="titelchen">Passt zu Personen, die …</div>
-          <ul class="liste"><li>gerade neu gestartet sind</li><li>zögern, Entscheidungen aufschieben oder nicht ins Handeln kommen</li><li>noch kein klares Ziel und keinen echten Grund haben</li><li>sich schnell aus der Bahn werfen lassen oder in einem Tief stecken</li></ul>
-          <div class="ergebnis"><b>Ergebnis</b>Ein klares Warum, ausgearbeitete Ziele und reale Kosten, eine Jahresplanung und ein fester innerer Stand. Die Person übernimmt Verantwortung für sich und fängt an.</div>
+          <div class="kopfzeile-p"><span class="nr">1</span><div><div class="klein">Station Fragezeichen</div><h3>Sichtung</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Jeder liefert ein Dokument: sein Warum als Vision Board mit realen Kosten, seine Zahlen und seine eigene Einschätzung, wo es dieses Jahr hakt. Ich werte alles aus und ordne jeden zu, die finale Zuordnung stimme ich mit Ihnen ab.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>alle Teilnehmer, zum Start</li><li>extreme Probleme laufen zuerst als 1:1</li></ul>
+          <div class="ergebnis"><b>Danach</b>Unklar → Schritt 2 · Sauber → Schritt 3</div>
         </div>
-        <div class="karte paket zeigen" data-stufe="2" tabindex="0" role="button" aria-pressed="false" style="--v:.12s">
-          <div class="kopfzeile-p"><span class="nr">2</span><div><div class="klein">Paket 2</div><h3>Leitplanken stellen</h3></div></div>
-          <p class="ziel"><b>Ziel:</b> Das Auto fährt in die richtige Richtung. Wir stellen die Leitplanken gemeinsam auf, innerhalb derer Ihr Berater seinen eigenen Spielraum hat.</p>
-          <div class="titelchen">Passt zu Personen, die …</div>
-          <ul class="liste"><li>motiviert sind, aber ohne Struktur arbeiten</li><li>keine feste Wochenplanung haben</li><li>am Telefon oder bei Einwänden unsicher sind</li><li>bei Problemen immer direkt zur Führungskraft kommen</li></ul>
-          <div class="ergebnis"><b>Ergebnis</b>Eine feste Wochenplanung im System, angepasste Akquisestandards, Sicherheit im Gespräch und die Fähigkeit, Probleme selbst systematisch zu lösen.</div>
+        <div class="karte paket zeigen" data-stufe="2" tabindex="0" role="button" aria-pressed="false" style="--v:0.08s">
+          <div class="kopfzeile-p"><span class="nr">2</span><div><div class="klein">Station Fahrer</div><h3>Warum schärfen (Gruppe)</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> 1 Stunde Gruppenarbeit zur Zielausarbeitung: Möglichkeiten durchspielen und ausprobieren. Zielprüfung: Was ist die andere Seite der Medaille, wovon trennt man sich bewusst? Mit klarer Deadline.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>Warum oder Ziele sind unklar</li><li>noch nicht sauber ausgearbeitet</li></ul>
+          <div class="ergebnis"><b>Danach</b>Danach Schritt 3</div>
         </div>
-        <div class="karte paket zeigen" data-stufe="3" tabindex="0" role="button" aria-pressed="false" style="--v:.24s">
-          <div class="kopfzeile-p"><span class="nr">3</span><div><div class="klein">Paket 3</div><h3>Reviewen</h3></div></div>
-          <p class="ziel"><b>Ziel:</b> Der Kurs wird gehalten. Ich prüfe regelmäßig die Ergebnisse oder die Zielplanung und nehme das Ergebnis als prüfende Instanz ab.</p>
-          <div class="titelchen">Passt zu Personen, die …</div>
-          <ul class="liste"><li>bereits laufen, aber regelmäßig einen Spiegel brauchen</li><li>Testberatungen machen, die nachgearbeitet werden müssen</li><li>Ziele haben, deren Umsetzung niemand nachhält</li></ul>
-          <div class="titelchen">Zwei Varianten</div>
-          <p style="font-size:14.5px">A: regelmäßig zusammensitzen und Ergebnisse prüfen. B: Review der Zielplanung.</p>
-          <div class="ergebnis"><b>Ergebnis</b>Geprüfte Ergebnisse, nachgearbeitete Testberatungen und für Sie eine laufende Übersicht pro Berater: aktueller Stand, Defizite und offene Punkte.</div>
+        <div class="karte paket zeigen" data-stufe="3" tabindex="0" role="button" aria-pressed="false" style="--v:0.16s">
+          <div class="kopfzeile-p"><span class="nr">3</span><div><div class="klein">Station TÜV</div><h3>Zahlen unter die Lupe</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Wo eine Zahl nicht stimmt, wird genau der Schritt davor geprüft und geschult: zu wenige B1 → Akquise, Quote B1 → B2 → der B1, und so weiter.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>Quoten passen nicht</li><li>zu wenige Ersttermine</li></ul>
+          <div class="ergebnis"><b>Danach</b>Stimmt alles → Schritt 4</div>
+        </div>
+        <div class="karte paket zeigen" data-stufe="4" tabindex="0" role="button" aria-pressed="false" style="--v:0.24s">
+          <div class="kopfzeile-p"><span class="nr">4</span><div><div class="klein">Station Bordcomputer</div><h3>Leitplanken stellen</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Wenn die Zahlen passen: Wo steckt er welche Zeit rein? Welche Systeme baut er? Was lässt sich automatisieren?</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>Zahlen passen</li><li>Zeit und Systeme sind noch ungeordnet</li></ul>
+          <div class="ergebnis"><b>Danach</b>Danach Schritt 5</div>
+        </div>
+        <div class="karte paket zeigen" data-stufe="5" tabindex="0" role="button" aria-pressed="false" style="--v:0.32s">
+          <div class="kopfzeile-p"><span class="nr">5</span><div><div class="klein">Station Beifahrer</div><h3>Reviewen</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Regelmäßig, damit es dranbleibt: Controllings, Ziele und Zwischenziele werden geprüft. Er hat einen Beifahrer, bis er selbst versteht, wie er richtig fährt.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>läuft schon</li><li>braucht einen Spiegel</li></ul>
+          <div class="ergebnis"><b>Danach</b>Danach Schritt 6</div>
+        </div>
+        <div class="karte paket zeigen" data-stufe="6" tabindex="0" role="button" aria-pressed="false" style="--v:0.40s">
+          <div class="kopfzeile-p"><span class="nr">6</span><div><div class="klein">Station Werkstattmeister</div><h3>Multiplizieren</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Wer selbst läuft, aber nicht multipliziert, bekommt die Werkzeuge, um sein Team auf diese Straße zu schicken. Oder sein Team kommt direkt mit in meine Schulungen.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>läuft selbst</li><li>multipliziert noch nicht</li></ul>
+          <div class="ergebnis"><b>Danach</b>Ziel erreicht</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section data-kapitel="Immer dabei" class="abschnitt dunkel">
-    <div class="weite nur-handy">
+  <section data-kapitel="Was Sie bekommen" class="abschnitt dunkel">
+    <div class="weite">
       <div class="kopfzeile zeigen">
-        <div class="augenbraue">Rundum sorglos</div>
-        <h2>Immer dabei</h2>
+        <div class="augenbraue">Was Sie bekommen</div>
+        <h2>Ihre Leute kommen voran. Sie bekommen den Kopf frei.</h2>
       </div>
       <div class="raster r2 karussell">
-        <div class="karte inklusive" data-abschnitt="automatisierung"><div class="augenbraue">Ab 5 Beratern kostenfrei</div><h3>Automatisierungspaket</h3><p>Allen voran die Terminerinnerungen: Ihre Kunden bekommen ihre Erinnerung mit Adresse oder Meet-Link automatisch, ohne dass jemand daran denken muss.</p></div>
-        <div class="karte inklusive"><div class="augenbraue">Für Sie</div><h3>Eigener Bereich</h3><p>Paket, Fortschritt und Stand jedes Beraters auf einen Blick, jederzeit online.</p></div>
+        <div class="karte inklusive zeigen"><div class="augenbraue">Eigenes Portal</div><h3>Alles an einem Ort</h3><p>Ergebnisse und Zwischenstände aller Personen, jederzeit online.</p></div>
+        <div class="karte inklusive zeigen" style="--v:.08s"><div class="augenbraue">Monatsreport</div><h3>Zu jeder Person</h3><p>Wo sie steht, was sich bewegt hat, was als Nächstes kommt.</p></div>
+        <div class="karte inklusive zeigen" style="--v:.16s"><div class="augenbraue">Zeit</div><h3>Für Ihre Familie</h3><p>Die Stunden, die Sie heute in Einzelbetreuung stecken.</p></div>
+        <div class="karte inklusive zeigen" style="--v:.24s"><div class="augenbraue">Kopf frei</div><h3>Systeme ohne Aufwand</h3><p>Sie müssen die Systeme nicht selbst bauen und überwachen. Langfristig fährt jeder neue Partner automatisch dieselbe Straße.</p></div>
       </div>
-      <p class="extras-kurz">Dazubuchbar: Onboarding, regelmäßige Stand-Calls und ich als direkter Ansprechpartner für Ihre Berater.</p>
     </div>
-    <div class="weite nur-pc">
-      <div class="kopfzeile zeigen">
-        <div class="augenbraue">Rundum sorglos</div>
-        <h2 data-abschnitt="automatisierung">Immer dabei, und was Sie dazubuchen können</h2><h2 data-ohne="automatisierung">Was Sie dazubuchen können</h2>
-        <p class="lead" data-abschnitt="automatisierung">Das kleine Automatisierungspaket gehört zu jedem Paket. Alles Weitere stellen Sie sich nach Bedarf als Extra dazu.</p><p class="lead" data-ohne="automatisierung">Zu jedem Paket stellen Sie sich nach Bedarf Extras dazu.</p>
-      </div>
-      <div class="karte zeigen" data-abschnitt="automatisierung" style="margin-bottom:20px; border-color: var(--gold)">
-        <div class="augenbraue">In jedem Paket enthalten</div>
-        <h3>Kleines Automatisierungspaket</h3>
-        <p>Ihre Berater erhalten mein Skript-System für Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails. Wir richten es gemeinsam ein. Das komplette System für Ihr ganzes Team finden Sie im <button class="wechsel-link" data-ziel="automatisierung">Paket Automatisierung</button>.</p>
-      </div>
-      <div class="augenbraue zeigen" style="margin-top:34px">Extras, zu jedem Paket buchbar</div>
+  </section>
+
+  <section data-kapitel="Was Sie brauchen" class="abschnitt">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Was Sie brauchen</div><h2>30 Minuten im Monat</h2><p class="lead">Report lesen, fünf Dinge entscheiden. Das Wachstum bleibt bei Ihnen.</p></div>
       <div class="raster r3 karussell">
-        <div class="karte zeigen"><h3>Onboarding</h3><p>Einstieg in die Systeme (z. B. KWU, Thronblick, Intranet, Gmail, Gemini), Aufbau eines eigenen Arbeitssystems und Hilfe bei Start-Hürden wie der Befreiung von der gesetzlichen Rentenversicherung oder dem Fragebogen zur steuerlichen Erfassung.</p></div>
-        <div class="karte zeigen" style="--v:.12s"><h3>Regelmäßige Stand-Calls</h3><p>Kurze, feste Calls, in denen wir den Stand halten: Was ist passiert, wo hakt es, was ist der nächste Schritt.</p></div>
-        <div class="karte zeigen" style="--v:.24s"><h3>Direkter Ansprechpartner</h3><p>Ich bin für Ihre Berater bei Fragen im Alltag zu Abläufen und Tools da, damit diese Fragen nicht bei Ihnen landen.</p></div>
+        <div class="karte linie zeigen"><h3>Mit wem starten wir?</h3><p>Alle Direkten parallel oder zuerst nur die, die Sie auswählen.</p></div>
+        <div class="karte linie zeigen" style="--v:.08s"><h3>Wer macht die Reviews?</h3><p>Wer prüft jeden Monat Controllings, Ziele und Zwischenziele: ich, Sie selbst oder Ihre normale Wochenplanung.</p></div>
+        <div class="karte linie zeigen" style="--v:.16s"><h3>Wer nimmt die Stationen ab?</h3><p>Wer bestätigt, dass jemand eine Station geschafft hat: Sie, ich oder eine andere Führungskraft.</p></div>
+        <div class="karte linie zeigen" style="--v:.24s"><h3>Wie teilen wir die Kosten auf?</h3><p>Gleich auf alle Teilnehmer oder nach Karrierestufe, den Rest übernehmen Sie.</p></div>
+        <div class="karte linie zeigen" style="--v:.32s"><h3>Ab welcher Benchmark zählt der Erfolgsanteil?</h3><p>Vorschlag: der Schnitt der letzten 3 Monate je Person. Wer neu ist, bildet seine Benchmark in den ersten 3 Monaten.</p></div>
       </div>
     </div>
   </section>
 
-  <section data-kapitel="Leistungen" class="abschnitt nur-pc">
+  <section data-kapitel="Kostenaufteilung" class="abschnitt creme nur-pc">
     <div class="weite">
-      <div class="kopfzeile zeigen"><div class="augenbraue">Leistungsübersicht</div><h2>Was genau in den Paketen enthalten ist</h2></div>
-      <div class="filter zeigen" role="group" aria-label="Paket hervorheben">
-        <button class="an" data-filter="">Alle Pakete</button>
-        <button data-filter="1">Paket 1 · Auto</button>
-        <button data-filter="2">Paket 2 · Leitplanken</button>
-        <button data-filter="3">Paket 3 · Review</button>
-      </div>
-      <div class="tabelle-rahmen anim">
-        <table id="leistungen" data-filter="">
-          <thead><tr><th>Leistung</th><th class="p p1">Paket 1<br>Auto</th><th class="p p2">Paket 2<br>Leitplanken</th><th class="p p3">Paket 3<br>Review</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div class="legende"><span><i class="raute"></i> Kerninhalt</span><span><i class="raute leer"></i> wird im Review nachbesprochen</span><span><b class="plus">+</b> als Extra buchbar</span></div>
-    </div>
-  </section>
-
-  <section data-kapitel="Formate" class="abschnitt creme nur-pc">
-    <div class="weite">
-      <div class="kopfzeile zeigen"><div class="augenbraue">Formate</div><h2>Einzeln, im Paket oder als individueller Workshop</h2></div>
-      <div class="raster r2 karussell" style="margin-bottom:34px">
-        <div class="karte linie zeigen"><h3>1:1-Begleitung</h3><p>Einzeltermine mit Ihren Beratern zu den Paketinhalten, abgerechnet nach Stunden. Für regelmäßige Begleitung oder mehrere geblockte Termine vereinbaren wir einen eigenen Preis.</p></div>
-        <div class="karte linie zeigen" style="--v:.12s"><h3>Individueller Workshop</h3><p>Sie stellen den Workshop aus den Bausteinen aller drei Pakete zusammen. Ich berate Sie dabei, welche Bereiche für Ihre Leute sinnvoll sind. Ein Tag mit 6 Stunden oder ein Wochenende mit 2 × 6 Stunden, vor Ort.</p></div>
-      </div>
-      <div class="augenbraue zeigen">Beliebte Workshop-Bausteine</div>
-      <div class="bausteine zeigen">
-        <span>Das eigene Warum</span><span>Ziele &amp; reale Kosten</span><span>Potenzialarbeit</span><span>Kalender-Coaching &amp; Wochenplanung</span><span>Telefonansätze</span><span>Feedback &amp; Einwandbehandlung</span><span>Saubere Kommunikation &amp; Auftreten</span><span>Emotionale Standfestigkeit</span><span>Systeme &amp; Tools im Alltag</span><span data-abschnitt="automatisierung">Automatisierung</span>
+      <div class="kopfzeile zeigen"><div class="augenbraue">Kostenaufteilung</div><h2>Ihre Leute zahlen mit, damit sie Zeit und Energie reinstecken</h2><p class="lead">Die Rechnung geht monatlich an Sie. Die Anteile regeln Sie mit Ihren Teilnehmern.</p></div>
+      <div class="raster r3 karussell">
+        <div class="karte linie zeigen"><div class="augenbraue">Gruppentermin · Modell 1</div><h3>Gleich auf alle</h3><p>Die 100 € pro Stunde werden durch die Teilnehmer geteilt: 4 Teilnehmer je 25 €, 5 Teilnehmer je 20 €. Sie tragen die Vorbereitung.</p></div>
+        <div class="karte linie zeigen" style="--v:.08s"><div class="augenbraue">Gruppentermin · Modell 2</div><h3>Nach Karrierestufe</h3><p>Je höher die Stufe, desto größer der Eigenanteil, z. B. Trainee und Associate 0 €, Analyst 10 €, Senior Analyst 20 €, Manager 40 €, Senior Manager 70 € pro Stunde. Den Rest übernehmen Sie.</p></div>
+        <div class="karte linie zeigen" style="--v:.16s"><div class="augenbraue">Einzeltermin 1:1</div><h3>Drei Möglichkeiten</h3><p>Die Person zahlt die 100 € selbst, 50 : 50 mit Ihnen oder nach Karrierestufe.</p></div>
       </div>
     </div>
   </section>
@@ -634,31 +630,33 @@
     <div class="weite">
       <div class="kopfzeile zeigen"><div class="augenbraue">Ablauf</div><h2>So starten wir</h2></div>
       <div class="ablauf anim">
-        <div class="schritt" style="--v:0s"><div class="nr">1</div><div><h3>Erstgespräch</h3><p>Sie erzählen mir, wen Sie einarbeiten und wo Ihre Leute gerade stehen.</p></div></div>
-        <div class="schritt" style="--v:.45s"><div class="nr">2</div><div><h3>Zuordnung</h3><p>Wir ordnen jede Person einem Paket oder Format zu und legen Termine fest.</p></div></div>
-        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Umsetzung</h3><p>Ich arbeite mit Ihren Leuten, einzeln oder im Workshop, inklusive <span data-abschnitt="automatisierung">kleinem Automatisierungspaket und </span>der gebuchten Extras.</p></div></div>
-        <div class="schritt" style="--v:1.35s"><div class="nr">4</div><div><h3>Stand halten</h3><p>Reviews aus Paket 3 und auf Wunsch Stand-Calls als Extra, damit Sie wissen, wo jeder steht.</p></div></div>
+        <div class="schritt" style="--v:0s"><div class="nr">1</div><div><h3>Vorstellen</h3><p>Ich stelle die Idee Ihren Leuten vor. Danach liefert jeder sein Warum und seine Zahlen.</p></div></div>
+        <div class="schritt" style="--v:.45s"><div class="nr">2</div><div><h3>Sichtung</h3><p>Ich werte alles aus und ordne jeden einer Station zu, final abgestimmt mit Ihnen.</p></div></div>
+        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Gruppen und 1:1</h3><p>Je Gruppe 1 Stunde pro Woche. Extreme Fälle laufen als 1:1.</p></div></div>
+        <div class="schritt" style="--v:1.35s"><div class="nr">4</div><div><h3>Monatsreport</h3><p>Sie lesen ihn und entscheiden. Nach 3 Monaten Review: weiter, anpassen oder stoppen.</p></div></div>
       </div>
     </div>
   </section>
 
   <section data-kapitel="Preise" class="abschnitt creme">
     <div class="weite">
-      <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Transparente Preise</h2><p class="lead">Pakete und Extras werden nach Aufwand im Stundensatz abgerechnet.</p></div>
+      <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Alles mit Obergrenze, damit es planbar bleibt</h2></div>
       <div class="raster r3 karussell">
-        <div class="karte preis zeigen"><div class="augenbraue">1:1 und Pakete</div><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><p>brutto pro Stunde. Bei mehreren geblockten Terminen oder regelmäßiger Zusammenarbeit Preis auf Verhandlungsbasis.</p></div>
-        <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Workshop · 1 Tag</div><div class="zahl" data-zahl="800" data-nach=" €">800 €</div><p>6 Stunden vor Ort, inklusive Anreise und Vorbereitung.</p></div>
-        <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Workshop · 2 Tage</div><div class="zahl" data-zahl="1200" data-nach=" €">1.200 €</div><p>12 Stunden vor Ort: Samstag und Sonntag je 6 Stunden.</p></div>
+        <div class="karte preis zeigen"><div class="augenbraue">Sichtung, Gruppe, 1:1</div><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><p>pro Stunde, auch für Reviews.</p></div>
+        <div class="karte preis zeigen" style="--v:.08s"><div class="augenbraue">Vorbereitung</div><div class="zahl" data-zahl="50" data-nach=" €">50 €</div><p>pro Stunde, mitprotokolliert.</p></div>
+        <div class="karte preis hervor zeigen" style="--v:.16s"><div class="augenbraue">Deckel</div><div class="zahl" data-zahl="2250" data-nach=" €">2.250 €</div><p>höchstens im Monat: 25 Stunden inklusive Vorbereitung.</p></div>
+        <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Erfolgsanteil</div><div class="zahl" data-zahl="5" data-nach=" %">5 %</div><p>auf den Mehrumsatz über der Benchmark, Laufzeit plus 6 Monate, höchstens 7.500 € (3 Monate).</p></div>
+        <div class="karte preis zeigen" style="--v:.32s"><div class="augenbraue">Abrechnung</div><div class="zahl">monatlich</div><p>eine Rechnung an Sie.</p></div>
+        <div class="karte preis zeigen" style="--v:.4s"><div class="augenbraue">Takt</div><div class="zahl" data-zahl="3" data-nach=" Monate">3 Monate</div><p>dann Review: weiter, anpassen oder stoppen.</p></div>
       </div>
     </div>
   </section>
 
   <section data-kapitel="Nicht enthalten" class="abschnitt nur-pc">
     <div class="weite raster r2">
-      <div class="zeigen"><div class="augenbraue">Abgrenzung</div><h2>Was in keinem Paket enthalten ist</h2></div>
+      <div class="zeigen"><div class="augenbraue">Abgrenzung</div><h2>Was nicht enthalten ist</h2></div>
       <ul class="liste nein zeigen" style="--v:.12s">
-        <li>Termine zur Gewinnung neuer Führungskräfte (P1-Gespräche)</li>
-        <li>AEC-Auswertungen</li>
+        <li>AEC-Auswertungen und P1-Gespräche</li>
         <li>Kundenberatungen. Dafür gibt es das Exposé <button class="wechsel-link" data-ziel="beratung">Beratung</button>.</li>
       </ul>
     </div>
@@ -938,66 +936,9 @@
 
 <script>
 (function () {
-  // ---------- Leistungstabelle (1 = Kerninhalt, o = im Review nachbesprochen, + = Extra) ----------
-  var zeilen = [
-    ['Motivation, Ziele & Stand'],
-    ['Das eigene Warum finden, Gründe zu handeln', '1', '', ''],
-    ['Ziele tiefgründig erarbeiten', '1', '', 'o'],
-    ['Reale Kosten ausarbeiten (mit Methode)', '1', '', 'o'],
-    ['Jahresplanung, Basics, Potenzialarbeit', '1', '', 'o'],
-    ['Ängste offenlegen, Ausreden ehrlich ansprechen, Konzepte für Tiefphasen', '1', '', ''],
-    ['Emotionale Standfestigkeit', '1', '', ''],
-    ['Neue Menschen kennenlernen, Vertrauensaufbau zu Kunden und Partnern', '1', '', ''],
-    ['Struktur & Gesprächspraxis'],
-    ['Hilfe zur Selbsthilfe: Probleme selbst lösen durch gezielte Fragen', '', '1', ''],
-    ['Kalender-Coaching und Wochenplanung im System', '', '1', ''],
-    ['Akquisestandards aus dem KWU anpassen und üben (z. B. Altersvorsorgedepot)', '', '1', ''],
-    ['Telefonansätze, Feedback-Ansatz, Einwandbehandlung', '', '1', ''],
-    ['Kommunikation und Auftreten: Tonlage, Körpersprache, Füllwörter, klare Sprache', '', '1', ''],
-    ['Prüfen & Nachhalten'],
-    ['Regelmäßige Ergebnis-Reviews (Variante A)', '', '', '1'],
-    ['Review der Zielplanung (Variante B)', '', '', '1'],
-    ['Testberatungen nacharbeiten und Ergebnisse abnehmen', '', '', '1'],
-    ['Laufende Übersicht pro Berater für die Führungskraft', '', '', '1'],
-    ['In jedem Paket', 'automatisierung'],
-    ['Kleines Automatisierungspaket per Skript, gemeinsam eingerichtet', '1', '1', '1', 'automatisierung'],
-    ['Extras, zu jedem Paket buchbar'],
-    ['Onboarding in Systeme und Start-Hürden', '+', '+', '+'],
-    ['Regelmäßige Stand-Calls', '+', '+', '+'],
-    ['Direkter Ansprechpartner im Alltag', '+', '+', '+'],
-  ];
-  var tabelle = document.getElementById('leistungen');
-  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
-  var nr = 0;
-  // 5. Feld bzw. 2. Feld bei Gruppen = Abschnitt (inhalte/abschnitte.js); im Live ohne diesen Abschnitt fehlt die Zeile.
-  zeilen = zeilen.filter(function (z) { var ab = z.length === 2 ? z[1] : z[4]; return !(ab && window.sfAbschnittAus && window.sfAbschnittAus(ab)); });
-  tabelle.tBodies[0].innerHTML = zeilen.map(function (z) {
-    if (z.length <= 2) return '<tr class="gruppe"><td colspan="4">' + esc(z[0]) + '</td></tr>';
-    var zellen = [1, 2, 3].map(function (p) {
-      var w = z[p], inhalt = '';
-      if (w === '1') inhalt = '<i class="raute" style="transition-delay:' + (nr * 40) + 'ms" aria-label="Kerninhalt"></i>';
-      if (w === 'o') inhalt = '<i class="raute leer" style="transition-delay:' + (nr * 40) + 'ms" aria-label="im Review nachbesprochen"></i>';
-      if (w === '+') inhalt = '<span class="plus" aria-label="als Extra buchbar">+</span>';
-      return '<td class="p p' + p + '">' + inhalt + '</td>';
-    }).join('');
-    nr++;
-    return '<tr data-p="' + [1, 2, 3].filter(function (p) { return z[p]; }).join('') + '"><td>' + esc(z[0]) + '</td>' + zellen + '</tr>';
-  }).join('');
-
-  function filtern(p) {
-    tabelle.setAttribute('data-filter', p);
-    tabelle.querySelectorAll('tbody tr[data-p]').forEach(function (tr) {
-      tr.classList.toggle('aus', !!p && tr.getAttribute('data-p').indexOf(p) === -1);
-    });
-    document.querySelectorAll('.filter button').forEach(function (b) { b.classList.toggle('an', b.getAttribute('data-filter') === p); });
-  }
-  document.querySelectorAll('.filter button').forEach(function (b) {
-    b.addEventListener('click', function () { filtern(b.getAttribute('data-filter')); });
-  });
-
   // ---------- Pakete: Auto fährt mit ----------
   var strasse = document.querySelector('.strasse');
-  var orte = { 1: '16.66%', 2: '50%', 3: '83.33%' };
+  var orte = { 1: '8.33%', 2: '25%', 3: '41.67%', 4: '58.33%', 5: '75%', 6: '91.67%' };   // 6 Stationen wie im Artefakt (Jay 08.12.)
   function paket(stufe) {
     strasse.setAttribute('data-stufe', stufe);
     strasse.querySelector('.auto').style.left = orte[stufe];
