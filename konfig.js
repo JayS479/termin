@@ -10,8 +10,11 @@ var SF = {
   // Partnerbereich für Führungskräfte (Apps-Script-Web-App, Google-Anmeldung). Leer = Login zeigt Hinweis.
   // Login-Schalter: false = Login-Knopf bleibt sichtbar, die Login-Seite zeigt nur "Demo-Version ansehen".
   // Google-Anmeldung und Registrierung sind dann aus (Code bleibt drin). Wieder einschalten: true.
-  LOGIN_AN: false,
-  PARTNERBEREICH: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbywYlXwXwx3zDaG5DVgzFw-r3oa4DiqDD_RA0YzUyh9n3gPiHMq0o-XSR1kzNmaMG7m-g/exec',
+  // Live seit 08.12. an (Jay): „Mit Google anmelden“ führt nach /partnerbereich/. Dort prüft die Google-Web-App selbst, wer angemeldet ist.
+  LOGIN_AN: true,
+  PARTNERBEREICH: '/partnerbereich/',
+  // Echte Adresse des Live-Partnerbereichs (Apps-Script-Projekt „Partnerbereich“). Wird nur in /partnerbereich/ eingebettet.
+  PARTNERBEREICH_AKTIV: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbywYlXwXwx3zDaG5DVgzFw-r3oa4DiqDD_RA0YzUyh9n3gPiHMq0o-XSR1kzNmaMG7m-g/exec',
   // Muster-Partnerbereich (nur Justin, zum Testen). Wird über portal.sabo-finanzen.de/muster/ benutzt.
   PARTNERBEREICH_MUSTER: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxv6HJ2bGX-lTO9Ijscr7jLiwpB4k5vA1_j9diq4HPVk_tUzgwOgNKKfxOxQkBDap4_lg/exec',
   // Demo-Partnerbereich (Klon des Musters, zum Vorführen und Testen). Wird über portal.sabo-finanzen.de/demo/ benutzt.
