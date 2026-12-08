@@ -36,4 +36,12 @@
     return z;
   }
   setTimeout(function () { if (!geladen) a.classList.add('zeigen'); }, 20000);
+  // data-anmelden: Seiten mit Google-Anmeldung (Partnerbereich). Google zeigt seine Anmelde-/Kontoauswahl-Seite
+  // nie im Rahmen (X-Frame-Options DENY) → leere Seite. Meldet sich die Web-App kurz nach dem Laden nicht,
+  // öffnen wir sie direkt (ganzes Fenster), dort klappt die Anmeldung. Danach läuft es wieder im Rahmen.
+  if (skript.hasAttribute('data-anmelden')) {
+    var weiter = function () { if (!geladen) location.replace(url); };
+    app.addEventListener('load', function () { setTimeout(weiter, 4000); });
+    setTimeout(weiter, 15000);
+  }
 })();
