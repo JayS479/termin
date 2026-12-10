@@ -25,7 +25,7 @@
   var heute = new Date();
   var isoHeute = heute.toISOString().slice(0, 10);
   $$('input[type=date]').forEach(function (i) { i.max = isoHeute; });
-  $$('input[type=month]').forEach(function (i) { if (i.name !== 'kfoWann') i.max = isoHeute.slice(0, 7); });
+  $$('input[type=month]').forEach(function (i) { i.max = isoHeute.slice(0, 7); });
 
   // Versicherungsbeginn: die nächsten sechs Monatsersten
   (function () {
