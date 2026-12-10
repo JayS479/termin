@@ -39,6 +39,9 @@ var SF = {
   // Zahnzusatz-Fragebogen (/kunden/zahnzusatz/): Web-App „Zahnfragebogen“ (Apps Script, Ausführen als Justin, Zugriff „Jeder“).
   // Macht aus den Antworten ein PDF und mailt es an Justin. Leer = Seite läuft im Testbetrieb und sendet nichts.
   ZAHNFRAGEBOGEN: 'https://script.google.com/macros/s/AKfycbxZ512BCxmbe7QQJqTNs5Di4_r_NfBm5tiHxb8w3wUsloCDWvpyur6Iv3tyxsiDSb21/exec',
+  // Kfz-Wechsel-Fragebogen (/kunden/kfz/): dieselbe Web-App wie der Zahnzusatz-Fragebogen („Zahnfragebogen“, nimmt art 'kfz' an).
+  // Macht aus den Antworten ein PDF und mailt es mit den hochgeladenen Unterlagen an Justin. Leer = Seite läuft im Testbetrieb und sendet nichts.
+  KFZFRAGEBOGEN: 'https://script.google.com/macros/s/AKfycbxZ512BCxmbe7QQJqTNs5Di4_r_NfBm5tiHxb8w3wUsloCDWvpyur6Iv3tyxsiDSb21/exec',
   TELEFON: '0160 7942633',
   MAIL: 'justin.sabo@koenigswege.com',
   // Rechtliches liegt auf der Hauptwebsite (Strato) und gilt auch für dieses Portal
