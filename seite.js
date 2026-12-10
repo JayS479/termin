@@ -13,6 +13,7 @@
     var punkte = [
       ['start', '/', 'Start'],
       ['buchen', '/buchen/', 'Termin buchen'],
+      ['kunden', '/kunden/', 'Kunden'],
       ['partner', '/partner/', 'Partner'],
       ['business', '/businesspartner/', 'Businesspartner'],
     ];

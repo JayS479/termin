@@ -10,8 +10,10 @@ Portalseite von Sabo Finanzen (statisch, GitHub Pages).
 
 | Adresse | Inhalt |
 |---|---|
-| `/` | Startseite mit den Wegen Termin buchen, Partner, Businesspartner |
+| `/` | Startseite mit den Wegen Termin buchen, Partner, Businesspartner (Menü: Start, Termin buchen, Kunden, Partner, Businesspartner) |
 | `/buchen/` | Buchungstool (Google Apps Script) eingebettet, Parameter wie `?art=B1` werden durchgereicht |
+| `/kunden/` | Für Kunden: Übersicht der Kunden-Themen (zurzeit Krankenkasse) |
+| `/kunden/krankenkasse/#allgemein` / `#hek` | Krankenkasse wechseln: allgemeiner Vergleich (Bonusrechner) oder HEK mit Schritt-Anleitung und Flyern als PDF |
 | `/partner/` | Partnerportal des Buchungstools (`?portal=1`): eintragen, persönlichen Link erhalten |
 | `/businesspartner/#beratung` | Exposé Beratung |
 | `/businesspartner/#partnerentwicklung` | Exposé Partnerentwicklung (Führung, Einarbeitung & Mentoring) |
