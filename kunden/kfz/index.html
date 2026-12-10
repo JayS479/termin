@@ -130,6 +130,7 @@
 
   /* ---------- Kfz: Hochladen, Empfehlung, Wiederholblöcke ---------- */
   [hidden] { display: none !important; }
+  .fertig-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   .wahl label { max-width: 100%; }
   .wahl label span { flex-wrap: wrap; }
   .hochladen { border: 1.5px dashed var(--gold); border-radius: 14px; background: var(--weiss); padding: 16px; text-align: center; }
@@ -668,8 +669,11 @@
         <div class="augenbraue">Gesendet</div>
         <h2>Danke, <span id="dankeName"></span>!</h2>
         <p class="lead" style="margin-top:12px">Deine Angaben sind bei mir angekommen. Ich rechne jetzt deinen Wechsel durch und melde mich bei dir, meist innerhalb von zwei Werktagen.</p>
-        <p style="color:var(--grau)">Lieber direkt besprechen? Dann buch dir gleich einen Termin.</p>
-        <a class="knopf" href="/buchen/">Termin buchen <span class="pfeil">→</span></a>
+        <p style="color:var(--grau)">Noch weitere Themen oder Fragen? Dann buch dir gleich einen Termin.</p>
+        <div class="fertig-knoepfe">
+          <a class="knopf" href="/buchen/">Termin buchen <span class="pfeil">→</span></a>
+          <a class="knopf hell" href="/kunden/">← Zurück zum Hauptmenü</a>
+        </div>
       </div>
     </div>
 
@@ -718,7 +722,7 @@
   </template>
 </main>
 <footer id="fuss"></footer>
-<script src="fragebogen.js?v=1"></script>
+<script src="fragebogen.js?v=2"></script>
 <script src="/seite.js"></script>
 </body>
 </html>
