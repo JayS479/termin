@@ -113,6 +113,8 @@
   .einwilligung[hidden] { display: none; }
   .einwilligung small { display: block; color: var(--grau); margin-top: 6px; font-size: 13px; }
 
+  .steuerung[hidden] { display: none; }
+  .fertig-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   .steuerung { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
   .steuerung .knopf { justify-content: center; }
   .steuerung .zurueck { visibility: hidden; }
@@ -519,8 +521,11 @@
         <div class="augenbraue">Gesendet</div>
         <h2>Danke, <span id="dankeName"></span>!</h2>
         <p class="lead" style="margin-top:12px">Deine Angaben sind bei mir angekommen. Ich vergleiche jetzt passende Tarife und melde mich bei dir, meist innerhalb von zwei Werktagen.</p>
-        <p style="color:var(--grau)">Lieber direkt besprechen? Dann buch dir gleich einen Termin.</p>
-        <a class="knopf" href="/buchen/">Termin buchen <span class="pfeil">→</span></a>
+        <p style="color:var(--grau)">Noch weitere Themen oder Fragen? Dann buch dir gleich einen Termin.</p>
+        <div class="fertig-knoepfe">
+          <a class="knopf" href="/buchen/">Termin buchen <span class="pfeil">→</span></a>
+          <a class="knopf hell" href="/kunden/">← Zurück zum Hauptmenü</a>
+        </div>
       </div>
     </div>
 
@@ -531,7 +536,7 @@
   </form>
 </main>
 <footer id="fuss"></footer>
-<script src="fragebogen.js?v=5"></script>
+<script src="fragebogen.js?v=6"></script>
 <script src="/seite.js"></script>
 </body>
 </html>
