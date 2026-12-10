@@ -56,84 +56,10 @@
     // Letzter Zahnarztbesuch länger als 2 Jahre her?
     var lb = wert('letzterBesuch'), hinweis = $('#besuchHinweis');
     if (lb) { var d = new Date(lb + '-01'); hinweis.hidden = (heute - d) / 864e5 < 731; } else hinweis.hidden = true;
-    schemaPruefen();
   }
   function sichtbar(el) {
     for (var e = el; e && e !== form; e = e.parentElement) if (e.hidden) return false;
     return true;
-  }
-
-  // ---------- Zahnschema ----------
-  var OBEN_R = [18, 17, 16, 15, 14, 13, 12, 11], OBEN_L = [21, 22, 23, 24, 25, 26, 27, 28];
-  var UNTEN_R = [48, 47, 46, 45, 44, 43, 42, 41], UNTEN_L = [31, 32, 33, 34, 35, 36, 37, 38];
-  var WEISHEIT = [18, 28, 38, 48];
-  var NAMEN = { fehlt: 'Fehlt (nicht ersetzt)', behandlung: 'Behandlung geplant', krone: 'Krone', bruecke: 'Brücke', implantat: 'Implantat', prothese: 'Prothese' };
-  var zaehne = {};          // { 36: 'fehlt', ... }
-  var werkzeug = 'fehlt';
-  var autoWerte = {};       // was das Schema zuletzt in die Anzahl-Felder geschrieben hat
-
-  function haelfte(liste, cls, titel) {
-    return '<div class="haelfte ' + cls + '" data-titel="' + titel + '">' + liste.map(function (n) {
-      return '<button type="button" class="zahn" data-nr="' + n + '" aria-label="Zahn ' + n + '">' + n + '</button>';
-    }).join('') + '</div>';
-  }
-  $('#schema').innerHTML =
-    '<div class="kiefer oben"><div class="kieferzeile"><span>Oberkiefer · rechts</span><span>links</span></div>' + haelfte(OBEN_R, 'r', 'Oben rechts') + haelfte(OBEN_L, 'l', 'Oben links') + '</div>' +
-    '<div class="kiefer unten">' + haelfte(UNTEN_R, 'r', 'Unten rechts') + haelfte(UNTEN_L, 'l', 'Unten links') + '<div class="kieferzeile" style="margin:6px 0 0"><span>Unterkiefer · rechts</span><span>links</span></div></div>';
-
-  $$('.werkzeuge button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      werkzeug = b.getAttribute('data-werkzeug');
-      $$('.werkzeuge button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    });
-  });
-  $('#schema').addEventListener('click', function (e) {
-    var z = e.target.closest('.zahn'); if (!z) return;
-    var nr = z.getAttribute('data-nr');
-    if (zaehne[nr] === werkzeug) delete zaehne[nr]; else zaehne[nr] = werkzeug;
-    geaendert = true;
-    schemaZeigen();
-  });
-  $('#schemaLeeren').addEventListener('click', function () { zaehne = {}; schemaZeigen(); });
-
-  function zaehlen() {
-    var z = {};
-    Object.keys(zaehne).forEach(function (nr) {
-      var st = zaehne[nr];
-      if (st === 'fehlt' && WEISHEIT.indexOf(+nr) !== -1) return;   // Weisheitszähne zählen nicht
-      z[st] = (z[st] || 0) + 1;
-    });
-    return z;
-  }
-  function schemaZeigen() {
-    $$('.zahn').forEach(function (b) {
-      var st = zaehne[b.getAttribute('data-nr')];
-      if (st) { b.setAttribute('data-st', st); b.title = NAMEN[st]; } else { b.removeAttribute('data-st'); b.title = ''; }
-    });
-    var z = zaehlen();
-    var teile = Object.keys(NAMEN).filter(function (k) { return z[k]; }).map(function (k) { return '<span>' + NAMEN[k] + ': <b>' + z[k] + '</b></span>'; });
-    $('#zaehlung').innerHTML = teile.length ? teile.join('') : 'Noch nichts markiert.';
-    // Anzahl-Felder mitführen, solange der Kunde sie nicht selbst überschrieben hat
-    var summen = { festAnzahl: (z.krone || 0) + (z.bruecke || 0) + (z.implantat || 0), protheseAnzahl: z.prothese || 0, fehlendAnzahl: z.fehlt || 0 };
-    Object.keys(summen).forEach(function (n) {
-      var f = form.elements[n];
-      if (f.value === '' || f.value === String(autoWerte[n] || '')) { f.value = summen[n] || ''; autoWerte[n] = summen[n] || ''; }
-    });
-    schemaPruefen();
-  }
-  // Passt das Schema zu den Antworten? Nur Hinweis, wir ändern keine Antwort selbst.
-  function schemaPruefen() {
-    var z = zaehlen(), box = $('#schemaHinweis');
-    if (!box) {
-      box = document.createElement('p'); box.id = 'schemaHinweis'; box.className = 'meldung warn'; box.hidden = true;
-      $('#zaehlung').parentNode.insertBefore(box, $('#zaehlung').nextSibling);
-    }
-    var t = [];
-    if (z.fehlt && wert('fehlend') === 'Nein') t.push('Im Zahnschema sind fehlende Zähne markiert, oben steht aber „Nein“.');
-    if (((z.krone || 0) + (z.bruecke || 0) + (z.implantat || 0)) && wert('fest') === 'Nein') t.push('Im Zahnschema ist festsitzender Zahnersatz markiert, oben steht aber „Nein“.');
-    if (z.prothese && wert('prothese') === 'Nein') t.push('Im Zahnschema ist eine Prothese markiert, oben steht aber „Nein“.');
-    box.textContent = t.join(' ') + (t.length ? ' Bitte kurz prüfen.' : '');
-    box.hidden = !t.length;
   }
 
   // ---------- Prüfen eines Schritts ----------
@@ -156,7 +82,6 @@
       var v = el.value.trim(), ok = true;
       if (el.required && !v) ok = false;
       else if (v && el.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-      else if (v && el.name === 'plz') ok = /^\d{5}$/.test(v);
       else if (v && el.name === 'geburtsdatum') { var g = new Date(v); ok = g < heute && g.getFullYear() > heute.getFullYear() - 110; }
       else if (v && el.type === 'number') ok = !isNaN(+v) && (el.min === '' || +v >= +el.min) && (el.max === '' || +v <= +el.max);
       if (!ok) fehler.push(el.closest('label') || el);
@@ -203,21 +128,11 @@
           frage = sp ? text(sp) : text($('legend', el.closest('fieldset')));
           antwort = schoen(el);
         }
-        if (antwort) a.eintraege.push([frage, antwort]);
+        a.eintraege.push([frage, antwort || 'keine Angabe']);   // jede sichtbare Frage kommt ins PDF, auch leere
       });
-      if (nr === 2) {
-        var z = schemaText();
-        if (z) a.eintraege.push(['Zahnschema', z]);
-      }
       abschnitte.push(a);
     });
     return abschnitte;
-  }
-  function schemaText() {
-    return Object.keys(NAMEN).map(function (k) {
-      var n = Object.keys(zaehne).filter(function (nr) { return zaehne[nr] === k; }).sort(function (a, b) { return a - b; });
-      return n.length ? NAMEN[k] + ': ' + n.join(', ') : '';
-    }).filter(Boolean).join('\n');
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function uebersichtZeigen() {
@@ -266,9 +181,8 @@
     }
     var daten = {
       art: 'zahnzusatz', version: 1, test: TEST,
-      person: { vorname: wert('vorname'), nachname: wert('nachname'), email: wert('email'), telefon: wert('telefon'), geburtsdatum: schoen(form.elements.geburtsdatum) },
+      person: { vorname: wert('vorname'), nachname: wert('nachname'), email: wert('email'), geburtsdatum: schoen(form.elements.geburtsdatum) },
       abschnitte: einsammeln(),
-      zahnschema: zaehne,
       einwilligung: { text: text($('#einwilligungBox span')), vertretung: $('#vertretungBox').hidden ? '' : text($('#vertretungBox span')), zeit: new Date().toISOString() },
       webseite: wert('webseite'),
       dauerSek: Math.round((Date.now() - gestartet) / 1000)
@@ -299,6 +213,6 @@
   var sn = document.createElement('div'); sn.id = 'schrittName'; sn.className = 'schrittname';
   $('.fortschritt').appendChild(sn);
 
-  folgen(); schemaZeigen(); zeige(1);
+  folgen(); zeige(1);
   window.scrollTo(0, 0);
 })();

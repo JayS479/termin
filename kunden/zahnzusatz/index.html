@@ -95,42 +95,6 @@
   .meldung { margin-top: 14px; font-size: 14px; color: var(--grau); border-left: 3px solid var(--gold-hell); padding: 4px 0 4px 14px; }
   .meldung.warn { border-left-color: #c0392b; color: #8e2b20; }
 
-  /* ---------- Zahnschema ---------- */
-  .werkzeuge { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
-  .werkzeuge button { display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid var(--rand); background: var(--weiss); border-radius: 999px; padding: 8px 13px; font: 600 13.5px/1.2 var(--sans); color: var(--text); cursor: pointer; transition: border-color .2s, background .2s; }
-  .werkzeuge button i { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
-  .werkzeuge button[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--weiss); }
-  .schema { background: var(--creme); border: 1px solid var(--rand); border-radius: 16px; padding: 14px 10px; }
-  .kiefer { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-  .kiefer + .kiefer { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--gold-hell); }
-  .haelfte { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 0 4px; }
-  .haelfte.r { border-right: 1px dashed var(--gold-hell); }
-  .kieferzeile { grid-column: 1 / -1; display: flex; justify-content: space-between; font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 6px; padding: 0 4px; }
-  .zahn { position: relative; aspect-ratio: 3 / 4; border: 1.5px solid #d9cfb4; background: var(--weiss); cursor: pointer; padding: 0; font: 700 11px/1 var(--sans); color: var(--grau); border-radius: 42% 42% 30% 30% / 34% 34% 22% 22%; display: grid; place-items: end center; padding-bottom: 5px; transition: background .15s, border-color .15s, transform .12s; touch-action: manipulation; }
-  .unten .zahn { border-radius: 30% 30% 42% 42% / 22% 22% 34% 34%; place-items: start center; padding: 5px 0 0; }
-  .zahn:hover { border-color: var(--gold); }
-  .zahn:active { transform: scale(.93); }
-  .zahn[data-st] { color: var(--weiss); border-color: transparent; }
-  .zahn[data-st="fehlt"] { background: repeating-linear-gradient(135deg, #f3e6e3 0 5px, #fff 5px 10px); border: 1.5px dashed #c0392b; color: #c0392b; }
-  .zahn[data-st="fehlt"]::after { content: '×'; position: absolute; inset: 0; display: grid; place-items: center; font: 400 22px/1 var(--sans); }
-  .z-fehlt { background: repeating-linear-gradient(135deg, #f3e6e3 0 3px, #fff 3px 6px); border: 1.5px dashed #c0392b; }
-  .zahn[data-st="krone"], .z-krone { background: #cc9b00; }
-  .zahn[data-st="bruecke"], .z-bruecke { background: #7a5c1e; }
-  .zahn[data-st="implantat"], .z-implantat { background: #2f6f8f; }
-  .zahn[data-st="prothese"], .z-prothese { background: #6b6b6b; }
-  .zahn[data-st="behandlung"], .z-behandlung { background: #c0392b; }
-  .zaehlung { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 13.5px; color: var(--grau); }
-  .zaehlung b { color: var(--text); }
-  .schema-fuss { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--grau); }
-  .schema-fuss button { border: 0; background: none; color: var(--gold-text); font: 700 13px/1 var(--sans); cursor: pointer; padding: 6px 0; }
-  @media (max-width: 560px) {
-    .kiefer { grid-template-columns: 1fr; }
-    .haelfte.r { border-right: 0; border-bottom: 1px dashed var(--gold-hell); padding-bottom: 8px; margin-bottom: 8px; }
-    .zahn { font-size: 12px; }
-    .kieferzeile { display: none; }
-    .haelfte::before { content: attr(data-titel); grid-column: 1 / -1; font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); margin: 2px 0 4px; }
-  }
-
   /* ---------- Zusammenfassung, Einwilligung, Knöpfe ---------- */
   .uebersicht { display: grid; gap: 14px; }
   .uebersicht section { border: 1px solid var(--rand); border-radius: 14px; overflow: hidden; }
@@ -175,7 +139,7 @@
       <div class="augenbraue">Zahnzusatzversicherung</div>
       <h1>Dein Zahnstatus. <em>In fünf Minuten erfasst.</em></h1>
       <p class="lead">Mit deinen Angaben kann ich Tarife gezielt vergleichen und dir nur das zeigen, was für deine Zähne wirklich passt. Deine Antworten gehen direkt und nur an mich.</p>
-      <div class="eckdaten"><span>5 kurze Schritte</span><span>Zahnschema zum Antippen</span><span>Kein Konto nötig</span></div>
+      <div class="eckdaten"><span>5 kurze Schritte</span><span>Auch fürs Handy</span><span>Kein Konto nötig</span></div>
     </div>
   </section>
 
@@ -219,14 +183,10 @@
         <fieldset class="frage" data-titel="Versicherte Person">
           <legend class="pflicht">Versicherte Person</legend>
           <div class="felder">
-            <label class="feld"><span>Anrede</span><select name="anrede"><option value="">–</option><option>Frau</option><option>Herr</option><option>Divers</option><option>Kind</option></select></label>
-            <label class="feld"><span class="pflicht">Geburtsdatum</span><input type="date" name="geburtsdatum" required max="2099-12-31"></label>
             <label class="feld"><span class="pflicht">Vorname</span><input type="text" name="vorname" autocomplete="given-name" required></label>
             <label class="feld"><span class="pflicht">Nachname</span><input type="text" name="nachname" autocomplete="family-name" required></label>
+            <label class="feld"><span class="pflicht">Geburtsdatum</span><input type="date" name="geburtsdatum" required max="2099-12-31"></label>
             <label class="feld"><span class="pflicht">E-Mail für Rückfragen</span><input type="email" name="email" autocomplete="email" inputmode="email" required></label>
-            <label class="feld"><span>Telefon</span><input type="tel" name="telefon" autocomplete="tel" inputmode="tel"></label>
-            <label class="feld"><span>PLZ</span><input type="text" name="plz" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="\d{5}"></label>
-            <label class="feld"><span>Beruf</span><input type="text" name="beruf" autocomplete="organization-title"></label>
           </div>
         </fieldset>
 
@@ -284,7 +244,6 @@
                 <label class="feld"><span>Soll eine Lücke versorgt werden?</span>
                   <select name="fehlendPlan"><option value="">Bitte wählen</option><option>Nein, im Moment nicht</option><option>Ja, Behandlung ist angeraten oder geplant</option><option>Weiß ich noch nicht</option></select></label>
               </div>
-              <p class="hilfe" style="margin-top:10px">Tipp: Markiere die Zähne unten im Zahnschema, dann zählt es mit.</p>
             </div>
           </div>
         </fieldset>
@@ -338,22 +297,6 @@
             </div>
           </div>
         </fieldset>
-
-        <div class="frage" data-titel="Zahnschema">
-          <div class="titel">Zahnschema <span style="font-weight:500;color:var(--grau)">(freiwillig, hilft mir sehr)</span></div>
-          <p class="hilfe">Erst oben eine Markierung wählen, dann die Zähne antippen. Nochmal tippen entfernt die Markierung. Die Ansicht ist so, als würdest du in den Spiegel schauen.</p>
-          <div class="werkzeuge" role="toolbar" aria-label="Markierung wählen">
-            <button type="button" data-werkzeug="fehlt" aria-pressed="true"><i class="z-fehlt"></i>Fehlt</button>
-            <button type="button" data-werkzeug="behandlung" aria-pressed="false"><i class="z-behandlung"></i>Behandlung geplant</button>
-            <button type="button" data-werkzeug="krone" aria-pressed="false"><i class="z-krone"></i>Krone</button>
-            <button type="button" data-werkzeug="bruecke" aria-pressed="false"><i class="z-bruecke"></i>Brücke</button>
-            <button type="button" data-werkzeug="implantat" aria-pressed="false"><i class="z-implantat"></i>Implantat</button>
-            <button type="button" data-werkzeug="prothese" aria-pressed="false"><i class="z-prothese"></i>Prothese</button>
-          </div>
-          <div class="schema" id="schema"></div>
-          <div class="zaehlung" id="zaehlung"></div>
-          <div class="schema-fuss"><span>Zahlen = internationales Zahnschema (wie beim Zahnarzt).</span><button type="button" id="schemaLeeren">Alles zurücksetzen</button></div>
-        </div>
       </div>
     </div>
 
@@ -592,7 +535,7 @@
   </form>
 </main>
 <footer id="fuss"></footer>
-<script src="fragebogen.js?v=2"></script>
+<script src="fragebogen.js?v=3"></script>
 <script src="/seite.js"></script>
 </body>
 </html>
