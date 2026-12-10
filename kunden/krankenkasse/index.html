@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krankenkasse wechseln · Sabo Finanzen</title>
+<meta name="description" content="Krankenkasse wechseln in drei Schritten: allgemeiner Vergleich oder direkt zur HEK mit Bonusprogramm. Kurze Anleitung von Justin Sabo.">
+<link rel="icon" type="image/png" href="/bilder/favicon.png">
+<link rel="stylesheet" href="/schriften/schriften.css">
+<link rel="stylesheet" href="/stil.css">
+<script src="/konfig.js"></script>
+<style>
+  .held { position: relative; overflow: hidden; padding: clamp(40px, 6vw, 70px) 0 clamp(36px, 5vw, 56px); background: radial-gradient(1100px 520px at 90% -10%, #f6e7b4 0%, rgba(246, 231, 180, 0) 62%), var(--creme); border-bottom: 1px solid var(--rand); }
+  .held .ss { position: absolute; right: -50px; bottom: -60px; width: min(40vw, 380px); opacity: .05; pointer-events: none; transform: rotate(-8deg); }
+  .held h1 { max-width: 860px; }
+  .held h1 em { font-style: italic; color: var(--gold); }
+  .held .lead { margin-top: 18px; }
+  .pfad { font-size: 13.5px; color: var(--grau); margin-bottom: 14px; }
+  .pfad a { color: var(--grau); text-decoration: none; }
+  .pfad a:hover { color: var(--gold-text); }
+
+  /* ---------- Links die Reiter, rechts der Inhalt ---------- */
+  .kk { display: grid; grid-template-columns: 240px 1fr; gap: clamp(24px, 4vw, 48px); align-items: start; padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(60px, 8vw, 96px); }
+  .reiter { position: sticky; top: calc(var(--kopf) + 20px); display: grid; gap: 8px; }
+  .reiter .titel { font: 700 11.5px/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 6px 4px; }
+  .reiter button { display: block; width: 100%; text-align: left; border: 1px solid var(--rand); background: var(--weiss); border-radius: 14px; padding: 14px 16px; cursor: pointer; font: 700 16px/1.25 var(--sans); color: var(--text); transition: background .2s, border-color .2s, color .2s, transform .2s; }
+  .reiter button small { display: block; font-weight: 500; font-size: 12.5px; color: var(--grau); margin-top: 3px; }
+  .reiter button:hover { border-color: var(--gold); transform: translateX(3px); }
+  .reiter button[aria-selected="true"] { background: var(--text); border-color: var(--text); color: var(--weiss); }
+  .reiter button[aria-selected="true"] small { color: #d6cfbd; }
+
+  .ansicht { display: none; }
+  .ansicht.an { display: block; animation: wechsel .6s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes wechsel { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .ansicht > h2 { margin-bottom: 14px; }
+  .ansicht > .lead { margin-bottom: 26px; }
+  .ansicht .karte + .karte, .ansicht .karte + .schritte, .ansicht .schritte + .karte, .ansicht .raster + .karte, .ansicht .karte + .raster { margin-top: 20px; }
+
+  .empfehlung { background: var(--flaeche); border-color: var(--gold-hell); }
+  .empfehlung .augenbraue { margin-bottom: 8px; }
+  .empfehlung p { color: var(--text); }
+  .knoepfe { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+
+  /* Schritt-Anleitung */
+  .schritte { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: schritt; }
+  .schritt { display: grid; grid-template-columns: 52px 1fr; gap: 0 18px; align-items: start; background: var(--weiss); border: 1px solid var(--rand); border-radius: var(--radius); padding: 22px; box-shadow: var(--schatten); }
+  .schritt .nr { grid-row: 1 / span 3; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: var(--weiss); font: 500 26px/1 var(--serif); }
+  .schritt h3 { font-size: 24px; margin: 4px 0 6px; }
+  .schritt p { color: var(--grau); margin-bottom: 0; }
+  .schritt .knopf { margin-top: 14px; }
+  .schritt > :not(.nr) { grid-column: 2; }
+  .schritt .bild { margin: 16px 0 0; border: 1px solid var(--rand); border-radius: 12px; overflow: hidden; max-width: 520px; }
+  .schritt .bild figcaption { font-size: 13px; color: var(--grau); padding: 8px 12px; background: var(--creme); border-top: 1px solid var(--rand); }
+
+  /* Flyer zum Herunterladen */
+  .flyer { display: flex; flex-direction: column; text-decoration: none; color: var(--text); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+  .flyer:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(70, 52, 0, .16); }
+  .flyer .betrag { font: 500 clamp(34px, 4vw, 46px)/1 var(--serif); color: var(--gold-dunkel); margin: 6px 0 4px; }
+  .flyer .betrag small { font: 600 14px/1 var(--sans); color: var(--grau); margin-left: 4px; }
+  .flyer p { flex: 1; font-size: 15px; }
+  .flyer .laden { font-weight: 700; display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .flyer .laden svg { width: 18px; height: 18px; stroke: var(--gold-dunkel); }
+
+  .hinweis { margin-top: 26px; font-size: 14px; color: var(--grau); border-left: 3px solid var(--gold-hell); padding: 4px 0 4px 14px; }
+  .extern { font-size: 13px; color: var(--grau); margin-top: 8px; }
+
+  /* ---------- Handy: Reiter als Umschalter oben, Big Picture zuerst ---------- */
+  @media (max-width: 760px) {
+    .kk { grid-template-columns: 1fr; padding-top: 0; gap: 22px; }
+    .reiter { position: sticky; top: var(--kopf); z-index: 30; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 calc(-1 * var(--seitenrand)); padding: 10px var(--seitenrand); background: rgba(253, 250, 242, .92); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--rand); transition: top .35s cubic-bezier(.2, .8, .2, 1); }
+    .kopf-weg .reiter { top: 0; }
+    .reiter .titel { display: none; }
+    .reiter button { text-align: center; padding: 10px 8px; border-radius: 999px; font-size: 14.5px; }
+    .reiter button small { display: none; }
+    .reiter button:hover { transform: none; }
+  }
+  @media (max-width: 620px) {
+    .held { padding: 26px 0 30px; }
+    .held .lead { font-size: 16px; }
+    .karte { padding: 20px; }
+    .schritt { grid-template-columns: 40px 1fr; gap: 0 14px; padding: 18px; }
+    .schritt .nr { width: 40px; height: 40px; font-size: 21px; }
+    .schritt h3 { font-size: 21px; margin-top: 2px; }
+    .schritt p { font-size: 15px; }
+    .schritt .knopf, .knoepfe .knopf { width: 100%; justify-content: center; }
+    .schritt .bild { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body data-seite="kunden">
+<header id="kopf"></header>
+
+<main>
+<section class="held">
+  <img class="ss" src="/bilder/logo-ss.png" alt="">
+  <div class="weite">
+    <div class="pfad"><a href="/kunden/">Kunden</a> · Krankenkasse</div>
+    <h1>Krankenkasse wechseln. <em>In drei Schritten.</em></h1>
+    <p class="lead">Hey, lieber Kunde! Du möchtest deine Krankenkasse wechseln, um Geld zu sparen, um bessere Leistungen zu haben oder weil dir ein Bonusprogramm gefällt? Hier findest du beide Wege.</p>
+  </div>
+</section>
+
+<div class="weite kk">
+  <nav class="reiter" role="tablist" aria-label="Krankenkasse">
+    <div class="titel">Krankenkasse</div>
+    <button role="tab" id="tab-allgemein" aria-controls="allgemein" aria-selected="true" data-ziel="allgemein">Allgemein<small>Vergleich aller Kassen</small></button>
+    <button role="tab" id="tab-hek" aria-controls="hek" aria-selected="false" data-ziel="hek">HEK<small>Meine Empfehlung</small></button>
+  </nav>
+
+  <div>
+    <!-- ======================= ALLGEMEIN ======================= -->
+    <section class="ansicht an" id="allgemein" role="tabpanel" aria-labelledby="tab-allgemein" data-ansicht="allgemein">
+      <div class="augenbraue">Krankenkasse · Allgemein</div>
+      <h2>Welche Kasse passt zu dir?</h2>
+      <p class="lead">Du möchtest die Krankenkasse wechseln, um Geld zu sparen, um bessere Leistungen zu haben oder weil dir ein Bonusprogramm gefällt.</p>
+
+      <div class="karte empfehlung">
+        <div class="augenbraue">Meine Empfehlung</div>
+        <h3>Bonusprogramm wichtig? Dann die HEK.</h3>
+        <p>Meine grundsätzliche Empfehlung ist rein vom Bonusprogramm und dem Preis-Leistungs-Verhältnis die HEK. Laut Bonusprogramm ist die HEK vom Preis-Leistungs-Verhältnis aktuell eine sehr, sehr gute Krankenkasse. Bitte berücksichtige für dich die Bedingungen aus den Flyern. Du kannst dir dort auch gerne schon die Informationen rausziehen oder die Bonusprogramme nutzen.</p>
+        <div class="knoepfe">
+          <a class="knopf" href="#hek" data-ziel="hek">Zur HEK-Anleitung <span class="pfeil">→</span></a>
+          <a class="knopf hell" href="hek-bonus-vorsorge-plus.pdf" download>Flyer Bonus Vorsorge Plus</a>
+          <a class="knopf hell" href="hek-wahltarif-hekflex.pdf" download>Flyer HEKflex</a>
+        </div>
+      </div>
+
+      <div class="karte">
+        <h3>Lieber ohne Bonusprogramm sparen?</h3>
+        <p>Falls dir eher wichtig ist, ohne Bonusprogramme Geld zu sparen, oder dir vor allem gewisse Leistungen wichtig sind, dann empfehle ich dir, über den allgemeinen Vergleichslink zu prüfen, was für dich am meisten Sinn macht.</p>
+      </div>
+
+      <div class="augenbraue" style="margin-top: 34px">Allgemeiner Krankenkassenwechsel</div>
+      <ol class="schritte">
+        <li class="schritt">
+          <span class="nr">1</span>
+          <h3>Link öffnen</h3>
+          <p>Öffne den Bonusrechner. Er vergleicht die Kassen nach Beitrag und Bonus.</p>
+          <div><a class="knopf" href="https://kassenkompass.de/bonusrechner.php?fra=19&amp;bdt=eyJ2IjoiMjlSMjdWIiwidmFyIjoiYmVpdHJhZ3NzaWVnZXIifQ.FL8_sDnIIl6BOSTpeZKrBQ" target="_blank" rel="noopener">Zum Vergleich <span class="pfeil">↗</span></a></div>
+        </li>
+        <li class="schritt">
+          <span class="nr">2</span>
+          <h3>Durch den Rechner klicken</h3>
+          <p>Gib deine Angaben ein und schau, welche Kasse für dich am meisten Sinn macht.</p>
+        </li>
+        <li class="schritt">
+          <span class="nr">3</span>
+          <h3>Abschließen</h3>
+          <p>Wähle deine Kasse und schließ den Wechsel direkt dort ab.</p>
+        </li>
+      </ol>
+      <p class="hinweis">Hinweis: Der Bonusrechner und meine Empfehlung dienen dir nur zur Orientierung. Welche Kasse am besten zu dir passt, hängt von deiner Situation ab. Bei Fragen meld dich gerne bei mir.</p>
+    </section>
+
+    <!-- ======================= HEK ======================= -->
+    <section class="ansicht" id="hek" role="tabpanel" aria-labelledby="tab-hek" data-ansicht="hek">
+      <div class="augenbraue">Krankenkasse · HEK</div>
+      <h2>Zur HEK wechseln</h2>
+      <p class="lead">Meine Empfehlung rein vom Bonusprogramm und dem Preis-Leistungs-Verhältnis: die HEK. Am meisten holst du mit Bonus Vorsorge Plus und dem Wahltarif HEKflex raus.</p>
+
+      <div class="raster r2">
+        <a class="karte linie flyer" href="hek-bonus-vorsorge-plus.pdf" download>
+          <div class="augenbraue">Bonus Vorsorge Plus</div>
+          <div class="betrag">bis 300 €<small>pro Jahr</small></div>
+          <p>Zuschuss für deine private Vorsorge, wenn du Gesundheitsmaßnahmen nachweist (z. B. Vorsorgeuntersuchung, Sport, ein Vitalwert).</p>
+          <span class="laden"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Flyer herunterladen (PDF)</span>
+        </a>
+        <a class="karte linie flyer" href="hek-wahltarif-hekflex.pdf" download>
+          <div class="augenbraue">Wahltarif HEKflex</div>
+          <div class="betrag">bis 120 €<small>pro Jahr</small></div>
+          <p>Leistungen, die du nicht brauchst, abwählen: 24 € pro Baustein zurück. Mindestbindung 3 Jahre.</p>
+          <span class="laden"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Flyer herunterladen (PDF)</span>
+        </a>
+      </div>
+
+      <div class="augenbraue" style="margin-top: 34px">So wechselst du zur HEK</div>
+      <ol class="schritte">
+        <li class="schritt">
+          <span class="nr">1</span>
+          <h3>Link öffnen</h3>
+          <p>Öffne den Wechsel-Antrag der HEK.</p>
+          <div><a class="knopf" href="https://secure.hek.de/direktabschluss/?gp_nr=7002741006" target="_blank" rel="noopener">Zum Wechsel <span class="pfeil">↗</span></a></div>
+        </li>
+        <li class="schritt">
+          <span class="nr">2</span>
+          <h3>Daten ausfüllen</h3>
+          <p>Füll alle Daten vollständig aus.</p>
+        </li>
+        <li class="schritt">
+          <span class="nr">3</span>
+          <h3>Bonusprogramm wählen und abschließen</h3>
+          <p>Meine Empfehlung: Haken bei „Teilnahme am Bonus Vorsorge Plus“ und beim „Wahltarif HEKflex“. Informationen dazu findest du in den Flyern oben. Danach den Antrag abschließen.</p>
+          <figure class="bild">
+            <img src="hek-bonus-auswahl.png" alt="Ausschnitt aus dem HEK-Antrag: Haken bei Bonus Vorsorge Plus und Wahltarif HEKflex" width="784" height="533" loading="lazy">
+            <figcaption>So sieht es im Antrag aus: diese beiden Haken setzen.</figcaption>
+          </figure>
+        </li>
+      </ol>
+      <p class="hinweis">Hinweis: Meine Empfehlung dient dir nur zur Orientierung. Es gelten die Bedingungen der HEK, die Details stehen in den Flyern. Bei Fragen meld dich gerne bei mir.</p>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer id="fuss"></footer>
+<script>
+  // Reiter Allgemein / HEK (auch über #allgemein bzw. #hek direkt aufrufbar)
+  (function () {
+    var reiter = document.querySelector('.reiter');
+    var namen = { allgemein: 'Allgemein', hek: 'HEK' };
+    function zeige(ziel, scrollen) {
+      if (!namen[ziel]) ziel = 'allgemein';
+      reiter.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-ziel') === ziel); });
+      document.querySelectorAll('.ansicht').forEach(function (a) {
+        var an = a.getAttribute('data-ansicht') === ziel;
+        if (an && !a.classList.contains('an')) { a.classList.add('an'); window.sfAnimieren && window.sfAnimieren(a); }
+        if (!an) a.classList.remove('an');
+      });
+      document.title = 'Krankenkasse ' + namen[ziel] + ' · Sabo Finanzen';
+      if (location.hash !== '#' + ziel) history.replaceState(null, '', '#' + ziel);
+      if (scrollen) {
+        var y = document.querySelector('.kk').getBoundingClientRect().top + window.scrollY - document.getElementById('kopf').offsetHeight;
+        if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+    document.querySelectorAll('[data-ziel]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); zeige(b.getAttribute('data-ziel'), true); });
+    });
+    reiter.addEventListener('keydown', function (e) {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      var neu = reiter.querySelector('[aria-selected="true"]').getAttribute('data-ziel') === 'hek' ? 'allgemein' : 'hek';
+      zeige(neu); document.getElementById('tab-' + neu).focus();
+    });
+    function ausHash() { var h = location.hash.replace('#', ''); if (namen[h]) zeige(h); }
+    window.addEventListener('hashchange', ausHash);
+    ausHash();
+  })();
+</script>
+<script src="/seite.js"></script>
+</body>
+</html>

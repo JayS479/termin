@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Für Kunden · Sabo Finanzen</title>
+<meta name="description" content="Anleitungen und Empfehlungen für Kunden von Justin Sabo, zum Beispiel zum Krankenkassenwechsel.">
+<link rel="icon" type="image/png" href="/bilder/favicon.png">
+<link rel="stylesheet" href="/schriften/schriften.css">
+<link rel="stylesheet" href="/stil.css">
+<script src="/konfig.js"></script>
+<style>
+  .held { position: relative; overflow: hidden; padding: clamp(46px, 7vw, 80px) 0 clamp(60px, 8vw, 90px); background: radial-gradient(1100px 520px at 90% -10%, #f6e7b4 0%, rgba(246, 231, 180, 0) 62%), var(--creme); border-bottom: 1px solid var(--rand); }
+  .held .ss { position: absolute; right: -50px; bottom: -60px; width: min(40vw, 380px); opacity: .05; pointer-events: none; transform: rotate(-8deg); }
+  .held h1 em { font-style: italic; color: var(--gold); }
+  .held .lead { margin-top: 18px; }
+  .themen { margin-top: -34px; position: relative; z-index: 2; padding-bottom: clamp(60px, 8vw, 96px); }
+  .thema { display: flex; flex-direction: column; text-decoration: none; color: var(--text); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+  .thema:hover { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(70, 52, 0, .16); }
+  .thema .symbol { width: 54px; height: 54px; border-radius: 14px; background: var(--flaeche); display: grid; place-items: center; margin-bottom: 22px; transition: background .3s, transform .4s; }
+  .thema:hover .symbol { background: var(--gold); transform: rotate(-6deg) scale(1.06); }
+  .thema .symbol svg { width: 26px; height: 26px; stroke: var(--gold-dunkel); }
+  .thema:hover .symbol svg { stroke: var(--text); }
+  .thema p { flex: 1; }
+  .unterlinks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .unterlinks a { font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--rand); padding: 7px 12px; border-radius: 999px; background: var(--creme); transition: border-color .2s, background .2s; }
+  .unterlinks a:hover { border-color: var(--gold); background: var(--flaeche); }
+  @media (max-width: 620px) {
+    .held { padding: 30px 0 52px; }
+    .held .lead { font-size: 16px; }
+    .themen { margin-top: -26px; }
+  }
+</style>
+</head>
+<body data-seite="kunden">
+<header id="kopf"></header>
+<main>
+  <section class="held">
+    <img class="ss" src="/bilder/logo-ss.png" alt="">
+    <div class="weite">
+      <div class="augenbraue">Für Kunden</div>
+      <h1>Kurz erklärt. <em>Schnell erledigt.</em></h1>
+      <p class="lead">Hier findest du meine Anleitungen und Empfehlungen für Themen, die du selbst in wenigen Minuten erledigen kannst.</p>
+    </div>
+  </section>
+  <section class="themen">
+    <div class="weite raster r3">
+      <div class="karte thema linie zeigen" id="thema-kk">
+        <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></div>
+        <div class="augenbraue">Krankenkasse</div>
+        <h3>Krankenkasse wechseln</h3>
+        <p>Geld sparen, bessere Leistungen oder ein Bonusprogramm: allgemeiner Vergleich oder direkt zur HEK, jeweils in drei Schritten.</p>
+        <div class="unterlinks">
+          <a href="/kunden/krankenkasse/#allgemein">Allgemein</a>
+          <a href="/kunden/krankenkasse/#hek">HEK</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="fuss"></footer>
+<script>
+  // Die ganze Karte führt zur Krankenkasse-Seite, die kleinen Knöpfe direkt zum Reiter
+  document.getElementById('thema-kk').addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    window.location.href = '/kunden/krankenkasse/';
+  });
+  document.getElementById('thema-kk').style.cursor = 'pointer';
+</script>
+<script src="/seite.js"></script>
+</body>
+</html>
