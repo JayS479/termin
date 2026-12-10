@@ -1,7 +1,8 @@
 /* Gemeinsame Teile aller Seiten: Kopfzeile, Fußzeile, Call-Knopf, Animationen. Braucht konfig.js. */
 (function () {
   var seite = document.body.getAttribute('data-seite') || '';
-  var callLink = '/buchen/?art=' + encodeURIComponent(SF.CALL_ART);
+  // „1-Stunde-Call anfragen“ (Jay 10.12.): erst Google-Anmeldung im Partnerbereich (nur Königswege-Konten), der leitet in die Buchung weiter.
+  var callLink = SF.PARTNERBEREICH + '?call=1';
 
   // Demo-Anmeldung (nur in diesem Browser, keine echten Daten)
   var angemeldet = false;
@@ -14,7 +15,6 @@
       ['start', '/', 'Start'],
       ['buchen', '/buchen/', 'Termin buchen'],
       ['kunden', '/kunden/', 'Kunden'],
-      ['partner', '/partner/', 'Partner'],
       ['business', '/businesspartner/', 'Businesspartner'],
     ];
     kopf.className = 'kopf';
