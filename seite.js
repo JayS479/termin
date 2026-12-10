@@ -25,7 +25,7 @@
         return '<a data-punkt="' + p[0] + '" href="' + p[1] + '"' + (p[0] === seite ? ' class="an" aria-current="page"' : '') + '>' + p[2] + '</a>';
       }).join('') + '</nav>' +
       '<span class="powered">powered by <img src="/bilder/koenigswege.png" alt="Königswege" width="114" height="17"></span>' +
-      (angemeldet ? '<a class="login-knopf an" href="/bereich/">Mein Bereich</a>' : '<a class="login-knopf' + (seite === 'login' ? ' an' : '') + '" href="/login/">Login</a>') +
+      (angemeldet ? '<a class="login-knopf an" href="/bereich/">Mein Bereich</a>' : '<a class="login-knopf' + (seite === 'login' ? ' an' : '') + '" href="/login/">Partner-Login</a>') +
       '</div>';
   }
 

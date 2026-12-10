@@ -57,6 +57,8 @@ p { margin: 0 0 12px; }
   .kopf { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
   .kopf-weg .kopf { transform: translateY(-100%); }
 }
+/* Sehr schmale Handys (320 px): „Partner-Login“ bleibt neben dem Logo in einer Zeile */
+@media (max-width: 359px) { .login-knopf { padding: 6px 10px; gap: 6px; font-size: 12px; } .marke span { font-size: 18px; } }
 /* Auf dem Handy reicht das Logo für „Start“, damit alle Bereiche ohne Wischen in eine Zeile passen */
 @media (max-width: 480px) { .nav a[data-punkt="start"] { display: none; } .nav { justify-content: space-between; } .nav a { padding: 7px 11px; } }
 /* Fünf Menüpunkte (mit „Kunden“): auf kleinen Handys enger, damit alle ohne Wischen in eine Zeile passen */
