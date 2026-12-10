@@ -53,6 +53,9 @@
       el.hidden = werte.indexOf(wert(t[0])) === -1;
     });
     $('#vertretungBox').hidden = wert('fuerWen').indexOf('andere') === -1;
+    // „Trotzdem mitversichern“ nur, wenn oben mindestens einmal „Ja“
+    var mv = $('#mitversichernBox');
+    mv.hidden = !$$('label[data-wenn]', mv).some(function (l) { return !l.hidden; });
     // Letzter Zahnarztbesuch länger als 2 Jahre her?
     var lb = wert('letzterBesuch'), hinweis = $('#besuchHinweis');
     if (lb) { var d = new Date(lb + '-01'); hinweis.hidden = (heute - d) / 864e5 < 731; } else hinweis.hidden = true;
@@ -122,7 +125,7 @@
         if (el.type === 'radio' || el.type === 'checkbox') {
           if (gesehen[el.name]) return; gesehen[el.name] = 1;
           frage = text($('legend', el.closest('fieldset'))) || el.closest('.frage').getAttribute('data-titel');
-          antwort = $$('input[name="' + el.name + '"]:checked', box).map(function (x) { return x.value; }).join(', ');
+          antwort = $$('input[name="' + el.name + '"]:checked', box).filter(sichtbar).map(function (x) { return x.value; }).join(', ');
         } else {
           var lab = el.closest('label.feld'), sp = lab && $(':scope > span', lab);
           frage = sp ? text(sp) : text($('legend', el.closest('fieldset')));

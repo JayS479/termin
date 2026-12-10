@@ -82,13 +82,14 @@
   .wahl input:checked + span { background: var(--text); border-color: var(--text); color: var(--weiss); }
   .wahl input:focus-visible + span { outline: 3px solid var(--gold-hell); outline-offset: 2px; }
   .wahl.eckig label span { border-radius: 12px; }
+  .wahl .zeilen { font-style: normal; } .wahl .zeilen small { display: block; font: 400 13px/1.3 var(--sans); opacity: .75; margin-top: 2px; }
   .wahl input[type=checkbox] + span::before { content: ''; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid currentColor; opacity: .55; flex-shrink: 0; }
   .wahl input[type=checkbox]:checked + span::before { opacity: 1; background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161616' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; border-color: var(--gold); }
   .fehlt-wert .wahl label span { border-color: #e3a49c; }
 
   /* Folgefragen bei "Ja" */
   .folge { margin-top: 14px; padding: 16px; border-radius: 14px; background: var(--flaeche); border: 1px solid var(--gold-hell); }
-  .folge[hidden] { display: none; }
+  .folge[hidden], .wahl label[hidden] { display: none; }
   .folge .frage { padding-top: 0; }
   .folge .frage + .frage { border-top-color: var(--gold-hell); padding-top: 14px; margin-top: 14px; }
 
@@ -464,6 +465,19 @@
             <label><input type="checkbox" name="extras" value="Behandlung im Ausland"><span>Behandlung im Ausland</span></label>
           </div>
         </fieldset>
+        <fieldset class="frage" id="mitversichernBox" data-titel="Trotzdem mitversichern" hidden>
+          <legend>Was davon soll trotzdem mitversichert sein?</legend>
+          <p class="hilfe">Hier stehen die Punkte, bei denen du „Ja“ angekreuzt hast. Was schon läuft oder angeraten ist, schließen viele Tarife aus. Manche übernehmen es trotzdem, oft mit Wartezeit oder etwas höherem Beitrag. Kreuz an, was ich dafür suchen soll.</p>
+          <div class="wahl eckig">
+            <label data-wenn="behandlung=Ja"><input type="checkbox" name="mitversichern" value="Laufende oder angeratene Behandlung"><span>Laufende oder angeratene Behandlung</span></label>
+            <label data-wenn="fehlend=Ja"><input type="checkbox" name="mitversichern" value="Fehlende Zähne ersetzen"><span>Fehlende Zähne ersetzen</span></label>
+            <label data-wenn="fest=Ja"><input type="checkbox" name="mitversichern" value="Vorhandenen festen Zahnersatz erneuern"><span>Vorhandenen Zahnersatz erneuern</span></label>
+            <label data-wenn="prothese=Ja"><input type="checkbox" name="mitversichern" value="Prothese erneuern"><span>Prothese erneuern</span></label>
+            <label data-wenn="paro=Ja"><input type="checkbox" name="mitversichern" value="Parodontitis-Behandlung"><span>Parodontitis-Behandlung</span></label>
+            <label data-wenn="schiene=Ja"><input type="checkbox" name="mitversichern" value="Neue Aufbissschiene (Krankenkasse zahlt meist alle 2 Jahre eine)"><span><i class="zeilen">Neue Aufbissschiene<small>(die Krankenkasse zahlt meist alle 2&nbsp;Jahre eine)</small></i></span></label>
+            <label data-wenn="kiefer=Ja"><input type="checkbox" name="mitversichern" value="Behandlung der Kieferfehlstellung"><span>Kieferfehlstellung behandeln</span></label>
+          </div>
+        </fieldset>
         <fieldset class="frage" data-titel="Worauf soll ich achten?">
           <legend>Worauf soll ich bei deinem Tarif besonders achten?</legend>
           <p class="hilfe">Kreuz an, was passt, und schreib gern ein, zwei Sätze dazu. Zum Beispiel, was in den nächsten Jahren an deinen Zähnen anstehen könnte.</p>
@@ -530,7 +544,7 @@
   </form>
 </main>
 <footer id="fuss"></footer>
-<script src="fragebogen.js?v=3"></script>
+<script src="fragebogen.js?v=4"></script>
 <script src="/seite.js"></script>
 </body>
 </html>
