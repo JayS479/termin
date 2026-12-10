@@ -53,12 +53,6 @@
       el.hidden = werte.indexOf(wert(t[0])) === -1;
     });
     $('#vertretungBox').hidden = wert('fuerWen').indexOf('andere') === -1;
-    // „Trotzdem mitversichern“ nur, wenn oben mindestens einmal „Ja“
-    var mv = $('#mitversichernBox');
-    mv.hidden = !$$('label[data-wenn]', mv).some(function (l) { return !l.hidden; });
-    // Letzter Zahnarztbesuch länger als 2 Jahre her?
-    var lb = wert('letzterBesuch'), hinweis = $('#besuchHinweis');
-    if (lb) { var d = new Date(lb + '-01'); hinweis.hidden = (heute - d) / 864e5 < 731; } else hinweis.hidden = true;
   }
   function sichtbar(el) {
     for (var e = el; e && e !== form; e = e.parentElement) if (e.hidden) return false;
