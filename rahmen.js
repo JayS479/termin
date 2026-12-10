@@ -23,6 +23,9 @@
       // Zuordnung Google-Adresse → saubere Adresse zurückschicken, damit Reiter-Links im Portal bleiben.
       try { e.source.postMessage({ sfZiele: zuordnung() }, e.origin); } catch (x) { /* egal */ }
     }
+    // Weiterleiten auf eine Portal-Seite (z. B. nach der Google-Prüfung für den Call in die Buchung). Nur eigene Adressen.
+    if (/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(e.origin) && e.data && typeof e.data.sfWeiter === 'string' &&
+        e.data.sfWeiter.indexOf(location.origin + '/') === 0) location.href = e.data.sfWeiter;
   });
   function zuordnung() {
     var z = {}, S = SF.STEUERZENTRALE || {};
