@@ -36,6 +36,9 @@ var SF = {
   // Projekt „Partner-Steuerzentrale“ (Script-ID 1Rk6nBBLrn0USnYuBMnCGJwTl8pexEIMvwaJawJvtmFk_wVGC_zJEeQ5H), Version 1.
   PARTNER_ZENTRALE: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbwp0TnmXqV3aQKrJfbGFx5aCN3uFcdgdhx9yZjLNyNvpIHwSs_RbsktYbh46h7xAFoT/exec',
   SYSTEME: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbwrgOyonTxeaEQyeW2zLhEV3H16pAdMF4CP1l7TOuT7FW03-Rvth1ruWBG5C9b6TQkUdA/exec',
+  // Kfz-Wechsel-Fragebogen (/kunden/kfz/): dieselbe Web-App wie der Zahnzusatz-Fragebogen („Zahnfragebogen“, nimmt art 'kfz' an).
+  // Macht aus den Antworten ein PDF und mailt es mit den hochgeladenen Unterlagen an Justin. Leer = Seite läuft im Testbetrieb und sendet nichts.
+  KFZFRAGEBOGEN: '',
   TELEFON: '0160 7942633',
   MAIL: 'justin.sabo@koenigswege.com',
   // Rechtliches liegt auf der Hauptwebsite (Strato) und gilt auch für dieses Portal
