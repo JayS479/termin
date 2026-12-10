@@ -27,6 +27,16 @@
   $$('input[type=date]').forEach(function (i) { i.max = isoHeute; });
   $$('input[type=month]').forEach(function (i) { if (i.name !== 'kfoWann') i.max = isoHeute.slice(0, 7); });
 
+  // Versicherungsbeginn: die nächsten sechs Monatsersten
+  (function () {
+    var sel = $('#beginn'), M = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    for (var i = 1; i <= 6; i++) {
+      var d = new Date(heute.getFullYear(), heute.getMonth() + i, 1), o = document.createElement('option');
+      o.textContent = '1. ' + M[d.getMonth()] + ' ' + d.getFullYear(); sel.appendChild(o);
+    }
+    var o2 = document.createElement('option'); o2.textContent = 'Erst mal nur informieren'; sel.appendChild(o2);
+  })();
+
   // ---------- Folgefragen (data-wenn="feld=Wert1|Wert2") ----------
   function wert(name) {
     var els = form.elements[name];
@@ -58,7 +68,6 @@
   var UNTEN_R = [48, 47, 46, 45, 44, 43, 42, 41], UNTEN_L = [31, 32, 33, 34, 35, 36, 37, 38];
   var WEISHEIT = [18, 28, 38, 48];
   var NAMEN = { fehlt: 'Fehlt (nicht ersetzt)', behandlung: 'Behandlung geplant', krone: 'Krone', bruecke: 'Brücke', implantat: 'Implantat', prothese: 'Prothese' };
-  var FELD = { krone: 'anzKrone', bruecke: 'anzBruecke', implantat: 'anzImplantat', prothese: 'anzProthese' };
   var zaehne = {};          // { 36: 'fehlt', ... }
   var werkzeug = 'fehlt';
   var autoWerte = {};       // was das Schema zuletzt in die Anzahl-Felder geschrieben hat
@@ -105,12 +114,11 @@
     var teile = Object.keys(NAMEN).filter(function (k) { return z[k]; }).map(function (k) { return '<span>' + NAMEN[k] + ': <b>' + z[k] + '</b></span>'; });
     $('#zaehlung').innerHTML = teile.length ? teile.join('') : 'Noch nichts markiert.';
     // Anzahl-Felder mitführen, solange der Kunde sie nicht selbst überschrieben hat
-    Object.keys(FELD).forEach(function (k) {
-      var f = form.elements[FELD[k]];
-      if (f.value === '' || f.value === String(autoWerte[k] || '')) { f.value = z[k] || ''; autoWerte[k] = z[k] || ''; }
+    var summen = { festAnzahl: (z.krone || 0) + (z.bruecke || 0) + (z.implantat || 0), protheseAnzahl: z.prothese || 0, fehlendAnzahl: z.fehlt || 0 };
+    Object.keys(summen).forEach(function (n) {
+      var f = form.elements[n];
+      if (f.value === '' || f.value === String(autoWerte[n] || '')) { f.value = summen[n] || ''; autoWerte[n] = summen[n] || ''; }
     });
-    var fa = form.elements.fehlendAnzahl;
-    if (fa.value === '' || fa.value === String(autoWerte.fehlt || '')) { fa.value = z.fehlt || ''; autoWerte.fehlt = z.fehlt || ''; }
     schemaPruefen();
   }
   // Passt das Schema zu den Antworten? Nur Hinweis, wir ändern keine Antwort selbst.
@@ -122,8 +130,8 @@
     }
     var t = [];
     if (z.fehlt && wert('fehlend') === 'Nein') t.push('Im Zahnschema sind fehlende Zähne markiert, oben steht aber „Nein“.');
-    var ersatz = (z.krone || 0) + (z.bruecke || 0) + (z.implantat || 0) + (z.prothese || 0);
-    if (ersatz && wert('ersatz') === 'Nein') t.push('Im Zahnschema ist Zahnersatz markiert, oben steht aber „Nein“.');
+    if (((z.krone || 0) + (z.bruecke || 0) + (z.implantat || 0)) && wert('fest') === 'Nein') t.push('Im Zahnschema ist festsitzender Zahnersatz markiert, oben steht aber „Nein“.');
+    if (z.prothese && wert('prothese') === 'Nein') t.push('Im Zahnschema ist eine Prothese markiert, oben steht aber „Nein“.');
     box.textContent = t.join(' ') + (t.length ? ' Bitte kurz prüfen.' : '');
     box.hidden = !t.length;
   }

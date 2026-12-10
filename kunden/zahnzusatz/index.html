@@ -237,6 +237,7 @@
             <label><input type="radio" name="kv" value="Gesetzlich" required><span>Gesetzlich</span></label>
             <label><input type="radio" name="kv" value="Privat"><span>Privat</span></label>
             <label><input type="radio" name="kv" value="Beihilfe"><span>Beihilfe</span></label>
+            <label><input type="radio" name="kv" value="Freie Heilfürsorge (z. B. Polizei, Bundeswehr)"><span>Freie Heilfürsorge</span></label>
           </div>
           <div class="felder"><label class="feld ganz"><span>Bei welcher Kasse oder Gesellschaft?</span><input type="text" name="kasse" placeholder="z. B. TK, AOK, HEK"></label></div>
           <p class="meldung" data-wenn="kv=Privat" hidden>Bei privater Vollversicherung sind Zähne oft schon im Tarif enthalten. Ich prüfe gern, ob eine Ergänzung sinnvoll ist.</p>
@@ -272,7 +273,7 @@
 
         <fieldset class="frage" data-titel="Fehlende, nicht ersetzte Zähne">
           <legend class="pflicht">Fehlen dir Zähne, die bisher nicht ersetzt wurden?</legend>
-          <p class="hilfe">Ohne Weisheitszähne und ohne Lücken, die sich durch eine Zahnspange geschlossen haben.</p>
+          <p class="hilfe">Weisheitszähne zählen nicht. Achtung: Ein Zahn, der nie angelegt wurde, gilt bei vielen Versicherern auch als fehlend, selbst wenn dort noch ein Milchzahn sitzt.</p>
           <div class="wahl">
             <label><input type="radio" name="fehlend" value="Nein" required><span>Nein</span></label>
             <label><input type="radio" name="fehlend" value="Ja"><span>Ja</span></label>
@@ -284,28 +285,56 @@
                 <label class="feld"><span>Soll eine Lücke versorgt werden?</span>
                   <select name="fehlendPlan"><option value="">Bitte wählen</option><option>Nein, im Moment nicht</option><option>Ja, Behandlung ist angeraten oder geplant</option><option>Weiß ich noch nicht</option></select></label>
               </div>
-              <p class="hilfe" style="margin-top:10px">Tipp: Markiere die Zähne unten im Zahnschema als „fehlt“, dann zählt es mit.</p>
+              <p class="hilfe" style="margin-top:10px">Tipp: Markiere die Zähne unten im Zahnschema, dann zählt es mit.</p>
             </div>
           </div>
         </fieldset>
 
-        <fieldset class="frage" data-titel="Vorhandener Zahnersatz">
-          <legend class="pflicht">Hast du schon Zahnersatz?</legend>
-          <p class="hilfe">Zum Beispiel Kronen, Brücken, Implantate, Prothesen oder Inlays.</p>
+        <fieldset class="frage" data-titel="Festsitzender Zahnersatz">
+          <legend class="pflicht">Hast du festsitzenden Zahnersatz?</legend>
+          <p class="hilfe">Also Kronen, Teilkronen, Brücken, Implantate oder Inlays, die fest im Mund sitzen.</p>
           <div class="wahl">
-            <label><input type="radio" name="ersatz" value="Nein" required><span>Nein</span></label>
-            <label><input type="radio" name="ersatz" value="Ja"><span>Ja</span></label>
+            <label><input type="radio" name="fest" value="Nein" required><span>Nein</span></label>
+            <label><input type="radio" name="fest" value="Ja"><span>Ja</span></label>
           </div>
-          <div class="folge" data-wenn="ersatz=Ja" hidden>
+          <div class="folge" data-wenn="fest=Ja" hidden>
             <div class="frage">
-              <p class="hilfe">Bitte Anzahl der Zähne eintragen (oder unten im Zahnschema markieren).</p>
               <div class="felder">
-                <label class="feld"><span>Kronen / Teilkronen</span><input type="number" name="anzKrone" min="0" max="32" inputmode="numeric"></label>
-                <label class="feld"><span>Brücken (ersetzte Zähne)</span><input type="number" name="anzBruecke" min="0" max="32" inputmode="numeric"></label>
-                <label class="feld"><span>Implantate</span><input type="number" name="anzImplantat" min="0" max="32" inputmode="numeric"></label>
-                <label class="feld"><span>Zähne in einer Prothese</span><input type="number" name="anzProthese" min="0" max="32" inputmode="numeric"></label>
-                <label class="feld"><span>Inlays / Onlays</span><input type="number" name="anzInlay" min="0" max="32" inputmode="numeric"></label>
-                <label class="feld"><span>Ältester Zahnersatz ungefähr aus dem Jahr</span><input type="number" name="ersatzJahr" min="1950" max="2100" inputmode="numeric" placeholder="z. B. 2015"></label>
+                <label class="feld"><span class="pflicht">Wie viele Zähne sind ersetzt oder überkront?</span><input type="number" name="festAnzahl" min="1" max="32" inputmode="numeric" required></label>
+              </div>
+            </div>
+            <fieldset class="frage" data-titel="Zahnersatz älter als 10 Jahre">
+              <legend class="pflicht">Ist davon etwas älter als 10 Jahre?</legend>
+              <p class="hilfe">Ältere Kronen und Brücken müssen öfter erneuert werden, deshalb fragen viele Versicherer danach.</p>
+              <div class="wahl">
+                <label><input type="radio" name="festAlt" value="Nein" required><span>Nein</span></label>
+                <label><input type="radio" name="festAlt" value="Ja"><span>Ja</span></label>
+                <label><input type="radio" name="festAlt" value="Weiß ich nicht"><span>Weiß ich nicht</span></label>
+              </div>
+              <div class="felder" data-wenn="festAlt=Ja" hidden>
+                <label class="feld"><span class="pflicht">Wie viele Zähne davon?</span><input type="number" name="festAltAnzahl" min="1" max="32" inputmode="numeric" required></label>
+              </div>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <fieldset class="frage" data-titel="Herausnehmbarer Zahnersatz">
+          <legend class="pflicht">Hast du eine herausnehmbare Prothese?</legend>
+          <div class="wahl">
+            <label><input type="radio" name="prothese" value="Nein" required><span>Nein</span></label>
+            <label><input type="radio" name="prothese" value="Ja"><span>Ja</span></label>
+          </div>
+          <div class="folge" data-wenn="prothese=Ja" hidden>
+            <fieldset class="frage" data-titel="Art der Prothese">
+              <legend class="pflicht">Welche Art?</legend>
+              <div class="wahl">
+                <label><input type="radio" name="protheseArt" value="Teilprothese" required><span>Teilprothese</span></label>
+                <label><input type="radio" name="protheseArt" value="Vollprothese"><span>Vollprothese</span></label>
+              </div>
+            </fieldset>
+            <div class="frage">
+              <div class="felder">
+                <label class="feld"><span class="pflicht">Wie viele Zähne ersetzt die Prothese?</span><input type="number" name="protheseAnzahl" min="1" max="32" inputmode="numeric" required></label>
               </div>
             </div>
           </div>
@@ -372,56 +401,62 @@
         </fieldset>
 
         <fieldset class="frage" data-titel="Parodontitis">
-          <legend class="pflicht">Wurde bei dir in den letzten 5 Jahren eine Parodontitis (Parodontose) festgestellt oder behandelt?</legend>
+          <legend class="pflicht">Hat ein Zahnarzt bei dir Parodontitis (Parodontose) festgestellt?</legend>
+          <p class="hilfe">Das ist eine Entzündung des Zahnfleischs und Zahnhalteapparats. Wenn du unsicher bist, frag kurz in deiner Zahnarztpraxis nach.</p>
           <div class="wahl">
             <label><input type="radio" name="paro" value="Nein" required><span>Nein</span></label>
             <label><input type="radio" name="paro" value="Ja"><span>Ja</span></label>
             <label><input type="radio" name="paro" value="Weiß ich nicht"><span>Weiß ich nicht</span></label>
           </div>
           <div class="folge" data-wenn="paro=Ja" hidden>
-            <div class="frage">
-              <div class="felder">
-                <label class="feld"><span class="pflicht">Wann zuletzt behandelt?</span><input type="month" name="paroWann" required></label>
-                <label class="feld"><span class="pflicht">Ist die Behandlung abgeschlossen?</span>
-                  <select name="paroAbgeschlossen" required><option value="">Bitte wählen</option><option>Ja, abgeschlossen</option><option>Nein, läuft noch</option><option>Regelmäßige Nachsorge</option></select></label>
+            <fieldset class="frage" data-titel="Parodontitis: Behandlung">
+              <legend class="pflicht">Wurdest du in den letzten 3 Jahren deswegen behandelt?</legend>
+              <div class="wahl">
+                <label><input type="radio" name="paroBehandelt" value="Nein" required><span>Nein</span></label>
+                <label><input type="radio" name="paroBehandelt" value="Ja"><span>Ja</span></label>
               </div>
-            </div>
+            </fieldset>
+            <fieldset class="frage" data-titel="Parodontitis: abgeschlossen" data-wenn="paroBehandelt=Ja" hidden>
+              <legend class="pflicht">Ist die Behandlung abgeschlossen, und es ist nichts Weiteres geplant?</legend>
+              <div class="wahl">
+                <label><input type="radio" name="paroAbgeschlossen" value="Ja, abgeschlossen, nichts weiter geplant" required><span>Ja, abgeschlossen</span></label>
+                <label><input type="radio" name="paroAbgeschlossen" value="Nein, weitere Behandlung geplant"><span>Nein, es geht weiter</span></label>
+              </div>
+            </fieldset>
           </div>
         </fieldset>
 
-        <fieldset class="frage" data-titel="Kieferorthopädie">
-          <legend class="pflicht">Trägst du eine Zahnspange, oder wurde eine empfohlen?</legend>
-          <p class="hilfe">Gilt auch für unsichtbare Schienen (Aligner).</p>
+        <fieldset class="frage" data-titel="Aufbissschiene">
+          <legend class="pflicht">Trägst du eine Aufbissschiene (Knirscherschiene)?</legend>
           <div class="wahl">
-            <label><input type="radio" name="kfo" value="Nein" required><span>Nein</span></label>
-            <label><input type="radio" name="kfo" value="Ja, läuft gerade"><span>Ja, läuft gerade</span></label>
-            <label><input type="radio" name="kfo" value="Ja, wurde empfohlen"><span>Ja, empfohlen</span></label>
+            <label><input type="radio" name="schiene" value="Nein" required><span>Nein</span></label>
+            <label><input type="radio" name="schiene" value="Ja"><span>Ja</span></label>
           </div>
-          <div class="folge" data-wenn="kfo=Ja, läuft gerade|Ja, wurde empfohlen" hidden>
+        </fieldset>
+
+        <fieldset class="frage" data-titel="Kieferfehlstellung">
+          <legend class="pflicht">Hat ein Zahnarzt oder Kieferorthopäde bei dir eine Kieferfehlstellung festgestellt?</legend>
+          <p class="hilfe">Zum Beispiel ein Über- oder Kreuzbiss, für den eine Zahnspange oder Schiene (Aligner) empfohlen wurde.</p>
+          <div class="wahl">
+            <label><input type="radio" name="kiefer" value="Nein" required><span>Nein</span></label>
+            <label><input type="radio" name="kiefer" value="Ja"><span>Ja</span></label>
+          </div>
+          <div class="folge" data-wenn="kiefer=Ja" hidden>
             <div class="frage">
               <div class="felder">
+                <label class="feld"><span class="pflicht">Wie ist der Stand?</span>
+                  <select name="kieferStand" required><option value="">Bitte wählen</option><option>Zahnspange / Aligner läuft gerade</option><option>Behandlung empfohlen, noch nicht begonnen</option><option>Behandlung abgeschlossen</option><option>Keine Behandlung geplant</option></select></label>
                 <label class="feld"><span>KIG-Stufe (falls bekannt, steht im Behandlungsplan)</span>
                   <select name="kig"><option value="">Weiß ich nicht</option><option>KIG 1</option><option>KIG 2</option><option>KIG 3</option><option>KIG 4</option><option>KIG 5</option></select></label>
-                <label class="feld"><span>Seit wann / ab wann?</span><input type="month" name="kfoWann"></label>
               </div>
             </div>
-          </div>
-        </fieldset>
-
-        <fieldset class="frage" data-titel="Knirschen / Kiefergelenk">
-          <legend class="pflicht">Knirschst du mit den Zähnen oder hast du Beschwerden am Kiefergelenk?</legend>
-          <p class="hilfe">Zum Beispiel mit Aufbissschiene oder Diagnose CMD.</p>
-          <div class="wahl">
-            <label><input type="radio" name="cmd" value="Nein" required><span>Nein</span></label>
-            <label><input type="radio" name="cmd" value="Ja, mit Aufbissschiene"><span>Ja, mit Schiene</span></label>
-            <label><input type="radio" name="cmd" value="Ja, ohne Behandlung"><span>Ja, ohne Behandlung</span></label>
           </div>
         </fieldset>
 
         <fieldset class="frage" data-titel="Zahnarztbesuche">
-          <legend class="pflicht">Wann warst du zuletzt beim Zahnarzt?</legend>
+          <legend>Wann warst du zuletzt beim Zahnarzt?</legend>
           <div class="felder">
-            <label class="feld"><span class="pflicht">Letzter Besuch (Monat/Jahr)</span><input type="month" name="letzterBesuch" required></label>
+            <label class="feld"><span>Letzter Besuch (Monat/Jahr)</span><input type="month" name="letzterBesuch"></label>
             <label class="feld"><span>Professionelle Zahnreinigung</span>
               <select name="pzr"><option value="">Bitte wählen</option><option>Zweimal im Jahr</option><option>Einmal im Jahr</option><option>Seltener</option><option>Nie</option></select></label>
           </div>
@@ -441,7 +476,8 @@
           <legend class="pflicht">Zahnersatz: Wie viel soll die Versicherung zahlen?</legend>
           <p class="hilfe">Zahnersatz sind Kronen, Brücken, Implantate und Prothesen. Der Prozentwert sagt, wie viel der Rechnung du zusammen mit deiner Krankenkasse zurückbekommst. Mehr Prozent heißt weniger Eigenanteil, aber ein etwas höherer Beitrag. Beispiel Implantat für 3.000 €: bei 80 % zahlst du rund 600 € selbst, bei 100 % nichts.</p>
           <div class="wahl">
-            <label><input type="radio" name="zeProzent" value="70 bis 80 %" required><span>70–80 %</span></label>
+            <label><input type="radio" name="zeProzent" value="Unwichtig" required><span>Unwichtig</span></label>
+            <label><input type="radio" name="zeProzent" value="70 bis 80 %"><span>70–80 %</span></label>
             <label><input type="radio" name="zeProzent" value="85 bis 90 %"><span>85–90 %</span></label>
             <label><input type="radio" name="zeProzent" value="100 %"><span>100 %</span></label>
             <label><input type="radio" name="zeProzent" value="Deine Empfehlung"><span>Deine Empfehlung</span></label>
@@ -449,11 +485,13 @@
         </fieldset>
 
         <fieldset class="frage" data-titel="Professionelle Zahnreinigung">
-          <legend class="pflicht">Professionelle Zahnreinigung mitversichern?</legend>
-          <p class="hilfe">Die Reinigung beim Zahnarzt kostet meist 80 bis 150 € und wird von der Krankenkasse kaum bezahlt. Gute Tarife übernehmen sie ein- bis zweimal im Jahr.</p>
+          <legend class="pflicht">Professionelle Zahnreinigung: Wie viel soll drin sein?</legend>
+          <p class="hilfe">Die Reinigung beim Zahnarzt kostet meist 80 bis 150 € und wird von der Krankenkasse kaum bezahlt. Mit 200 € im Jahr sind zwei Reinigungen meist komplett abgedeckt.</p>
           <div class="wahl">
-            <label><input type="radio" name="pzrWichtig" value="Wichtig" required><span>Wichtig</span></label>
-            <label><input type="radio" name="pzrWichtig" value="Unwichtig"><span>Unwichtig</span></label>
+            <label><input type="radio" name="pzrWichtig" value="Unwichtig" required><span>Unwichtig</span></label>
+            <label><input type="radio" name="pzrWichtig" value="mindestens 100 € im Jahr"><span>ab 100 € / Jahr</span></label>
+            <label><input type="radio" name="pzrWichtig" value="mindestens 200 € im Jahr"><span>ab 200 € / Jahr</span></label>
+            <label><input type="radio" name="pzrWichtig" value="unbegrenzt"><span>Unbegrenzt</span></label>
             <label><input type="radio" name="pzrWichtig" value="Deine Empfehlung"><span>Deine Empfehlung</span></label>
           </div>
         </fieldset>
@@ -468,6 +506,22 @@
           </div>
         </fieldset>
 
+        <fieldset class="frage" data-titel="Extras">
+          <legend>Gibt es Extras, die dir wichtig sind?</legend>
+          <p class="hilfe">Freiwillig. Tipp nur an, was dir wirklich wichtig ist.</p>
+          <div class="wahl eckig">
+            <label><input type="checkbox" name="extras" value="Keine Wartezeit"><span>Keine Wartezeit</span></label>
+            <label><input type="checkbox" name="extras" value="Implantate ohne Begrenzung"><span>Implantate ohne Begrenzung</span></label>
+            <label><input type="checkbox" name="extras" value="Knochenaufbau bei Implantaten"><span>Knochenaufbau</span></label>
+            <label><input type="checkbox" name="extras" value="Inlays und Kunststofffüllungen"><span>Inlays & Kunststofffüllungen</span></label>
+            <label><input type="checkbox" name="extras" value="Aufbissschiene"><span>Aufbissschiene</span></label>
+            <label><input type="checkbox" name="extras" value="Schmerzlinderung (z. B. Lachgas, Narkose)"><span>Lachgas / Narkose</span></label>
+            <label><input type="checkbox" name="extras" value="Bleaching"><span>Bleaching</span></label>
+            <label><input type="checkbox" name="extras" value="Zahnspange für Erwachsene"><span>Zahnspange für Erwachsene</span></label>
+            <label><input type="checkbox" name="extras" value="Zahnarzt ohne Kassenzulassung (Privatpraxis)"><span>Privatzahnarzt</span></label>
+            <label><input type="checkbox" name="extras" value="Behandlung im Ausland"><span>Behandlung im Ausland</span></label>
+          </div>
+        </fieldset>
         <fieldset class="frage" data-titel="Grundhaltung">
           <legend>Und insgesamt?</legend>
           <p class="hilfe">Du kannst eins, beides oder nichts ankreuzen.</p>
@@ -485,7 +539,7 @@
             <label class="feld"><span>Wunschbeitrag pro Monat</span>
               <select name="budget"><option value="">Egal, Leistung zählt</option><option>bis 15 €</option><option>15 bis 30 €</option><option>30 bis 50 €</option><option>über 50 €</option></select></label>
             <label class="feld"><span>Gewünschter Beginn</span>
-              <select name="beginn"><option value="">So früh wie möglich</option><option>Nächster Monat</option><option>In 2 bis 3 Monaten</option><option>Erst mal nur informieren</option></select></label>
+              <select name="beginn" id="beginn"><option value="">So früh wie möglich</option></select></label>
           </div>
         </fieldset>
       </div>
