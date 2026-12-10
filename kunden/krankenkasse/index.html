@@ -61,6 +61,11 @@
   .flyer .laden { font-weight: 700; display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; }
   .flyer .laden svg { width: 18px; height: 18px; stroke: var(--gold-dunkel); }
 
+  .wissen { margin-top: 26px; }
+  .wissen h3 { font-size: 22px; }
+  .wissen .liste { margin: 6px 0 4px; font-size: 15px; color: var(--grau); }
+  .beratung { margin-top: 20px; display: flex; gap: 18px 26px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .beratung p { margin: 0; }
   .hinweis { margin-top: 26px; font-size: 14px; color: var(--grau); border-left: 3px solid var(--gold-hell); padding: 4px 0 4px 14px; }
   .extern { font-size: 13px; color: var(--grau); margin-top: 8px; }
 
@@ -149,7 +154,18 @@
           <p>Wähle deine Kasse und schließ den Wechsel direkt dort ab.</p>
         </li>
       </ol>
-      <p class="hinweis">Hinweis: Der Bonusrechner und meine Empfehlung dienen dir nur zur Orientierung. Welche Kasse am besten zu dir passt, hängt von deiner Situation ab. Bei Fragen meld dich gerne bei mir.</p>
+      <div class="karte wissen">
+        <h3>Gut zu wissen</h3>
+        <ul class="liste">
+          <li>Den Wechsel über den Link schließt du komplett selbst ab. Für deine Angaben dort bist du selbst verantwortlich.</li>
+          <li>Offen gesagt: Für Abschlüsse über diesen Link bekomme ich eine Vergütung.</li>
+          <li>Der Bonusrechner und meine Empfehlung dienen dir nur zur Orientierung. Welche Kasse am besten zu dir passt, hängt von deiner Situation ab.</li>
+        </ul>
+      </div>
+      <div class="karte empfehlung beratung">
+        <p><strong>Möchtest du eine Beratung dazu?</strong> Dann buch dir einfach einen Termin bei mir.</p>
+        <a class="knopf" href="/buchen/">Termin buchen <span class="pfeil">→</span></a>
+      </div>
     </section>
 
     <!-- ======================= HEK ======================= -->
@@ -196,7 +212,18 @@
           </figure>
         </li>
       </ol>
-      <p class="hinweis">Hinweis: Meine Empfehlung dient dir nur zur Orientierung. Es gelten die Bedingungen der HEK, die Details stehen in den Flyern. Bei Fragen meld dich gerne bei mir.</p>
+      <div class="karte wissen">
+        <h3>Gut zu wissen</h3>
+        <ul class="liste">
+          <li>Den Wechsel über den Link schließt du komplett selbst ab. Für deine Angaben dort bist du selbst verantwortlich.</li>
+          <li>Offen gesagt: Für Abschlüsse über den HEK-Link bekomme ich eine Vergütung.</li>
+          <li>Meine Empfehlung dient dir nur zur Orientierung. Es gelten die Bedingungen der HEK, die Details stehen in den Flyern.</li>
+        </ul>
+      </div>
+      <div class="karte empfehlung beratung">
+        <p><strong>Möchtest du eine Beratung dazu?</strong> Dann buch dir einfach einen Termin bei mir.</p>
+        <a class="knopf" href="/buchen/">Termin buchen <span class="pfeil">→</span></a>
+      </div>
     </section>
   </div>
 </div>
