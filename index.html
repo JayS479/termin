@@ -18,6 +18,8 @@
   .einbettung body > * { display: none !important; }
   .einbettung body > #einbettung { display: block !important; border: 0; width: 100%; height: 100vh; height: 100dvh; }
   #einbettung { display: none; }
+  /* Buchungstool meldet seine Höhe → Rahmen so hoch wie der Inhalt, die Seite scrollt selbst (buchungsrahmen.js). */
+  .einbettung.rahmen-hoehe, .einbettung.rahmen-hoehe body { height: auto; overflow: visible; }
 </style>
 <link rel="stylesheet" href="/schriften/schriften.css">
 <link rel="stylesheet" href="/stil.css">
@@ -82,6 +84,7 @@
 <script>
   if (SF_EINBETTUNG) document.getElementById('einbettung').src = SF.BUCHUNGSTOOL + window.location.search;
 </script>
+<script src="/buchungsrahmen.js?v=1" data-rahmen="einbettung"></script>
 <noscript><p><a href="https://script.google.com/a/macros/koenigswege.com/s/AKfycbzvh3MKr4IZ522yXozyjEmViZobEhAd02vyzC5xHeCqNFCV-3k3wTcL8Iv3dO_J-exz/exec">Zur Terminbuchung</a></p></noscript>
 
 <header id="kopf"></header>
