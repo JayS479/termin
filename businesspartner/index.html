@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Businesspartner · Sabo Finanzen</title>
-<meta name="description" content="Für Businesspartner: Beratung für die Kunden Ihrer Berater und Partnerentwicklung (Führung, Einarbeitung & Mentoring) von Justin Sabo.">
+<meta name="description" content="Für Businesspartner: Beratung für die Kunden Ihrer Berater, Partnerentwicklung (Führung, Einarbeitung & Mentoring) und Zielplanung (Lebensplanung, Shortcut) von Justin Sabo.">
 <link rel="icon" type="image/png" href="/bilder/favicon.png">
 <link rel="stylesheet" href="/schriften/schriften.css">
 <link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/businesspartner/zielplanung.css">
 <script src="/konfig.js"></script>
 <style>
   /* ---------- Umschalter ---------- */
   .held { position: relative; overflow: hidden; padding: clamp(46px, 7vw, 80px) 0 clamp(60px, 8vw, 96px); background: radial-gradient(1100px 520px at 90% -10%, #f6e7b4 0%, rgba(246, 231, 180, 0) 62%), var(--creme); border-bottom: 1px solid var(--rand); }
   .held .ss { position: absolute; right: -50px; bottom: -60px; width: min(40vw, 380px); opacity: .05; pointer-events: none; transform: rotate(-8deg); }
-  .schalter { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr 1fr; background: var(--weiss); border: 1px solid var(--rand); border-radius: 999px; padding: 5px; box-shadow: var(--schatten); margin-bottom: clamp(34px, 5vw, 52px); max-width: 100%; }
+  .schalter { position: relative; display: inline-grid; grid-template-columns: repeat(4, 1fr); background: var(--weiss); border: 1px solid var(--rand); border-radius: 999px; padding: 5px; box-shadow: var(--schatten); margin-bottom: clamp(34px, 5vw, 52px); max-width: 100%; }
   .schalter button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; padding: 12px clamp(14px, 3vw, 28px); border-radius: 999px; font: 700 15px/1.2 var(--sans); color: var(--grau); transition: color .35s; text-align: center; }
   .schalter button small { display: block; font-weight: 500; font-size: 11.5px; margin-top: 3px; opacity: .8; }
   .schalter button[aria-selected="true"] { color: var(--weiss); }
-  .schalter .pille { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px; background: var(--text); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+  .schalter .pille { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 999px; background: var(--text); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
   .schalter[data-an="partnerentwicklung"] .pille { transform: translateX(100%); }
   .schalter[data-an="automatisierung"] .pille { transform: translateX(200%); }
-  /* Live ohne Automatisierung (inhalte/abschnitte.js): Umschalter mit 2 Tabs, Raster eine Spalte schmaler */
-  .sf-ohne-automatisierung .schalter { grid-template-columns: 1fr 1fr; }
-  .sf-ohne-automatisierung .schalter .pille { width: calc((100% - 10px) / 2); }
+  .schalter[data-an="zielplanung"] .pille { transform: translateX(300%); }
+  /* Live ohne Automatisierung (inhalte/abschnitte.js): Umschalter mit 3 Tabs (Beratung, Partnerentwicklung, Zielplanung), Raster eine Spalte schmaler */
+  .sf-ohne-automatisierung .schalter { grid-template-columns: repeat(3, 1fr); }
+  .sf-ohne-automatisierung .schalter .pille { width: calc((100% - 10px) / 3); }
+  .sf-ohne-automatisierung .schalter[data-an="zielplanung"] .pille { transform: translateX(200%); }
   .sf-ohne-automatisierung .raster[data-live-r3] { grid-template-columns: repeat(3, 1fr); }
   .sf-ohne-automatisierung .raster[data-live-r2] { grid-template-columns: repeat(2, 1fr); }
   @media (max-width: 900px) { .sf-ohne-automatisierung .raster[data-live-r3] { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 620px) { .sf-ohne-automatisierung .raster[data-live-r3], .sf-ohne-automatisierung .raster[data-live-r2] { grid-template-columns: 1fr; } }
-  @media (max-width: 480px) { .schalter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; } .sf-ohne-automatisierung .schalter { grid-template-columns: repeat(2, minmax(0, 1fr)); } .schalter button { font-size: 13px; padding: 10px 4px; min-height: 48px; hyphens: manual; } .schalter button small { display: none; } }
+  @media (max-width: 480px) { .schalter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; } .sf-ohne-automatisierung .schalter { grid-template-columns: repeat(3, minmax(0, 1fr)); } .schalter button { font-size: 13px; padding: 10px 4px; min-height: 48px; hyphens: manual; } html:not(.sf-ohne-automatisierung) .schalter button { font-size: 12px; padding: 10px 2px; } .schalter button small { display: none; } }
 
   .ansicht { display: none; }
   .ansicht.an { display: block; animation: wechsel .7s cubic-bezier(.2, .8, .2, 1); }
@@ -341,7 +344,8 @@
       <span class="pille" aria-hidden="true"></span>
       <button role="tab" id="tab-beratung" aria-controls="beratung" aria-selected="true" data-ziel="beratung">Beratung<small>Ich berate die Kunden Ihrer Berater</small></button>
       <button role="tab" id="tab-partnerentwicklung" aria-controls="partnerentwicklung" aria-selected="false" data-ziel="partnerentwicklung">Partner&shy;entwicklung<small>Führung, Einarbeitung &amp; Mentoring</small></button>
-      <button role="tab" data-abschnitt="automatisierung" id="tab-automatisierung" aria-controls="automatisierung" aria-selected="false" data-ziel="automatisierung">Automatisierung<small>Ihr Business per Skript</small></button>
+      <button role="tab" data-abschnitt="automatisierung" id="tab-automatisierung" aria-controls="automatisierung" aria-selected="false" data-ziel="automatisierung">Automati&shy;sierung<small>Ihr Business per Skript</small></button>
+      <button role="tab" id="tab-zielplanung" aria-controls="zielplanung" aria-selected="false" data-ziel="zielplanung">Ziel&shy;planung<small>Lebensplanung &amp; Shortcut</small></button>
     </div>
 
     <div class="ansicht an" data-ansicht="beratung">
@@ -395,6 +399,34 @@
           <div class="unten"><div class="zahl" data-zahl="6" data-nach=" Bausteine">6 Bausteine</div><div class="zahl-text">im täglichen Einsatz</div></div></div>
         <div><h3>Selbst anpassbar</h3><p>Texte, Zeiten und Regeln ändern Sie in der Admin-Zentrale, ohne eine Zeile Code.</p>
           <div class="unten"><div class="zahl" data-zahl="15" data-vor="alle " data-nach=" Min.">alle 15 Min.</div><div class="zahl-text">prüft das System, was zu tun ist</div></div></div>
+      </div>
+    </div>
+    <div class="ansicht" data-ansicht="zielplanung">
+      <div class="zp-held">
+        <div>
+          <div class="augenbraue">Leitfaden von Justin · Zielplanung</div>
+          <h1>Erst das Leben planen. <em>Dann den Weg dorthin.</em></h1>
+          <p class="lead">Die Schritt-für-Schritt-Anleitung zu deinem Leben: was du willst, was es kostet und wer du dafür sein willst. Zwei Wege: ausführlich mit der Lebensplanung oder schnell mit dem Shortcut.</p>
+          <div class="knoepfe">
+            <button type="button" class="knopf" data-zp-oeffnen="lebensplanung">Lebensplanung öffnen <span class="pfeil">→</span></button>
+            <button type="button" class="knopf hell" data-zp-oeffnen="shortcut">Shortcut</button>
+          </div>
+        </div>
+        <svg class="weg-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><mask id="zp-maske"><path class="maske" d="M20 170 C70 160 60 110 100 100 S150 40 180 30"/></mask></defs>
+          <path class="spur" d="M20 170 C70 160 60 110 100 100 S150 40 180 30"/>
+          <path class="linie" mask="url(#zp-maske)" d="M20 170 C70 160 60 110 100 100 S150 40 180 30"/>
+          <circle class="ziel" cx="180" cy="30" r="12"/>
+          <circle class="stern" cx="150" cy="18" r="2.5" style="--v:.4s"/><circle class="stern" cx="194" cy="58" r="2" style="--v:1.3s"/><circle class="stern" cx="166" cy="6" r="1.8" style="--v:2.1s"/>
+        </svg>
+      </div>
+      <div class="blick karussell">
+        <div><h3>Lebensplanung</h3><p>Der ausführliche Weg: von der Bucketlist über Kosten und Lebens-Exposé bis zur Visualisierung.</p>
+          <div class="unten"><div class="zahl" data-zahl="13" data-nach=" Schritte">13 Schritte</div><div class="zahl-text">von oben nach unten</div></div></div>
+        <div><h3>Realitätscheck</h3><p>Läuft parallel: ausmisten, Machbarkeit prüfen, Alltag ausrichten, 6-Monats-Strategie.</p>
+          <div class="unten"><div class="zahl" data-zahl="4" data-nach=" Bereiche">4 Bereiche</div><div class="zahl-text">Einstieg an jeder Station</div></div></div>
+        <div><h3>Shortcut</h3><p>Der Schnellweg für einen ersten Entwurf deines Lebens-Exposés.</p>
+          <div class="unten"><div class="zahl" data-zahl="1" data-nach=" KI-Auftrag">1 KI-Auftrag</div><div class="zahl-text">statt vieler Runden</div></div></div>
       </div>
     </div>
   </div>
@@ -893,6 +925,71 @@
   </section>
 </div>
 
+<!-- ======================= ZIELPLANUNG (Inhalt aus zielplanung-daten.js, aufgebaut von zielplanung.js) ======================= -->
+<div class="ansicht" data-ansicht="zielplanung" id="zielplanung">
+  <section data-kapitel="Zwei Wege" class="abschnitt">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Zwei Kapitel</div>
+        <h2>Welchen Weg gehst du?</h2>
+        <p class="lead">Öffne ein Kapitel und arbeite es von oben nach unten durch. Haken und Notizen bleiben in deinem Browser, nichts wird gesendet.</p>
+      </div>
+      <div class="zp-wege">
+        <button type="button" class="zp-weg zeigen" data-zp-oeffnen="lebensplanung" aria-expanded="false" aria-controls="zp-lebensplanung">
+          <img src="/bilder/ziele/hero.webp" alt="" decoding="async">
+          <span class="marke-klein">Kapitel 1 · ausführlich</span>
+          <h3>Lebensplanung</h3>
+          <p>13 Schritte bis zum Zwischenziel, dazu der Realitätscheck in vier Bereichen. Für die volle Wirkung deiner Ziele.</p>
+          <span class="los">Kapitel öffnen <span>→</span></span>
+        </button>
+        <button type="button" class="zp-weg zeigen" style="--v:.12s" data-zp-oeffnen="shortcut" aria-expanded="false" aria-controls="zp-shortcut">
+          <img src="/bilder/ziele/segeln.webp" alt="" decoding="async">
+          <span class="marke-klein">Kapitel 2 · schnell</span>
+          <h3>Shortcut</h3>
+          <p>Ein einziger KI-Auftrag für einen ersten Entwurf deines Lebens-Exposés.</p>
+          <span class="los">Kapitel öffnen <span>→</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="zp-kapitel" id="zp-lebensplanung" data-kapitel-name="lebensplanung" hidden>
+    <section data-kapitel="Lebensplanung" class="abschnitt creme" style="padding-top:clamp(40px, 6vw, 64px)">
+      <div class="weite">
+        <div class="kopfzeile">
+          <div class="augenbraue">Kapitel 1 · Leitfaden von Justin · Stand 17.12.2026</div>
+          <h2>Lebensplanung</h2>
+          <p class="lead">Die Schritt-für-Schritt-Anleitung zu deinem Leben. Teil 1 arbeitest du der Reihe nach ab bis zum Zwischenziel. Teil 2 läuft parallel: Du kannst an jeder Station einsteigen.</p>
+        </div>
+        <div id="zp-lebensplanung-inhalt"></div>
+      </div>
+    </section>
+    <section data-kapitel="Realitätscheck" class="abschnitt dunkel" id="zp-realitaet">
+      <div class="weite">
+        <div class="kopfzeile">
+          <div class="augenbraue">Teil 2 · parallel</div>
+          <h2>Realitätscheck</h2>
+          <p class="lead">Vier Bereiche, die parallel laufen. Klick auf einen, die Reihenfolge ist offen. Und halte die Augen offen: Erkenne Chancen, wo du wenig reingeben musst und viel rausbekommen kannst.</p>
+        </div>
+        <div id="zp-realitaet-inhalt"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="zp-kapitel" id="zp-shortcut" data-kapitel-name="shortcut" hidden>
+    <section data-kapitel="Shortcut" class="abschnitt creme" style="padding-top:clamp(40px, 6vw, 64px)">
+      <div class="weite">
+        <div class="kopfzeile">
+          <div class="augenbraue">Kapitel 2 · Leitfaden von Justin</div>
+          <h2>Shortcut</h2>
+          <p class="lead">Der Schnellweg: ein einziger KI-Auftrag statt vieler Runden. Für alle, die schnell einen ersten Entwurf ihres Lebens-Exposés wollen.</p>
+        </div>
+        <div id="zp-shortcut-inhalt"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
 <!-- ======================= Gemeinsam: Warum ich + nächster Schritt ======================= -->
 <section data-kapitel="Über mich" class="abschnitt dunkel">
   <div class="weite warum">
@@ -902,7 +999,7 @@
         <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="90"/><circle class="vg" cx="100" cy="100" r="90"/></svg>
         <div class="mitte"><div><b>13 <em>von 15</em></b><small>direkt auf einen Ersttermin</small></div></div>
       </div>
-      <p style="color:#c9c1ad; margin-top:22px; max-width:420px">Altersvorsorgedepot-Termine: 15 Personen in einem 15-Minuten-Call gepitcht, 13 davon direkt auf einen Ersttermin (B1) gelegt. <span data-text="beratung">Diese Gesprächserfahrung bringe ich in jeden Ersttermin mit den Kunden Ihrer Berater ein.</span><span data-text="automatisierung" hidden>Was nach so einem Call kommt, läuft bei mir automatisch: Termin, Erinnerung, Follow-up. Genau diese Abläufe richte ich Ihnen ein.</span><span data-text="partnerentwicklung" hidden>Genau das gebe ich an Ihre Trainees weiter: wie sie Kontakte, zum Beispiel aus Feedback, in echte Ersttermine verwandeln.</span></p>
+      <p style="color:#c9c1ad; margin-top:22px; max-width:420px">Altersvorsorgedepot-Termine: 15 Personen in einem 15-Minuten-Call gepitcht, 13 davon direkt auf einen Ersttermin (B1) gelegt. <span data-text="beratung">Diese Gesprächserfahrung bringe ich in jeden Ersttermin mit den Kunden Ihrer Berater ein.</span><span data-text="automatisierung" hidden>Was nach so einem Call kommt, läuft bei mir automatisch: Termin, Erinnerung, Follow-up. Genau diese Abläufe richte ich Ihnen ein.</span><span data-text="zielplanung" hidden>Dieselbe Klarheit gebe ich im Leitfaden weiter: erst das Ziel und der Preis dafür, dann der Weg.</span><span data-text="partnerentwicklung" hidden>Genau das gebe ich an Ihre Trainees weiter: wie sie Kontakte, zum Beispiel aus Feedback, in echte Ersttermine verwandeln.</span></p>
     </div>
     <div class="zeigen" style="--v:.15s">
       <div class="person">
@@ -931,6 +1028,9 @@
 </section>
 </main>
 
+<script src="/businesspartner/zielplanung-daten.js"></script>
+<script src="/businesspartner/zielplanung.js"></script>
+
 <div class="call-schwebend"><a class="knopf dunkel" data-call href="/buchen/">1-Stunde-Call anfragen</a></div>
 <footer id="fuss"></footer>
 
@@ -958,7 +1058,7 @@
 
   // ---------- Umschalter Beratung / Partnerentwicklung ----------
   var schalter = document.querySelector('.schalter');
-  var namen = { beratung: 'Beratung', partnerentwicklung: 'Partnerentwicklung', automatisierung: 'Automatisierung' };
+  var namen = { beratung: 'Beratung', partnerentwicklung: 'Partnerentwicklung', automatisierung: 'Automatisierung', zielplanung: 'Zielplanung' };
   function zeige(ziel, scrollen) {
     if (!namen[ziel] || (window.sfAbschnittAus && window.sfAbschnittAus(ziel))) ziel = 'beratung';
     schalter.setAttribute('data-an', ziel);
@@ -969,7 +1069,7 @@
       if (!an) a.classList.remove('an');
     });
     document.querySelectorAll('[data-text]').forEach(function (t) { t.hidden = t.getAttribute('data-text') !== ziel; });
-    document.title = 'Exposé ' + namen[ziel] + ' · Sabo Finanzen';
+    document.title = (ziel === 'zielplanung' ? 'Zielplanung' : 'Exposé ' + namen[ziel]) + ' · Sabo Finanzen';
     if (location.hash !== '#' + ziel) history.replaceState(null, '', '#' + ziel);
     var sprung = document.querySelector('.sprung');
     if (sprung) { sprung.setAttribute('data-oben', namen[ziel]); window.sfSprung && window.sfSprung(); }
@@ -980,13 +1080,14 @@
   });
   schalter.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var reihe = ['beratung', 'partnerentwicklung', 'automatisierung'].filter(function (z) { return !(window.sfAbschnittAus && window.sfAbschnittAus(z)); });
+    var reihe = ['beratung', 'partnerentwicklung', 'automatisierung', 'zielplanung'].filter(function (z) { return !(window.sfAbschnittAus && window.sfAbschnittAus(z)); });
     var neu = reihe[(reihe.indexOf(schalter.getAttribute('data-an')) + (e.key === 'ArrowRight' ? 1 : reihe.length - 1)) % reihe.length];
     zeige(neu); document.getElementById('tab-' + neu).focus();
   });
   function ausHash() {
     var h = location.hash.replace('#', '');
     if (h === 'fuehrung' || h === 'führung') h = 'partnerentwicklung';
+    if (h === 'lebensplanung' || h === 'shortcut') { zeige('zielplanung'); window.sfZielOeffnen && window.sfZielOeffnen(h); return; }
     if (namen[h]) zeige(h);
   }
   window.addEventListener('hashchange', ausHash);
