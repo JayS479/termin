@@ -1,0 +1,186 @@
+/*
+ * Zielplanung (Businesspartner → Zielplanung): baut „Lebensplanung“ und „Shortcut“ aus zielplanung-daten.js.
+ * Haken „Erledigt“ und Notizen bleiben nur in diesem Browser (localStorage), es wird nichts gesendet.
+ */
+(function () {
+  var D = window.SF_ZIELPLANUNG;
+  var wurzel = document.getElementById('zielplanung');
+  if (!D || !wurzel) return;
+
+  var SPEICHER = 'sf_zielplanung_v1';
+  var stand = { erledigt: {}, notizen: {} };
+  try { var s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s) { stand.erledigt = s.erledigt || {}; stand.notizen = s.notizen || {}; } } catch (e) { /* privat / gesperrt */ }
+  function sichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) { /* egal */ } }
+
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var bild = function (n, alt) { return '<img src="/bilder/ziele/' + esc(n) + '.webp" alt="' + esc(alt || '') + '" loading="lazy" decoding="async">'; };
+  var liste = function (a) { return '<ul>' + (a || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+  var karte = function (titel, inhalt, extra) { return '<div class="zp-karte' + (extra ? ' ' + extra : '') + '"><h4>' + titel + '</h4>' + inhalt + '</div>'; };
+  var AUFTRAEGE = [];
+  function auftrag(text) {
+    if (!text) return '';
+    AUFTRAEGE.push(text);
+    return '<div class="zp-auftrag"><div class="kopfz"><h4>KI-Auftrag</h4><button type="button" class="zp-kopieren" data-auftrag="' + (AUFTRAEGE.length - 1) + '">Kopieren</button></div><p>' + esc(text) + '</p></div>';
+  }
+  function tunLeiste(id) {
+    var fertig = !!stand.erledigt[id];
+    return '<div class="zp-tun"><button type="button" class="zp-haken" data-erledigt="' + id + '" aria-pressed="' + fertig + '">' + (fertig ? 'Erledigt' : 'Als erledigt markieren') + '</button>' +
+      '<details class="zp-notizen"' + (stand.notizen[id] ? ' open' : '') + '><summary>✎ Meine Notizen</summary><textarea data-notiz="' + id + '" rows="4" placeholder="Deine Gedanken zu diesem Schritt …">' + esc(stand.notizen[id] || '') + '</textarea><small>Bleibt nur in diesem Browser gespeichert.</small></details></div>';
+  }
+
+  // ---------- Lebensplanung ----------
+  var A = D.anp, R = A.roots || {};
+  var SINNE = [['👅', 'Schmecken'], ['🎧', 'Hören'], ['👃', 'Riechen'], ['👁️', 'Sehen'], ['✋', 'Fühlen']];
+  var GEZ = [['💶', 'Geld'], ['⚡', 'Energie'], ['⏳', 'Zeit']];
+  var symbole = function (a) { return '<div class="zp-symbole">' + a.map(function (s, i) { return '<span style="--i:' + i + '"><i aria-hidden="true">' + s[0] + '</i>' + s[1] + '</span>'; }).join('') + '</div>'; };
+
+  function schritt(s, i) {
+    var id = 'a' + (i + 1), h = '';
+    if (R.von && i === R.von - 1) h += '<div class="zp-roots zeigen"><span aria-hidden="true">🌳</span><div><b>' + esc(R.text) + '</b><small>Ziel der Schritte ' + R.von + ' bis ' + R.bis + '</small></div></div>';
+    h += '<article class="zp-schritt anim" id="zp-' + id + '" data-schritt="' + id + '"><div class="nr">' + (i + 1) + '</div>';
+    h += '<h3>' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>';
+    if (s.bild) h += '<div class="zp-bilder">' + s.bild.map(function (b) { return '<figure>' + bild(b, '') + '</figure>'; }).join('') + '</div>';
+    if (s.szene) h += '<div class="zp-szene">' + bild(s.szene, 'Strand bei Sonnenuntergang') + '<blockquote>„Ist es nicht wundervoll? Danke.“</blockquote></div>';
+    if (s.sinne) h += symbole(SINNE);
+    if (s.gez) h += symbole(GEZ);
+    h += '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>';
+    if (s.timeline) h += '<div class="zp-zeit">' + s.timeline.map(function (t, j) { return '<span style="--i:' + j + '">' + esc(t) + '</span>'; }).join('') + '</div><p class="zp-hilfe">Jede Leitfrage für jede Lebensphase beantworten. Varianten nebeneinander aufschreiben.</p>';
+    (s.gruppen || []).forEach(function (g, j) { h += '<details class="zp-lf"' + (j === 0 ? ' open' : '') + '><summary>Leitfragen: ' + esc(g.g) + '</summary>' + liste(g.q) + '</details>'; });
+    var r = [];
+    if (s.fragen && s.fragen.length) r.push(karte('Leitfragen', liste(s.fragen)));
+    if (s.bsp && s.bsp.length) r.push(karte('Beispiele', liste(s.bsp)));
+    r.push(karte('Fertig, wenn …', '<p>' + esc(s.fertig) + '</p>', 'ok'));
+    h += '<div class="zp-raster">' + r.join('') + '</div>';
+    if (s.pakete) h += '<h4 class="zp-pakete-titel">Beispielpakete</h4><div class="zp-pakete karussell">' + s.pakete.map(function (k) {
+      return '<article class="zp-paket">' + (k.bild ? '<figure>' + bild(k.bild, k.n) + '</figure>' : '') + '<div><small>' + esc(k.w) + '</small><h5>' + esc(k.n) + '</h5><p>' + esc(k.x) + '</p><dl><dt>Allein</dt><dd>' + esc(k.a) + '</dd><dt>Familie (4)</dt><dd>' + esc(k.f) + '</dd></dl></div></article>';
+    }).join('') + '</div>';
+    if (s.bspnote) h += '<p class="zp-notiz">' + esc(s.bspnote) + '</p>';
+    h += auftrag(s.prompt) + tunLeiste(id) + '</article>';
+    return h;
+  }
+
+  var lp = document.getElementById('zp-lebensplanung-inhalt');
+  lp.innerHTML =
+    '<div class="zp-fortschritt" data-fortschritt><b></b><div class="balken"><i></i></div><button type="button" data-zuruecksetzen>Zurücksetzen</button></div>' +
+    '<div class="zp-hinweise">' +
+      '<div class="zeigen"><span class="sym" aria-hidden="true">⚠️</span><h4>Hinweis</h4><p>' + esc(A.hinweis) + '</p></div>' +
+      '<div class="zeigen" style="--v:.1s"><span class="sym" aria-hidden="true">⏳</span><h4>Zeit</h4><p>' + esc(A.zeit) + '</p></div>' +
+      '<div class="zeigen" style="--v:.2s"><span class="sym" aria-hidden="true">📖</span><h4>Tipp</h4><p>' + esc(A.tipp) + '</p></div>' +
+    '</div>' +
+    '<div class="augenbraue">Teil 1 · Zielausarbeitung</div><h2 style="margin-bottom:10px">Dreizehn Schritte, von oben nach unten.</h2>' +
+    '<p class="lead" style="margin-bottom:26px">Vom ersten Wunsch bis zum Gespräch mit anderen. Wo eine KI hilft, steht der Auftrag zum Kopieren dabei. Hak ab, was erledigt ist.</p>' +
+    '<nav class="zp-uebersicht" aria-label="Schritte der Lebensplanung">' + A.t1.map(function (s, i) {
+      return '<a href="#zp-a' + (i + 1) + '" data-zu="a' + (i + 1) + '"><b>' + (i + 1) + '</b><div><span>' + esc(s.t) + '</span><small>' + esc(s.k) + '</small>' + (R.von && i >= R.von - 1 && i <= R.bis - 1 ? '<span class="rt">🌳 Roots</span>' : '') + '</div></a>';
+    }).join('') +
+      '<a class="x" href="#zp-zwischen"><b>★</b><div><span>Zwischenziel</span><small>Ziele ausgearbeitet</small></div></a>' +
+      '<a class="x" href="#zp-realitaet"><b>→</b><div><span>Realitätscheck</span><small>' + A.t2.map(function (x) { return esc(x.t); }).join(' · ') + '</small></div></a>' +
+    '</nav>' +
+    '<div class="zp-schritte" style="margin-top:56px"><span class="fuellung" aria-hidden="true"></span>' + A.t1.map(schritt).join('') + '</div>' +
+    '<div class="zp-zwischen zeigen" id="zp-zwischen"><b>★</b><p>' + esc(A.zwischen) + '</p></div>';
+
+  // Realitätscheck (eigener dunkler Abschnitt)
+  var rc = document.getElementById('zp-realitaet-inhalt'), rsel = 0;
+  function realitaet() {
+    var s = A.t2[rsel], id = 'r' + (rsel + 1);
+    rc.innerHTML = '<div class="zp-bereiche">' + A.t2.map(function (x, i) {
+      return '<button type="button" data-bereich="' + i + '" aria-pressed="' + (i === rsel) + '"><span class="em" aria-hidden="true">' + esc(x.e) + '</span><b>' + esc(x.t) + '</b><small>' + esc(x.k) + (stand.erledigt['r' + (i + 1)] ? ' · ✓ erledigt' : '') + '</small></button>';
+    }).join('') + '</div>' +
+      '<div class="zp-detail" data-schritt="' + id + '"><h3>' + esc(s.e) + ' ' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>' +
+      '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>' +
+      '<div class="zp-raster">' + karte('Leitfragen', liste(s.fragen)) + karte('Beispiele', liste(s.bsp)) + '</div>' +
+      auftrag(s.prompt) + tunLeiste(id) + '</div>' +
+      '<p class="zp-parallel">Parallel statt nacheinander: Alle Bereiche wirken aufeinander zurück.</p>';
+  }
+  realitaet();
+
+  // ---------- Shortcut ----------
+  var S = D.shortcut;
+  document.getElementById('zp-shortcut-inhalt').innerHTML =
+    '<div class="zp-warnung zeigen"><span aria-hidden="true">⚠️</span><p>' + esc(S.warn) + '</p></div>' +
+    '<article class="zp-schritt anim" style="padding-bottom:0" data-schritt="s1"><h3><span class="zp-blitz" aria-hidden="true">⚡</span> ' + esc(S.t) + '</h3><p class="unter">' + esc(S.k) + '</p>' +
+    '<div class="zp-kern"><h4>So gehst du vor</h4>' + liste(S.tun) + '</div>' +
+    '<div class="zp-raster">' + karte('Was dabei fehlt', liste(S.fehlt)) + karte('Fertig, wenn …', '<p>' + esc(S.fertig) + '</p>', 'ok') + '</div>' +
+    auftrag(S.prompt) + tunLeiste('s1') + '</article>' +
+    '<div class="zp-weiter"><p style="margin:0;color:var(--grau)">Mehr Wirkung? Geh den ausführlichen Weg und nutze deinen Entwurf als Startpunkt.</p><button type="button" class="knopf hell" data-zp-oeffnen="lebensplanung">Zur Lebensplanung <span class="pfeil">→</span></button></div>';
+
+  // ---------- Fortschritt ----------
+  function fortschritt() {
+    var n = A.t1.length, fertig = 0;
+    A.t1.forEach(function (_, i) { if (stand.erledigt['a' + (i + 1)]) fertig++; });
+    var leiste = wurzel.querySelector('[data-fortschritt]');
+    leiste.querySelector('b').textContent = fertig === n ? '★ Alle ' + n + ' Schritte erledigt' : fertig + ' von ' + n + ' Schritten erledigt';
+    leiste.querySelector('i').style.width = (fertig / n * 100) + '%';
+    leiste.querySelector('[data-zuruecksetzen]').hidden = !fertig && !Object.keys(stand.notizen).length;
+    wurzel.querySelectorAll('[data-zu]').forEach(function (a) { a.classList.toggle('fertig', !!stand.erledigt[a.getAttribute('data-zu')]); });
+    wurzel.querySelectorAll('[data-schritt]').forEach(function (el) { el.classList.toggle('erledigt', !!stand.erledigt[el.getAttribute('data-schritt')]); });
+  }
+  fortschritt();
+
+  // ---------- Kapitel öffnen / schließen ----------
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function oeffnen(name, scrollen) {
+    var ziel = null;
+    wurzel.querySelectorAll('.zp-kapitel').forEach(function (k) {
+      var an = k.getAttribute('data-kapitel-name') === name;
+      if (an && k.hidden) { k.hidden = false; window.sfAnimieren && window.sfAnimieren(k); }
+      if (!an) k.hidden = true;
+      if (an) ziel = k;
+    });
+    wurzel.querySelectorAll('.zp-weg').forEach(function (b) { b.setAttribute('aria-expanded', b.getAttribute('data-zp-oeffnen') === name); });
+    window.sfSprung && window.sfSprung();
+    if (ziel && scrollen !== false) setTimeout(function () { ziel.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' }); }, 30);
+    fuellen();
+  }
+  window.sfZielOeffnen = oeffnen;
+
+  // ---------- Zeitleiste füllt sich beim Scrollen ----------
+  var spur = wurzel.querySelector('.zp-schritte'), fuellung = spur.querySelector('.fuellung'), wartet = false;
+  function fuellen() {
+    if (!spur.offsetParent) return;
+    var r = spur.getBoundingClientRect(), max = r.height - 60;
+    var h = Math.max(0, Math.min(max, window.innerHeight * 0.55 - r.top - 30));
+    fuellung.style.height = h + 'px';
+  }
+  window.addEventListener('scroll', function () { if (wartet) return; wartet = true; requestAnimationFrame(function () { wartet = false; fuellen(); }); }, { passive: true });
+  window.addEventListener('resize', fuellen);
+
+  // ---------- Klicks + Eingaben ----------
+  wurzel.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-zp-oeffnen]');
+    if (b) {
+      var name = b.getAttribute('data-zp-oeffnen');
+      if (b.classList.contains('zp-weg') && b.getAttribute('aria-expanded') === 'true') { oeffnen(''); return; }
+      oeffnen(name); return;
+    }
+    var k = e.target.closest('[data-auftrag]');
+    if (k) {
+      var text = AUFTRAEGE[+k.getAttribute('data-auftrag')];
+      var ok = function () { k.textContent = 'Kopiert ✓'; k.classList.add('ok'); setTimeout(function () { k.textContent = 'Kopieren'; k.classList.remove('ok'); }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () { k.textContent = 'Bitte markieren und kopieren'; });
+      else k.textContent = 'Bitte markieren und kopieren';
+      return;
+    }
+    var h = e.target.closest('[data-erledigt]');
+    if (h) {
+      var id = h.getAttribute('data-erledigt');
+      if (stand.erledigt[id]) delete stand.erledigt[id]; else stand.erledigt[id] = 1;
+      sichern();
+      var an = !!stand.erledigt[id];
+      h.setAttribute('aria-pressed', an); h.textContent = an ? 'Erledigt' : 'Als erledigt markieren';
+      if (an) { h.classList.remove('puls'); void h.offsetWidth; h.classList.add('puls'); }
+      if (id.charAt(0) === 'r') { var offen = document.activeElement === h; realitaet(); if (offen) { var neu = rc.querySelector('[data-erledigt]'); neu && neu.focus(); } }
+      fortschritt();
+      return;
+    }
+    var rb = e.target.closest('[data-bereich]');
+    if (rb) { rsel = +rb.getAttribute('data-bereich'); realitaet(); fortschritt(); return; }
+    var z = e.target.closest('[data-zuruecksetzen]');
+    if (z) { stand = { erledigt: {}, notizen: {} }; sichern(); wurzel.querySelectorAll('[data-notiz]').forEach(function (t) { t.value = ''; }); wurzel.querySelectorAll('[data-erledigt]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.textContent = 'Als erledigt markieren'; }); realitaet(); fortschritt(); }
+  });
+  wurzel.addEventListener('input', function (e) {
+    var t = e.target.closest('[data-notiz]'); if (!t) return;
+    var id = t.getAttribute('data-notiz');
+    if (t.value.trim()) stand.notizen[id] = t.value; else delete stand.notizen[id];
+    sichern(); fortschritt();
+  });
+})();
