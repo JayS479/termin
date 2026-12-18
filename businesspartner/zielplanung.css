@@ -330,10 +330,9 @@ body[data-bp="zielplanung"] .ohne-ziel { display: none; }
 
 /* ---------- Traum-Design zieht sich über die ganze Zielplanung (Jay 18.12.) ---------- */
 body[data-bp="zielplanung"] .held { border-bottom: 0; }
-body[data-bp="zielplanung"] #zielplanung { background:
-  radial-gradient(900px 500px at 85% 12%, rgba(255, 227, 160, .35), transparent 70%),
-  radial-gradient(800px 600px at 8% 45%, rgba(166, 196, 135, .18), transparent 70%),
-  linear-gradient(180deg, #a3c285 0, #c6dbab 110px, #e9f0d8 340px, #f8f5e6 820px, #fdfaf2 1400px, #fdfaf2 100%); }
+body[data-bp="zielplanung"] #zielplanung { background: #fdfaf2; }
+/* Überblick „Erst das Leben planen“: Verlauf von warmem Abendlicht zu kühlen Bergen (Jay 18.12.) */
+body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child { background: url(/bilder/ziele/verlauf.svg) center bottom / cover no-repeat, #e9d9c8; padding-bottom: clamp(90px, 12vw, 150px); }
 body[data-bp="zielplanung"] #zielplanung .abschnitt.creme { background: transparent; }
 body[data-bp="zielplanung"] .zp-fakt { background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 /* Akzent unten: Sternenhimmel wie der Reiter */

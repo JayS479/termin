@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fbf82"/><stop offset=".04" stop-color="#b9cc90"/><stop offset=".11" stop-color="#e2d9a2"/><stop offset=".2" stop-color="#f7dcaa"/>
+      <stop offset=".38" stop-color="#f6cfae"/><stop offset=".55" stop-color="#e9cfc6"/><stop offset=".72" stop-color="#cdd9e0"/><stop offset="1" stop-color="#b3c8d8"/>
+    </linearGradient>
+    <radialGradient id="glut" cx="1250" cy="260" r="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe7b0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd8a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffd8a0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dunst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f6" stop-opacity="0"/><stop offset="1" stop-color="#eef3f6" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="boden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfaf2" stop-opacity="0"/><stop offset="1" stop-color="#fdfaf2"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#himmel)"/>
+  <circle cx="1250" cy="260" r="520" fill="url(#glut)"/>
+  <g fill="#fff8ea" opacity=".55">
+    <ellipse cx="1420" cy="430" rx="150" ry="12"/><ellipse cx="1330" cy="455" rx="90" ry="8"/>
+  </g>
+  <path d="M0 700 L120 640 L210 670 L330 590 L450 650 L560 610 L680 660 L790 600 L900 650 L1030 580 L1150 640 L1270 600 L1390 650 L1500 615 L1600 640 V1000 H0Z" fill="#a9bdd0" opacity=".75"/>
+  <rect y="600" width="1600" height="160" fill="url(#dunst)"/>
+  <path d="M0 780 C180 730 330 760 470 740 C620 718 720 770 880 755 C1040 740 1180 700 1340 725 C1460 744 1540 735 1600 728 V1000 H0Z" fill="#8fa9c0" opacity=".8"/>
+  <path d="M0 860 C220 820 420 850 640 835 C860 820 1040 860 1260 840 C1420 826 1520 845 1600 838 V1000 H0Z" fill="#7895ae" opacity=".75"/>
+  <path d="M0 860 C220 820 420 850 640 835 C860 820 1040 860 1260 840 C1420 826 1520 845 1600 838" fill="none" stroke="#f6dcae" stroke-width="2" opacity=".5"/>
+  <g fill="none" stroke="#8a7a66" stroke-width="2.2" stroke-linecap="round" opacity=".45"><path d="M760 420q9-8 18 0q9-8 18 0"/><path d="M820 390q7-6 14 0q7-6 14 0"/></g>
+  <rect y="800" width="1600" height="200" fill="url(#boden)"/>
+</svg>
