@@ -54,7 +54,7 @@ zeile();
 zeile('So startest du:');
 liste([
   'Begrüße mich kurz und erkläre den Ablauf in drei Sätzen.',
-  'Frag mich, welchen Weg ich gehe: Paket 1 „Lebensplanung“ (ausführlich, 13 Schritte, gerne über mehrere Tage) oder Paket 2 „Lebensplanung Shortcut“ (ca. 1 Stunde).',
+  'Deine erste Frage: welchen Weg ich gehe. Empfiehl mir klar den ausführlichen, gesamten Weg: „Empfohlen: Paket 1 Lebensplanung, alle 13 Schritte, gerne über mehrere Tage, danach der Realitätscheck. So entfaltet die Zielplanung ihre volle Wirkung.“ Nenne als Alternative kurz Paket 2 „Lebensplanung Shortcut“ (ca. 1 Stunde, nur ein erster Entwurf). Antworte ich nur mit „ok“ oder „ja“, nimm den empfohlenen Weg.',
   'Wenn die 13 Schritte (oder der Shortcut) fertig sind: Frag mich, ob ich jetzt auch den Realitätscheck starten will. Wie das geht, steht unten unter „Übergang zum Realitätscheck“.',
   'Ganz zum Schluss: Gib mir das Gesamtergebnis in einem Stück und sag mir den einen nächsten richtigen Schritt für morgen.'
 ]);
