@@ -88,6 +88,9 @@
       '<div class="zeigen" style="--v:.1s"><span class="sym" aria-hidden="true">⏳</span><h4>Zeit</h4><p>' + esc(A.zeit) + '</p></div>' +
       '<div class="zeigen" style="--v:.2s"><span class="sym" aria-hidden="true">📖</span><h4>Tipp</h4><p>' + esc(A.tipp) + '</p></div>' +
     '</div>' +
+    // Ausführliche Version 1.0 (Backup /zielplanung/v1/): Intro-Text bleibt
+    (window.ZP_AUSFUEHRLICH ? '<div class="zp-glas"><div class="augenbraue">Teil 1 · Zielausarbeitung</div><h2 style="margin-bottom:10px">Dreizehn Schritte, von oben nach unten.</h2>' +
+      '<p class="lead" style="margin-bottom:26px">Vom ersten Wunsch bis zum Gespräch mit anderen. Wo eine KI hilft, steht der Auftrag zum Kopieren dabei. Hak ab, was erledigt ist.</p></div>' : '') +
     '<nav class="zp-uebersicht" aria-label="Schritte der Lebensplanung">' + A.t1.map(function (s, i) {
       return '<a href="#zp-a' + (i + 1) + '" data-zu="a' + (i + 1) + '" class="farbig" style="' + farbe(i) + '"><b>' + (i + 1) + '</b><div><span>' + esc(s.t) + '</span><small>' + esc(s.k) + '</small>' + (R.von && i >= R.von - 1 && i <= R.bis - 1 ? '<span class="rt">🌳 Roots</span>' : '') + '</div></a>';
     }).join('') +

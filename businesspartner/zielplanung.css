@@ -591,3 +591,8 @@ body[data-bp="zielplanung"] #zp-realitaet .kopfzeile h2 { background: linear-gra
 .zp-nachoben:hover { transform: translateY(-2px); }
 @media (max-width: 1320px) { .zp-nachoben { top: auto; bottom: 22px; } }
 @media (max-width: 760px) { .zp-nachoben { bottom: 86px; left: auto; right: 12px; padding: 6px; font-size: 0; gap: 0; } .zp-nachoben span { width: 34px; height: 34px; font-size: 18px; } }
+
+/* Ausführliche Version 1.0 (Backup): nichts einklappen, alles zeigen */
+body.zp-voll .zp-mehrknopf { display: none !important; }
+body.zp-voll #zp-lebensplanung .zp-uebersicht, body.zp-voll .zp-schritt > .zp-raster.leitfragen { display: grid !important; }
+body.zp-voll .zp-auftragskiste .zp-raster > .zp-karte, body.zp-voll .zp-schritt > .zp-hilfe, body.zp-voll .zp-schritt > .zp-notiz { display: block !important; }
