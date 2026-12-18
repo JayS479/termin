@@ -57,7 +57,7 @@
     var id = 'a' + (i + 1), h = '';
     if (R.von && i === R.von - 1) h += '<div class="zp-roots zeigen"><span aria-hidden="true">🌳</span><div><b>' + esc(R.text) + '</b><small>Ziel der Schritte ' + R.von + ' bis ' + R.bis + '</small></div></div>';
     // Schritte starten zugeklappt (Jay 18.12.: Seite kompakter), Klick auf den Kopf klappt auf; Backup v1 bleibt offen
-    var zu = !window.ZP_AUSFUEHRLICH;
+    var zu = true;
     h += '<article class="zp-schritt anim farbig' + (zu ? ' zu' : '') + '" id="zp-' + id + '" data-schritt="' + id + '" style="' + farbe(i) + '"><div class="nr">' + (i + 1) + '</div>' +
       '<img class="zp-bildikon" src="/bilder/ziele/deko-' + IKONEN[i % IKONEN.length] + '.svg" alt="" loading="lazy">';
     h += '<h3><button type="button" class="zp-auf" data-auf="' + id + '" aria-expanded="' + !zu + '" aria-controls="zp-' + id + '-inhalt">' + esc(s.t) + '<span class="zp-auf-pf" aria-hidden="true">▾</span></button></h3><p class="unter">' + esc(s.k) + '</p>';
@@ -224,7 +224,7 @@
   window.sfZielOeffnen = oeffnen;
   window.sfZielKapitel = function () { var k = wurzel.querySelector('.zp-kapitel:not([hidden])'); return k ? k.getAttribute('data-kapitel-name').split(' ')[0] : ''; };
   function schrittAuf(art, auf) {
-    if (!art || !art.classList.contains('zp-schritt') || window.ZP_AUSFUEHRLICH) return;
+    if (!art || !art.classList.contains('zp-schritt')) return;
     if (auf) wurzel.querySelectorAll('.zp-schritte > .zp-schritt:not(.zu)').forEach(function (x) { if (x !== art) schrittAuf(x, false); });
     art.classList.toggle('zu', !auf);
     var b = art.querySelector('.zp-auf'); b && b.setAttribute('aria-expanded', auf);
