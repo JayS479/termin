@@ -80,8 +80,8 @@
       '<div class="zeigen" style="--v:.1s"><span class="sym" aria-hidden="true">⏳</span><h4>Zeit</h4><p>' + esc(A.zeit) + '</p></div>' +
       '<div class="zeigen" style="--v:.2s"><span class="sym" aria-hidden="true">📖</span><h4>Tipp</h4><p>' + esc(A.tipp) + '</p></div>' +
     '</div>' +
-    '<div class="augenbraue">Teil 1 · Zielausarbeitung</div><h2 style="margin-bottom:10px">Dreizehn Schritte, von oben nach unten.</h2>' +
-    '<p class="lead" style="margin-bottom:26px">Vom ersten Wunsch bis zum Gespräch mit anderen. Wo eine KI hilft, steht der Auftrag zum Kopieren dabei. Hak ab, was erledigt ist.</p>' +
+    '<div class="zp-glas"><div class="augenbraue">Teil 1 · Zielausarbeitung</div><h2 style="margin-bottom:10px">Dreizehn Schritte, von oben nach unten.</h2>' +
+    '<p class="lead" style="margin-bottom:26px">Vom ersten Wunsch bis zum Gespräch mit anderen. Wo eine KI hilft, steht der Auftrag zum Kopieren dabei. Hak ab, was erledigt ist.</p></div>' +
     '<nav class="zp-uebersicht" aria-label="Schritte der Lebensplanung">' + A.t1.map(function (s, i) {
       return '<a href="#zp-a' + (i + 1) + '" data-zu="a' + (i + 1) + '"><b>' + (i + 1) + '</b><div><span>' + esc(s.t) + '</span><small>' + esc(s.k) + '</small>' + (R.von && i >= R.von - 1 && i <= R.bis - 1 ? '<span class="rt">🌳 Roots</span>' : '') + '</div></a>';
     }).join('') +
@@ -158,12 +158,12 @@
   var S = D.shortcut;
   document.getElementById('zp-shortcut-inhalt').innerHTML =
     '<div class="zp-warnung zeigen"><span aria-hidden="true">⚠️</span><p>' + esc(S.warn) + '</p></div>' +
+    '<div class="zp-auftragskiste zeigen"><div class="etikett"><b>Dein Auftrag</b><span>einmal kurz runterpacken · Dauer: 1 Std.</span></div>' +
     '<article class="zp-schritt anim" style="padding-bottom:0" data-schritt="s1"><h3><span class="zp-blitz" aria-hidden="true">⚡</span> ' + esc(S.t) + '</h3><p class="unter">' + esc(S.k) + '</p>' +
     '<div class="zp-kern"><h4>So gehst du vor</h4>' + liste(S.tun) + '</div>' +
     '<div class="zp-raster">' + karte('Was dabei fehlt', liste(S.fehlt)) + karte('Fertig, wenn …', '<p>' + esc(S.fertig) + '</p>', 'ok') + '</div>' +
-    auftrag(S.prompt) + tunLeiste('s1') + '</article>' +
-    '<div class="zp-weiter"><p style="margin:0;color:var(--grau)">Mehr Wirkung? Geh den ausführlichen Weg und nutze deinen Entwurf als Startpunkt.</p><button type="button" class="knopf hell" data-zp-oeffnen="lebensplanung">Zur Lebensplanung <span class="pfeil">→</span></button></div>' +
-    callKasten('Erster Entwurf steht?', 'Im Call gehen wir dein Ergebnis gemeinsam durch und schauen, wo es noch hakt.');
+    auftrag(S.prompt) + tunLeiste('s1') + '</article></div>' +
+    '<div class="zp-weiter"><p style="margin:0;color:var(--grau)">Mehr Wirkung? Geh den ausführlichen Weg und nutze deinen Entwurf als Startpunkt.</p><button type="button" class="knopf hell" data-zp-oeffnen="lebensplanung">Zur Lebensplanung <span class="pfeil">→</span></button></div>';
 
   // ---------- Fortschritt ----------
   function fortschritt() {
@@ -219,16 +219,34 @@
     var land = document.createElement('div');
     land.className = 'zp-land'; land.setAttribute('aria-hidden', 'true');
     land.innerHTML = '<div class="himmel"></div><i class="sonne"></i><img class="berge" src="/bilder/ziele/land-berge.svg" alt="">' +
-      '<img class="huegel" src="/bilder/ziele/land-huegel.svg" alt=""><img class="wiese" src="/bilder/ziele/land-wiese.svg" alt=""><div class="kuehl"></div>';
+      '<img class="huegel" src="/bilder/ziele/land-huegel.svg" alt=""><div class="kachel"></div><img class="wiese" src="/bilder/ziele/land-wiese.svg" alt="">' +
+      '<div class="deko"></div><div class="kuehl"></div>';
     document.body.insertBefore(land, document.body.firstChild);
-    var ebenen = [['sonne', .05], ['berge', .14], ['huegel', .32], ['wiese', .62]].map(function (e) { return [land.querySelector('.' + e[0]), e[1]]; });
+    // Traumwelt am Wegesrand: eigene Zeichnungen, abwechselnd links/rechts (Jay 18.12.)
+    var DEKO = ['schloss', 'ballon', 'muehle', 'insel', 'regenbogen', 'leuchtturm'];
+    var deko = land.querySelector('.deko'), wiese = land.querySelector('.wiese'), kachel = land.querySelector('.kachel');
+    for (var n = 0; n < 24; n++) {
+      var d = document.createElement('img');
+      d.src = '/bilder/ziele/deko-' + DEKO[n % DEKO.length] + '.svg'; d.alt = '';
+      d.className = 'deko-' + DEKO[n % DEKO.length] + (n % 2 ? ' rechts' : ' links');
+      d.style.setProperty('--n', n);
+      deko.appendChild(d);
+    }
+    var ebenen = [['sonne', .05], ['berge', .14], ['huegel', .32]].map(function (e) { return [land.querySelector('.' + e[0]), e[1]]; });
     var kuehl = land.querySelector('.kuehl'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, wartet = false;
+    var WIESE = .62;
     function bewegen() {
       wartet = false;
       if (document.body.getAttribute('data-bp') !== 'zielplanung') return;
-      var y = window.scrollY;
-      if (!still) ebenen.forEach(function (e) { e[0].style.transform = 'translate3d(0,' + (-y * e[1]).toFixed(1) + 'px,0)'; });
-      kuehl.style.opacity = Math.max(0, Math.min(1, (y - 150) / 1500)).toFixed(3);
+      var y = still ? 0 : window.scrollY, vh = window.innerHeight;
+      ebenen.forEach(function (e) { e[0].style.transform = 'translate3d(0,' + (-y * e[1]).toFixed(1) + 'px,0)'; });
+      // Wiese: Anfangsstück (mit Horizont) + endlos wiederholte Kachel darunter, beide im selben Tempo
+      var oben = .64 * vh - y * WIESE, startH = 5.2 * vh, kachelOben = oben + startH;
+      wiese.style.transform = 'translate3d(0,' + (oben - .64 * vh).toFixed(1) + 'px,0)';
+      kachel.style.top = Math.max(0, kachelOben).toFixed(1) + 'px';
+      kachel.style.backgroundPositionY = (Math.min(0, kachelOben) % startH).toFixed(1) + 'px';
+      deko.style.transform = 'translate3d(0,' + oben.toFixed(1) + 'px,0)';
+      kuehl.style.opacity = Math.max(0, Math.min(.85, (window.scrollY - 150) / 1500)).toFixed(3);
     }
     window.addEventListener('scroll', function () { if (!wartet) { wartet = true; requestAnimationFrame(bewegen); } }, { passive: true });
     window.addEventListener('resize', bewegen);
