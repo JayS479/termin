@@ -187,7 +187,7 @@ details.zp-notizen small { display: block; color: var(--grau); font-size: 12.5px
 /* Realitätscheck (dunkel, vier Bereiche parallel) */
 .zp-bereiche { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px; }
 @media (max-width: 900px) { .zp-bereiche { grid-template-columns: 1fr 1fr; } }
-.zp-bereiche button { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px; background: #1f1c14; color: #f3eee0; border: 1px solid #3a3424; border-radius: 16px; padding: 18px; cursor: pointer; min-height: 130px; transition: border-color .25s, background .25s, transform .25s; }
+.zp-bereiche button { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px; background: var(--weiss); color: var(--text); border: 1.5px solid var(--gold-hell); border-radius: 16px; padding: 18px; cursor: pointer; min-height: 130px; transition: border-color .25s, background .25s, transform .25s; }
 .zp-bereiche button:hover { border-color: var(--gold); transform: translateY(-2px); }
 .zp-bereiche button[aria-pressed="true"] { background: var(--gold); color: var(--text); border-color: var(--gold); }
 .zp-bereiche .em { font-size: 34px; line-height: 1; }
@@ -226,3 +226,17 @@ details.zp-notizen small { display: block; color: var(--grau); font-size: 12.5px
 .nur-ziel { display: none; }
 body[data-bp="zielplanung"] .nur-ziel { display: block; }
 body[data-bp="zielplanung"] .ohne-ziel { display: none; }
+
+/* Realitätscheck hell (Jay 18.12.): warmer Sandton statt Schwarz, Karten mit Goldrahmen – anders als das Weiß/Creme darüber */
+.zp-sand { background: linear-gradient(180deg, #f3e8cc, #f7efdc 40%, #f3e8cc); border-top: 1px solid var(--gold-hell); border-bottom: 1px solid var(--gold-hell); }
+.zp-sand .lead { color: var(--grau); }
+.zp-sand .zp-bereiche small { color: var(--grau); opacity: 1; }
+.zp-sand .zp-bereiche button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold-dunkel); box-shadow: 0 10px 26px rgba(204, 155, 0, .28); }
+.zp-sand .zp-bereiche button[aria-pressed="true"] small { color: var(--text); }
+.zp-sand .zp-detail > h3 { color: var(--text); }
+.zp-sand .zp-detail > .unter { color: var(--grau); }
+.zp-sand .zp-kern { background: #fffdf7; color: var(--text); border: 1.5px solid var(--gold-hell); border-left: 5px solid var(--gold); }
+.zp-sand .zp-kern h4 { color: var(--gold-text); }
+.zp-sand .zp-karte { background: #fffdf7; border: 1.5px solid var(--gold-hell); }
+.zp-sand .zp-karte ul { color: var(--grau); }
+.zp-sand .zp-parallel { color: var(--grau); }
