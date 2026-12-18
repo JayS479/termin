@@ -163,7 +163,7 @@
         '<div class="zp-rpaket kompakt"><div class="etikett"><b>Paket kompakt</b><span>Dauer: <b>30 Min.</b></span></div><div class="reihe">' + A.t2.slice(0, 2).map(knopf).join('') + '</div></div>' +
         '<div class="reihe rest">' + A.t2.slice(2).map(function (x, i) { return knopf(x, i + 2); }).join('') + '</div>' +
       '</div></div>' +
-      '<div class="zp-detail farbig" data-schritt="' + id + '" style="' + w.f + '">' +
+      '<div class="zp-detail farbig" id="zp-rdetail" data-schritt="' + id + '" style="' + w.f + '">' +
       '<div class="zp-rszene" style="background:' + w.g + '" aria-hidden="true">' + w.z.map(function (n, j) { return dekoBild(n, 'z' + j); }).join('') + '</div>' +
       '<h3>' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>' +
       '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>' +
@@ -405,7 +405,7 @@
     var rb = e.target.closest('[data-bereich]');
     if (rb) { rsel = +rb.getAttribute('data-bereich'); realitaet(); fortschritt(); return; }
     var gh = e.target.closest('[data-gehe]');
-    if (gh) { rsel = +gh.getAttribute('data-gehe'); realitaet(); fortschritt(); springe('zp-realitaet-inhalt'); return; }
+    if (gh) { rsel = +gh.getAttribute('data-gehe'); realitaet(); fortschritt(); springe('zp-rdetail'); return; }
     // Fortschritt antippen → zum ersten Schritt, der noch nicht erledigt ist (Jay 18.12.)
     if (e.target.closest('[data-naechster]')) {
       var offenIdx = -1;
