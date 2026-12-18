@@ -163,7 +163,7 @@
       if (!an) k.hidden = true;
       if (an) ziel = k;
     });
-    wurzel.querySelectorAll('.zp-weg').forEach(function (b) { b.setAttribute('aria-expanded', b.getAttribute('data-zp-oeffnen') === name); });
+    document.querySelectorAll('.zp-weg').forEach(function (b) { b.setAttribute('aria-expanded', b.getAttribute('data-zp-oeffnen') === name); });
     window.sfSprung && window.sfSprung();
     if (ziel && scrollen !== false) setTimeout(function () { ziel.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' }); }, 30);
     fuellen();
@@ -198,8 +198,11 @@
   window.addEventListener('resize', fuellen);
 
   // ---------- Klicks + Eingaben ----------
-  // Knöpfe im Kopf („Lebensplanung öffnen“, „Shortcut“) liegen außerhalb von #zielplanung → am Dokument lauschen
+  // Wege-Karten im Kopf liegen außerhalb von #zielplanung → am Dokument lauschen.
+  // data-zp-sprung = Feld springt direkt zu einer Stelle (z. B. Realitätscheck).
   document.addEventListener('click', function (e) {
+    var sp = e.target.closest('[data-zp-sprung]');
+    if (sp) { springe(sp.getAttribute('data-zp-sprung')); return; }
     var b = e.target.closest('[data-zp-oeffnen]');
     if (!b || wurzel.contains(b)) return;
     oeffnen(b.getAttribute('data-zp-oeffnen'));
@@ -207,12 +210,9 @@
   wurzel.addEventListener('click', function (e) {
     var sp = e.target.closest('a[href^="#zp-"]');
     if (sp) { e.preventDefault(); springe(sp.getAttribute('href').slice(1)); return; }
+    if (e.target.closest('[data-zp-sprung]')) return;
     var b = e.target.closest('[data-zp-oeffnen]');
-    if (b) {
-      var name = b.getAttribute('data-zp-oeffnen');
-      if (b.classList.contains('zp-weg') && b.getAttribute('aria-expanded') === 'true') { oeffnen(''); return; }
-      oeffnen(name); return;
-    }
+    if (b) { oeffnen(b.getAttribute('data-zp-oeffnen')); return; }
     var k = e.target.closest('[data-auftrag]');
     if (k) {
       var text = AUFTRAEGE[+k.getAttribute('data-auftrag')];
