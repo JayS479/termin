@@ -650,9 +650,9 @@ body[data-bp="zielplanung"] #zp-business .kopfzeile { margin-bottom: 18px; }
 .zpb-kachel.gut { box-shadow: inset 0 0 0 2px #3c8c5a; }
 .zpb-kachel.knapp { box-shadow: inset 0 0 0 2px #c0661f; }
 .zpb-urteil { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 15px; line-height: 1.45; }
-.zpb-urteil span { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 14px/24px var(--sans); text-align: center; }
-.zpb-urteil.gut { background: #e8f5ec; color: #1f4d30; } .zpb-urteil.gut span { background: #3c8c5a; }
-.zpb-urteil.knapp { background: #fdeee0; color: #6b3510; } .zpb-urteil.knapp span { background: #c0661f; }
+.zpb-urteil > span:first-child { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 14px/24px var(--sans); text-align: center; }
+.zpb-urteil.gut { background: #e8f5ec; color: #1f4d30; } .zpb-urteil.gut > span:first-child { background: #3c8c5a; }
+.zpb-urteil.knapp { background: #fdeee0; color: #6b3510; } .zpb-urteil.knapp > span:first-child { background: #c0661f; }
 .zpb-satz { margin: 0 0 12px; font-size: 16px; }
 .zpb-schalter { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; font-size: 14.5px; color: var(--text); cursor: pointer; }
 .zpb-schalter input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--fd); }
@@ -693,3 +693,6 @@ body[data-bp="zielplanung"] #zp-business .kopfzeile { margin-bottom: 18px; }
 .zpb-saeulen.eng .zpb-saeule em { bottom: -20px; }
 .zpb-kacheln.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .zpb-kacheln.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.zpb-rechenweg { margin: 10px 0 0; font-size: 13.5px; color: var(--grau); }
+.zpb-felder.dreier { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .zpb-felder.dreier { grid-template-columns: 1fr; } }

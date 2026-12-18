@@ -18,7 +18,9 @@
     anrufe: ['Anrufe pro Ersttermin', 'Wie viele Anrufe brauchst du, bis ein Ersttermin steht?', 5, 'Anrufe', 1],
     minAnruf: ['Minuten pro Anruf', 'inklusive Nachfassen und Notizen', 5, 'Min.', 1],
     stdB1: ['Stunden pro Ersttermin bis zum Abschluss', 'B1 bis B3 mit Vor- und Nachbereitung, zusammengerechnet', 4, 'Std.', .5],
-    zielMonat: ['Dein Ziel pro Monat', 'Umsatz pro Monat aus deinem Lebens-Exposé (Stundenwert × Arbeitsstunden)', 6000, '€', 100],
+    zielMonat: ['Dein Ziel pro Monat, netto', 'Was du laut Lebens-Exposé im Monat zum Leben brauchst, nach Steuern', 6000, '€', 100],
+    storno: ['Stornoreserve', 'wird von deiner Provision einbehalten', 10, '%', 1],
+    steuern: ['Steuern und Abgaben', 'grob geschätzt, frag im Zweifel deinen Steuerberater', 30, '%', 1],
     stdWoche: ['Arbeitsstunden pro Woche', 'aus deinem Standard (Lebensplanung Schritt 2)', 30, 'Std.', 1],
     b1Monat: ['Deine B1 pro Monat', 'Ersttermine, die du selbst im Monat hältst', 8, 'B1', 1],
     p1Monat: ['Deine P1 pro Monat', 'Partner-Ersttermine (Recruiting), die du selbst hältst', 2, 'P1', 1],
@@ -54,23 +56,27 @@
       '<small id="zpb-h-' + k + '">' + esc(f[1]) + '</small></label>';
   }
 
+  function stufeFeld() {
+    return '<label class="zpb-feld"><span class="t">Deine Karrierestufe heute</span><span class="ein"><select data-stufe>' +
+      STUFEN.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === stufe ? ' selected' : '') + '>' + x[1] + ' (' + x[0] + ') · ' + zahl(x[2] * 100, 1) + ' %</option>'; }).join('') +
+      '</select></span><small>Vergütungsstufe laut Karriereplan Königswege</small></label>';
+  }
+
   ziel.innerHTML =
-    '<div class="zpb-block" style="--f:#2fb3a3;--fd:#126e62;--fh:#e4f6f3"><div class="zpb-kopf"><span class="nr">1</span><div><h3>Dein Stundenwert im Vertrieb</h3><p>Zwei Zahlen reichen: Was bringt ein Ersttermin, und wie viele Anrufe brauchst du dafür?</p></div></div>' +
-      '<div class="zpb-felder">' + feld('b1wert') + feld('anrufe') + '</div>' +
-      '<details class="zpb-mehr"><summary>Zeiten anpassen</summary><div class="zpb-felder">' + feld('minAnruf') + feld('stdB1') + '</div></details>' +
+    '<div class="zpb-block" style="--f:#2fb3a3;--fd:#126e62;--fh:#e4f6f3"><div class="zpb-kopf"><span class="nr">1</span><div><h3>Dein Stundenwert im Vertrieb</h3><p>Der Umsatz pro Ersttermin landet im Strukturvertrieb. Bei dir kommt dein Prozentsatz an, minus Stornoreserve und Steuern.</p></div></div>' +
+      '<div class="zpb-felder dreier">' + stufeFeld() + feld('b1wert') + feld('anrufe') + '</div>' +
+      '<details class="zpb-mehr"><summary>Abzüge und Zeiten anpassen</summary><div class="zpb-felder drei">' + feld('storno') + feld('steuern') + feld('minAnruf') + feld('stdB1') + '</div></details>' +
       '<div class="zpb-ergebnis" data-erg="1"></div></div>' +
     '<div class="zpb-block" style="--f:#5b86e5;--fd:#2b53a8;--fh:#e9effc"><div class="zpb-kopf"><span class="nr">2</span><div><h3>Passt das zu deinem Lebens-Exposé?</h3><p>Was du im Monat brauchst, übersetzt in Ersttermine und Anrufe.</p></div></div>' +
       '<div class="zpb-felder">' + feld('zielMonat') + feld('stdWoche') + '</div>' +
       '<div class="zpb-ergebnis" data-erg="2"></div></div>' +
     '<div class="zpb-block" style="--f:#a768d8;--fd:#6a3199;--fh:#f4ecfb"><div class="zpb-kopf"><span class="nr">3</span><div><h3>Hochrechnung mit Partnern</h3><p>Nach den Karrierestufen von Königswege: Was verdienst du, wenn du dein Team mit deinen Quoten aufbaust?</p></div></div>' +
-      '<div class="zpb-felder drei"><label class="zpb-feld"><span class="t">Deine Karrierestufe heute</span><span class="ein"><select data-stufe>' +
-        STUFEN.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === stufe ? ' selected' : '') + '>' + x[1] + ' (' + x[0] + ') · ' + zahl(x[2] * 100, 1) + ' %</option>'; }).join('') +
-      '</select></span><small>Vergütungsstufe laut Karriereplan Königswege</small></label>' + feld('b1Monat') + feld('p1Monat') + feld('p1Partner') + '</div>' +
+      '<div class="zpb-felder drei">' + feld('b1Monat') + feld('p1Monat') + feld('p1Partner') + feld('jahre') + '</div>' +
       '<h4 class="zpb-zwischen">Dein Team, im Schnitt je Partner</h4>' +
       '<div class="zpb-felder drei">' + feld('tB1') + feld('tB1wert') + feld('tP1') + feld('fluktuation') + '</div>' +
-      '<details class="zpb-mehr"><summary>Weitere Annahmen</summary><div class="zpb-felder drei">' + feld('jahre') + feld('tP1Partner') + feld('vorlauf') + feld('maxDirekt') + '</div></details>' +
+      '<details class="zpb-mehr"><summary>Weitere Annahmen</summary><div class="zpb-felder drei">' + feld('tP1Partner') + feld('vorlauf') + feld('maxDirekt') + '</div></details>' +
       '<div class="zpb-ergebnis" data-erg="3"></div>' +
-      '<p class="zpb-hinweis">Rechenmodell nach der Hochrechnungstabelle, keine Zusage: Dein eigener Umsatz bleibt gleich (deine B1 × Wert je B1). Jeder direkte Partner startet als Trainee, sein Team wächst mit den P1 je Partner und verliert einmal im Jahr die Fluktuation. Aufstiege laufen über den Umsatz der letzten Monate und, ab Manager, über die Stufen deiner Partner. Du verdienst deine Vergütung auf den eigenen Umsatz plus die Differenz zur Stufe jedes Partners.</p></div>' +
+      '<p class="zpb-hinweis">Rechenmodell nach der Hochrechnungstabelle, keine Zusage: Dein eigener Umsatz bleibt gleich (deine B1 × Wert je B1). Jeder direkte Partner startet als Trainee, sein Team wächst mit den P1 je Partner und verliert einmal im Jahr die Fluktuation. Aufstiege laufen über den Umsatz der letzten Monate und, ab Manager, über die Stufen deiner Partner. Deine Provision ist dein Prozentsatz auf den eigenen Umsatz plus die Differenz zur Stufe jedes Partners. Netto heißt: minus Stornoreserve und Steuern.</p></div>' +
     '<p class="zpb-speicher">Deine Zahlen bleiben nur in diesem Browser gespeichert. <button type="button" data-b-zurueck>Auf Beispielwerte zurücksetzen</button></p>';
 
   // Hochrechnung Monat für Monat, wie in der Hochrechnungstabelle (jede Zeile = ein direkter Partner mit seinem Team)
@@ -138,52 +144,55 @@
 
   function rechnen() {
     var e = ziel.querySelectorAll('[data-erg]');
-    // 1 Stundenwert
+    // 1 Stundenwert: Firmenumsatz → dein Anteil (Stufe) → minus Stornoreserve → minus Steuern
+    var netto = function (provision) { return provision * (1 - w.storno / 100) * (1 - w.steuern / 100); };
+    var proB1Netto = netto(w.b1wert * SATZ[stufe]);
     var stdProB1 = w.anrufe * w.minAnruf / 60 + w.stdB1;
-    var stundenwert = stdProB1 > 0 ? w.b1wert / stdProB1 : NaN;
-    var proAnruf = w.anrufe > 0 ? w.b1wert / w.anrufe : NaN;
+    var stundenwert = stdProB1 > 0 ? proB1Netto / stdProB1 : NaN;
+    var proAnruf = w.anrufe > 0 ? proB1Netto / w.anrufe : NaN;
     e[0].innerHTML = '<div class="zpb-kacheln">' +
-      kachel(isFinite(stundenwert) ? euro(stundenwert) : '–', 'dein Stundenwert im Vertrieb', 'haupt') +
-      kachel(isFinite(proAnruf) ? euro(proAnruf) : '–', 'ist jeder einzelne Anruf wert, auch der mit „Nein“') +
-      kachel(zahl(stdProB1, 1) + ' Std.', 'Zeit pro Ersttermin, vom ersten Anruf bis zum Abschluss') + '</div>';
+      kachel(isFinite(stundenwert) ? euro(stundenwert) : '–', 'dein Stundenwert netto, vom ersten Anruf bis zum Abschluss (' + zahl(stdProB1, 1) + ' Std. pro Ersttermin)', 'haupt') +
+      kachel(isFinite(proAnruf) ? euro(proAnruf) : '–', 'netto ist jeder einzelne Anruf wert, auch der mit „Nein“') +
+      kachel(euro(proB1Netto), 'bleiben dir netto von ' + euro(w.b1wert) + ' Umsatz pro Ersttermin') + '</div>' +
+      '<p class="zpb-rechenweg">' + euro(w.b1wert) + ' Umsatz × ' + zahl(SATZ[stufe] * 100, 1) + ' % (' + esc(NAME[stufe]) + ') = ' + euro(w.b1wert * SATZ[stufe]) + ' Provision, minus ' + zahl(w.storno) + ' % Stornoreserve, minus ' + zahl(w.steuern) + ' % Steuern = ' + euro(proB1Netto) + ' netto.</p>';
 
-    // 2 Ziel aus dem Exposé
-    var b1Noetig = w.b1wert > 0 ? Math.ceil(w.zielMonat / w.b1wert) : NaN;
+    // 2 Ziel aus dem Exposé (netto) → nötige Ersttermine
+    var b1Noetig = proB1Netto > 0 ? Math.ceil(w.zielMonat / proB1Netto) : NaN;
     var anrufeNoetig = b1Noetig * w.anrufe;
     var stdNoetig = b1Noetig * stdProB1;
     var stdDa = w.stdWoche * 4.33 * .75;   // nur ¾ der Arbeitszeit bringt Geld (Lebensplanung Schritt 6)
     var passt = stdNoetig <= stdDa;
     var luecke = isFinite(b1Noetig) ? Math.max(0, b1Noetig - w.b1Monat) : 0;
     e[1].innerHTML = '<div class="zpb-kacheln">' +
-      kachel(isFinite(b1Noetig) ? zahl(b1Noetig) : '–', 'Ersttermine pro Monat', 'haupt') +
+      kachel(isFinite(b1Noetig) ? zahl(b1Noetig) : '–', 'Ersttermine pro Monat (' + (isFinite(b1Noetig) ? euro(b1Noetig * w.b1wert) : '–') + ' Umsatz)', 'haupt') +
       kachel(isFinite(anrufeNoetig) ? zahl(anrufeNoetig) : '–', 'Anrufe pro Monat, etwa ' + (isFinite(anrufeNoetig) ? zahl(anrufeNoetig / 21.7, 0) : '–') + ' pro Arbeitstag') +
       kachel(zahl(stdNoetig, 0) + ' von ' + zahl(stdDa, 0) + ' Std.', 'Zeitbedarf im Monat von deiner verkaufbaren Zeit (¾ deiner Arbeitszeit)', passt ? 'gut' : 'knapp') + '</div>' +
       '<p class="zpb-urteil ' + (passt ? 'gut' : 'knapp') + '"><span aria-hidden="true">' + (passt ? '✓' : '!') + '</span>' +
       (passt ? 'Passt in deinen Standard. ' + (luecke ? 'Dir fehlen heute noch ' + zahl(luecke) + ' Ersttermine im Monat, also etwa ' + zahl(luecke * w.anrufe) + ' Anrufe mehr.' : 'Mit deinen heutigen Erstterminen erreichst du das Ziel schon.')
-        : 'Allein schaffst du das nicht in deiner Arbeitszeit. Deine Hebel: höherer Wert pro Ersttermin, weniger Anrufe pro Ersttermin, mehr Stunden (Standard prüfen) oder Partner aufbauen, siehe unten.') + '</p>';
+        : 'Allein schaffst du das nicht in deiner Arbeitszeit. Deine Hebel: höhere Karrierestufe, höherer Umsatz pro Ersttermin, weniger Anrufe pro Ersttermin, mehr Stunden (Standard prüfen) oder Partner aufbauen, siehe unten.') + '</p>';
 
     // 3 Hochrechnung
     var monate = Math.max(1, Math.min(30, Math.round(w.jahre))) * 12, r = hochrechnen(monate);
     var bei = function (j) { return r[Math.min(r.length, j * 12) - 1]; };
-    var gesamt = r.reduce(function (a, x) { return a + x.verdienst; }, 0);
+    var gesamt = r.reduce(function (a, x) { return a + netto(x.verdienst); }, 0);
     var stufeText = function (x) { return (NAME[x.stufe] || x.stufe) + ' (' + x.stufe + ')'; };
     var aufstiege = [];
     r.forEach(function (x, i) { var vor = i ? r[i - 1].stufe : stufe; if (x.stufe !== vor) aufstiege.push('Monat ' + x.m + ': ' + stufeText(x)); });
     var punkte = [1, 3, 5, 10].filter(function (j) { return j * 12 <= monate; });
     if (punkte[punkte.length - 1] * 12 !== monate) punkte.push(monate / 12);
-    var max = Math.max.apply(null, r.map(function (x) { return x.verdienst; })) || 1;
+    var max = Math.max.apply(null, r.map(function (x) { return netto(x.verdienst); })) || 1;
     var balken = r.map(function (x) {
-      var tip = 'Monat ' + x.m + ': ' + euro(x.verdienst) + ' Verdienst · ' + stufeText(x) + ' · ' + zahl(x.direkt) + ' direkte Partner, Team ' + zahl(x.team) + ' · Team-Umsatz ' + euro(x.umsatz);
-      return '<div class="zpb-saeule" tabindex="0" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"><i class="a" style="height:' + (x.verdienst / max * 100).toFixed(1) + '%"></i>' + (x.m % 12 === 0 ? '<em>' + (x.m / 12) + '</em>' : '') + '</div>';
+      var tip = 'Monat ' + x.m + ': ' + euro(netto(x.verdienst)) + ' netto (' + euro(x.verdienst) + ' Provision) · ' + stufeText(x) + ' · ' + zahl(x.direkt) + ' direkte Partner, Team ' + zahl(x.team) + ' · Team-Umsatz ' + euro(x.umsatz);
+      return '<div class="zpb-saeule" tabindex="0" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"><i class="a" style="height:' + (netto(x.verdienst) / max * 100).toFixed(1) + '%"></i>' + (x.m % 12 === 0 ? '<em>' + (x.m / 12) + '</em>' : '') + '</div>';
     }).join('');
     e[2].innerHTML = '<p class="zpb-satz">Alle <b>' + (w.p1Monat > 0 ? zahl(w.p1Partner / w.p1Monat, 1) : '–') + ' Monate</b> startet ein direkter Partner (höchstens ' + zahl(w.maxDirekt) + '). ' +
       (aufstiege.length ? 'Aufstiege: ' + aufstiege.slice(0, 6).map(esc).join(' · ') + (aufstiege.length > 6 ? ' …' : '') : 'In diesem Zeitraum kein Aufstieg.') + '</p>' +
-      '<div class="zpb-kacheln vier">' + punkte.slice(-4).map(function (j, i, l) { var x = bei(j); return kachel(euro(x.verdienst), 'pro Monat nach ' + zahl(j) + (j === 1 ? ' Jahr' : ' Jahren') + ' · ' + esc(stufeText(x)) + ' · Team ' + zahl(x.team), i === l.length - 1 ? 'haupt' : ''); }).join('') + '</div>' +
-      '<p class="zpb-urteil gut"><span aria-hidden="true">∑</span><div>In ' + zahl(monate / 12) + ' Jahren verdienst du zusammen etwa <b>' + euro(gesamt) + '</b>. Im ersten Monat: ' + euro(r[0].verdienst) + '.</div></p>' +
-      '<figure class="zpb-diagramm"><figcaption>Dein Verdienst pro Monat <span><i class="a"></i>Monat für Monat, darunter die Jahre</span></figcaption>' +
+      '<div class="zpb-kacheln vier">' + punkte.slice(-4).map(function (j, i, l) { var x = bei(j); return kachel(euro(netto(x.verdienst)), 'netto pro Monat (' + euro(x.verdienst) + ' Provision) nach ' + zahl(j) + (j === 1 ? ' Jahr' : ' Jahren') + ' · ' + esc(stufeText(x)) + ' · Team ' + zahl(x.team), i === l.length - 1 ? 'haupt' : ''); }).join('') + '</div>' +
+      '<p class="zpb-urteil gut"><span aria-hidden="true">∑</span><span>In ' + zahl(monate / 12) + ' Jahren verdienst du zusammen netto etwa <b>' + euro(gesamt) + '</b>. Im ersten Monat: ' + euro(netto(r[0].verdienst)) + ' netto.</span></p>' +
+      '<figure class="zpb-diagramm"><figcaption>Dein Verdienst pro Monat, netto <span><i class="a"></i>Monat für Monat, darunter die Jahre</span></figcaption>' +
       '<div class="zpb-saeulen eng" role="img" aria-label="Verdienst pro Monat über ' + zahl(monate / 12) + ' Jahre">' + balken + '</div><div class="zpb-achse">Jahr</div></figure>' +
-      '<details class="zpb-tabelle"><summary>Als Tabelle zeigen (je Jahr)</summary><table><thead><tr><th>Jahr</th><th>Stufe</th><th>direkte Partner</th><th>Team</th><th>Team-Umsatz/Monat</th><th>Verdienst/Monat</th></tr></thead><tbody>' +
-      r.filter(function (x) { return x.m % 12 === 0; }).map(function (x) { return '<tr><td>' + (x.m / 12) + '</td><td>' + esc(x.stufe) + '</td><td>' + zahl(x.direkt) + '</td><td>' + zahl(x.team) + '</td><td>' + euro(x.umsatz) + '</td><td>' + euro(x.verdienst) + '</td></tr>'; }).join('') + '</tbody></table></details>';
+      '<details class="zpb-tabelle"><summary>Als Tabelle zeigen (je Jahr)</summary><table><thead><tr><th>Jahr</th><th>Stufe</th><th>direkte Partner</th><th>Team</th><th>Team-Umsatz/Monat</th><th>Provision/Monat</th><th>netto/Monat</th></tr></thead><tbody>' +
+      r.filter(function (x) { return x.m % 12 === 0; }).map(function (x) { return '<tr><td>' + (x.m / 12) + '</td><td>' + esc(x.stufe) + '</td><td>' + zahl(x.direkt) + '</td><td>' + zahl(x.team) + '</td><td>' + euro(x.umsatz) + '</td><td>' + euro(x.verdienst) + '</td><td>' + euro(netto(x.verdienst)) + '</td></tr>'; }).join('') + '</tbody></table></details>';
   }
 
   ziel.addEventListener('input', function (ev) {
