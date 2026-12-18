@@ -20,6 +20,7 @@
   #einbettung { display: none; }
   /* Buchungstool meldet seine Höhe → Rahmen so hoch wie der Inhalt, die Seite scrollt selbst (buchungsrahmen.js). */
   .einbettung.rahmen-hoehe, .einbettung.rahmen-hoehe body { height: auto; overflow: visible; }
+  #weg-business { cursor: pointer; }
 </style>
 <link rel="stylesheet" href="/schriften/schriften.css">
 <link rel="stylesheet" href="/stil.css">
@@ -109,7 +110,7 @@
         <span class="mehr">Zur Terminbuchung <span>→</span></span>
       </a>
       <div class="karte weg linie zeigen" id="weg-business" style="--v:.22s">
-        <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-5.5h6V20"/><path d="M12 4v-1.5"/></svg></div>
+        <a class="symbol" href="/businesspartner/" aria-label="Zum Businesspartner-Bereich"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-5.5h6V20"/><path d="M12 4v-1.5"/></svg></a>
         <div class="fuer">Für Führungskräfte &amp; B2B</div>
         <h3>Businesspartner</h3>
         <p data-abschnitt="automatisierung">Wie ich Ihr Team entlaste: bei den Kundenterminen Ihrer Berater, bei der Einarbeitung neuer Leute und mit Automatisierung fürs ganze Business.</p>
@@ -163,9 +164,10 @@
   })();
 </script>
 <script>
-  // Handy: die ganze Businesspartner-Karte führt direkt zur Businesspartner-Seite (wie Termin buchen und Partner)
+  // Die ganze Businesspartner-Karte (auch das Haus) führt direkt zur Businesspartner-Seite, wie „Termin buchen“.
+  // Die Unterlinks (Beratung, Partnerentwicklung …) gehen weiter direkt in ihren Reiter.
   document.getElementById('weg-business').addEventListener('click', function (e) {
-    if (e.target.closest('a') || !window.matchMedia('(max-width: 620px)').matches) return;
+    if (e.target.closest('a')) return;
     window.location.href = '/businesspartner/';
   });
 </script>

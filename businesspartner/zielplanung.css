@@ -292,3 +292,21 @@ body[data-bp="zielplanung"] .ohne-ziel { display: none; }
 @keyframes zp-blinzeln { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(.1); } }
 @keyframes zp-winken { 50% { transform: rotate(-14deg); } }
 @media (prefers-reduced-motion: reduce) { .zp-ikon * { animation: none !important; } .zp-ikon.kalender .haken { stroke-dashoffset: 0; } }
+
+/* Straße: beide Wege fahren auf den Realitätscheck ab */
+.zp-strasse { display: block; width: 100%; background: none; border: 0; padding: 0; font: inherit; color: var(--text); cursor: pointer; text-align: center; margin-top: -4px; }
+.zp-strasse .bahn { display: block; width: 100%; height: clamp(70px, 9vw, 110px); overflow: visible; }
+.zp-strasse .belag { fill: none; stroke: #e4d8bb; stroke-width: 30; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.zp-strasse .mitte { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 10 10; vector-effect: non-scaling-stroke; animation: zp-fahren 1.6s linear infinite; }
+@keyframes zp-fahren { to { stroke-dashoffset: -20; } }
+.zp-strasse .ziel { display: inline-flex; align-items: center; gap: 14px; background: #fff; border: 2px solid var(--gold); border-radius: 999px; padding: 8px 22px 8px 10px; box-shadow: var(--schatten); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; text-align: left; }
+.zp-strasse .ziel .zp-ikon { width: 56px; height: 47px; }
+.zp-strasse .ziel small { display: block; color: var(--grau); font-size: .78rem; }
+.zp-strasse .ziel b { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+.zp-strasse .ziel .pfeil { font-weight: 700; transition: transform .3s; }
+.zp-strasse:hover .ziel, .zp-strasse:focus-visible .ziel { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(70, 52, 0, .2); }
+.zp-strasse:hover .pfeil { transform: translateX(4px); }
+.zp-strasse:hover .zp-ikon.kalender .haken { animation: zp-haken .6s ease-out forwards; }
+.zp-strasse .zp-ikon.kalender .haken { stroke-dashoffset: 0; }
+@media (max-width: 760px) { .zp-strasse .bahn { height: 46px; } .zp-strasse .bahn path { d: path("M500 0 L500 120"); } }
+@media (prefers-reduced-motion: reduce) { .zp-strasse .mitte { animation: none; } }
