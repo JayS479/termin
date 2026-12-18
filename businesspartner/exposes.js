@@ -1,9 +1,8 @@
 /*
  * Exposés Beratung + Partnerentwicklung: bewegte Bühne im Hintergrund (Jay 18.12.)
- * Seriös (Nachtblau, Gold, Creme), dafür mit Bewegung: Der Himmel läuft beim Scrollen
- * von der Dämmerung bis zum Sonnenaufgang.
- *   Beratung           = Stadt zur blauen Stunde: Fenster gehen an, goldene Fäden laufen zu Justins Büro.
- *   Partnerentwicklung = Straße durch die Nacht bis zum Morgen: Mittellinie und Laternen ziehen vorbei.
+ * Seriös und hell (Jay 18.12.): Oben heller Tag, beim Scrollen geht die Sonne Stück für Stück unter.
+ *   Beratung           = helle Stadt: mit der Abendsonne gehen Fenster an, goldene Fäden laufen zu Justins Büro.
+ *   Partnerentwicklung = Straße durch helle Hügel: Mittellinie und Laternen ziehen vorbei, Laternen gehen abends an.
  * Laptop: Kapitel-Leiste am rechten Rand (wo stehe ich, wohin springe ich).
  * Alles eigene Zeichnungen, nichts nachgebaut. Ruhig bei „Bewegung reduzieren“.
  */
@@ -19,18 +18,19 @@
 
   // ---------- Himmel: Farben je Tageszeit, beim Scrollen fließend gemischt ----------
   var HIMMEL = {
+    // Heller Tag oben, beim Scrollen geht die Sonne langsam unter (Jay 18.12.: hell, gut lesbar)
     beratung: [
       // [Fortschritt, oben, Mitte, Horizont, Leuchten, Sterne]
-      [0.00, '#141b38', '#2e3466', '#c98d5c', 0.55, 0.55],
-      [0.30, '#0b1126', '#18204a', '#3a3f72', 0.25, 0.95],
-      [0.65, '#080d1e', '#121a3a', '#2a2f5c', 0.20, 1.00],
-      [1.00, '#18224a', '#4d5486', '#e6b874', 0.75, 0.25]
+      [0.00, '#cfe3f5', '#e9f2f9', '#fbf4e4', 0.20, 0],
+      [0.40, '#d6e2f1', '#f2ede2', '#fde6bf', 0.40, 0],
+      [0.75, '#e2dbea', '#f7e0cb', '#fac795', 0.65, 0],
+      [1.00, '#dcd2e6', '#f3cfbb', '#f5b184', 0.85, 0]
     ],
     partnerentwicklung: [
-      [0.00, '#060a17', '#0f1730', '#222c55', 0.15, 1.00],
-      [0.45, '#0c1430', '#1f2b58', '#4b4f84', 0.30, 0.75],
-      [0.80, '#18244c', '#555a8c', '#d69b6c', 0.60, 0.30],
-      [1.00, '#23315f', '#8a7d98', '#f2c886', 0.90, 0.05]
+      [0.00, '#c9e0f4', '#e6f0f8', '#f8f3e6', 0.20, 0],
+      [0.45, '#d3e0f0', '#f0ebe0', '#fce3ba', 0.45, 0],
+      [0.80, '#e0d8e9', '#f6dcc8', '#f8c290', 0.70, 0],
+      [1.00, '#d9cfe4', '#f1ccb8', '#f3ab80', 0.88, 0]
     ]
   };
   function hex(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
@@ -123,7 +123,7 @@
         '<path class="b2" d="M0 330L160 286L300 316L460 270L620 312L760 284L840 300L980 268L1140 314L1300 276L1460 318L1600 290V500H0z"/>' +
         '<path class="b3" d="M0 360Q260 318 520 346T1040 340T1600 352V500H0z"/>' +
       '</svg>' +
-      '<svg class="bb-weg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="bb-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3360"/><stop offset=".5" stop-color="#1a2146"/><stop offset="1" stop-color="#121834"/></linearGradient></defs><path class="fahrbahn"/><g class="linie"></g><g class="laternen"></g></svg>';
+      '<svg class="bb-weg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="bb-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3afc8"/><stop offset=".5" stop-color="#8794b3"/><stop offset="1" stop-color="#76839f"/></linearGradient></defs><path class="fahrbahn"/><g class="linie"></g><g class="laternen"></g></svg>';
     var svg = platz.querySelector('.bb-weg');
     var HOR = 300, UNTEN = 500, MITTE = 800;
     // Straße: z = Tiefe (1 = vorne, 30 = Horizont), f = 1/z
@@ -170,6 +170,45 @@
     strasse(0);
   })();
 
+  // ---------- Weniger Text auf einen Blick (Jay 18.12.: „ob das wirklich jemand liest?“) ----------
+  // Lange Einleitungen zeigen nur den Kernsatz, der Rest klappt per „Mehr lesen“ auf. Lange Kartentexte
+  // werden auf 3 Zeilen gekürzt und öffnen sich per Klick. Das Backup /businesspartner/v1/ bleibt ausführlich.
+  if (!window.BP_AUSFUEHRLICH) (function () {
+    function schnitt(html) {
+      // Stelle nach dem ersten Satz, der fett ist (Kernsatz); sonst nach dem ersten Satz
+      var start = html.indexOf('</b>'), re = /[.!?:](\s|&nbsp;)/g, m, beste = -1;
+      if (start > 0 && /[.!?]/.test(html.charAt(start - 1))) return start + 4;   // Kernsatz endet im Fett
+      re.lastIndex = start >= 0 ? start : 0;
+      while ((m = re.exec(html))) {
+        var vor = html.slice(0, m.index + 1);
+        var auf = (vor.match(/<b>/g) || []).length, zu = (vor.match(/<\/b>/g) || []).length;
+        if (auf === zu && vor.lastIndexOf('<') <= vor.lastIndexOf('>') && vor.replace(/<[^>]+>/g, '').length >= 50) { beste = m.index + 1; break; }
+      }
+      if (start >= 0 && beste < 0) beste = start + 4;
+      return beste;
+    }
+    var bereich = '#beratung, #partnerentwicklung, main > section.ohne-ziel, main > section.abschluss, .held .ansicht[data-ansicht="beratung"], .held .ansicht[data-ansicht="partnerentwicklung"]';
+    document.querySelectorAll(bereich).forEach(function (b) {
+      b.querySelectorAll('p.lead:not(.nur-handy), .warum p[style]').forEach(function (p) {
+        var html = p.innerHTML.trim(), text = p.textContent.trim();
+        if (text.length < 170) return;
+        var i = schnitt(html);
+        if (i < 0) return;
+        var rest = html.slice(i).trim();
+        if (rest.replace(/<[^>]+>/g, '').length < 50) return;
+        p.innerHTML = html.slice(0, i) + ' <span class="bb-rest">' + rest + '</span><button type="button" class="bb-mehr">Mehr lesen</button>';
+        p.querySelector('.bb-mehr').addEventListener('click', function () { p.classList.add('bb-offen'); });
+      });
+      b.querySelectorAll('.karte:not(.paket):not(.preis)').forEach(function (k) {
+        var lang = null;
+        k.querySelectorAll('p').forEach(function (p) { if (!lang && p.textContent.trim().length > 190) lang = p; });
+        if (!lang) return;
+        lang.classList.add('bb-lang'); k.classList.add('bb-klemme');
+        k.addEventListener('click', function () { k.classList.add('bb-offen'); });
+      });
+    });
+  })();
+
   // ---------- Kapitel-Leiste (Laptop) ----------
   var leiste = document.createElement('nav');
   leiste.className = 'bb-leiste';
@@ -211,7 +250,7 @@
     st.setProperty('--p', fortschritt.toFixed(4));
     if (motiv === 'beratung') {
       // Fenster gehen nach und nach an, die Fäden ziehen sich zum Büro
-      var an = 0.18 + fortschritt * 0.95;
+      var an = fortschritt * 1.05 - 0.04;
       for (var i = 0; i < fenster.length; i++) {
         var f = fenster[i], soll = f.s < an;
         if (f.an !== soll) { f.an = soll; f.el.classList.toggle('an', soll); }
