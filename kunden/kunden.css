@@ -87,3 +87,76 @@
 .k-bild[data-motiv="kfz"] svg, .k-bild[data-motiv="start"] svg, [data-k-bild="kfz"] svg {
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+
+/* ===================== Unterseiten: eigene Welt (Jay 18.12.: cooler, mehr Spaß, hell) ===================== */
+.kb { --p: 0; }
+.kunden-welt .kb { background: linear-gradient(180deg, #e3eef8 0%, #f4f4ee 42%, #fbf6ea 100%); }
+.kunden-welt .kb::after { content: ''; position: absolute; inset: 0; opacity: var(--p); background: linear-gradient(180deg, #f6ecd2 0%, #fbf1dc 45%, #f8e7c4 100%); }
+.kunden-welt .kb > * { z-index: 1; }
+.kunden-welt .kb-wellen { display: none; }
+.kw { position: absolute; inset: 0; }
+.kw svg { display: block; }
+/* Aufsteigende Figuren an den Rändern */
+.kw-flug i { position: absolute; bottom: -40px; width: calc(26px * var(--s)); height: calc(26px * var(--s)); opacity: 0; animation: kw-steigen var(--d) var(--v) linear infinite; }
+.kw-flug svg { width: 100%; height: 100%; overflow: visible; }
+@keyframes kw-steigen { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: .75; } 80% { opacity: .55; } 100% { transform: translate(var(--x), -105vh) rotate(40deg); opacity: 0; } }
+/* Boden-Landschaft unten, wandert beim Scrollen leicht mit */
+.kw-boden { position: absolute; left: 0; bottom: 0; width: 100%; height: 30vh; transform: translateY(calc(var(--p) * -2vh)); }
+.kw-boden .h1 { fill: #e9dfc2; }
+.kw-boden .h2 { fill: #ddcfa6; }
+.kw-puls { fill: none; stroke: #d4a20c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .22 .78; animation: kw-puls 6s linear infinite; filter: drop-shadow(0 0 4px rgba(255, 205, 90, .7)); opacity: .8; }
+@keyframes kw-puls { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.kw-wogen { width: 200% !important; animation: kw-wogen 40s linear infinite; }
+.kw-wogen .h1 { fill: rgba(196, 214, 238, .55); }
+.kw-wogen .h2 { fill: rgba(212, 162, 12, .12); }
+@keyframes kw-wogen { to { transform: translateX(-50%); } }
+.kunden-welt .kb[data-motiv="zahnzusatz"] .kw-flug i { animation-duration: calc(var(--d) * .8); }
+/* Kfz: Straße, Mittellinie läuft, Auto fährt mit dem Scrollen von links nach rechts */
+.kw-baeume { position: absolute; left: 0; bottom: 8vh; height: 16vh; width: 210%; animation: kw-baeume 70s linear infinite; opacity: .8; }
+@keyframes kw-baeume { to { transform: translateX(-50%); } }
+.kw-strasse { position: absolute; left: 0; right: 0; bottom: 0; height: 9vh; min-height: 56px; background: linear-gradient(180deg, #a7b2c9, #8e9ab6); box-shadow: 0 -2px 0 rgba(255, 255, 255, .7); }
+.kw-linie { position: absolute; left: 0; right: -80px; top: 50%; height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, #fff3c9 0 34px, transparent 34px 70px); animation: kw-linie 1.6s linear infinite; }
+@keyframes kw-linie { to { transform: translateX(-70px); } }
+.kw-auto { position: absolute; bottom: 38%; left: calc(4% + var(--p) * 82%); width: clamp(70px, 8vw, 110px); height: auto; filter: drop-shadow(0 6px 6px rgba(27, 36, 72, .2)); animation: kw-huepfen .8s ease-in-out infinite; }
+@keyframes kw-huepfen { 50% { transform: translateY(-2px); } }
+.kw-rad { transform-box: fill-box; transform-origin: center; }
+/* Inhalt bleibt vorne lesbar: Flächen etwas heller */
+.kunden-welt main .karte, .kunden-welt main li.schritt { background: rgba(255, 255, 255, .9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.kunden-welt .reiter button:not([aria-selected="true"]) { background: rgba(255, 255, 255, .85); }
+
+/* Erscheinen beim Scrollen */
+.k-zeigen { opacity: 0; transform: translateY(26px) scale(.985); transition: opacity .8s cubic-bezier(.2, .8, .2, 1) var(--kv, 0s), transform .8s cubic-bezier(.2, .8, .2, 1) var(--kv, 0s), box-shadow .3s; }
+.k-zeigen.k-da { opacity: 1; transform: none; }
+.kunden-welt main .karte:hover, .kunden-welt main li.schritt:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 20px 48px rgba(27, 36, 72, .13); }
+
+/* Krankenkasse: Schritte als goldene Reise, Nummern leuchten, wenn sie erscheinen */
+.kunden-welt .ansicht .schritte { position: relative; }
+.kunden-welt .ansicht .schritte::before { content: ''; position: absolute; left: 48px; top: 40px; bottom: 40px; width: 2px; background: repeating-linear-gradient(180deg, #d4a20c 0 8px, transparent 8px 14px); opacity: .5; }
+.kunden-welt .ansicht li.schritt { position: relative; }
+.kunden-welt .ansicht li.schritt .nr { transition: background .6s, box-shadow .6s, color .6s; }
+.kunden-welt .ansicht li.schritt.k-da .nr { background: linear-gradient(135deg, #f0c64e, #cc9b00); color: #161616; box-shadow: 0 0 0 6px rgba(227, 185, 60, .18), 0 8px 20px rgba(204, 155, 0, .3); }
+
+/* Fragebögen: Auswahl-Pillen hüpfen beim Antippen, Balken glänzt */
+.kunden-welt .wahl input:checked + span { animation: k-pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes k-pop { 40% { transform: scale(1.07); } }
+.kunden-welt .balken i { background-size: 200% 100% !important; background-image: linear-gradient(90deg, #cc9b00, #f6dc8c, #cc9b00) !important; animation: k-glanz-balken 2.4s linear infinite; }
+@keyframes k-glanz-balken { to { background-position: -200% 0; } }
+.kunden-welt .fortschritt { overflow: visible; }
+.k-reiser { position: absolute; width: 30px; height: 22px; transform: translate(-50%, -78%); transition: left .5s cubic-bezier(.2, .8, .2, 1); pointer-events: none; z-index: 2; }
+.k-reiser svg { width: 100%; height: 100%; filter: drop-shadow(0 3px 4px rgba(27, 36, 72, .2)); animation: kw-huepfen .8s ease-in-out infinite; }
+.k-funke { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #f0c64e; box-shadow: 0 0 6px #ffd36a; pointer-events: none; animation: k-funke .75s ease-out forwards; z-index: 3; }
+@keyframes k-funke { to { transform: translate(var(--fx), var(--fy)) scale(.2); opacity: 0; } }
+.kunden-welt .schritt.an { animation: k-schritt .6s cubic-bezier(.2, .8, .2, 1) !important; }
+@keyframes k-schritt { from { opacity: 0; transform: translateX(30px); filter: blur(4px); } }
+
+@media (max-width: 760px) {
+  .kw-boden { height: 22vh; }
+  .kw-flug i:nth-child(n+9) { display: none; }
+  .kw-baeume { height: 11vh; bottom: 7vh; }
+  .kw-strasse { height: 7vh; min-height: 44px; }
+  .kunden-welt .ansicht .schritte::before { left: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-flug, .kw-puls { display: none; }
+  .kw-wogen, .kw-baeume, .kw-linie, .kw-auto, .k-reiser svg, .kunden-welt .balken i, .kunden-welt .schritt.an, .kunden-welt .wahl input:checked + span { animation: none !important; }
+}
