@@ -185,8 +185,21 @@ details.zp-notizen small { display: block; color: var(--grau); font-size: 12.5px
 @keyframes zp-glanz { 0% { transform: translateX(-100%); } 40%, 100% { transform: translateX(100%); } }
 
 /* Realitätscheck (dunkel, vier Bereiche parallel) */
-.zp-bereiche { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px; }
-@media (max-width: 900px) { .zp-bereiche { grid-template-columns: 1fr 1fr; } }
+.zp-bereiche { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.zp-bereiche .reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.zp-bereiche .reihe.rest { margin-top: 2px; }
+@media (max-width: 420px) { .zp-bereiche .reihe { grid-template-columns: 1fr; } }
+/* Pakete: außen ganzheitlich (Nachtblau wie der Sternenhimmel-Reiter), innen kompakt (Gold-Orange) */
+.zp-rpaket { position: relative; border-radius: 22px; }
+.zp-rpaket .etikett { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.zp-rpaket .etikett b { font: 700 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; }
+.zp-rpaket .etikett span { font-size: 13px; font-weight: 600; }
+.zp-rpaket.ganz { border: 2px solid #2b2f63; background: linear-gradient(180deg, rgba(43, 47, 99, .06), rgba(43, 47, 99, .02)); padding: 16px; margin-bottom: 26px; box-shadow: 0 0 0 5px rgba(43, 47, 99, .06); }
+.zp-rpaket.ganz > .etikett b { background: radial-gradient(1px 1px at 20% 30%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 70% 60%, #ffe9a8 60%, transparent 70%), linear-gradient(135deg, #1b1d3c, #3b3f78); color: #fff; box-shadow: inset 0 0 0 1px #e3b93c; }
+.zp-rpaket.ganz > .etikett span { color: #2b2f63; }
+.zp-rpaket.kompakt { border: 2px solid #e08a1e; background: rgba(255, 196, 120, .14); padding: 12px; }
+.zp-rpaket.kompakt > .etikett b { background: #e08a1e; color: #fff; }
+.zp-rpaket.kompakt > .etikett span { color: #a95f08; }
 .zp-bereiche button { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px; background: var(--weiss); color: var(--text); border: 1.5px solid var(--gold-hell); border-radius: 16px; padding: 18px; cursor: pointer; min-height: 130px; transition: border-color .25s, background .25s, transform .25s; }
 .zp-bereiche button:hover { border-color: var(--gold); transform: translateY(-2px); }
 .zp-bereiche button[aria-pressed="true"] { background: var(--gold); color: var(--text); border-color: var(--gold); }
@@ -310,3 +323,32 @@ body[data-bp="zielplanung"] .ohne-ziel { display: none; }
 .zp-strasse .zp-ikon.kalender .haken { stroke-dashoffset: 0; }
 @media (max-width: 760px) { .zp-strasse .bahn { height: 46px; } .zp-strasse .bahn path { d: path("M500 0 L500 120"); } }
 @media (prefers-reduced-motion: reduce) { .zp-strasse .mitte { animation: none; } }
+
+.zp-weg .dauer { position: absolute; right: 20px; bottom: 20px; font: 600 13px/1 var(--sans); color: #fff; background: rgba(255, 255, 255, .16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .3); padding: 8px 14px; border-radius: 999px; }
+.zp-weg .dauer b { font-size: 17px; margin-left: 2px; }
+.zp-strasse .ziel .dauer { color: #a95f08; font-weight: 700; margin-top: 2px; }
+
+/* ---------- Traum-Design zieht sich über die ganze Zielplanung (Jay 18.12.) ---------- */
+body[data-bp="zielplanung"] .held { border-bottom: 0; }
+body[data-bp="zielplanung"] #zielplanung { background:
+  radial-gradient(900px 500px at 85% 12%, rgba(255, 227, 160, .35), transparent 70%),
+  radial-gradient(800px 600px at 8% 45%, rgba(166, 196, 135, .18), transparent 70%),
+  linear-gradient(180deg, #a3c285 0, #c6dbab 110px, #e9f0d8 340px, #f8f5e6 820px, #fdfaf2 1400px, #fdfaf2 100%); }
+body[data-bp="zielplanung"] #zielplanung .abschnitt.creme { background: transparent; }
+body[data-bp="zielplanung"] .zp-fakt { background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* Akzent unten: Sternenhimmel wie der Reiter */
+body[data-bp="zielplanung"] .abschluss { color: #f3eee0; overflow: hidden; background:
+  radial-gradient(1.5px 1.5px at 12% 22%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 22% 68%, #ffe9a8 60%, transparent 70%),
+  radial-gradient(1.8px 1.8px at 36% 30%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 48% 80%, #fff 60%, transparent 70%),
+  radial-gradient(1.4px 1.4px at 60% 18%, #ffe9a8 60%, transparent 70%), radial-gradient(1px 1px at 70% 55%, #fff 60%, transparent 70%),
+  radial-gradient(2px 2px at 82% 28%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 90% 72%, #fff 60%, transparent 70%),
+  radial-gradient(1.2px 1.2px at 6% 86%, #fff 60%, transparent 70%), radial-gradient(1.3px 1.3px at 96% 12%, #ffe9a8 60%, transparent 70%),
+  radial-gradient(700px 360px at 80% 110%, rgba(227, 185, 60, .28), transparent 70%),
+  radial-gradient(120% 160% at 50% 130%, #3b3f78 0%, #1b1d3c 55%, #0f1026 100%); }
+body[data-bp="zielplanung"] .abschluss::before { content: ''; position: absolute; left: -10%; right: -10%; top: 0; height: 90px; background: linear-gradient(180deg, #fdfaf2, rgba(253, 250, 242, 0)); opacity: .0; }
+body[data-bp="zielplanung"] .abschluss h2 { color: #fff; }
+body[data-bp="zielplanung"] .abschluss .augenbraue { color: #f3dc9a; }
+body[data-bp="zielplanung"] .abschluss .lead, body[data-bp="zielplanung"] .abschluss .lead b { color: #e8e1cc !important; }
+body[data-bp="zielplanung"] .abschluss .ziel-mail { color: #f5d46e; }
+body[data-bp="zielplanung"] .abschluss .nur-ziel { position: relative; padding-left: 0; }
+body[data-bp="zielplanung"] .abschluss .nur-ziel::after { content: '★'; position: absolute; right: 4%; top: -6px; font-size: 54px; color: #e3b93c; text-shadow: 0 0 24px rgba(227, 185, 60, .8); animation: zp-glimmen 3s ease-in-out infinite; }
