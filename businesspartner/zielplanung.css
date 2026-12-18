@@ -197,8 +197,8 @@ details.zp-notizen small { display: block; color: var(--grau); font-size: 12.5px
 .zp-rpaket.ganz { border: 2px solid #2b2f63; background: linear-gradient(180deg, rgba(43, 47, 99, .06), rgba(43, 47, 99, .02)); padding: 16px; margin-bottom: 26px; box-shadow: 0 0 0 5px rgba(43, 47, 99, .06); }
 .zp-rpaket.ganz > .etikett b { background: radial-gradient(1px 1px at 20% 30%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 70% 60%, #ffe9a8 60%, transparent 70%), linear-gradient(135deg, #1b1d3c, #3b3f78); color: #fff; box-shadow: inset 0 0 0 1px #e3b93c; }
 .zp-rpaket.ganz > .etikett span { color: #2b2f63; }
-.zp-rpaket.kompakt { border: 2px solid #e08a1e; background: rgba(255, 196, 120, .14); padding: 12px; }
-.zp-rpaket.kompakt > .etikett b { background: #e08a1e; color: #fff; }
+.zp-rpaket.kompakt { border: 2px solid #f0a45d; background: rgba(255, 214, 165, .2); padding: 12px; }
+.zp-rpaket.kompakt > .etikett b { background: #f4b06a; color: #3f2604; }
 .zp-rpaket.kompakt > .etikett span { color: #a95f08; }
 .zp-bereiche button { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px; background: var(--weiss); color: var(--text); border: 1.5px solid var(--gold-hell); border-radius: 16px; padding: 18px; cursor: pointer; min-height: 130px; transition: border-color .25s, background .25s, transform .25s; }
 .zp-bereiche button:hover { border-color: var(--gold); transform: translateY(-2px); }
@@ -393,8 +393,8 @@ body[data-bp="zielplanung"] .abschluss .nur-ziel::after { content: '★'; positi
 .zp-gehe span:not(.pf) { font: 600 19px/1.2 var(--serif); }
 .zp-gehe .pf { font: 700 24px/1 var(--sans); }
 .zp-gehe.vor { margin-left: auto; }
-.zp-gehe.vor.kompakt { background: #e08a1e; border-color: #e08a1e; color: #fff; }
-.zp-gehe.vor.kompakt small { color: #fff3e0; }
+.zp-gehe.vor.kompakt { background: linear-gradient(135deg, #fbd0a0, #f4b06a); border-color: #f0a45d; color: #3f2604; }
+.zp-gehe.vor.kompakt small { color: #74470f; }
 .zp-gehe.vor.ganz { color: #fff; border-color: #e3b93c; background: radial-gradient(1px 1px at 20% 30%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 70% 70%, #ffe9a8 60%, transparent 70%), linear-gradient(135deg, #1b1d3c, #3b3f78); box-shadow: 0 0 18px rgba(59, 63, 120, .35); }
 .zp-gehe.vor.ganz small { color: #f3dc9a; }
 @media (max-width: 560px) { .zp-gehe { width: 100%; } .zp-gehe.vor { justify-content: space-between; } }
@@ -447,7 +447,7 @@ body[data-bp="zielplanung"] .abschluss .nur-ziel::after { content: '★'; positi
 body[data-bp="zielplanung"] #zp-realitaet.zp-sand { background: transparent; border: 0; }
 body[data-bp="zielplanung"] #zp-realitaet .kopfzeile, body[data-bp="zielplanung"] #zp-realitaet-inhalt { background: rgba(253, 250, 242, .93); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 24px; padding: clamp(18px, 2.6vw, 30px); box-shadow: 0 16px 40px rgba(20, 26, 70, .25); }
 body[data-bp="zielplanung"] #zp-realitaet .kopfzeile { margin-bottom: 18px; }
-body[data-bp="zielplanung"] #zp-realitaet .kopfzeile h2 { background: linear-gradient(90deg, #2b2f63, #e08a1e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body[data-bp="zielplanung"] #zp-realitaet .kopfzeile h2 { background: linear-gradient(90deg, #2b2f63, #f0a45d); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Bunte Schritt-Karten: jede mit eigener Farbe + Zeichnung ---------- */
 body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.farbig { border-top: 7px solid var(--f); background: linear-gradient(180deg, var(--fh) 0, rgba(253, 250, 242, .93) 170px); }
@@ -528,9 +528,44 @@ body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.farbig { bor
 /* Realitätscheck kurz in drei Chips statt Absatz */
 .zp-kurz { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
 .zp-kurz span { background: #fff; border: 1px solid var(--gold-hell); border-radius: 999px; padding: 7px 14px; font-size: 14.5px; }
-.zp-kurz span:first-child { border-color: #e08a1e; } .zp-kurz span:first-child b { color: #a95f08; }
+.zp-kurz span:first-child { border-color: #f0a45d; } .zp-kurz span:first-child b { color: #a95f08; }
 .zp-kurz span:nth-child(2) { border-color: #2b2f63; } .zp-kurz span:nth-child(2) b { color: #2b2f63; }
 /* Zahlen klar lesbar (keine Mediävalziffern: „1“ sah aus wie „I“) */
 .zp-schritt .nr, .zp-uebersicht a b { font-family: var(--sans); font-weight: 800; font-variant-numeric: lining-nums; }
 .zp-uebersicht a b { font-size: 24px; }
 @media (max-width: 620px) { .zp-hinweise > .breit { flex-wrap: wrap; gap: 6px 12px; } .zp-hinweise > .breit p { flex-basis: 100%; } }
+
+/* ---------- Grenzkontrolle vor dem Realitätscheck ---------- */
+.zp-grenze { text-align: center; margin-bottom: 22px; }
+.zp-grenze-bild { display: block; width: min(100%, 760px); height: auto; margin: 0 auto -6px; overflow: visible; }
+.zp-grenze-bild .arm { transform-origin: 301px 171px; transition: transform 1s cubic-bezier(.5, -.3, .3, 1.3); }
+.zp-grenze-bild .ampel { transition: fill .4s; }
+#zp-realitaet.offen .zp-grenze-bild .arm { transform: rotate(-100deg); }
+#zp-realitaet.offen .zp-grenze-bild .rot { fill: #5a2f2f; }
+#zp-realitaet.offen .zp-grenze-bild .gruen { fill: #3fd06e; filter: drop-shadow(0 0 8px #3fd06e); }
+.zp-grenze-text { background: rgba(253, 250, 242, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 24px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 16px 40px rgba(20, 26, 70, .25); max-width: 760px; margin: 0 auto; }
+.zp-grenze-text h2 { margin: 4px 0 8px; }
+.zp-grenze-text .lead { margin: 0 auto 18px; max-width: 520px; }
+.zp-grenze-text .lead b { color: #9a5a12; }
+.zp-grenze-los { background: linear-gradient(135deg, #fbd0a0, #f4b06a) !important; color: #3f2604 !important; border: 0; white-space: normal; text-align: center; justify-content: center; }
+.zp-grenze-ok { display: none; margin: 0; font-weight: 700; color: #2f7d4a; }
+#zp-realitaet.zu #zp-realitaet-inhalt, #zp-realitaet.zu .kopfzeile, #zp-realitaet:not(.zu) .zp-grenze-los { display: none; }
+#zp-realitaet:not(.zu) .zp-grenze-ok { display: block; }
+#zp-realitaet:not(.zu) .zp-grenze-text .lead { display: none; }
+@media (prefers-reduced-motion: reduce) { .zp-grenze-bild .arm { transition: none; } }
+
+/* Kapitel liegen jetzt alle auf der Landschaft: keine cremefarbene Blende mehr unter dem Überblick */
+body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child::after { display: none; }
+
+/* ---------- Welt nach der Grenze: Sonnenaufgang, ein neuer Tag beginnt (tägliches Doing) ---------- */
+.zp-land[data-welt="alltag"] .zp-welt[data-welt="alltag"] { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
+.zp-welt[data-welt="alltag"] .wh { background: linear-gradient(180deg, #8fb8e8 0%, #ffd1b0 55%, #ffe7a8 100%); }
+.zp-welt[data-welt="alltag"] .ws { top: 15vh; background: #fff1b8; box-shadow: 0 0 60px 30px rgba(255, 214, 120, .7), 0 0 200px 100px rgba(255, 190, 120, .35); animation: zp-aufgehen 3s ease-out both; }
+@keyframes zp-aufgehen { from { transform: translateY(12vh); } }
+.zp-welt[data-welt="alltag"] .wb { background: url(/bilder/ziele/land-wiese-kachel.svg) 0 0 / 100% 520vh repeat-y; filter: saturate(1.15) brightness(1.05); }
+.zp-welt[data-welt="alltag"] .wg { background: linear-gradient(180deg, rgba(255, 214, 150, .35), rgba(255, 236, 200, .12) 40%, rgba(255, 255, 255, 0)); }
+.zp-morgen { display: inline-flex; gap: 10px; align-items: center; margin: 4px 0 12px; padding: 10px 16px; border-radius: 16px; background: linear-gradient(120deg, #fff1c9, #ffe0c4); border: 1.5px solid #f4b06a; font-size: 16px; }
+.zp-morgen span { font-size: 22px; }
+body[data-bp="zielplanung"] #zp-realitaet .kopfzeile h2 { background: linear-gradient(90deg, #c0601e, #e0a030); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.zp-fragen .ziel-mail { word-break: break-all; text-transform: none; }
+@media (max-width: 620px) { .zp-fragen { flex-direction: column; align-items: flex-start; } .zp-fragen .ziel-mail { font-size: 14px; } }
