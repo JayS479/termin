@@ -1,0 +1,194 @@
+/*
+ * Exposés Beratung + Partnerentwicklung im Bühnen-Look (Jay 18.12.)
+ * Bewegter Hintergrund (exposes.js), Inhalte als dunkles Glas darüber.
+ * Farben bewusst wenige: Nachtblau, Gold, Creme. Gilt nur, solange html.bp-buehne gesetzt ist.
+ */
+.bb { display: none; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  --h-oben: #0b1126; --h-mitte: #18204a; --h-horizont: #3a3f72; --leuchten: .3; --sterne: .9; --p: 0;
+  --gold-hell2: #f1d27a; }
+.bp-buehne .bb { display: block; }
+.bb > * { position: absolute; left: 0; width: 100%; }
+.bb-himmel { inset: 0; height: 100%; background: linear-gradient(180deg, var(--h-oben) 0%, var(--h-mitte) 52%, var(--h-horizont) 86%, var(--h-horizont) 100%); }
+.bb-leuchten { left: -10%; width: 120%; bottom: 0; height: 70%; opacity: var(--leuchten); background: radial-gradient(60% 55% at 50% 100%, rgba(255, 196, 120, .85), rgba(255, 170, 110, .25) 45%, rgba(255, 170, 110, 0) 72%); }
+
+/* Sterne funkeln, Sternschnuppe ab und zu */
+.bb-sterne { top: 0; height: 100%; opacity: var(--sterne); transition: opacity .4s; }
+.bb-sterne i { position: absolute; width: var(--g); height: var(--g); border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, .8); animation: bb-funkeln 5s var(--d) ease-in-out infinite; }
+.bb-schnuppe { position: absolute; top: 12%; left: 70%; width: 140px; height: 1.5px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff); transform: rotate(-24deg); opacity: 0; animation: bb-schnuppe 13s 4s ease-in infinite; }
+@keyframes bb-funkeln { 50% { opacity: .25; transform: scale(.7); } }
+@keyframes bb-schnuppe { 0%, 92% { opacity: 0; transform: translate(0, 0) rotate(-24deg); } 94% { opacity: 1; } 100% { opacity: 0; transform: translate(-340px, 150px) rotate(-24deg); } }
+
+/* Mond (Beratung, oben) und Sonne (geht beim Scrollen auf) */
+.bb-mond { left: auto; right: 12%; top: calc(12vh - var(--p) * 30vh); width: clamp(44px, 5vw, 78px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 36% 38%, #fff8e1, #f1e2b5 60%, #d8c38b); box-shadow: 0 0 40px 10px rgba(255, 238, 190, .25); opacity: calc(1 - var(--p) * 1.2); }
+.bb-sonne { left: calc(50% - clamp(50px, 6vw, 90px)); top: calc(100vh - var(--p) * 42vh); width: clamp(100px, 12vw, 180px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff3cf 0%, #ffd68a 45%, rgba(255, 196, 110, 0) 70%); opacity: calc(var(--p) * 1.4 - .35); }
+
+/* Ziehende Wolken */
+.bb-wolken { top: 14vh; height: 22vh; width: 200% !important; fill: rgba(190, 200, 235, .07); animation: bb-ziehen 140s linear infinite; }
+@keyframes bb-ziehen { to { transform: translateX(-50%); } }
+
+.bb-nebel { bottom: 0; height: 40%; background: linear-gradient(180deg, rgba(10, 14, 30, 0), rgba(10, 14, 30, .55)); }
+/* Schleier: Inhalt bleibt immer gut lesbar */
+.bb-schleier { inset: 0; height: 100%; background: radial-gradient(120% 80% at 50% 0%, rgba(5, 8, 20, .25), rgba(5, 8, 20, .05) 60%), linear-gradient(180deg, rgba(5, 8, 20, .25), rgba(5, 8, 20, 0) 40%); }
+
+/* Motive */
+.bb-motiv { display: none; bottom: 0; top: 0; height: 100%; }
+.bb[data-motiv="beratung"] .bb-motiv[data-motiv="beratung"],
+.bb[data-motiv="partnerentwicklung"] .bb-motiv[data-motiv="partnerentwicklung"] { display: block; animation: bb-auf 1.2s cubic-bezier(.2, .8, .2, 1); }
+@keyframes bb-auf { from { opacity: 0; transform: translateY(30px); } }
+.bb[data-motiv="partnerentwicklung"] .bb-mond { right: 18%; }
+
+/* Beratung: Stadt */
+.bb-motiv svg { position: absolute; left: 0; bottom: 0; width: 100%; }
+.bb-fern { height: 38vh; fill: #1a2244; opacity: .9; transform: translateY(calc(var(--p) * 2vh)); }
+.bb-nah { height: 32vh; transform: translateY(calc(var(--p) * -1vh)); }
+.bb-haeuser rect, .bb-haeuser path { fill: #0a0f22; }
+.bb-haeuser .buero { fill: #0d1330; }
+.bb-fenster rect { fill: #f3c96a; opacity: 0; transition: opacity 1.4s ease; }
+.bb-fenster rect.an { opacity: .7; }
+.bb-fenster rect.an.flackert { animation: bb-flackern 7s ease-in-out infinite; }
+@keyframes bb-flackern { 0%, 100% { opacity: .7; } 47% { opacity: .7; } 50% { opacity: .2; } 53% { opacity: .7; } }
+.bb-faeden path { fill: none; stroke: #e3b93c; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 2.4s cubic-bezier(.4, 0, .2, 1), opacity .8s; filter: drop-shadow(0 0 4px rgba(227, 185, 60, .7)); }
+.bb-faeden path.an { stroke-dashoffset: 0; opacity: .38; animation: bb-faden 4.5s var(--v) ease-in-out infinite; }
+@keyframes bb-faden { 50% { opacity: .7; } }
+.bb-leuchtfeuer { fill: #ffd979; filter: drop-shadow(0 0 10px #ffd36a) drop-shadow(0 0 24px rgba(255, 200, 90, .8)); animation: bb-feuer 2.6s ease-in-out infinite; }
+@keyframes bb-feuer { 50% { opacity: .55; } }
+
+/* Partnerentwicklung: Berge + Straße */
+.bb-berge { height: 56vh; }
+.bb-berge .b1 { fill: #1b2550; opacity: .9; }
+.bb-berge .b2 { fill: #121a3c; }
+.bb-berge .b3 { fill: #0a1028; }
+.bb-weg { height: 56vh; }
+.bb-weg .fahrbahn { fill: url(#bb-asphalt); stroke: rgba(241, 210, 122, .45); stroke-width: 1.6; }
+.bb-weg .linie path { fill: #e8c46a; opacity: .9; }
+.bb-weg .mast { fill: none; stroke: #1c2446; stroke-width: 2; stroke-linecap: round; }
+.bb-weg .schein { fill: rgba(255, 214, 130, .22); filter: blur(2px); }
+.bb-weg .lampe { fill: #ffe6a6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-sterne i, .bb-schnuppe, .bb-wolken, .bb-faeden path.an, .bb-leuchtfeuer, .bb-fenster rect.an.flackert { animation: none !important; }
+}
+
+/* ===================== Seite über der Bühne ===================== */
+.bp-buehne body { background: #0b1126; color: #ece6d6; }
+.bp-buehne main .held, .bp-buehne main .abschnitt, .bp-buehne main .abschnitt.creme, .bp-buehne main .abschnitt.dunkel { background: transparent; border-bottom: 0; color: #ece6d6; }
+.bp-buehne .held .ss { opacity: .04; filter: invert(1); }
+.bp-buehne main h1, .bp-buehne main h2, .bp-buehne main h3 { color: #f7f1e1; }
+.bp-buehne main .held h1 em { color: var(--gold-hell2, #f1d27a); }
+.bp-buehne main .lead { color: #cdc7b8; text-shadow: 0 1px 14px rgba(5, 8, 20, .85); }
+.bp-buehne main .lead b { color: #f7f1e1; font-weight: 700; }
+.bp-buehne main .augenbraue { color: #e8c766; }
+.bp-buehne main .knopf.hell { color: #f7f1e1; box-shadow: inset 0 0 0 1.5px #e3b93c; }
+.bp-buehne main .knopf.hell:hover { background: rgba(227, 185, 60, .12); }
+.bp-buehne main .knopf:not(.hell):not(.dunkel) { background: linear-gradient(135deg, #f0c64e, #cc9b00); box-shadow: 0 10px 30px rgba(227, 185, 60, .28); }
+.bp-buehne main a:not(.knopf) { color: #f1d27a; }
+
+/* Umschalter auf dunklem Grund */
+.bp-buehne .schalter { background: rgba(14, 20, 40, .55); border-color: rgba(227, 185, 60, .25); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.bp-buehne .schalter button { color: #b9b4a6; }
+.bp-buehne .schalter button[aria-selected="true"] { color: #161616; }
+.bp-buehne .schalter .pille { background: linear-gradient(135deg, #f3d06a, #d1a21a); box-shadow: 0 6px 20px rgba(227, 185, 60, .35); }
+
+/* Glas-Karten */
+.bp-buehne main .karte, .bp-buehne main .dunkel .karte, .bp-buehne main .hinweis, .bp-buehne main .blick,
+.bp-buehne main .blick.karussell > div, .bp-buehne main .lebenslauf.karussell > li {
+  background: rgba(15, 21, 42, .62); border: 1px solid rgba(227, 185, 60, .18); color: #ece6d6;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+.bp-buehne main .karte p, .bp-buehne main .blick p, .bp-buehne main .dunkel .karte p { color: #c7c1b2; }
+.bp-buehne main .liste li, .bp-buehne main .dunkel .liste li { color: #ddd6c4; }
+.bp-buehne main .liste.nein li::before { border-color: #9d9786; }
+.bp-buehne main .zahl { color: #eecb69; }
+.bp-buehne main .zahl-text { color: #b9b4a6; }
+.bp-buehne main .blick > div { border-color: rgba(227, 185, 60, .14); }
+.bp-buehne main .blick .unten { background: rgba(227, 185, 60, .07); border-top-color: rgba(227, 185, 60, .16); }
+.bp-buehne main .karte { transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s, border-color .45s; }
+.bp-buehne main .karte:hover { border-color: rgba(227, 185, 60, .45); box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 0 1px rgba(227, 185, 60, .2); }
+.bp-buehne main .preis.hervor { background: linear-gradient(155deg, #f2cf63 0%, #d5a520 55%, #b88a0c 100%); border-color: #f2cf63; }
+.bp-buehne main .preis.hervor .augenbraue, .bp-buehne main .preis.hervor .zahl, .bp-buehne main .preis.hervor p { color: #161616; }
+.bp-buehne main .hinweis { border-style: dashed; border-color: rgba(227, 185, 60, .5); }
+.bp-buehne main .hinweis b { color: #f7f1e1; }
+.bp-buehne main .hinweis span { color: #c7c1b2; }
+.bp-buehne main .hinweis strong { color: #f1d27a; }
+.bp-buehne main .wechsel-link { color: #f1d27a; }
+
+/* Ablauf: Zahlen als leuchtende Stationen */
+.bp-buehne main .ablauf::before { background: rgba(236, 230, 214, .14); }
+.bp-buehne main .ablauf::after { background: linear-gradient(90deg, #e3b93c, #f6dc8c); box-shadow: 0 0 12px rgba(227, 185, 60, .6); }
+.bp-buehne main .schritt .nr, .bp-buehne main .abschnitt.creme .schritt .nr { background: #10172f; border-color: rgba(227, 185, 60, .35); color: #f1d27a; }
+.bp-buehne main .ablauf.sichtbar .schritt .nr { background: #e3b93c; border-color: #f6dc8c; color: #161616; box-shadow: 0 0 0 6px rgba(227, 185, 60, .14), 0 0 24px rgba(227, 185, 60, .45); }
+.bp-buehne main .schritt p { color: #c7c1b2; }
+.bp-buehne main .schritt .marke-opt { background: rgba(227, 185, 60, .14); color: #f1d27a; }
+
+/* Partnerentwicklung: Stationen-Karten + Straße */
+.bp-buehne main .paket .nr { background: rgba(227, 185, 60, .12); color: #f1d27a; }
+.bp-buehne main .paket.an .nr { background: #e3b93c; color: #161616; }
+.bp-buehne main .pakete .paket.an { border-color: #e3b93c; box-shadow: 0 0 0 3px rgba(227, 185, 60, .25), 0 30px 70px rgba(0, 0, 0, .45); }
+.bp-buehne main .paket .ziel { color: #ece6d6; }
+.bp-buehne main .paket .klein { color: #e8c766; }
+.bp-buehne main .paket .titelchen { color: #9d9786; }
+.bp-buehne main .paket .ergebnis { background: rgba(227, 185, 60, .08); color: #ddd6c4; }
+.bp-buehne main .paket .ergebnis b { color: #e8c766; }
+.bp-buehne main .strasse .bahn { background: #050816; box-shadow: inset 0 0 0 1px rgba(227, 185, 60, .2); }
+.bp-buehne main .strasse .halt { color: #8f8a7c; }
+.bp-buehne main .strasse .halt.an { color: #f1d27a; }
+.bp-buehne main .strasse .auto svg { filter: drop-shadow(0 0 10px rgba(227, 185, 60, .5)); }
+
+/* Über mich + Kontakt */
+.bp-buehne main .ring .bg { stroke: rgba(236, 230, 214, .12); }
+.bp-buehne main .person h3 { color: #f7f1e1; }
+.bp-buehne main .kontakt { color: #b9b4a6; }
+.bp-buehne main .kontakt a { color: #f7f1e1; border-bottom-color: #e3b93c; }
+.bp-buehne main .abschluss h2 { font-size: clamp(34px, 4.6vw, 54px); }
+
+/* Abschnitts-Übergang: Überschrift bekommt eine goldene Linie, die sich beim Erscheinen zieht */
+.bp-buehne main .kopfzeile h2 { position: relative; padding-bottom: 18px; }
+.bp-buehne main .kopfzeile h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 84px; height: 2px; background: linear-gradient(90deg, #e3b93c, rgba(227, 185, 60, 0)); transform: scaleX(0); transform-origin: left; transition: transform 1.2s .35s cubic-bezier(.2, .8, .2, 1); }
+.bp-buehne main .kopfzeile.sichtbar h2::after { transform: scaleX(1); }
+.bp-buehne main .zeigen { filter: blur(6px); transition: opacity .9s cubic-bezier(.2, .8, .2, 1), transform .9s cubic-bezier(.2, .8, .2, 1), filter .9s; transition-delay: var(--v, 0s); }
+.bp-buehne main .zeigen.sichtbar { filter: none; }
+@media (prefers-reduced-motion: reduce) { .bp-buehne main .zeigen { filter: none; } }
+
+/* Kopf: Inhalt tritt nacheinander auf */
+.bb-auftritt > * { animation: bb-auftritt 1s cubic-bezier(.2, .8, .2, 1) both; }
+.bb-auftritt > :nth-child(2) { animation-delay: .12s; }
+.bb-auftritt > :nth-child(3) { animation-delay: .24s; }
+.bb-auftritt > :nth-child(4) { animation-delay: .36s; }
+.bb-auftritt > :nth-child(n+5) { animation-delay: .5s; }
+@keyframes bb-auftritt { from { opacity: 0; transform: translateY(26px); filter: blur(8px); } }
+
+/* Laptop: mehr Luft, größere Bühne */
+@media (min-width: 1100px) {
+  .bp-buehne main .held { padding-bottom: clamp(90px, 10vw, 140px); }
+  .bp-buehne main .held h1 { font-size: clamp(52px, 5.6vw, 78px); }
+  .bp-buehne main .abschnitt { padding: clamp(90px, 11vw, 150px) 0; }
+}
+
+/* Kapitel-Leiste rechts (nur Laptop) */
+.bb-leiste { display: none; }
+@media (min-width: 1240px) {
+  .bp-buehne .bb-leiste { display: flex; flex-direction: column; gap: 14px; position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 45; padding: 6px 0; --fuell: 0; }
+  .bb-spur { position: absolute; right: 5px; top: 12px; bottom: 12px; width: 2px; background: rgba(236, 230, 214, .14); border-radius: 2px; }
+  .bb-spur i { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--fuell) * 100%); background: linear-gradient(180deg, #f6dc8c, #e3b93c); box-shadow: 0 0 10px rgba(227, 185, 60, .6); transition: height .6s cubic-bezier(.2, .8, .2, 1); }
+  .bb-leiste a { position: relative; display: flex; align-items: center; justify-content: flex-end; height: 14px; text-decoration: none; }
+  .bb-leiste a::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #10172f; border: 2px solid rgba(236, 230, 214, .3); transition: background .3s, border-color .3s, transform .3s, box-shadow .3s; position: relative; z-index: 1; }
+  .bb-leiste a.vorbei::after { background: #e3b93c; border-color: #e3b93c; }
+  .bb-leiste a.an::after { background: #f6dc8c; border-color: #fff3c9; transform: scale(1.35); box-shadow: 0 0 0 5px rgba(227, 185, 60, .2), 0 0 16px rgba(227, 185, 60, .7); }
+  .bb-leiste a span { margin-right: 14px; white-space: nowrap; font: 600 12.5px/1 var(--sans); color: #ece6d6; background: rgba(12, 17, 36, .78); border: 1px solid rgba(227, 185, 60, .25); padding: 6px 10px; border-radius: 999px; opacity: 0; transform: translateX(8px); transition: opacity .25s, transform .25s; pointer-events: none; }
+  .bb-leiste:hover a span, .bb-leiste a.an span, .bb-leiste a:focus-visible span { opacity: 1; transform: none; }
+  .bb-leiste:hover a:not(.an) span { opacity: .75; }
+}
+
+/* Handy: Sprungleiste dunkel, Bühne ruhiger */
+@media (max-width: 760px) {
+  .bp-buehne .sprung { background: rgba(10, 15, 32, .82); border-bottom-color: rgba(227, 185, 60, .18); }
+  .bp-buehne .sprung a { background: rgba(255, 255, 255, .05); color: #ece6d6; border-color: rgba(227, 185, 60, .22); }
+  .bp-buehne .sprung a.an { background: #e3b93c; border-color: #e3b93c; color: #161616; }
+  .bp-buehne .sprung a.oben { background: rgba(227, 185, 60, .12); color: #f1d27a; border-color: rgba(227, 185, 60, .35); }
+  .bb-fern { height: 34vh; } .bb-nah { height: 28vh; }
+  .bb-berge, .bb-weg { height: 42vh; }
+  .bb-wolken { display: none; }
+  .bp-buehne main .karte, .bp-buehne main .blick.karussell > div { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: rgba(15, 21, 42, .74); }
+}
+@media (max-width: 620px) {
+  .bp-buehne main .blick.karussell { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
