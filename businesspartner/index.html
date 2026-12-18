@@ -1084,6 +1084,7 @@
     var sprung = document.querySelector('.sprung');
     if (sprung) { sprung.setAttribute('data-oben', namen[ziel]); window.sfSprung && window.sfSprung(); }
     if (scrollen) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof standSichern === 'function' && typeof STAND !== 'undefined' && STAND) standSichern();
   }
   document.querySelectorAll('[data-ziel]').forEach(function (b) {
     b.addEventListener('click', function () { zeige(b.getAttribute('data-ziel'), b.classList.contains('wechsel-link')); });
@@ -1094,15 +1095,46 @@
     var neu = reihe[(reihe.indexOf(schalter.getAttribute('data-an')) + (e.key === 'ArrowRight' ? 1 : reihe.length - 1)) % reihe.length];
     zeige(neu); document.getElementById('tab-' + neu).focus();
   });
-  function ausHash() {
+  // ---------- Neu laden: dort weiter, wo man zuletzt war (Jay 18.12.), sonst ganz oben ----------
+  // Stand (Reiter/Adresse, offenes Kapitel der Zielplanung, Scrollhöhe) liegt nur in diesem Browser (localStorage).
+  var STAND = 'sf_bp_stand', stand = null;
+  try { stand = JSON.parse(localStorage.getItem(STAND) || 'null'); } catch (e) { /* privat / gesperrt */ }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // Browser soll nicht selbst an eine alte Höhe springen
+  var wiederher = !!(stand && stand.h === location.hash && Date.now() - stand.t < 7 * 864e5);
+  function ausHash(e) {
     var h = location.hash.replace('#', '');
     if (h === 'fuehrung' || h === 'führung') h = 'partnerentwicklung';
-    if (/^zp-/.test(h)) { zeige('zielplanung'); window.sfZielSprung && window.sfZielSprung(h); return; }
-    if (h === 'lebensplanung' || h === 'shortcut') { zeige('zielplanung'); window.sfZielOeffnen && window.sfZielOeffnen(h); return; }
+    var still = !e && wiederher;   // erster Aufruf beim Laden mit gespeichertem Stand: nur aufbauen, nicht scrollen
+    if (/^zp-/.test(h)) {
+      zeige('zielplanung');
+      if (!still) { window.sfZielSprung && window.sfZielSprung(h); return; }
+      if (location.hash !== '#' + h) history.replaceState(null, '', '#' + h);
+      return;
+    }
+    if (h === 'lebensplanung' || h === 'shortcut') { zeige('zielplanung'); window.sfZielOeffnen && window.sfZielOeffnen(h, !still); return; }
     if (namen[h]) zeige(h);
   }
   window.addEventListener('hashchange', ausHash);
   ausHash();
+  (function () {
+    var hin;
+    if (wiederher) {
+      if (stand.k && window.sfZielOeffnen) window.sfZielOeffnen(stand.k, false);
+      hin = function () { window.scrollTo(0, stand.y || 0); };
+    } else if (!/^#zp-|^#lebensplanung$|^#shortcut$/.test(location.hash)) {
+      hin = function () { window.scrollTo(0, 0); };   // ganz oben bei den Reitern
+    }
+    if (!hin) return;
+    hin(); requestAnimationFrame(hin);
+    window.addEventListener('load', function () { setTimeout(hin, 60); }, { once: true });
+  })();
+  var sichernWartet = false;
+  function standSichern() {
+    try { localStorage.setItem(STAND, JSON.stringify({ h: location.hash, y: Math.round(window.scrollY), k: window.sfZielKapitel ? window.sfZielKapitel() : '', t: Date.now() })); } catch (e) { /* egal */ }
+  }
+  window.addEventListener('scroll', function () { if (sichernWartet) return; sichernWartet = true; setTimeout(function () { sichernWartet = false; standSichern(); }, 400); }, { passive: true });
+  window.addEventListener('pagehide', standSichern);
+  window.addEventListener('hashchange', standSichern);
 
   // ---------- Automatisierung: Posteingang sortiert sich ----------
   (function () {

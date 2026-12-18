@@ -137,6 +137,7 @@
     fuellen();
   }
   window.sfZielOeffnen = oeffnen;
+  window.sfZielKapitel = function () { var k = wurzel.querySelector('.zp-kapitel:not([hidden])'); return k ? k.getAttribute('data-kapitel-name') : ''; };
   function springe(id) {
     var el = document.getElementById(id); if (!el) return;
     var k = el.closest('.zp-kapitel');
