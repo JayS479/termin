@@ -718,3 +718,16 @@ body[data-bp="zielplanung"] #zp-business .kopfzeile h2 { background: linear-grad
 .zp-ki .zp-textfassung { margin-top: 18px; background: rgba(255, 255, 255, .75); }
 #zp-ki-text { white-space: pre-wrap; font-size: 14px; max-height: 60vh; overflow: auto; }
 @media (max-width: 620px) { .zp-ki-kopieren { width: 100%; justify-content: center; } .zp-ki-status { display: block; margin: 10px 0 0; } }
+
+/* Hinweis in der Anleitung: Paket 1 als ein einziger Prompt (dezent, gehört zur Anleitung) */
+.zp-ein-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(204, 155, 0, .45); }
+.zp-ein-prompt-ikon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 15px; }
+.zp-ein-prompt p { flex: 1 1 360px; margin: 0; line-height: 1.45; }
+.zp-ein-prompt-knoepfe { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.zp-ein-prompt-knopf { font: 600 14px/1 var(--sans, inherit); padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--gold); background: #fff; color: var(--text); cursor: pointer; transition: background .2s, color .2s; }
+.zp-ein-prompt-knopf:hover { background: var(--gold); color: #fff; }
+.zp-ein-prompt-knopf.ok { background: #2f7d4f; border-color: #2f7d4f; color: #fff; }
+.zp-ein-prompt-knoepfe a { font-size: 14px; font-weight: 600; color: var(--gold-text); }
+.zp-ein-prompt .zp-ki-status { margin: 0; font-size: 14px; }
+.zp-ein-prompt .zp-ki-status:empty { display: none; }
+@media (max-width: 620px) { .zp-ein-prompt-ikon { display: none; } }
