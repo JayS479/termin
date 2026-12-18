@@ -254,6 +254,15 @@
     bewegen();
   })();
 
+  // ---------- Logo „Sabo Finanzen“ (Jay 18.12.): in der Zielplanung erst ganz nach oben, erst von oben aus zur Startseite ----------
+  document.addEventListener('click', function (e) {
+    var logo = e.target.closest('.kopf a.marke, header a.marke');
+    if (!logo || document.body.getAttribute('data-bp') !== 'zielplanung' || window.scrollY < 40) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' });
+  });
+
   // ---------- Zeitleiste füllt sich beim Scrollen ----------
   var spur = wurzel.querySelector('.zp-schritte'), fuellung = spur.querySelector('.fuellung'), wartet = false;
   function fuellen() {
