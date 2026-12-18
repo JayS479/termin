@@ -131,7 +131,7 @@ window.SF_ZIELPLANUNG = {
       },
       {
         "t": "Machbarkeitscheck", "k": "Ist gegen Soll, Engpässe lösen", "e": "⚖️",
-        "tun": ["Checke deinen Ist-Zustand im Vergleich zum Soll-Zustand.", "Schreib auf, was sich ändern muss, um den Soll-Zustand zu erreichen.", "Wird mein Rahmen weiterhin eingehalten?", "Falls nicht: Engpässe lösen. Auch Rausschmeißen, was nicht direkt auf das Ziel einzahlt, ist eine Lösung."],
+        "tun": ["Checke deinen Ist-Zustand im Vergleich zum Soll-Zustand.", "Schreib auf, was sich ändern muss, um den Soll-Zustand zu erreichen.", "Wird dein Standard weiterhin eingehalten? Zum Nachschauen: Lebensplanung Punkt 2", "Falls nicht: Engpässe lösen. Auch Rausschmeißen, was nicht direkt auf das Ziel einzahlt, ist eine Lösung."],
         "fragen": ["Wo stehe ich heute? Einkommen, Stunden, die ich am Tag arbeite, Stundenwert, körperlich und Sport und so weiter.", "Was ist der eine Engpass, und wie löse ich ihn: delegieren, automatisieren, rausschmeißen?"],
         "bsp": ["Engpass Zeit: Assistenz einstellen"]
       },
