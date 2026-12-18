@@ -109,7 +109,7 @@
   };
   function fotoSpalten(sp) {
     return '<div class="zp-fotos">' + sp.map(function (x) {
-      return '<figure class="zp-foto"><div class="rahmen">' + (ZP_SKIZZE[x.bild] || '') + '<span class="plus" aria-hidden="true">＋ Handyfoto</span></div><figcaption><b>' + esc(x.t) + '</b><small>' + esc(x.foto) + '</small></figcaption></figure>';
+      return '<figure class="zp-foto"><div class="rahmen">' + (ZP_SKIZZE[x.bild] || '') + '<span class="plus" aria-hidden="true">＋ Bild von dir</span></div><figcaption><b>' + esc(x.t) + '</b><small>' + esc(x.foto) + '</small></figcaption></figure>';
     }).join('') + '</div>';
   }
 
