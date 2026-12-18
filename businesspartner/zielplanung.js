@@ -134,7 +134,7 @@
   }
 
   // Realitätscheck (eigener dunkler Abschnitt)
-  var rc = document.getElementById('zp-realitaet-inhalt'), rsel = 0;
+  var rc = document.getElementById('zp-realitaet-inhalt'), rsel = 0, rmodus = 'ganz'; // rmodus: 'kompakt' = nur die ersten 2 Bereiche (Jay 18.12.)
   // Weiter/Zurück zwischen den Bereichen (Jay 18.12.): nach Tägliche Aktivitäten geht es blau „Zu Paket ganzheitlich“ weiter
   function weiterLeiste(i) {
     var t = function (k) { return esc(A.t2[k].t); }, h = '';
@@ -157,12 +157,15 @@
     var knopf = function (x, i) {
       return '<button type="button" data-bereich="' + i + '" aria-pressed="' + (i === rsel) + '"><span class="em" aria-hidden="true">' + dekoBild((RWELT[i] || RWELT[0]).b) + '</span><b>' + esc(x.t) + '</b><small>' + esc(x.k) + (stand.erledigt['r' + (i + 1)] ? ' · ✓ erledigt' : '') + '</small></button>';
     };
-    // Paket ganzheitlich = alle vier, darin Paket kompakt = die ersten zwei (Jay 18.12.)
-    rc.innerHTML = '<div class="zp-rpaket ganz"><div class="etikett"><b>Paket ganzheitlich</b><span>alle vier Bereiche</span></div>' +
+    if (rmodus === 'kompakt' && rsel > 1) rsel = 0;
+    document.querySelectorAll('[data-rmodus]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-rmodus') === rmodus); });
+    var kompaktBox = '<div class="zp-rpaket kompakt"><div class="etikett"><b>Paket kompakt</b><span>Dauer: <b>30 Min.</b></span></div><div class="reihe">' + A.t2.slice(0, 2).map(knopf).join('') + '</div></div>';
+    // Paket ganzheitlich = alle vier, darin Paket kompakt = die ersten zwei (Jay 18.12.); bei „kompakt“ nur die zwei
+    rc.innerHTML = (rmodus === 'kompakt' ? '<div class="zp-bereiche zp-nur-kompakt">' + kompaktBox + '</div>' : '<div class="zp-rpaket ganz"><div class="etikett"><b>Paket ganzheitlich</b><span>alle vier Bereiche</span></div>' +
       '<div class="zp-bereiche">' +
-        '<div class="zp-rpaket kompakt"><div class="etikett"><b>Paket kompakt</b><span>Dauer: <b>30 Min.</b></span></div><div class="reihe">' + A.t2.slice(0, 2).map(knopf).join('') + '</div></div>' +
+        kompaktBox +
         '<div class="reihe rest">' + A.t2.slice(2).map(function (x, i) { return knopf(x, i + 2); }).join('') + '</div>' +
-      '</div></div>' +
+      '</div></div>') +
       '<div class="zp-detail farbig" id="zp-rdetail" data-schritt="' + id + '" style="' + w.f + '">' +
       '<div class="zp-rszene" style="background:' + w.g + '" aria-hidden="true">' + w.z.map(function (n, j) { return dekoBild(n, 'z' + j); }).join('') + '</div>' +
       '<h3>' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>' +
@@ -404,8 +407,10 @@
     }
     var rb = e.target.closest('[data-bereich]');
     if (rb) { rsel = +rb.getAttribute('data-bereich'); realitaet(); fortschritt(); return; }
+    var rm = e.target.closest('[data-rmodus]');
+    if (rm) { rmodus = rm.getAttribute('data-rmodus'); realitaet(); fortschritt(); return; }
     var gh = e.target.closest('[data-gehe]');
-    if (gh) { rsel = +gh.getAttribute('data-gehe'); realitaet(); fortschritt(); springe('zp-rdetail'); return; }
+    if (gh) { rsel = +gh.getAttribute('data-gehe'); if (rsel > 1) rmodus = 'ganz'; realitaet(); fortschritt(); springe('zp-rdetail'); return; }
     // Fortschritt antippen → zum ersten Schritt, der noch nicht erledigt ist (Jay 18.12.)
     if (e.target.closest('[data-naechster]')) {
       var offenIdx = -1;
@@ -420,10 +425,10 @@
       var sek = document.getElementById('zp-realitaet');
       sek.classList.add('offen');
       setTimeout(function () {
-        sek.classList.remove('zu'); rsel = 0; realitaet(); fortschritt();
+        sek.classList.remove('zu'); document.documentElement.classList.add('zp-rc-offen'); rsel = 0; rmodus = document.querySelector('[data-rmodus]') ? 'kompakt' : 'ganz'; realitaet(); fortschritt();
         window.sfAnimieren && window.sfAnimieren(sek);
         window.sfZielLand && window.sfZielLand();
-        var ziel = document.getElementById('zp-realitaet-inhalt');
+        var ziel = sek.querySelector('.kopfzeile') || document.getElementById('zp-realitaet-inhalt');
         var kopf = (document.getElementById('kopf') || {}).offsetHeight || 0, sprung = document.querySelector('.sprung');
         window.scrollTo({ top: ziel.getBoundingClientRect().top + window.scrollY - kopf - (sprung ? sprung.offsetHeight : 0) - 20, behavior: ruhig ? 'auto' : 'smooth' });
       }, ruhig ? 0 : 900);
