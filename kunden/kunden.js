@@ -1,0 +1,109 @@
+/*
+ * Kunden-Bereich im neuen Look (Jay 18.12.): seriös, hell, freundlich, fürs Handy gebaut.
+ * - ruhiger, bewegter Hintergrund (Lichtkreise + sanfte Wellen), auf allen Kunden-Seiten
+ * - eigene Zeichnung im Kopf jeder Seite (Krankenkasse, Zahnzusatz, Kfz, Übersicht)
+ * Alles eigene Zeichnungen, wenige Farben: Creme, Gold, Nachtblau, ein Hauch Himmelblau.
+ */
+(function () {
+  'use strict';
+  var body = document.body;
+
+  // ---------- Hintergrund ----------
+  var hg = document.createElement('div');
+  hg.className = 'kb';
+  hg.setAttribute('aria-hidden', 'true');
+  hg.innerHTML =
+    '<i class="kb-licht l1"></i><i class="kb-licht l2"></i><i class="kb-licht l3"></i>' +
+    '<svg class="kb-wellen" viewBox="0 0 2880 320" preserveAspectRatio="none">' +
+      '<path class="w1" d="M0 200C240 150 480 150 720 200S1200 250 1440 200S1920 150 2160 200S2640 250 2880 200V320H0z"/>' +
+      '<path class="w2" d="M0 240C240 210 480 270 720 240S1200 210 1440 240S1920 270 2160 240S2640 210 2880 240V320H0z"/>' +
+    '</svg>';
+  body.insertBefore(hg, body.firstChild);
+  document.documentElement.classList.add('kunden-look');
+
+  // ---------- Zeichnungen ----------
+  var NAVY = '#1b2448', GOLD = '#d4a20c', HELL = '#f3d77e', CREME = '#fffaf0', SAND = '#efe3c2', SAND2 = '#e2d1a4', HIMMEL = '#e6edf7';
+  var B = {
+    // Übersicht: Zuhause unter einem goldenen Schutzbogen, Sonne geht auf, Auto fährt vorbei
+    start:
+      '<svg viewBox="0 0 360 240" role="img" aria-label="Haus unter einem goldenen Schutzbogen">' +
+      '<circle class="k-sonne" cx="268" cy="132" r="34" fill="' + HELL + '"/>' +
+      '<path d="M0 170Q90 128 190 158T360 150V240H0z" fill="' + SAND + '"/>' +
+      '<path d="M0 196Q120 168 230 190T360 186V240H0z" fill="' + SAND2 + '"/>' +
+      '<path class="k-bogen" d="M86 150A80 80 0 0 1 246 150" fill="none" stroke="' + GOLD + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<path class="k-bogen2" d="M70 156A96 96 0 0 1 262 156" fill="none" stroke="' + GOLD + '" stroke-width="1.6" stroke-dasharray="3 7" stroke-linecap="round" opacity=".7"/>' +
+      '<g stroke="' + NAVY + '" stroke-width="2.4" stroke-linejoin="round">' +
+        '<path d="M126 188V140L166 110L206 140V188z" fill="' + CREME + '"/>' +
+        '<path d="M116 144L166 104L216 144" fill="none" stroke-linecap="round"/>' +
+        '<path d="M154 188V160h24v28" fill="' + NAVY + '"/>' +
+        '<rect class="k-fenster" x="136" y="146" width="16" height="14" rx="2" fill="' + HELL + '"/>' +
+        '<rect x="182" y="146" width="16" height="14" rx="2" fill="' + HELL + '"/>' +
+        '<path d="M190 116v-14h10v22" fill="' + CREME + '"/>' +
+      '</g>' +
+      '<g class="k-baum"><path d="M54 192v-26" stroke="' + NAVY + '" stroke-width="3"/><circle cx="54" cy="156" r="16" fill="#8fae8a"/><circle cx="62" cy="164" r="10" fill="#7d9f79"/></g>' +
+      '<path d="M0 212H360" stroke="' + NAVY + '" stroke-width="2" opacity=".18"/>' +
+      '<g class="k-auto"><rect x="0" y="196" width="40" height="12" rx="5" fill="' + GOLD + '"/><path d="M8 196l6-8h14l6 8z" fill="' + NAVY + '"/><circle cx="10" cy="209" r="4" fill="' + NAVY + '"/><circle cx="31" cy="209" r="4" fill="' + NAVY + '"/></g>' +
+      '<g class="k-voegel" fill="none" stroke="' + NAVY + '" stroke-width="1.8" stroke-linecap="round"><path d="M40 60q6-6 12 0q6-6 12 0"/><path d="M78 44q4-4 8 0q4-4 8 0"/></g>' +
+      '</svg>',
+    // Krankenkasse: Versichertenkarte, Herz mit Puls, Münzen (sparen)
+    krankenkasse:
+      '<svg viewBox="0 0 360 240" role="img" aria-label="Versichertenkarte, Herz mit Pulslinie und Münzen">' +
+      '<circle cx="250" cy="96" r="70" fill="' + HIMMEL + '"/>' +
+      '<g class="k-karte"><rect x="40" y="78" width="170" height="108" rx="14" fill="' + NAVY + '"/><rect x="58" y="100" width="30" height="22" rx="4" fill="' + HELL + '"/><path d="M58 146h96M58 162h64" stroke="#8d97c0" stroke-width="6" stroke-linecap="round"/><path d="M182 96v24M170 108h24" stroke="' + HELL + '" stroke-width="6" stroke-linecap="round"/></g>' +
+      '<g class="k-herz"><path d="M262 150c-30-20-48-36-48-58c0-14 11-25 25-25c10 0 18 6 23 14c5-8 13-14 23-14c14 0 25 11 25 25c0 22-18 38-48 58z" fill="' + CREME + '" stroke="' + NAVY + '" stroke-width="2.6"/>' +
+        '<path class="k-puls" pathLength="1" d="M222 104h18l7-16l10 30l8-22l5 8h34" fill="none" stroke="' + GOLD + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '<g class="k-muenzen"><ellipse cx="292" cy="206" rx="26" ry="8" fill="' + GOLD + '"/><rect x="266" y="190" width="52" height="16" fill="' + GOLD + '"/><ellipse cx="292" cy="190" rx="26" ry="8" fill="' + HELL + '"/>' +
+        '<g class="k-muenze"><ellipse cx="292" cy="160" rx="16" ry="5" fill="' + GOLD + '"/><ellipse cx="292" cy="157" rx="16" ry="5" fill="' + HELL + '"/></g></g>' +
+      '<path d="M20 214H340" stroke="' + NAVY + '" stroke-width="2" opacity=".14" stroke-linecap="round"/>' +
+      '</svg>',
+    // Zahnzusatz: lächelnder Zahn mit Funkeln, Checkliste
+    zahnzusatz:
+      '<svg viewBox="0 0 360 240" role="img" aria-label="Lächelnder Zahn und Checkliste">' +
+      '<circle cx="150" cy="112" r="78" fill="' + HIMMEL + '"/>' +
+      '<g class="k-zahn"><path d="M112 66c-20 0-30 15-30 34c0 17 8 27 12 43c5 17 6 49 18 49c12 0 11-34 20-41c4-3 8-3 12 0c9 7 8 41 20 41c12 0 13-32 18-49c4-16 12-26 12-43c0-19-10-34-30-34c-14 0-20 8-34 8s-20-8-34-8z" fill="#fff" stroke="' + NAVY + '" stroke-width="3" stroke-linejoin="round"/>' +
+        '<circle cx="128" cy="108" r="4" fill="' + NAVY + '"/><circle cx="164" cy="108" r="4" fill="' + NAVY + '"/><path d="M132 124q14 12 28 0" fill="none" stroke="' + NAVY + '" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M98 86q6-10 18-12" fill="none" stroke="' + HIMMEL + '" stroke-width="5" stroke-linecap="round"/></g>' +
+      '<g class="k-funkeln" fill="' + GOLD + '"><path class="f1" d="M214 62l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z"/><path class="f2" d="M76 56l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z"/><path class="f3" d="M206 140l3 6l6 3l-6 3l-3 6l-3-6l-6-3l6-3z"/></g>' +
+      '<g class="k-liste"><rect x="240" y="96" width="84" height="108" rx="10" fill="' + CREME + '" stroke="' + NAVY + '" stroke-width="2.6"/><rect x="266" y="88" width="32" height="14" rx="5" fill="' + NAVY + '"/>' +
+        '<path class="h1" pathLength="1" d="M254 128l6 6l10-12" fill="none" stroke="' + GOLD + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M278 128h32" stroke="' + SAND2 + '" stroke-width="5" stroke-linecap="round"/>' +
+        '<path class="h2" pathLength="1" d="M254 154l6 6l10-12" fill="none" stroke="' + GOLD + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M278 154h26" stroke="' + SAND2 + '" stroke-width="5" stroke-linecap="round"/>' +
+        '<path class="h3" pathLength="1" d="M254 180l6 6l10-12" fill="none" stroke="' + GOLD + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M278 180h30" stroke="' + SAND2 + '" stroke-width="5" stroke-linecap="round"/></g>' +
+      '<path d="M20 214H340" stroke="' + NAVY + '" stroke-width="2" opacity=".14" stroke-linecap="round"/>' +
+      '</svg>',
+    // Kfz: Auto auf der Straße, Fahrzeugschein wird hochgeladen
+    kfz:
+      '<svg viewBox="0 0 360 240" role="img" aria-label="Auto auf der Straße und hochgeladenes Dokument">' +
+      '<circle cx="96" cy="86" r="62" fill="' + HIMMEL + '"/>' +
+      '<path d="M0 150Q100 120 200 144T360 136V240H0z" fill="' + SAND + '"/>' +
+      '<rect x="0" y="178" width="360" height="36" fill="' + NAVY + '"/>' +
+      '<g class="k-strich"><path d="M-40 196H400" stroke="' + HELL + '" stroke-width="3" stroke-dasharray="22 18"/></g>' +
+      '<g class="k-wagen"><path d="M70 180v-16q0-8 8-10l22-4l18-18q5-5 12-5h46q8 0 13 6l16 17l26 4q10 2 10 12v14z" fill="' + GOLD + '" stroke="' + NAVY + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+        '<path d="M126 148l12-13q3-3 7-3h18v16zM170 132h10q4 0 7 3l12 13h-29z" fill="' + HIMMEL + '" stroke="' + NAVY + '" stroke-width="2"/>' +
+        '<rect x="232" y="160" width="10" height="6" rx="2" fill="' + CREME + '"/>' +
+        '<g class="k-rad"><circle cx="106" cy="182" r="14" fill="' + NAVY + '"/><circle cx="106" cy="182" r="5" fill="' + HELL + '"/><path d="M106 170v24M94 182h24" stroke="' + HELL + '" stroke-width="1.5" opacity=".5"/></g>' +
+        '<g class="k-rad r2"><circle cx="208" cy="182" r="14" fill="' + NAVY + '"/><circle cx="208" cy="182" r="5" fill="' + HELL + '"/><path d="M208 170v24M196 182h24" stroke="' + HELL + '" stroke-width="1.5" opacity=".5"/></g></g>' +
+      '<g class="k-blatt"><rect x="262" y="34" width="66" height="84" rx="8" fill="' + CREME + '" stroke="' + NAVY + '" stroke-width="2.4"/><path d="M274 54h42M274 66h30M274 78h38" stroke="' + SAND2 + '" stroke-width="5" stroke-linecap="round"/>' +
+        '<circle cx="295" cy="100" r="11" fill="' + GOLD + '"/><path d="M295 106v-12M290 99l5-5l5 5" fill="none" stroke="' + NAVY + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '</svg>'
+  };
+  window.SF_KUNDEN_BILDER = B;
+
+  // ---------- Kopf-Zeichnung je Seite ----------
+  var pfad = location.pathname;
+  var motiv = /krankenkasse/.test(pfad) ? 'krankenkasse' : /zahnzusatz/.test(pfad) ? 'zahnzusatz' : /kfz/.test(pfad) ? 'kfz' : 'start';
+  var held = document.querySelector('main > .held, main > section.held');
+  if (held) {
+    held.classList.add('k-held');
+    var bild = document.createElement('div');
+    bild.className = 'k-bild';
+    bild.setAttribute('data-motiv', motiv);
+    bild.innerHTML = B[motiv];
+    var weite = held.querySelector('.weite') || held;
+    weite.classList.add('k-held-weite');
+    weite.insertBefore(bild, weite.firstChild);
+  }
+  // Übersicht: Zeichnung auf jeder Themenkarte
+  document.querySelectorAll('[data-k-bild]').forEach(function (el) {
+    el.innerHTML = B[el.getAttribute('data-k-bild')] || '';
+  });
+})();
