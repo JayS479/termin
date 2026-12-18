@@ -313,16 +313,21 @@
     // Zugeklappte Schritte (Jay 18.12.): Der Weg im Hintergrund läuft so weiter, als wären alle Schritte offen.
     // Dazu zählt jeder zugeklappte Schritt, an dem man schon vorbei ist, mit seiner vollen (aufgeklappten) Höhe.
     var vollH = {}, zuletzt = -1;
+    // Höhe inkl. Abstand nach unten (aufgeklappt ist der Abstand viel größer als zugeklappt)
+    var platz = function (a) { return a.offsetHeight + (parseFloat(getComputedStyle(a).marginBottom) || 0); };
     function messen() {
       wurzel.querySelectorAll('.zp-schritte > .zp-schritt').forEach(function (a) {
         if (vollH[a.id] > 400) return;
         var war = a.classList.contains('zu');
         if (war) a.classList.remove('zu');
-        var h = a.offsetHeight;
+        var h = platz(a);
         if (war) a.classList.add('zu');
-        if (h > 0) vollH[a.id] = h;
+        if (h > 400) vollH[a.id] = h;
       });
     }
+    // Bilder laden nach und machen Schritte höher → neu messen
+    wurzel.addEventListener('load', function (e) { if (e.target.tagName === 'IMG' && e.target.closest('.zp-schritte')) vollH = {}; }, true);
+    window.addEventListener('load', function () { vollH = {}; });
     function wegExtra(vh) {
       var spur = wurzel.querySelector('.zp-schritte');
       if (!spur || !spur.offsetParent) return 0;
@@ -332,7 +337,7 @@
       var alle = [].slice.call(spur.querySelectorAll(':scope > .zp-schritt')), offen = spur.querySelector(':scope > .zp-schritt:not(.zu)');
       if (offen) zuletzt = alle.indexOf(offen);
       var extra = 0;
-      alle.forEach(function (a, i) { if (i < zuletzt && a.classList.contains('zu')) extra += Math.max(0, (vollH[a.id] || 0) - a.offsetHeight); });
+      alle.forEach(function (a, i) { if (i < zuletzt && a.classList.contains('zu')) extra += Math.max(0, (vollH[a.id] || 0) - platz(a)); });
       return extra;
     }
     function bewegen() {
