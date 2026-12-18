@@ -569,3 +569,25 @@ body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child::after { displ
 body[data-bp="zielplanung"] #zp-realitaet .kopfzeile h2 { background: linear-gradient(90deg, #c0601e, #e0a030); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .zp-fragen .ziel-mail { word-break: break-all; text-transform: none; }
 @media (max-width: 620px) { .zp-fragen { flex-direction: column; align-items: flex-start; } .zp-fragen .ziel-mail { font-size: 14px; } }
+
+/* ---------- Realitätscheck: jeder Bereich mit eigener kleiner Welt ---------- */
+.zp-bereiche .em img { width: 54px; height: 54px; display: block; }
+.zp-rszene { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 4vw, 48px); border-radius: 20px; padding: 18px 16px 8px; margin: 4px 0 18px; border: 2px solid var(--f); box-shadow: inset 0 -26px 0 rgba(140, 190, 110, .35); overflow: hidden; }
+.zp-rszene img { width: clamp(70px, 12vw, 130px); height: auto; animation: zp-schweben 7s ease-in-out infinite; }
+.zp-rszene img.z1 { width: clamp(90px, 15vw, 160px); animation-delay: -2s; }
+.zp-rszene img.z2 { animation-delay: -4s; } .zp-rszene img.z3 { animation-delay: -5s; }
+@media (max-width: 620px) { .zp-rszene img.z3 { display: none; } }
+.zp-detail.farbig > h3 { color: var(--fd); }
+.zp-detail.farbig > .unter { color: var(--fd); font-weight: 600; }
+.zp-detail.farbig .zp-karte { border-color: color-mix(in srgb, var(--f) 35%, #fff); }
+.zp-detail.farbig .zp-karte h4 { color: var(--fd); }
+.zp-sand .zp-detail.farbig .zp-kern { border: 2.5px solid var(--f) !important; }
+@media (prefers-reduced-motion: reduce) { .zp-rszene img { animation: none; } }
+
+/* ---------- „Nach oben“ links oben ---------- */
+.zp-nachoben { position: fixed; left: clamp(10px, 2vw, 28px); top: calc(var(--kopf, 68px) + 18px); z-index: 60; display: inline-flex; align-items: center; gap: 8px; font: 700 14px/1 var(--sans); color: var(--text); background: rgba(255, 253, 247, .95); border: 2px solid var(--gold); border-radius: 999px; padding: 10px 16px 10px 10px; box-shadow: 0 10px 26px rgba(40, 40, 20, .18); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity .3s, transform .3s; }
+.zp-nachoben span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--text); font-size: 16px; }
+.zp-nachoben.an { opacity: 1; pointer-events: auto; transform: none; }
+.zp-nachoben:hover { transform: translateY(-2px); }
+@media (max-width: 1320px) { .zp-nachoben { top: auto; bottom: 22px; } }
+@media (max-width: 760px) { .zp-nachoben { bottom: 86px; left: auto; right: 12px; padding: 6px; font-size: 0; gap: 0; } .zp-nachoben span { width: 34px; height: 34px; font-size: 18px; } }
