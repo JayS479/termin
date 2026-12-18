@@ -992,7 +992,7 @@
 </div>
 
 <!-- ======================= Gemeinsam: Warum ich + nächster Schritt ======================= -->
-<section data-kapitel="Über mich" class="abschnitt dunkel">
+<section data-kapitel="Über mich" class="abschnitt dunkel ohne-ziel">
   <div class="weite warum">
     <div class="zeigen">
       <div class="augenbraue">Warum ich</div>
@@ -1020,13 +1020,19 @@
 
 <section data-kapitel="Kontakt" class="abschnitt creme abschluss">
   <div class="weite zeigen">
-    <div class="augenbraue">Nächster Schritt</div>
-    <h2 class="ohne-ziel">Lassen Sie uns kurz sprechen.</h2>
-    <p class="lead ohne-ziel">In einem Erstgespräch klären wir, wer aus Ihrem Team dabei ist, wo Ihre Leute stehen und welches Format passt. Danach wissen Sie genau, was Sie bekommen und was es kostet.</p>
-    <h2 class="nur-ziel">Lass uns über deine Ziele sprechen.</h2>
-    <p class="lead nur-ziel">Im Call schauen wir gemeinsam, wo du stehst, was dein Lebens-Exposé kostet und welcher nächste Schritt dich dorthin bringt.</p>
-    <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
-    <div class="kontakt"><span>Ansprechpartner Justin Sabo</span><a id="tel" href="#">Telefon</a><a id="mail" href="#">E-Mail</a></div>
+    <div class="ohne-ziel">
+      <div class="augenbraue">Nächster Schritt</div>
+      <h2>Lassen Sie uns kurz sprechen.</h2>
+      <p class="lead">In einem Erstgespräch klären wir, wer aus Ihrem Team dabei ist, wo Ihre Leute stehen und welches Format passt. Danach wissen Sie genau, was Sie bekommen und was es kostet.</p>
+      <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
+      <div class="kontakt"><span>Ansprechpartner Justin Sabo</span><a id="tel" href="#">Telefon</a><a id="mail" href="#">E-Mail</a></div>
+    </div>
+    <!-- Zielplanung (Jay 18.12.): kein „Warum ich“, statt Call-Aufruf nur Name + E-Mail -->
+    <div class="nur-ziel">
+      <div class="augenbraue">Fragen?</div>
+      <h2>Bei Fragen schreib mir gerne eine E-Mail.</h2>
+      <p class="lead" style="margin-top:14px"><b style="color:var(--text)">Justin Sabo</b><br><a class="ziel-mail" href="#">E-Mail</a></p>
+    </div>
   </div>
 </section>
 </main>
@@ -1190,6 +1196,7 @@
   document.getElementById('tel').textContent = SF.TELEFON;
   document.getElementById('mail').href = 'mailto:' + SF.MAIL;
   document.getElementById('mail').textContent = SF.MAIL;
+  document.querySelectorAll('.ziel-mail').forEach(function (a) { a.href = 'mailto:' + SF.MAIL; a.textContent = SF.MAIL; });
 })();
 </script>
 <script src="/seite.js"></script>
