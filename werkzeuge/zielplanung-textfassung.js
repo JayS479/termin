@@ -101,7 +101,7 @@ const text = Z.join('\n');
 const html = '<div class="zp-ki" id="zp-textfassung">\n' +
   '<div class="zp-ki-kopf">\n' +
   '<div class="augenbraue">Mit KI durcharbeiten</div>\n' +
-  '<h3>Der ganze Leitfaden für deine KI</h3>\n' +
+  '<h3>Paket 1 als ein einziger Prompt: deine KI leitet dich durch</h3>\n' +
   '<ol class="zp-ki-schritte">\n' +
   '<li><b>Kopieren:</b> Tipp auf „Ganzen Text kopieren“.</li>\n' +
   '<li><b>Einfügen:</b> Öffne eine KI deiner Wahl (z. B. ChatGPT, Claude oder Gemini), füge den Text ein und schick ihn ab.</li>\n' +
