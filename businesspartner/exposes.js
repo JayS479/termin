@@ -128,7 +128,7 @@
     var HOR = 300, UNTEN = 500, MITTE = 800;
     // Straße: z = Tiefe (1 = vorne, 30 = Horizont), f = 1/z
     function punkt(z) {
-      var f = 1 / z, y = HOR + (UNTEN - HOR) * f;
+      var f = 1 / Math.max(1, z), y = HOR + (UNTEN - HOR) * f;
       var kurve = Math.pow(1 - f, 2.2) * 140;   // biegt nach rechts in die Hügel
       return { x: MITTE + kurve, y: y, b: 640 * f };
     }
