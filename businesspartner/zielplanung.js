@@ -141,10 +141,18 @@
     else if (i < A.t2.length - 1) h += '<button type="button" class="zp-gehe vor' + (i === 0 ? ' kompakt' : '') + '" data-gehe="' + (i + 1) + '"><span><small>Weiter zu</small>' + t(i + 1) + '</span><span class="pf">→</span></button>';
     return '<nav class="zp-weiterleiste" aria-label="Bereiche">' + h + '</nav>';
   }
+  // Jeder Realitätscheck-Bereich hat eigene Farbe + eigene Zeichnungen (Jay 18.12.)
+  var RWELT = [
+    { b: 'gipfel', z: ['kompass', 'gipfel', 'sonnenaufgang'], f: farbe(7), g: 'linear-gradient(160deg, #cfe0ff, #fff1d6)' },
+    { b: 'wecker', z: ['wecker', 'kaffee', 'laufschuh', 'checkliste'], f: farbe(5), g: 'linear-gradient(160deg, #ffe0c4, #e4f6f3)' },
+    { b: 'muelltonne', z: ['koffer', 'muelltonne', 'baum'], f: farbe(4), g: 'linear-gradient(160deg, #dff3e4, #fdf6dc)' },
+    { b: 'waage', z: ['fernglas', 'waage', 'wegweiser'], f: farbe(8), g: 'linear-gradient(160deg, #e6e3fb, #fdf0e2)' }
+  ];
+  var dekoBild = function (n, k) { return '<img class="' + (k || '') + '" src="/bilder/ziele/deko-' + n + '.svg" alt="" loading="lazy">'; };
   function realitaet() {
-    var s = A.t2[rsel], id = 'r' + (rsel + 1);
+    var s = A.t2[rsel], id = 'r' + (rsel + 1), w = RWELT[rsel] || RWELT[0];
     var knopf = function (x, i) {
-      return '<button type="button" data-bereich="' + i + '" aria-pressed="' + (i === rsel) + '"><span class="em" aria-hidden="true">' + esc(x.e) + '</span><b>' + esc(x.t) + '</b><small>' + esc(x.k) + (stand.erledigt['r' + (i + 1)] ? ' · ✓ erledigt' : '') + '</small></button>';
+      return '<button type="button" data-bereich="' + i + '" aria-pressed="' + (i === rsel) + '"><span class="em" aria-hidden="true">' + dekoBild((RWELT[i] || RWELT[0]).b) + '</span><b>' + esc(x.t) + '</b><small>' + esc(x.k) + (stand.erledigt['r' + (i + 1)] ? ' · ✓ erledigt' : '') + '</small></button>';
     };
     // Paket ganzheitlich = alle vier, darin Paket kompakt = die ersten zwei (Jay 18.12.)
     rc.innerHTML = '<div class="zp-rpaket ganz"><div class="etikett"><b>Paket ganzheitlich</b><span>alle vier Bereiche</span></div>' +
@@ -152,7 +160,9 @@
         '<div class="zp-rpaket kompakt"><div class="etikett"><b>Paket kompakt</b><span>Dauer: <b>30 Min.</b></span></div><div class="reihe">' + A.t2.slice(0, 2).map(knopf).join('') + '</div></div>' +
         '<div class="reihe rest">' + A.t2.slice(2).map(function (x, i) { return knopf(x, i + 2); }).join('') + '</div>' +
       '</div></div>' +
-      '<div class="zp-detail" data-schritt="' + id + '"><h3>' + esc(s.e) + ' ' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>' +
+      '<div class="zp-detail farbig" data-schritt="' + id + '" style="' + w.f + '">' +
+      '<div class="zp-rszene" style="background:' + w.g + '" aria-hidden="true">' + w.z.map(function (n, j) { return dekoBild(n, 'z' + j); }).join('') + '</div>' +
+      '<h3>' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>' +
       '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>' +
       (s.spalten ? '<h4 class="zp-fotos-titel">So kann deine Seite oben aussehen</h4>' + fotoSpalten(s.spalten) : '') +
       '<div class="zp-raster">' + karte('Beispiele', liste(s.bsp)) + karte('Leitfragen', liste(s.fragen)) + '</div>' +
@@ -318,6 +328,19 @@
     window.sfZielLand = bewegen;
     new MutationObserver(bewegen).observe(document.body, { attributes: true, attributeFilter: ['data-bp'] });
     abend(0); bewegen();
+  })();
+
+  // ---------- „Nach oben“-Pfeil links (Jay 18.12.: langes Scrollen in der Lebensplanung) ----------
+  (function () {
+    var k = document.createElement('button');
+    k.type = 'button'; k.className = 'zp-nachoben'; k.setAttribute('aria-label', 'Zurück nach oben');
+    k.innerHTML = '<span aria-hidden="true">↑</span> Nach oben';
+    document.body.appendChild(k);
+    var pruefen = function () { k.classList.toggle('an', document.body.getAttribute('data-bp') === 'zielplanung' && window.scrollY > 900); };
+    window.addEventListener('scroll', pruefen, { passive: true });
+    new MutationObserver(pruefen).observe(document.body, { attributes: true, attributeFilter: ['data-bp'] });
+    k.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); });
+    pruefen();
   })();
 
   // ---------- Logo „Sabo Finanzen“ (Jay 18.12.): in der Zielplanung erst ganz nach oben, erst von oben aus zur Startseite ----------
