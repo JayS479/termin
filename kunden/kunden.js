@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var body = document.body;
+  var body = document.body, wurzel;
 
   // ---------- Hintergrund ----------
   var hg = document.createElement('div');
@@ -102,6 +102,118 @@
     weite.classList.add('k-held-weite');
     weite.insertBefore(bild, weite.firstChild);
   }
+  // ---------- Unterseiten: eigene Welt im Hintergrund (Jay 18.12.: cooler, mehr Spaß, aber hell) ----------
+  // Krankenkasse = Hügel mit goldenem Herzschlag am Horizont, Herzen und Pluszeichen steigen auf.
+  // Zahnzusatz   = Seifenblasen und Funkeln steigen auf, sanfte Wellen.
+  // Kfz          = Straße unten, das Auto fährt mit dem Scrollen mit, Bäume ziehen vorbei.
+  // Beim Scrollen wird der Himmel vom Morgen zum warmen Mittag. Ruhig bei „Bewegung reduzieren“.
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motiv !== 'start') {
+    wurzel = document.documentElement;
+    wurzel.classList.add('kunden-welt');
+    hg.setAttribute('data-motiv', motiv);
+    var welt = document.createElement('div');
+    welt.className = 'kw';
+    var flug = '', rz = (function () { var x = 11; return function () { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; })();
+    var FORMEN = {
+      krankenkasse: ['<path d="M12 21C5 16 2 12.5 2 8.5C2 5.5 4.3 3 7.2 3C9.2 3 10.8 4.2 12 6C13.2 4.2 14.8 3 16.8 3C19.7 3 22 5.5 22 8.5C22 12.5 19 16 12 21z" fill="#f3d77e"/>',
+                     '<path d="M12 4v16M4 12h16" stroke="#d4a20c" stroke-width="4" stroke-linecap="round"/>',
+                     '<circle cx="12" cy="12" r="8" fill="#dbe6f4"/>'],
+      zahnzusatz:   ['<circle cx="12" cy="12" r="9" fill="rgba(255,255,255,.55)" stroke="#b9cbe6" stroke-width="1.5"/><path d="M7 9q2-3 5-3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+                     '<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="#f3d77e"/>',
+                     '<circle cx="12" cy="12" r="6" fill="rgba(255,255,255,.6)" stroke="#c8d7ec" stroke-width="1.5"/>'],
+      kfz:          ['<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="#f3d77e"/>',
+                     '<path d="M3 12q4-6 9-6t9 6q-4 4-9 4t-9-4z" fill="#dbe6f4"/>',
+                     '<circle cx="12" cy="12" r="5" fill="#f6e4ad"/>']
+    }[motiv];
+    for (var n = 0; n < 16; n++) {
+      var links = rz() < .5 ? rz() * 22 : 78 + rz() * 22;   // an den Rändern, nicht hinter dem Text
+      flug += '<i style="left:' + links.toFixed(1) + '%;--s:' + (0.6 + rz() * 0.9).toFixed(2) + ';--d:' + (16 + rz() * 18).toFixed(1) + 's;--v:-' + (rz() * 30).toFixed(1) + 's;--x:' + ((rz() - .5) * 60).toFixed(0) + 'px"><svg viewBox="0 0 24 24">' + FORMEN[n % 3] + '</svg></i>';
+    }
+    var boden = '';
+    if (motiv === 'krankenkasse') {
+      boden = '<svg class="kw-boden" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">' +
+        '<path class="h1" d="M0 170Q200 110 420 150T860 140T1300 120T1600 150V300H0z"/>' +
+        '<path class="kw-puls" pathLength="1" d="M0 190H380l22-40l26 80l24-110l26 120l20-50h300l18-30l22 60l20-80l22 90l16-30H1600"/>' +
+        '<path class="h2" d="M0 220Q260 180 560 210T1120 200T1600 212V300H0z"/></svg>';
+    } else if (motiv === 'zahnzusatz') {
+      boden = '<svg class="kw-boden kw-wogen" viewBox="0 0 3200 300" preserveAspectRatio="none">' +
+        '<path class="h1" d="M0 180C200 140 400 140 600 180S1000 220 1200 180S1600 140 1800 180S2200 220 2400 180S2800 140 3200 180V300H0z"/>' +
+        '<path class="h2" d="M0 220C260 190 520 250 800 220S1340 190 1600 220S2140 250 2400 220S2940 190 3200 220V300H0z"/></svg>';
+    } else {
+      var baeume = '';
+      for (var b = 0; b < 14; b++) { var bx = b * 240 + rz() * 80, bh = 40 + rz() * 40; baeume += '<g transform="translate(' + bx.toFixed(0) + ' 0)"><path d="M0 200v-' + (bh * .5).toFixed(0) + '" stroke="#8a97b6" stroke-width="4"/><circle cx="0" cy="' + (200 - bh * .6).toFixed(0) + '" r="' + (bh * .38).toFixed(0) + '" fill="#b8c9a8"/><circle cx="' + (bh * .18).toFixed(0) + '" cy="' + (200 - bh * .5).toFixed(0) + '" r="' + (bh * .25).toFixed(0) + '" fill="#a6bb95"/></g>'; }
+      boden = '<svg class="kw-boden" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">' +
+        '<path class="h1" d="M0 190Q300 150 640 180T1300 170T1600 182V300H0z"/></svg>' +
+        '<svg class="kw-baeume" viewBox="0 0 3360 300" preserveAspectRatio="xMinYMax slice">' + baeume + '</svg>' +
+        '<div class="kw-strasse"><i class="kw-linie"></i>' +
+        '<svg class="kw-auto" viewBox="0 0 120 56"><path d="M6 44v-12q0-6 6-8l18-4l14-13q4-4 9-4h30q6 0 10 4l13 13l8 1q8 2 8 9v14z" fill="#e3b93c" stroke="#1b2448" stroke-width="2.4" stroke-linejoin="round"/><path d="M42 20l9-9q2-2 5-2h12v11zM74 9h8q3 0 5 2l9 9h-22z" fill="#e6edf7" stroke="#1b2448" stroke-width="1.8"/><g class="kw-rad"><circle cx="30" cy="46" r="9" fill="#1b2448"/><circle cx="30" cy="46" r="3.4" fill="#f3d77e"/></g><g class="kw-rad"><circle cx="96" cy="46" r="9" fill="#1b2448"/><circle cx="96" cy="46" r="3.4" fill="#f3d77e"/></g></svg></div>';
+    }
+    welt.innerHTML = '<div class="kw-flug">' + flug + '</div>' + boden;
+    hg.appendChild(welt);
+
+    // Himmel + Auto folgen dem Scrollen
+    var wartet = false;
+    function malen() {
+      wartet = false;
+      var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      hg.style.setProperty('--p', Math.max(0, Math.min(1, scrollY / max)).toFixed(4));
+    }
+    addEventListener('scroll', function () { if (!wartet) { wartet = true; requestAnimationFrame(malen); } }, { passive: true });
+    addEventListener('resize', malen);
+    malen();
+
+    // Inhalte erscheinen beim Scrollen (nur außerhalb der Formular-Schritte)
+    if ('IntersectionObserver' in window && !ruhig) {
+      var io = new IntersectionObserver(function (eintraege) {
+        eintraege.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('k-da'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('main .ansicht .karte, main .ansicht li.schritt, main .ansicht .raster > *').forEach(function (el, i) {
+        if (el.closest('.bogen')) return;
+        el.classList.add('k-zeigen'); el.style.setProperty('--kv', (i % 3) * 0.08 + 's');
+        io.observe(el);
+      });
+    }
+
+    // Fragebögen: kleiner Reisender auf dem Fortschrittsbalken + Funkeln, wenn ein Schritt fertig ist
+    var fs = document.querySelector('.fortschritt'), balken = fs && fs.querySelector('.balken i');
+    if (fs && balken) {
+      var reiser = document.createElement('span');
+      reiser.className = 'k-reiser';
+      reiser.setAttribute('aria-hidden', 'true');
+      reiser.innerHTML = motiv === 'kfz'
+        ? '<svg viewBox="0 0 120 56"><path d="M6 44v-12q0-6 6-8l18-4l14-13q4-4 9-4h30q6 0 10 4l13 13l8 1q8 2 8 9v14z" fill="#e3b93c" stroke="#1b2448" stroke-width="4" stroke-linejoin="round"/><circle cx="30" cy="46" r="10" fill="#1b2448"/><circle cx="96" cy="46" r="10" fill="#1b2448"/></svg>'
+        : '<svg viewBox="0 0 40 44"><path d="M10 4c-6 0-9 5-9 11c0 6 3 9 4 14c2 6 2 14 6 14c4 0 3-10 6-12c1-1 3-1 4 0c3 2 2 12 6 12c4 0 4-8 6-14c1-5 4-8 4-14c0-6-3-11-9-11c-4 0-6 2-9 2s-5-2-9-2z" fill="#fff" stroke="#1b2448" stroke-width="2.6" stroke-linejoin="round"/><circle cx="15" cy="16" r="1.8" fill="#1b2448"/><circle cx="25" cy="16" r="1.8" fill="#1b2448"/><path d="M16 22q4 4 8 0" fill="none" stroke="#1b2448" stroke-width="2" stroke-linecap="round"/></svg>';
+      balken.parentNode.style.position = 'relative';
+      fs.appendChild(reiser);
+      var stelle = function () {
+        var bb = balken.parentNode.getBoundingClientRect(), fb = fs.getBoundingClientRect();
+        reiser.style.left = (bb.left - fb.left + balken.getBoundingClientRect().width) + 'px';
+        reiser.style.top = (bb.top - fb.top + bb.height / 2) + 'px';
+      };
+      new MutationObserver(function () { stelle(); setTimeout(stelle, 550); }).observe(balken, { attributes: true, attributeFilter: ['style'] });
+      addEventListener('resize', stelle);
+      setTimeout(stelle, 50);
+      var fertigVorher = fs.querySelectorAll('li.fertig').length;
+      new MutationObserver(function () {
+        var fertig = fs.querySelectorAll('li.fertig');
+        if (fertig.length > fertigVorher && !ruhig) {
+          var li = fertig[fertig.length - 1], r = li.querySelector('b').getBoundingClientRect(), fb = fs.getBoundingClientRect();
+          for (var k = 0; k < 10; k++) {
+            var f = document.createElement('i');
+            f.className = 'k-funke';
+            var w = (k / 10) * Math.PI * 2;
+            f.style.left = (r.left - fb.left + r.width / 2) + 'px'; f.style.top = (r.top - fb.top + r.height / 2) + 'px';
+            f.style.setProperty('--fx', (Math.cos(w) * 30).toFixed(0) + 'px'); f.style.setProperty('--fy', (Math.sin(w) * 30).toFixed(0) + 'px');
+            fs.appendChild(f);
+            setTimeout(function (el) { el.remove(); }.bind(null, f), 800);
+          }
+        }
+        fertigVorher = fertig.length;
+      }).observe(fs, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
   // Übersicht: Zeichnung auf jeder Themenkarte
   document.querySelectorAll('[data-k-bild]').forEach(function (el) {
     el.innerHTML = B[el.getAttribute('data-k-bild')] || '';
