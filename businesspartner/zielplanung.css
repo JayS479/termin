@@ -549,7 +549,7 @@ body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.farbig { bor
 .zp-grenze-text .lead b { color: #9a5a12; }
 .zp-grenze-los { background: linear-gradient(135deg, #fbd0a0, #f4b06a) !important; color: #3f2604 !important; border: 0; white-space: normal; text-align: center; justify-content: center; }
 .zp-grenze-ok { display: none; margin: 0; font-weight: 700; color: #2f7d4a; }
-#zp-realitaet.zu #zp-realitaet-inhalt, #zp-realitaet.zu .kopfzeile, #zp-realitaet:not(.zu) .zp-grenze-los { display: none; }
+#zp-realitaet.zu #zp-realitaet-inhalt, #zp-realitaet.zu .kopfzeile, #zp-realitaet.zu .zp-business-los, #zp-realitaet:not(.zu) .zp-grenze-los { display: none; }
 #zp-realitaet:not(.zu) .zp-grenze-ok { display: block; }
 #zp-realitaet:not(.zu) .zp-grenze-text .lead { display: none; }
 @media (prefers-reduced-motion: reduce) { .zp-grenze-bild .arm { transition: none; } }
@@ -596,3 +596,92 @@ body[data-bp="zielplanung"] #zp-realitaet .kopfzeile h2 { background: linear-gra
 body.zp-voll .zp-mehrknopf { display: none !important; }
 body.zp-voll #zp-lebensplanung .zp-uebersicht, body.zp-voll .zp-schritt > .zp-raster.leitfragen { display: grid !important; }
 body.zp-voll .zp-auftragskiste .zp-raster > .zp-karte, body.zp-voll .zp-schritt > .zp-hilfe, body.zp-voll .zp-schritt > .zp-notiz { display: block !important; }
+
+/* ---------- Kurze Anleitung vor den zwei Wegen (Jay 18.12.) ---------- */
+.zp-anleitung { background: rgba(253, 250, 242, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .8); border-radius: 22px; padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.6vw, 30px); box-shadow: 0 14px 32px rgba(50, 70, 40, .1); margin: 0 0 22px; }
+.zp-anleitung h2 { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.25; margin: 0 0 16px; }
+.zp-anleitung h2 .augenbraue { display: block; margin-bottom: 6px; }
+.zp-anleitung ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: zpa; }
+@media (max-width: 1000px) { .zp-anleitung ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .zp-anleitung ol { grid-template-columns: 1fr; } }
+.zp-anleitung li { counter-increment: zpa; position: relative; background: #fff; border: 1px solid var(--rand); border-radius: 16px; padding: 14px 14px 14px 52px; font-size: 14.5px; line-height: 1.45; color: var(--grau); }
+.zp-anleitung li::before { content: counter(zpa); position: absolute; left: 14px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #161616; font: 800 14px/28px var(--sans); text-align: center; }
+.zp-anleitung li b { display: block; color: var(--text); font-size: 15.5px; margin-bottom: 3px; }
+.zp-anleitung li em { font-style: normal; font-weight: 700; color: var(--text); }
+.zp-anleitung li:has(button) { padding: 0; }
+.zp-anleitung li button { all: unset; box-sizing: border-box; display: block; width: 100%; height: 100%; padding: 14px 14px 14px 52px; border-radius: 16px; cursor: pointer; transition: background .2s; }
+.zp-anleitung li button:hover, .zp-anleitung li button:focus-visible { background: #fff7de; }
+.zp-anleitung li button:focus-visible { outline: 2px solid var(--gold); }
+.zp-anleitung li button b::after { content: ' →'; color: var(--gold-text); }
+.zp-anleitung-du { margin: 14px 0 0; font-size: 14px; color: var(--grau); }
+
+/* ---------- Auf mein Business anwenden ---------- */
+.zp-business-los { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #fffdf7, #fff3d1); border: 2px solid var(--gold); border-radius: 22px; padding: clamp(16px, 2.4vw, 24px) clamp(18px, 2.6vw, 28px); box-shadow: 0 14px 30px rgba(204, 155, 0, .16); }
+.zp-business-los b { display: block; font: 700 clamp(18px, 1.8vw, 22px)/1.25 var(--serif, Georgia, serif); color: var(--text); }
+.zp-business-los small { color: var(--grau); font-size: 14px; }
+body[data-bp="zielplanung"] #zp-business .kopfzeile { margin-bottom: 18px; }
+.zpb-block { background: rgba(253, 250, 242, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .8); border-top: 5px solid var(--f); border-radius: 22px; padding: clamp(18px, 2.6vw, 28px); margin-bottom: 18px; box-shadow: 0 14px 30px rgba(50, 70, 40, .1); }
+.zpb-kopf { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.zpb-kopf .nr { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--f); color: #fff; font: 800 17px/36px var(--sans); text-align: center; }
+.zpb-kopf h3 { margin: 0 0 4px; font-size: clamp(20px, 2vw, 26px); }
+.zpb-kopf p { margin: 0; color: var(--grau); font-size: 15px; }
+.zpb-felder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.zpb-felder.drei { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .zpb-felder.drei { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .zpb-felder, .zpb-felder.drei { grid-template-columns: 1fr; } }
+.zpb-feld { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid color-mix(in srgb, var(--f) 30%, #fff); border-radius: 14px; padding: 12px 14px; }
+.zpb-feld .t { font-weight: 700; font-size: 15px; color: var(--text); }
+.zpb-feld .ein { display: flex; align-items: center; gap: 8px; }
+.zpb-feld input { width: 100%; min-width: 0; font: 700 22px/1.2 var(--sans); color: var(--text); border: 1.5px solid var(--rand); border-radius: 10px; padding: 8px 10px; background: #fffdf7; }
+.zpb-feld input:focus { outline: none; border-color: var(--f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 22%, transparent); }
+.zpb-feld i { font-style: normal; color: var(--grau); font-size: 14px; white-space: nowrap; }
+.zpb-feld small { color: var(--grau); font-size: 13px; line-height: 1.4; }
+.zpb-mehr { margin-top: 10px; }
+.zpb-mehr summary { cursor: pointer; color: var(--fd); font-weight: 600; font-size: 14px; padding: 6px 0; }
+.zpb-mehr .zpb-felder { margin-top: 8px; }
+.zpb-ergebnis { margin-top: 16px; }
+.zpb-kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .zpb-kacheln { grid-template-columns: 1fr; } }
+.zpb-kachel { background: var(--fh); border-radius: 16px; padding: 14px 16px; }
+.zpb-kachel b { display: block; font: 800 clamp(22px, 2.4vw, 30px)/1.15 var(--sans); color: var(--text); }
+.zpb-kachel small { display: block; margin-top: 4px; color: var(--grau); font-size: 13.5px; line-height: 1.4; }
+.zpb-kachel.haupt { background: var(--f); }
+.zpb-kachel.haupt b, .zpb-kachel.haupt small { color: #fff; }
+.zpb-kachel.gut { box-shadow: inset 0 0 0 2px #3c8c5a; }
+.zpb-kachel.knapp { box-shadow: inset 0 0 0 2px #c0661f; }
+.zpb-urteil { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 15px; line-height: 1.45; }
+.zpb-urteil span { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 14px/24px var(--sans); text-align: center; }
+.zpb-urteil.gut { background: #e8f5ec; color: #1f4d30; } .zpb-urteil.gut span { background: #3c8c5a; }
+.zpb-urteil.knapp { background: #fdeee0; color: #6b3510; } .zpb-urteil.knapp span { background: #c0661f; }
+.zpb-satz { margin: 0 0 12px; font-size: 16px; }
+.zpb-schalter { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; font-size: 14.5px; color: var(--text); cursor: pointer; }
+.zpb-schalter input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--fd); }
+.zpb-diagramm { margin: 16px 0 0; background: #fff; border-radius: 16px; padding: 14px 16px 10px; border: 1px solid color-mix(in srgb, var(--f) 22%, #fff); }
+.zpb-diagramm figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+.zpb-diagramm figcaption span { font-weight: 500; color: var(--grau); font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.zpb-diagramm figcaption i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.zpb-diagramm i.g { background: color-mix(in srgb, var(--f) 30%, #fff); }
+.zpb-diagramm i.a { background: var(--f); }
+.zpb-saeulen { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid var(--rand); }
+.zpb-saeule { flex: 1; position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: default; border-radius: 4px 4px 0 0; }
+.zpb-saeule:hover, .zpb-saeule:focus-visible { background: color-mix(in srgb, var(--f) 8%, transparent); outline: none; }
+.zpb-saeule i { position: absolute; bottom: 0; left: 12%; right: 12%; border-radius: 4px 4px 0 0; }
+.zpb-saeule em { position: absolute; bottom: -20px; font-style: normal; font-size: 11.5px; color: var(--grau); }
+.zpb-achse { margin-top: 22px; text-align: right; font-size: 12px; color: var(--grau); }
+.zpb-tabelle { margin-top: 10px; font-size: 14px; }
+.zpb-tabelle summary { cursor: pointer; color: var(--fd); font-weight: 600; padding: 6px 0; }
+.zpb-tabelle table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.zpb-tabelle th, .zpb-tabelle td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--rand); }
+.zpb-tabelle th:first-child, .zpb-tabelle td:first-child { text-align: left; }
+.zpb-hinweis { margin: 14px 0 0; font-size: 13.5px; color: var(--grau); line-height: 1.5; }
+.zpb-speicher { font-size: 13.5px; color: #4b4636; background: rgba(253, 250, 242, .85); border-radius: 12px; padding: 10px 14px; display: inline-block; }
+.zpb-speicher button { border: 0; background: none; color: var(--gold-text); font: 600 13.5px/1 var(--sans); text-decoration: underline; cursor: pointer; padding: 4px; }
+
+/* ---------- Textfassung (statisch im HTML, für KI, Suche und Druck) ---------- */
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.zp-textfassung { margin: 26px 0 0; background: rgba(253, 250, 242, .9); border: 1px solid rgba(255, 255, 255, .8); border-radius: 16px; padding: 4px 18px; font-size: 15px; }
+.zp-textfassung summary { cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--gold-text); }
+.zp-textfassung-inhalt { padding: 0 0 18px; max-width: 860px; line-height: 1.55; }
+.zp-textfassung-inhalt h3 { margin: 22px 0 8px; font-size: 22px; }
+.zp-textfassung-inhalt h4 { margin: 18px 0 6px; font: 700 16px/1.35 var(--sans); }
+.zp-textfassung-inhalt p, .zp-textfassung-inhalt ul { margin: 4px 0 8px; }

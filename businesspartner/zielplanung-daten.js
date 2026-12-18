@@ -2,6 +2,7 @@
  * Inhalt der Zielplanung (Businesspartner → Zielplanung), übernommen aus Justins Artefakt
  * „Lebensplanung – Leitfaden von Justin“ (Stand 17.12.2026). Texte hier ändern, die Seite baut sich daraus auf
  * (zielplanung.js). bild = Datei in /bilder/ziele/ ohne Endung.
+ * Nach jeder Textänderung: node werkzeuge/zielplanung-textfassung.js (Textfassung im HTML für KI/Suche/Druck).
  */
 window.SF_ZIELPLANUNG = {
   "anp": {
@@ -74,10 +75,10 @@ window.SF_ZIELPLANUNG = {
       },
       {
         "t": "Exposé sichten", "k": "Bist du bereit, den Preis zu zahlen?",
-        "tun": ["Beim ersten Durchschauen nicht nur fragen, ob es dir gefällt und ob es passt, sondern: Bist du bereit, den Preis zu bezahlen, der dafür nötig ist, in Geld, Energie und Zeit (GEZ)?", "Falls nicht: Änderungen vornehmen, bis die finale Fassung stimmt.", "Denk an die Medaille: Vorne sieht sie schön aus, aber jede Medaille hat auch eine Rückseite.", "Erst wenn dir klar ist, welchen Preis du bewusst zahlst, steht ein klares Warum."],
+        "tun": ["Beim ersten Durchschauen nicht nur fragen, ob es dir gefällt und ob es passt, sondern: Bist du bereit, den Preis zu bezahlen, der dafür nötig ist, in Geld, Energie und Zeit (GEZ)?", "Falls nicht: Ziel anpassen oder streichen. Ein gestrichenes Ziel ist kein Scheitern, sondern macht Platz für die Ziele, für die du den Preis wirklich zahlst.", "Denk an die Medaille: Vorne sieht sie schön aus, aber jede Medaille hat auch eine Rückseite.", "Erst wenn dir klar ist, welchen Preis du bewusst zahlst, steht ein klares Warum."],
         "fragen": ["Bin ich bereit, für jedes Ziel den Preis in Geld, Energie und Zeit zu bezahlen?", "Gegenprobe: Du willst ein Haus für 5 Millionen. Wenn du jetzt 5 Millionen auf dem Konto hättest, würdest du das Haus wirklich kaufen?", "Was würde ich mit dem Geld, der Energie und der Zeit stattdessen machen?", "Stimmen alle Zahlen? Fehlt etwas, ist etwas zu viel?"],
         "bsp": ["Medaille: „Jede Medaille hat zwei Seiten.“", "Haus für 5 Millionen: Würdest du es kaufen, wenn das Geld schon da wäre? Wenn nein, ist es nicht dein Ziel, sondern ein Bild.", "Preis kurzfristig: Einbußen im Einkommen, damit du bei höchstens 6 Stunden am Tag bleibst.", "Preis beim Reisen: Du lässt Freunde hier.", "Preis für viel Einkommen: Du gehst nicht auf jeden Geburtstag."],
-        "fertig": "Für jedes Ziel sagst du ja zum Preis in GEZ. Das ist die finale Fassung."
+        "fertig": "Für jedes Ziel sagst du ja zum Preis in GEZ, alles andere ist gestrichen. Das ist die finale Fassung."
       },
       {
         "t": "Podcast erstellen", "k": "Audio-Zusammenfassung, ausführlich",
@@ -144,10 +145,10 @@ window.SF_ZIELPLANUNG = {
         "bsp": ["Kleiderschrank: alles raus, was du ein Jahr nicht getragen hast", "Gedanke „Das kann ich nicht“ ersetzen durch dein Mantra", "Kontakt reduzieren zu jemandem, der dich jedes Mal klein macht", "Kalender durchgehen: Jeder Termin, der nicht auf dein Ziel einzahlt, fliegt raus"]
       },
       {
-        "t": "Machbarkeitscheck", "k": "Ist gegen Soll, Engpässe lösen", "e": "⚖️",
-        "tun": ["Checke deinen Ist-Zustand im Vergleich zum Soll-Zustand.", "Schreib auf, was sich ändern muss, um den Soll-Zustand zu erreichen.", "Wird dein Standard weiterhin eingehalten? Zum Nachschauen: Lebensplanung Punkt 2", "Falls nicht: Engpässe lösen. Auch Rausschmeißen, was nicht direkt auf das Ziel einzahlt, ist eine Lösung."],
-        "fragen": ["Wo stehe ich heute? Einkommen, Stunden, die ich am Tag arbeite, Stundenwert, körperlich und Sport und so weiter.", "Was ist der eine Engpass, und wie löse ich ihn: delegieren, automatisieren, rausschmeißen?"],
-        "bsp": ["Engpass Zeit: Assistenz einstellen"]
+        "t": "Machbarkeitscheck", "k": "Ist gegen Soll, GEZ-Preis-Check, Engpässe lösen", "e": "⚖️",
+        "tun": ["Checke deinen Ist-Zustand im Vergleich zum Soll-Zustand.", "Schreib auf, was sich ändern muss, um den Soll-Zustand zu erreichen.", "Wird dein Standard weiterhin eingehalten? Zum Nachschauen: Lebensplanung Punkt 2", "Falls nicht: Engpässe lösen. Auch Rausschmeißen, was nicht direkt auf das Ziel einzahlt, ist eine Lösung.", "GEZ-Preis-Check: Geh jedes Ziel durch und frag dich ehrlich, ob du bereit bist, den Preis in Geld, Energie und Zeit zu zahlen. Wenn nein: Ziel killen. Lieber wenige Ziele, für die du alles gibst, als viele, die dich nur belasten."],
+        "fragen": ["Wo stehe ich heute? Einkommen, Stunden, die ich am Tag arbeite, Stundenwert, körperlich und Sport und so weiter.", "Was ist der eine Engpass, und wie löse ich ihn: delegieren, automatisieren, rausschmeißen?", "Bin ich für jedes Ziel bereit, den Preis in GEZ zu zahlen? Wenn ich ehrlich bin: Welches Ziel kille ich?"],
+        "bsp": ["Engpass Zeit: Assistenz einstellen", "Preis für viel Einkommen: Du gehst nicht auf jeden Geburtstag.", "Preis beim Reisen: Du lässt Freunde hier.", "Preis kurzfristig: weniger Einkommen, damit du bei höchstens 6 Stunden am Tag bleibst.", "Haus für 5 Millionen: Würdest du es kaufen, wenn das Geld schon da wäre? Wenn nein: killen, es ist ein Bild, kein Ziel."]
       }
     ],
     "roots": { "von": 10, "bis": 12, "text": "Roots: Schaffe Dinge, die dich daran erinnern, wer du bist und wer du sein willst." },
