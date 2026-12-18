@@ -62,21 +62,52 @@
       '</select></span><small>Vergütungsstufe laut Karriereplan Königswege</small></label>';
   }
 
-  ziel.innerHTML =
-    '<div class="zpb-block" style="--f:#2fb3a3;--fd:#126e62;--fh:#e4f6f3"><div class="zpb-kopf"><span class="nr">1</span><div><h3>Dein Stundenwert im Vertrieb</h3><p>Der Umsatz pro Ersttermin landet im Strukturvertrieb. Bei dir kommt dein Prozentsatz an, minus Stornoreserve und Steuern.</p></div></div>' +
+  // Aufbau wie der Realitätscheck (Jay 18.12.): drei Bereiche zum Antippen, je eigene Farbe + Zeichnungen, Weiter/Zurück
+  var BEREICHE = [
+    { t: 'Dein Stundenwert', k: 'Was bringt dir ein Ersttermin netto?', b: 'wecker', z: ['wecker', 'kaffee', 'checkliste'], f: '--f:#2fb3a3;--fd:#126e62;--fh:#e4f6f3', g: 'linear-gradient(160deg, #d9f3ee, #fff4dc)' },
+    { t: 'Dein Lebens-Exposé', k: 'Wie viele Ersttermine brauchst du dafür?', b: 'schatz', z: ['haus', 'schatz', 'koffer'], f: '--f:#5b86e5;--fd:#2b53a8;--fh:#e9effc', g: 'linear-gradient(160deg, #dfe8fb, #fdf0e2)' },
+    { t: 'Deine Hochrechnung', k: 'Wohin wächst du mit deinem Team?', b: 'gipfel', z: ['wegweiser', 'gipfel', 'sonnenaufgang'], f: '--f:#a768d8;--fd:#6a3199;--fh:#f4ecfb', g: 'linear-gradient(160deg, #efe3fb, #fff1d6)' }
+  ];
+  var bsel = 0;
+  var deko = function (n, k) { return '<img class="' + (k || '') + '" src="/bilder/ziele/deko-' + n + '.svg" alt="" loading="lazy">'; };
+  function kopf(i) {
+    var B = BEREICHE[i];
+    return '<div class="zpb-block zp-detail farbig" data-pane="' + i + '" style="' + B.f + '"' + (i === bsel ? '' : ' hidden') + '>' +
+      '<div class="zp-rszene" style="background:' + B.g + '" aria-hidden="true">' + B.z.map(function (n, j) { return deko(n, 'z' + j); }).join('') + '</div>' +
+      '<h3>' + B.t + '</h3><p class="unter">' + B.k + '</p>';
+  }
+  function leiste(i) {
+    var h = i > 0 ? '<button type="button" class="zp-gehe zurueck" data-pane-geh="' + (i - 1) + '"><span class="pf">←</span><span><small>Zurück zu</small>' + BEREICHE[i - 1].t + '</span></button>' : '<span></span>';
+    if (i < BEREICHE.length - 1) h += '<button type="button" class="zp-gehe vor" data-pane-geh="' + (i + 1) + '"><span><small>Weiter zu</small>' + BEREICHE[i + 1].t + '</span><span class="pf">→</span></button>';
+    return '<nav class="zp-weiterleiste" aria-label="Bereiche">' + h + '</nav>';
+  }
+  function wahl() {
+    return '<div class="zp-bereiche zpb-wahl"><div class="reihe drei">' + BEREICHE.map(function (B, i) {
+      return '<button type="button" data-pane-wahl="' + i + '" aria-pressed="' + (i === bsel) + '"><span class="em" aria-hidden="true">' + deko(B.b) + '</span><b>' + B.t + '</b><small>' + B.k + '</small></button>';
+    }).join('') + '</div></div>';
+  }
+  function zeigePane(i, springen) {
+    bsel = i;
+    ziel.querySelectorAll('[data-pane]').forEach(function (el) { el.hidden = +el.getAttribute('data-pane') !== i; });
+    ziel.querySelectorAll('[data-pane-wahl]').forEach(function (el) { el.setAttribute('aria-pressed', +el.getAttribute('data-pane-wahl') === i); });
+    if (springen && window.sfZielSprung) window.sfZielSprung('zp-business-wahl');
+  }
+
+  ziel.innerHTML = '<div id="zp-business-wahl">' + wahl() + '</div>' +
+    kopf(0) +
       '<div class="zpb-felder dreier">' + stufeFeld() + feld('b1wert') + feld('anrufe') + '</div>' +
       '<details class="zpb-mehr"><summary>Abzüge und Zeiten anpassen</summary><div class="zpb-felder drei">' + feld('storno') + feld('steuern') + feld('minAnruf') + feld('stdB1') + '</div></details>' +
-      '<div class="zpb-ergebnis" data-erg="1"></div></div>' +
-    '<div class="zpb-block" style="--f:#5b86e5;--fd:#2b53a8;--fh:#e9effc"><div class="zpb-kopf"><span class="nr">2</span><div><h3>Passt das zu deinem Lebens-Exposé?</h3><p>Was du im Monat brauchst, übersetzt in Ersttermine und Anrufe.</p></div></div>' +
+      '<div class="zpb-ergebnis" data-erg="1"></div>' + leiste(0) + '</div>' +
+    kopf(1) +
       '<div class="zpb-felder">' + feld('zielMonat') + feld('stdWoche') + '</div>' +
-      '<div class="zpb-ergebnis" data-erg="2"></div></div>' +
-    '<div class="zpb-block" style="--f:#a768d8;--fd:#6a3199;--fh:#f4ecfb"><div class="zpb-kopf"><span class="nr">3</span><div><h3>Hochrechnung mit Partnern</h3><p>Nach den Karrierestufen von Königswege: Was verdienst du, wenn du dein Team mit deinen Quoten aufbaust?</p></div></div>' +
+      '<div class="zpb-ergebnis" data-erg="2"></div>' + leiste(1) + '</div>' +
+    kopf(2) +
       '<div class="zpb-felder drei">' + feld('b1Monat') + feld('p1Monat') + feld('p1Partner') + feld('jahre') + '</div>' +
       '<h4 class="zpb-zwischen">Dein Team, im Schnitt je Partner</h4>' +
       '<div class="zpb-felder drei">' + feld('tB1') + feld('tB1wert') + feld('tP1') + feld('fluktuation') + '</div>' +
       '<details class="zpb-mehr"><summary>Weitere Annahmen</summary><div class="zpb-felder drei">' + feld('tP1Partner') + feld('vorlauf') + feld('maxDirekt') + '</div></details>' +
       '<div class="zpb-ergebnis" data-erg="3"></div>' +
-      '<p class="zpb-hinweis">Rechenmodell nach der Hochrechnungstabelle, keine Zusage: Dein eigener Umsatz bleibt gleich (deine B1 × Wert je B1). Jeder direkte Partner startet als Trainee, sein Team wächst mit den P1 je Partner und verliert einmal im Jahr die Fluktuation. Aufstiege laufen über den Umsatz der letzten Monate und, ab Manager, über die Stufen deiner Partner. Deine Provision ist dein Prozentsatz auf den eigenen Umsatz plus die Differenz zur Stufe jedes Partners. Netto heißt: minus Stornoreserve und Steuern.</p></div>' +
+      '<p class="zpb-hinweis">Rechenmodell nach der Hochrechnungstabelle, keine Zusage: Dein eigener Umsatz bleibt gleich (deine B1 × Wert je B1). Jeder direkte Partner startet als Trainee, sein Team wächst mit den P1 je Partner und verliert einmal im Jahr die Fluktuation. Aufstiege laufen über den Umsatz der letzten Monate und, ab Manager, über die Stufen deiner Partner. Deine Provision ist dein Prozentsatz auf den eigenen Umsatz plus die Differenz zur Stufe jedes Partners. Netto heißt: minus Stornoreserve und Steuern.</p>' + leiste(2) + '</div>' +
     '<p class="zpb-speicher">Deine Zahlen bleiben nur in diesem Browser gespeichert. <button type="button" data-b-zurueck>Auf Beispielwerte zurücksetzen</button></p>';
 
   // Hochrechnung Monat für Monat, wie in der Hochrechnungstabelle (jede Zeile = ein direkter Partner mit seinem Team)
@@ -203,6 +234,10 @@
   });
   ziel.addEventListener('change', function (ev) { if (ev.target.hasAttribute('data-stufe')) { stufe = ev.target.value; sichern(); rechnen(); } });
   ziel.addEventListener('click', function (ev) {
+    var pw = ev.target.closest('[data-pane-wahl]');
+    if (pw) { zeigePane(+pw.getAttribute('data-pane-wahl')); return; }
+    var pg = ev.target.closest('[data-pane-geh]');
+    if (pg) { zeigePane(+pg.getAttribute('data-pane-geh'), true); return; }
     if (!ev.target.closest('[data-b-zurueck]')) return;
     Object.keys(FELDER).forEach(function (k) { w[k] = FELDER[k][2]; var i = ziel.querySelector('[data-b="' + k + '"]'); if (i) i.value = w[k]; });
     stufe = 'AN'; ziel.querySelector('[data-stufe]').value = stufe;
