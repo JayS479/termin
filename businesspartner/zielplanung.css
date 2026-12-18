@@ -240,3 +240,16 @@ body[data-bp="zielplanung"] .ohne-ziel { display: none; }
 .zp-sand .zp-karte { background: #fffdf7; border: 1.5px solid var(--gold-hell); }
 .zp-sand .zp-karte ul { color: var(--grau); }
 .zp-sand .zp-parallel { color: var(--grau); }
+
+/* 6-Monats-Strategie: Foto-Kästchen mit gezeichneten Platzhaltern */
+.zp-fotos-titel { margin: 22px 0 10px; font-family: var(--sans); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text, var(--gold)); }
+.zp-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.zp-foto { margin: 0; background: #fffdf7; border: 1.5px solid var(--gold-hell); border-radius: 16px; padding: 10px; transition: transform .25s ease, box-shadow .25s ease; }
+.zp-foto:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(120, 90, 10, .14); }
+.zp-foto .rahmen { position: relative; border: 2px dashed var(--gold); border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 13; }
+.zp-foto svg { display: block; width: 100%; height: 100%; }
+.zp-foto .plus { position: absolute; right: 8px; bottom: 8px; background: rgba(255, 253, 247, .92); border: 1px solid var(--gold-hell); border-radius: 999px; padding: 3px 10px; font-size: .72rem; font-weight: 700; color: var(--text); }
+.zp-foto figcaption { padding: 10px 4px 2px; }
+.zp-foto figcaption b { display: block; font-family: var(--serif); font-size: 1.25rem; }
+.zp-foto figcaption small { color: var(--grau); line-height: 1.35; display: block; }
+@media (max-width: 640px) { .zp-fotos { grid-template-columns: 1fr; } .zp-foto .rahmen { aspect-ratio: 16 / 10; } }
