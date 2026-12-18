@@ -9,7 +9,17 @@
 
   var SPEICHER = 'sf_zielplanung_v1';
   var stand = { erledigt: {}, notizen: {} };
-  try { var s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s) { stand.erledigt = s.erledigt || {}; stand.notizen = s.notizen || {}; } } catch (e) { /* privat / gesperrt */ }
+  try { var s = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (s) { stand.erledigt = s.erledigt || {}; stand.notizen = s.notizen || {}; stand.rv = s.rv; } } catch (e) { /* privat / gesperrt */ }
+  // Realitätscheck neu sortiert (Jay 18.12.): 6-Monats-Strategie + Tägliche Aktivitäten zuerst → alte Haken/Notizen mitnehmen
+  if (stand.rv !== 2) {
+    var alt = { r1: 'r3', r2: 'r4', r3: 'r1', r4: 'r2' };
+    ['erledigt', 'notizen'].forEach(function (f) {
+      var neu = {};
+      Object.keys(stand[f]).forEach(function (k) { neu[alt[k] || k] = stand[f][k]; });
+      stand[f] = neu;
+    });
+    stand.rv = 2;
+  }
   function sichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) { /* egal */ } }
 
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -117,9 +127,15 @@
   var rc = document.getElementById('zp-realitaet-inhalt'), rsel = 0;
   function realitaet() {
     var s = A.t2[rsel], id = 'r' + (rsel + 1);
-    rc.innerHTML = '<div class="zp-bereiche">' + A.t2.map(function (x, i) {
+    var knopf = function (x, i) {
       return '<button type="button" data-bereich="' + i + '" aria-pressed="' + (i === rsel) + '"><span class="em" aria-hidden="true">' + esc(x.e) + '</span><b>' + esc(x.t) + '</b><small>' + esc(x.k) + (stand.erledigt['r' + (i + 1)] ? ' · ✓ erledigt' : '') + '</small></button>';
-    }).join('') + '</div>' +
+    };
+    // Paket ganzheitlich = alle vier, darin Paket kompakt = die ersten zwei (Jay 18.12.)
+    rc.innerHTML = '<div class="zp-rpaket ganz"><div class="etikett"><b>Paket ganzheitlich</b><span>alle vier Bereiche</span></div>' +
+      '<div class="zp-bereiche">' +
+        '<div class="zp-rpaket kompakt"><div class="etikett"><b>Paket kompakt</b><span>Dauer: 30 Min.</span></div><div class="reihe">' + A.t2.slice(0, 2).map(knopf).join('') + '</div></div>' +
+        '<div class="reihe rest">' + A.t2.slice(2).map(function (x, i) { return knopf(x, i + 2); }).join('') + '</div>' +
+      '</div></div>' +
       '<div class="zp-detail" data-schritt="' + id + '"><h3>' + esc(s.e) + ' ' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>' +
       '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>' +
       (s.spalten ? '<h4 class="zp-fotos-titel">So kann deine Seite oben aussehen</h4>' + fotoSpalten(s.spalten) : '') +
