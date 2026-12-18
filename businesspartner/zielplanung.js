@@ -439,3 +439,25 @@
     sichern(); fortschritt();
   });
 })();
+
+/* KI-Leitfaden: ganzen Text kopieren (Knopf data-zp-kopieren, Text steht statisch im HTML) */
+document.addEventListener('click', function (e) {
+  var k = e.target.closest('[data-zp-kopieren]');
+  if (!k) return;
+  var quelle = document.getElementById(k.getAttribute('data-zp-kopieren'));
+  var status = k.parentNode.querySelector('.zp-ki-status');
+  if (!quelle) return;
+  var text = quelle.textContent;
+  var melden = function (t, ok) { if (status) status.textContent = t; k.classList.toggle('ok', !!ok); if (ok) setTimeout(function () { k.classList.remove('ok'); if (status) status.textContent = ''; }, 4000); };
+  var notfall = function () {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (x) {}
+    document.body.removeChild(ta);
+    if (ok) melden('Kopiert ✓ Jetzt in deine KI einfügen.', true);
+    else { var d = quelle.closest('details'); if (d) d.open = true; melden('Bitte den Text unten markieren und kopieren.'); }
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { melden('Kopiert ✓ Jetzt in deine KI einfügen.', true); }, notfall);
+  else notfall();
+});

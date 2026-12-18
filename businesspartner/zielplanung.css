@@ -707,3 +707,14 @@ body[data-bp="zielplanung"] #zp-business .kopfzeile h2 { background: linear-grad
 #zp-business .zpb-block { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; border-radius: 0; padding: 0; margin: 0; box-shadow: none; }
 #zp-business .zpb-block[hidden] { display: none; }
 #zp-business .zpb-speicher { margin-top: 18px; background: none; padding: 0; }
+
+/* KI-Leitfaden zum Kopieren (Textfassung) */
+.zp-ki { margin: 26px 0 0; background: linear-gradient(135deg, rgba(255, 253, 247, .95), rgba(255, 243, 209, .92)); border: 2px solid var(--gold); border-radius: 22px; padding: clamp(18px, 2.6vw, 28px); box-shadow: 0 14px 30px rgba(204, 155, 0, .14); }
+.zp-ki h3 { margin: 4px 0 12px; font-size: clamp(22px, 2.4vw, 28px); }
+.zp-ki-schritte { margin: 0 0 18px; padding-left: 22px; display: grid; gap: 6px; line-height: 1.5; max-width: 760px; }
+.zp-ki-kopieren { font-size: 16px; }
+.zp-ki-kopieren.ok { background: #2f7d4f; border-color: #2f7d4f; color: #fff; }
+.zp-ki-status { display: inline-block; margin-left: 10px; font-weight: 600; color: #2f7d4f; }
+.zp-ki .zp-textfassung { margin-top: 18px; background: rgba(255, 255, 255, .75); }
+#zp-ki-text { white-space: pre-wrap; font-size: 14px; max-height: 60vh; overflow: auto; }
+@media (max-width: 620px) { .zp-ki-kopieren { width: 100%; justify-content: center; } .zp-ki-status { display: block; margin: 10px 0 0; } }
