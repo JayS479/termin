@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="/bilder/favicon.png">
 <link rel="stylesheet" href="/schriften/schriften.css">
 <link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/kunden/kunden.css?v=1">
 <script src="/konfig.js"></script>
 <style>
   .held { position: relative; overflow: hidden; padding: clamp(46px, 7vw, 80px) 0 clamp(60px, 8vw, 90px); background: radial-gradient(1100px 520px at 90% -10%, #f6e7b4 0%, rgba(246, 231, 180, 0) 62%), var(--creme); border-bottom: 1px solid var(--rand); }
@@ -30,6 +31,24 @@
     .held .lead { font-size: 16px; }
     .themen { margin-top: -26px; }
   }
+  /* Neuer Look (Jay 18.12.): jede Karte mit eigener Zeichnung, Handy zuerst */
+  .themen { margin-top: 0; }
+  .thema { padding: 0 0 24px; }
+  .thema > :not(.k-szene) { margin-left: 24px; margin-right: 24px; }
+  .k-szene { height: 170px; margin-bottom: 18px; background: linear-gradient(180deg, #f7f1e1, #fffdf8); border-bottom: 1px solid rgba(27, 36, 72, .06); display: grid; place-items: end center; overflow: hidden; }
+  .k-szene svg { width: 100%; max-width: 300px; height: auto; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .thema:hover .k-szene svg { transform: scale(1.05) translateY(-4px); }
+  .thema h3 { margin-bottom: 8px; }
+  .unterlinks a { background: #fff; }
+  .persoenlich { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; background: #1b2448; color: #f4efe2; border-radius: 20px; padding: 22px 26px; box-shadow: 0 18px 44px rgba(27, 36, 72, .22); }
+  .persoenlich h3 { color: #fff; font-size: 24px; margin: 0 0 4px; }
+  .persoenlich p { margin: 0; color: #c9cde0; font-size: 15px; }
+  @media (max-width: 620px) {
+    .k-szene { height: 150px; }
+    .thema > :not(.k-szene) { margin-left: 20px; margin-right: 20px; }
+    .persoenlich { padding: 20px; }
+    .persoenlich .knopf { width: 100%; justify-content: center; }
+  }
 </style>
 </head>
 <body data-seite="kunden">
@@ -46,7 +65,7 @@
   <section class="themen">
     <div class="weite raster r3">
       <div class="karte thema linie zeigen" id="thema-kk">
-        <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></div>
+        <div class="k-szene" data-k-bild="krankenkasse" aria-hidden="true"></div>
         <div class="augenbraue">Krankenkasse</div>
         <h3>Krankenkasse wechseln</h3>
         <p>Geld sparen, bessere Leistungen oder ein Bonusprogramm: allgemeiner Vergleich oder direkt zur HEK, jeweils in drei Schritten.</p>
@@ -56,19 +75,25 @@
         </div>
       </div>
       <a class="karte thema linie zeigen" href="/kunden/zahnzusatz/" style="--v:.1s">
-        <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5c-2.6 0-4 2-4 4.6 0 2.3 1 3.6 1.6 5.8.6 2.3.7 6.6 2.4 6.6 1.6 0 1.5-4.6 2.7-5.6.5-.4 1.1-.4 1.6 0 1.2 1 1.1 5.6 2.7 5.6 1.7 0 1.8-4.3 2.4-6.6.6-2.2 1.6-3.5 1.6-5.8 0-2.6-1.4-4.6-4-4.6-1.8 0-2.6 1-4.5 1s-2.7-1-4.5-1z"/></svg></div>
+        <div class="k-szene" data-k-bild="zahnzusatz" aria-hidden="true"></div>
         <div class="augenbraue">Zahnzusatz</div>
         <h3>Zahnzusatz-Fragebogen</h3>
         <p>Dein Zahnstatus in fünf kurzen Schritten. Danach vergleiche ich passende Tarife für dich.</p>
         <div class="unterlinks"><span style="font-size:13.5px;font-weight:700;color:var(--gold-text)">Fragebogen starten →</span></div>
       </a>
       <a class="karte thema linie zeigen" href="/kunden/kfz/" style="--v:.2s">
-        <div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5V12l2-5h12l2 5v4.5"/><path d="M3 12h18v4.5H3z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg></div>
+        <div class="k-szene" data-k-bild="kfz" aria-hidden="true"></div>
         <div class="augenbraue">Kfz-Versicherung</div>
         <h3>Kfz-Versicherung wechseln</h3>
         <p>Alle Angaben, die ich für einen sauberen Vergleich brauche. Fahrzeugschein und Versicherungsschein kannst du einfach hochladen.</p>
         <div class="unterlinks"><span style="font-size:13.5px;font-weight:700;color:var(--gold-text)">Fragebogen starten →</span></div>
       </a>
+    </div>
+    <div class="weite">
+      <div class="persoenlich zeigen">
+        <div><h3>Lieber persönlich?</h3><p>Buch dir einfach einen Termin, dann gehen wir dein Thema gemeinsam durch.</p></div>
+        <a class="knopf" href="/buchen/">Termin buchen <span class="pfeil">→</span></a>
+      </div>
     </div>
   </section>
 </main>
@@ -81,6 +106,7 @@
   });
   document.getElementById('thema-kk').style.cursor = 'pointer';
 </script>
+<script src="/kunden/kunden.js?v=1"></script>
 <script src="/seite.js"></script>
 </body>
 </html>
