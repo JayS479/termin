@@ -268,7 +268,7 @@ body[data-bp="zielplanung"] .ohne-ziel { display: none; }
 @media (max-width: 640px) { .zp-fotos { grid-template-columns: 1fr; } .zp-foto .rahmen { aspect-ratio: 16 / 10; } }
 
 /* Wege-Karten oben im Kopf */
-.zp-wege-oben { margin-top: clamp(22px, 3vw, 34px); }
+.zp-wege-oben { margin-top: 0; }
 .zp-wege-oben .zp-weg { min-height: clamp(260px, 30vw, 380px); }
 
 /* Überblick: drei Felder mit Zeichnung, springen direkt ins Kapitel */
