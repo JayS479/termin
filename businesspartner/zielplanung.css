@@ -773,3 +773,24 @@ body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu .nr { top
   .zp-schritt.zu .zp-bildikon { top: 50%; transform: translateY(-50%); width: 44px; }
 }
 body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { text-align: left; }
+
+/* Hochrechnung: Ziele mit Datum, graue Zielzahl im Kästchen, Preis-Frage (Jay 18.12.) */
+.zpb-ziele { display: grid; gap: 8px; margin-bottom: 14px; }
+.zpb-ziel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: #fff; border: 1px solid color-mix(in srgb, var(--f) 30%, #fff); border-radius: 14px; padding: 10px 14px; }
+.zpb-ziel .nr { font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--fd, var(--gold-text)); min-width: 52px; }
+.zpb-ziel label { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--grau); }
+.zpb-ziel input { font: 700 17px/1.2 var(--sans); color: var(--text); border: 1.5px solid var(--rand); border-radius: 10px; padding: 7px 10px; background: #fffdf7; }
+.zpb-ziel input[type="number"] { width: 110px; }
+.zpb-ziel input:focus { outline: none; border-color: var(--f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 22%, transparent); }
+.zpb-ziel .weg { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rand); background: #fff; color: var(--grau); font-size: 18px; cursor: pointer; }
+.zpb-ziel-neu { justify-self: start; font: 600 14px/1 var(--sans); color: var(--fd, var(--gold-text)); background: none; border: 1.5px dashed color-mix(in srgb, var(--f) 50%, #fff); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.zpb-feld .ein { position: relative; }
+.zpb-zielzahl { position: absolute; right: 58px; top: 50%; transform: translateY(-50%); font: 600 14px/1 var(--sans); font-style: normal; color: #9a9a9a; pointer-events: none; }
+.zpb-zielstand { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.zpb-zielstand li { display: flex; gap: 10px; align-items: baseline; font-size: 15px; }
+.zpb-zielstand li > span { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font: 700 12px/1 var(--sans); }
+.zpb-zielstand li.gut > span { background: #2f7d4f; } .zpb-zielstand li.knapp > span { background: #c9781a; }
+.zpb-preis { background: linear-gradient(135deg, var(--fh, #fff7de), #fff); border: 2px solid var(--f, var(--gold)); border-radius: 18px; padding: clamp(14px, 2vw, 22px); margin-bottom: 22px; }
+.zpb-preis p { margin: 0 0 10px; line-height: 1.5; }
+.zpb-preis h4 { font: 600 clamp(20px, 2vw, 24px)/1.25 var(--serif); margin: 8px 0 12px; }
+.zpb-preis-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
