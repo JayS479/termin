@@ -1130,7 +1130,10 @@
   var STAND = 'sf_bp_stand', stand = null;
   try { stand = JSON.parse(localStorage.getItem(STAND) || 'null'); } catch (e) { /* privat / gesperrt */ }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // Browser soll nicht selbst an eine alte Höhe springen
-  var wiederher = !!(stand && stand.h === location.hash && Date.now() - stand.t < 7 * 864e5);
+  // Zielplanung (Jay 18.12.): nach dem Neuladen ist alles zu und man steht oben, auch wenn vorher ein Paket offen war
+  var neuGeladen = ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type === 'reload';
+  if (neuGeladen && /^#(zp-|lebensplanung$|shortcut$)/.test(location.hash)) history.replaceState(null, '', '#zielplanung');
+  var wiederher = !!(stand && stand.h === location.hash && Date.now() - stand.t < 7 * 864e5) && !/^#(zielplanung|zp-|lebensplanung$|shortcut$)|^$/.test(location.hash);
   function ausHash(e) {
     var h = location.hash.replace('#', '');
     if (h === 'fuehrung' || h === 'führung') h = 'partnerentwicklung';
