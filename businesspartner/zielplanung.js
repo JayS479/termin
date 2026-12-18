@@ -82,6 +82,37 @@
     '<div class="zp-zwischen zeigen" id="zp-zwischen"><b>★</b><p>' + esc(A.zwischen) + '</p></div>' +
     callKasten('Ziele ausgearbeitet? Lass uns drüber sprechen.', 'In einem Call schauen wir gemeinsam auf dein Lebens-Exposé, deinen Stundenwert und den Weg dorthin.');
 
+
+  // Gezeichnete Platzhalter für die Foto-Kästchen der 6-Monats-Strategie
+  var ZP_SKIZZE = {
+    body: '<svg viewBox="0 0 160 130" aria-hidden="true"><defs><linearGradient id="zpgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset="1" stop-color="#f1e2bb"/></linearGradient></defs><rect width="160" height="130" fill="url(#zpgB)"/><g fill="none" stroke="#8a6a12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<circle cx="80" cy="26" r="12" fill="#fffaf0"/><path d="M75 31q5 4 10 0"/><path d="M75 24h.1M85 24h.1" stroke-width="3.2"/><path d="M74 38v5M86 38v5"/>' +
+      '<path d="M74 43q-16 1-28 9q-9 6-10 18q-1 12 4 22" /><path d="M86 43q16 1 28 9q9 6 10 18q1 12-4 22"/>' +
+      '<path d="M40 92q-4 6 0 11q5 2 8-3" /><path d="M120 92q4 6 0 11q-5 2-8-3"/>' +
+      '<path d="M57 56q-2 30 9 52h28q11-22 9-52"/><path d="M80 58v40"/><path d="M62 66q9 7 18 1q9 6 18-1"/>' +
+      '<path d="M70 80h20M71 89h18M72 98h16"/><path d="M57 56q6 10 4 20M103 56q-6 10-4 20"/></g></svg>',
+    business: '<svg viewBox="0 0 160 130" aria-hidden="true"><defs><linearGradient id="zpgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e6"/><stop offset="1" stop-color="#e9dcc0"/></linearGradient></defs><rect width="160" height="130" fill="url(#zpgS)"/><path d="M0 108h160v22H0z" fill="#e2d2ad"/>' +
+      '<g fill="none" stroke="#4a3b17" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+      '<circle cx="56" cy="30" r="11" fill="#fffaf0"/><path d="M45 26q2-11 11-11q10 0 11 10q-6-4-14-2" fill="#4a3b17"/><path d="M52 34q4 3 8 0"/>' +
+      '<path d="M50 42q-14 3-17 14l-4 52h54l-4-52q-3-11-17-14" fill="#2f3a4f"/><path d="M50 42l6 22l6-22" fill="#fffaf0"/><path d="M56 47l-2 6l2 14l2-14z" fill="#cc9b00"/><path d="M50 42l-3 12l9 10M62 42l3 12l-9 10"/>' +
+      '<circle cx="104" cy="30" r="11" fill="#fffaf0"/><path d="M93 27q1-12 11-12q11 0 12 12q-4-6-11-5q-7 0-12 5" fill="#4a3b17"/><path d="M100 34q4 3 8 0"/>' +
+      '<path d="M98 42q-14 3-17 14l-4 52h54l-4-52q-3-11-17-14" fill="#1f2633"/><path d="M98 42l6 22l6-22" fill="#fffaf0"/><path d="M104 47l-2 6l2 14l2-14z" fill="#9c2f2f"/><path d="M98 42l-3 12l9 10M110 42l3 12l-9 10"/>' +
+      '</g></svg>',
+    balance: '<svg viewBox="0 0 160 130" aria-hidden="true"><defs><linearGradient id="zpgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".55" stop-color="#ffeccc"/><stop offset="1" stop-color="#f6e2b5"/></linearGradient></defs><rect width="160" height="130" fill="url(#zpgH)"/>' +
+      '<circle cx="122" cy="34" r="15" fill="#ffc35a" opacity=".85"/><path d="M0 98q30-20 60-8t60-6t40 4v42H0z" fill="#b8cf9a"/><path d="M0 110q40-12 80-2t80-2v24H0z" fill="#93b67a"/>' +
+      '<g fill="#e0567a"><circle cx="18" cy="112" r="2.4"/><circle cx="138" cy="116" r="2.4"/><circle cx="30" cy="120" r="2"/><circle cx="148" cy="106" r="2"/></g><g fill="#cc9b00"><path d="M34 36l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z"/><path d="M128 64l1.5 3.5l3.5 1.5l-3.5 1.5l-1.5 3.5l-1.5-3.5l-3.5-1.5l3.5-1.5z"/></g>' +
+      '<g fill="none" stroke="#5a3416" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+      '<circle cx="76" cy="26" r="10" fill="#ffe9d2"/><path d="M66 22q4-12 15-8q6 3 4 9" fill="#7a3f12"/><path d="M72 29q4 4 8 0"/><path d="M71 24h.1M79 24h.1" stroke-width="3"/>' +
+      '<path d="M77 36l-1 6"/><path d="M76 42q-14-4-22-22M77 42q14-2 24-16"/><path d="M98 27l4-4M53 19l-3-4"/>' +
+      '<path d="M72 44q-2 12 2 22q-16 18-20 34q20 6 46-2q-8-18-20-32q4-10 0-22z" fill="#e0567a"/><path d="M60 96q14-4 34 0" stroke="#fff3f6"/>' +
+      '<path d="M70 102l-6 16l-6 2M84 102l10 12l6-2"/></g></svg>'
+  };
+  function fotoSpalten(sp) {
+    return '<div class="zp-fotos">' + sp.map(function (x) {
+      return '<figure class="zp-foto"><div class="rahmen">' + (ZP_SKIZZE[x.bild] || '') + '<span class="plus" aria-hidden="true">＋ Handyfoto</span></div><figcaption><b>' + esc(x.t) + '</b><small>' + esc(x.foto) + '</small></figcaption></figure>';
+    }).join('') + '</div>';
+  }
+
   // Realitätscheck (eigener dunkler Abschnitt)
   var rc = document.getElementById('zp-realitaet-inhalt'), rsel = 0;
   function realitaet() {
@@ -91,6 +122,7 @@
     }).join('') + '</div>' +
       '<div class="zp-detail" data-schritt="' + id + '"><h3>' + esc(s.e) + ' ' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>' +
       '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>' +
+      (s.spalten ? '<h4 class="zp-fotos-titel">So kann deine Seite oben aussehen</h4>' + fotoSpalten(s.spalten) : '') +
       '<div class="zp-raster">' + karte('Leitfragen', liste(s.fragen)) + karte('Beispiele', liste(s.bsp)) + '</div>' +
       auftrag(s.prompt) + tunLeiste(id) + '</div>' +
       '<p class="zp-parallel">Parallel statt nacheinander: Alle Bereiche wirken aufeinander zurück.</p>';
