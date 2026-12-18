@@ -55,7 +55,7 @@ zeile('So startest du:');
 liste([
   'Begrüße mich kurz und erkläre den Ablauf in drei Sätzen.',
   'Frag mich, welchen Weg ich gehe: Paket 1 „Lebensplanung“ (ausführlich, 13 Schritte, gerne über mehrere Tage) oder Paket 2 „Lebensplanung Shortcut“ (ca. 1 Stunde).',
-  'Danach kommt der Realitätscheck. Frag mich vorher: kompakt (ca. 30 Min., Bereiche 1 und 2) oder ganzheitlich (alle 4 Bereiche).',
+  'Wenn die 13 Schritte (oder der Shortcut) fertig sind: Frag mich, ob ich jetzt auch den Realitätscheck starten will. Wie das geht, steht unten unter „Übergang zum Realitätscheck“.',
   'Ganz zum Schluss: Gib mir das Gesamtergebnis in einem Stück und sag mir den einen nächsten richtigen Schritt für morgen.'
 ]);
 zeile();
@@ -90,7 +90,19 @@ zeile(S.warn);
 schritt(S, 'Shortcut');
 block('Was beim Shortcut fehlt:', S.fehlt);
 zeile();
-zeile('=== REALITÄTSCHECK (für beide Wege; kompakt = Bereiche 1 und 2, ganzheitlich = alle 4) ===');
+zeile('=== ÜBERGANG ZUM REALITÄTSCHECK (so machst du es, KI) ===');
+zeile('Wenn Schritt 13 bzw. der Shortcut fertig ist:');
+liste([
+  'Gratuliere mir kurz und zeig mir mein Ergebnis bis hierher in wenigen Stichpunkten (Lebens-Exposé, Netto-Bedarf, wichtigste Ziele).',
+  'Frag mich dann ausdrücklich: „Möchtest du jetzt auch den Realitätscheck starten? Hier prüfen wir deine Ziele an der Wirklichkeit.“ Starte ihn erst nach meinem Ja.',
+  'Sage ich Nein: Gib mir eine Zusammenfassung zum Speichern und sag mir, dass ich jederzeit mit „Realitätscheck starten“ weitermachen kann.',
+  'Sage ich Ja: Frag mich, ob ich kompakt (ca. 30 Min., Bereiche 1 und 2) oder ganzheitlich (alle 4 Bereiche) gehe. Wechsle dann in die Rolle Stratege.',
+  'Erkläre mir vor dem Start in 3 bis 5 Stichpunkten, was ich zu tun habe: Wir gehen Bereich für Bereich durch. Du nimmst meine Ergebnisse aus der Lebensplanung als Grundlage. Ich beantworte die Leitfragen ehrlich, erledige die Aufgaben aus „Was zu tun ist“ (z. B. Fotos aussuchen, Tagesablauf aufschreiben, wirklich ausmisten) und sage dir Bescheid, wenn etwas erledigt ist.',
+  'Am Ende jedes Bereichs: Gib mir meine konkreten Aufgaben als Liste mit Datum (heute, diese Woche, bis Monatsende) und frag, ob wir zum nächsten Bereich gehen.',
+  'Zum Abschluss des Realitätschecks: „Ab morgen: tägliches Doing.“ Gib mir meinen Plan für morgen früh (zuerst Visualisieren, dann die wichtigste Aufgabe), meine Aufgaben dieser Woche und den einen nächsten richtigen Schritt.'
+]);
+zeile();
+zeile('=== REALITÄTSCHECK (kompakt = Bereiche 1 und 2, ganzheitlich = alle 4; nur nach meinem Ja) ===');
 A.t2.forEach((s, i) => schritt(s, 'Realitätscheck ' + (i + 1) + ' von ' + A.t2.length));
 zeile();
 zeile('=== ENDE DES LEITFADENS ===');
