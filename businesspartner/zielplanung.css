@@ -291,13 +291,13 @@ body[data-bp="zielplanung"] .ohne-ziel { display: none; }
 .zp-fakt:hover .zp-ikon.buch .blatt { animation: zp-blaettern 1s ease-in-out; }
 @keyframes zp-blaettern { 0% { transform: none; } 50% { transform: scaleX(-1); } 100% { transform: none; } }
 /* Kalender */
-.zp-ikon.kalender .blatt { fill: #fffdf7; } .zp-ikon.kalender .kopf { fill: #cc9b00; } .zp-ikon.kalender .tage rect { fill: #f6ebcc; stroke: #d8b65a; stroke-width: 1.6; }
+.zp-ikon.kalender .blatt { fill: #fffdf7; } .zp-ikon.kalender .kkopf { fill: #cc9b00; } .zp-ikon.kalender .tage rect { fill: #f6ebcc; stroke: #d8b65a; stroke-width: 1.6; }
 .zp-ikon.kalender .haken { stroke: #2f7d4a; stroke-width: 3.2; stroke-dasharray: 24; stroke-dashoffset: 24; }
 .zp-fakt.sichtbar .zp-ikon.kalender .haken { animation: zp-haken .7s .9s ease-out forwards; }
 .zp-fakt:hover .zp-ikon.kalender .haken { animation: zp-haken .6s ease-out forwards; }
 @keyframes zp-haken { to { stroke-dashoffset: 0; } }
 /* Roboter */
-.zp-ikon.roboter .kopf, .zp-ikon.roboter .koerper { fill: #f6ebcc; } .zp-ikon.roboter .auge { fill: #6b5210; stroke: none; } .zp-ikon.roboter .lampe { fill: #cc9b00; }
+.zp-ikon.roboter .rkopf, .zp-ikon.roboter .koerper { fill: #f6ebcc; } .zp-ikon.roboter .auge { fill: #6b5210; stroke: none; } .zp-ikon.roboter .lampe { fill: #cc9b00; }
 .zp-ikon.roboter .funke { fill: #cc9b00; stroke: none; animation: zp-funkeln 2.4s ease-in-out infinite; }
 .zp-ikon.roboter .lampe { animation: zp-glimmen 2.4s ease-in-out infinite; }
 .zp-ikon.roboter .auge { transform-box: fill-box; transform-origin: center; animation: zp-blinzeln 4s infinite; }
@@ -326,14 +326,30 @@ body[data-bp="zielplanung"] .ohne-ziel { display: none; }
 
 .zp-weg .dauer { position: absolute; right: 20px; bottom: 20px; font: 600 13px/1 var(--sans); color: #fff; background: rgba(255, 255, 255, .16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .3); padding: 8px 14px; border-radius: 999px; }
 .zp-weg .dauer b { font-size: 17px; margin-left: 2px; }
-.zp-strasse .ziel .dauer { color: #a95f08; font-weight: 700; margin-top: 2px; }
+.zp-weg .dauer b.unendlich { font-size: 30px; line-height: 0; vertical-align: -5px; }
+.zp-strasse .ziel .dauer { color: #a95f08; font-weight: 700; margin-top: 2px; font-size: 13px; }
+.zp-strasse .ziel .dauer b { font-size: 17px; }
+.zp-rpaket.kompakt > .etikett span b { font-size: 17px; }
 
 /* ---------- Traum-Design zieht sich über die ganze Zielplanung (Jay 18.12.) ---------- */
 body[data-bp="zielplanung"] .held { border-bottom: 0; }
-body[data-bp="zielplanung"] #zielplanung { background: #fdfaf2; }
-/* Überblick „Erst das Leben planen“: Verlauf von warmem Abendlicht zu kühlen Bergen (Jay 18.12.) */
-body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child { background: url(/bilder/ziele/verlauf.svg) center bottom / cover no-repeat, #e9d9c8; padding-bottom: clamp(90px, 12vw, 150px); }
-body[data-bp="zielplanung"] #zielplanung .abschnitt.creme { background: transparent; }
+body[data-bp="zielplanung"] #zielplanung { background: transparent; }
+/* Durchgehende Landschaft mit Parallax (Jay 18.12.): fest hinter Kopf + Überblick, Ebenen bewegen sich unterschiedlich schnell (zielplanung.js) */
+.zp-land { display: none; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #8fb39f; }
+body[data-bp="zielplanung"] .zp-land { display: block; }
+.zp-land > * { position: absolute; left: 0; width: 100%; will-change: transform; }
+.zp-land .himmel { top: 0; height: 100%; background: linear-gradient(180deg, #fdf6e6 0%, #fbe7c4 34%, #f7dcb0 52%, #eef0d2 72%); }
+.zp-land .sonne { left: auto; right: 16%; top: 30vh; width: clamp(70px, 9vw, 130px); aspect-ratio: 1; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 60px 30px rgba(255, 227, 160, .75), 0 0 220px 120px rgba(255, 216, 160, .45); }
+.zp-land .berge { top: 33vh; height: 26vh; object-fit: cover; object-position: center bottom; }
+.zp-land .huegel { top: 47vh; height: 22vh; object-fit: cover; object-position: center bottom; }
+.zp-land .wiese { top: 64vh; height: 520vh; }
+.zp-land .kuehl { top: 0; height: 100%; background: linear-gradient(180deg, rgba(150, 175, 215, .1), rgba(90, 125, 175, .38)); opacity: 0; }
+body[data-bp="zielplanung"] .held { background: linear-gradient(180deg, rgba(253, 248, 236, .88) 0%, rgba(253, 248, 236, .55) 30%, rgba(253, 248, 236, 0) 55%); }
+body[data-bp="zielplanung"] .held .ss { display: none; }
+/* Überblick liegt auf der Wiese: Text auf heller Milchglas-Fläche, unten weich in Creme */
+body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child { background: transparent; padding-bottom: clamp(110px, 14vw, 170px); }
+body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(180deg, rgba(253, 250, 242, 0), #fdfaf2); pointer-events: none; }
+body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child .zp-held { background: rgba(253, 250, 242, .84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 24px; padding: clamp(20px, 3vw, 34px); box-shadow: 0 18px 40px rgba(60, 70, 40, .12); }
 body[data-bp="zielplanung"] .zp-fakt { background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 /* Akzent unten: Sternenhimmel wie der Reiter */
 body[data-bp="zielplanung"] .abschluss { color: #f3eee0; overflow: hidden; background:
