@@ -97,7 +97,7 @@ window.SF_ZIELPLANUNG = {
         "tun": ["Wenn du dich mit deinen Zielen beschäftigst, koppel deine Sinne daran. So verbindest du deine Gedanken mit äußeren Einflüssen.", "Schmecken: Etwas, das zu deinem Ziel passt. Beispiel: Du willst ans Meer ziehen? Dann nimm bei der Visualisierung ein bisschen Salz.", "Hören: Leg dir etwas auf die Ohren, das dich daran erinnert, wie du dort bist. Musik oder dein eigener Podcast.", "Riechen: Nimm einen Geruch, den du riechen willst, wenn du an deine Ziele denkst. Ein Parfüm, ein Obst.", "Sehen: Im besten Fall ein Vision Board. Lass dir von einer KI eines erstellen, für deinen Laptop und für dein Handy.", "Fühlen: Ein Gegenstand, der dich an dein Ziel erinnert."],
         "fragen": ["Welcher Geschmack gehört zu meinem Ziel?", "Welche Musik bringt mich gedanklich dorthin?", "Welcher Duft?", "Welche Bilder kommen auf mein Vision Board?", "Welchen Gegenstand kann ich in die Hand nehmen?"],
         "prompt": "Erstelle mir aus meinem Lebens-Exposé ein Vision Board als Hintergrundbild, einmal für den Laptop (16:9) und einmal fürs Handy (9:16). Zeige die wichtigsten Ziele als Bilder: Orte, Erlebnisse, Körper, Menschen. Wenig Text, höchstens ein kurzer Satz. Die Stimmung soll sich so anfühlen, als wäre ich schon dort.",
-        "fertig": "Schmecken, Hören, Riechen und Sehen haben einen Anker, Fühlen nach Möglichkeit auch. Das Vision Board ist auf Laptop und Handy."
+        "fertig": "Du die Sinne gekoppelt hast, die sich am natürlichsten anfühlen. Alle Sinne liefern die höchste Erfolgswahrscheinlichkeit."
       },
       {
         "t": "Visualisierung nach Neville Goddard", "k": "Lässt es dein Herz höher schlagen?", "szene": "suedthai",
