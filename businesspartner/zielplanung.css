@@ -794,3 +794,8 @@ body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { text-al
 .zpb-preis p { margin: 0 0 10px; line-height: 1.5; }
 .zpb-preis h4 { font: 600 clamp(20px, 2vw, 24px)/1.25 var(--serif); margin: 8px 0 12px; }
 .zpb-preis-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+
+/* Weg gleitet weich weiter, wenn ein Schritt auf- oder zugeklappt wird (Jay 18.12.) */
+.zp-land.gleiten .berge, .zp-land.gleiten .huegel, .zp-land.gleiten .sonne, .zp-land.gleiten .wiese, .zp-land.gleiten .deko { transition: transform 1s cubic-bezier(.25, .8, .25, 1); }
+.zp-land.gleiten .kachel { transition: top 1s cubic-bezier(.25, .8, .25, 1), background-position 1s cubic-bezier(.25, .8, .25, 1); }
+@media (prefers-reduced-motion: reduce) { .zp-land.gleiten * { transition: none !important; } }

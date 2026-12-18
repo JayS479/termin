@@ -228,6 +228,7 @@
     if (auf) wurzel.querySelectorAll('.zp-schritte > .zp-schritt:not(.zu)').forEach(function (x) { if (x !== art) schrittAuf(x, false); });
     art.classList.toggle('zu', !auf);
     var b = art.querySelector('.zp-auf'); b && b.setAttribute('aria-expanded', auf);
+    window.sfZielLandGleiten && window.sfZielLandGleiten();
   }
   function springe(id) {
     var el = document.getElementById(id); if (!el) return;
@@ -309,10 +310,35 @@
     var kuehl = land.querySelector('.kuehl'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, wartet = false;
     var scK = document.getElementById('zp-shortcut'), rcK = document.getElementById('zp-realitaet-kapitel'), rcSek = document.getElementById('zp-realitaet'), rcIn = document.getElementById('zp-realitaet-inhalt');
     var WIESE = .62, jetzt = 'leben', letzteP = -1;
+    // Zugeklappte Schritte (Jay 18.12.): Der Weg im Hintergrund läuft so weiter, als wären alle Schritte offen.
+    // Dazu zählt jeder zugeklappte Schritt, an dem man schon vorbei ist, mit seiner vollen (aufgeklappten) Höhe.
+    var vollH = {}, zuletzt = -1;
+    function messen() {
+      wurzel.querySelectorAll('.zp-schritte > .zp-schritt').forEach(function (a) {
+        if (vollH[a.id] > 400) return;
+        var war = a.classList.contains('zu');
+        if (war) a.classList.remove('zu');
+        var h = a.offsetHeight;
+        if (war) a.classList.add('zu');
+        if (h > 0) vollH[a.id] = h;
+      });
+    }
+    function wegExtra(vh) {
+      var spur = wurzel.querySelector('.zp-schritte');
+      if (!spur || !spur.offsetParent) return 0;
+      messen();
+      // Nur die Schritte VOR dem geöffneten (oder zuletzt geöffneten) zählen voll, so läuft der Weg beim Scrollen normal
+      // und springt beim Öffnen eines Schritts an die Stelle, an der man wäre, wenn alle davor offen wären.
+      var alle = [].slice.call(spur.querySelectorAll(':scope > .zp-schritt')), offen = spur.querySelector(':scope > .zp-schritt:not(.zu)');
+      if (offen) zuletzt = alle.indexOf(offen);
+      var extra = 0;
+      alle.forEach(function (a, i) { if (i < zuletzt && a.classList.contains('zu')) extra += Math.max(0, (vollH[a.id] || 0) - a.offsetHeight); });
+      return extra;
+    }
     function bewegen() {
       wartet = false;
       if (document.body.getAttribute('data-bp') !== 'zielplanung') return;
-      var y = still ? 0 : window.scrollY, vh = window.innerHeight;
+      var vh = window.innerHeight, y = still ? 0 : window.scrollY + wegExtra(vh);
       ebenen.forEach(function (e) { e[0].style.transform = 'translate3d(0,' + (-y * e[1]).toFixed(1) + 'px,0)'; });
       // Wiese: Anfangsstück (mit Horizont) + endlos wiederholte Kachel darunter, beide im selben Tempo
       var oben = .64 * vh - y * WIESE, startH = 5.2 * vh, kachelOben = oben + startH;
@@ -342,6 +368,8 @@
     window.addEventListener('scroll', function () { if (!wartet) { wartet = true; requestAnimationFrame(bewegen); } }, { passive: true });
     window.addEventListener('resize', bewegen);
     window.sfZielLand = bewegen;
+    // Beim Auf-/Zuklappen springt die Seite; der Weg gleitet dann weich an die neue Stelle
+    window.sfZielLandGleiten = function () { land.classList.add('gleiten'); clearTimeout(land._g); land._g = setTimeout(function () { land.classList.remove('gleiten'); }, 1100); bewegen(); };
     new MutationObserver(bewegen).observe(document.body, { attributes: true, attributeFilter: ['data-bp'] });
     abend(0); bewegen();
   })();
