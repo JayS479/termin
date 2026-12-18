@@ -731,3 +731,16 @@ body[data-bp="zielplanung"] #zp-business .kopfzeile h2 { background: linear-grad
 .zp-ein-prompt .zp-ki-status { margin: 0; font-size: 14px; }
 .zp-ein-prompt .zp-ki-status:empty { display: none; }
 @media (max-width: 620px) { .zp-ein-prompt-ikon { display: none; } }
+
+/* Realitätscheck: Kompakt/Ganzheitlich als Knöpfe (Jay 18.12.), KI-Box weg, sobald der Realitätscheck offen ist */
+.zp-kurz button { font: inherit; font-size: 14.5px; color: var(--text); background: #fff; border: 1.5px solid var(--gold-hell); border-radius: 999px; padding: 7px 14px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s, transform .2s; }
+.zp-kurz button[data-rmodus="kompakt"] { border-color: #f0a45d; } .zp-kurz button[data-rmodus="kompakt"] b { color: #a95f08; }
+.zp-kurz button[data-rmodus="ganz"] { border-color: #2b2f63; } .zp-kurz button[data-rmodus="ganz"] b { color: #2b2f63; }
+.zp-kurz button[data-rmodus="kompakt"][aria-pressed="true"] { background: #f6c99a; box-shadow: 0 6px 16px rgba(169, 95, 8, .2); }
+.zp-kurz button[data-rmodus="ganz"][aria-pressed="true"] { background: #2b2f63; color: #fff; box-shadow: 0 6px 16px rgba(43, 47, 99, .25); }
+.zp-kurz button[data-rmodus="ganz"][aria-pressed="true"] b { color: #fff; }
+.zp-kurz button:hover { transform: translateY(-1px); }
+.zp-kurz button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.zp-kurz > span:last-child { background: none; border: 0; padding: 7px 4px; color: var(--grau); }
+html.zp-rc-offen #zp-textfassung { display: none; }
+.zp-nur-kompakt { margin-bottom: 26px; }
