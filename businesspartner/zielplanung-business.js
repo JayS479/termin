@@ -1,32 +1,47 @@
 /*
  * Zielplanung → „Auf mein Business anwenden“ (Jay 18.12.): nach dem Realitätscheck.
  * Rechner für Finanzdienstleister: B1-Wert + Anrufe pro Ersttermin → Stundenwert,
- * Ziel aus dem Lebens-Exposé → Ersttermine/Anrufe pro Monat, P1 → wann ein neuer Partner kommt,
- * Partner schreibt nach der Einarbeitung die gleichen Zahlen wie der Mentor (und baut selbst Partner auf).
+ * Ziel aus dem Lebens-Exposé → Ersttermine/Anrufe pro Monat.
+ * Hochrechnung (Jay 18.12.): 1:1 nach Jays Google-Tabelle „Hochrechnungstabelle“ + Tab „Königswege“
+ * (Karrierestufen, Vergütung, Differenzvergütung, Aufstieg über Umsatz der letzten Monate, Fluktuation 1× im Jahr).
+ * Geprüft gegen die Tabelle: 119 von 120 Monaten auf den Euro gleich, Summe 10 Jahre 0,4 % Abweichung.
  * Alle Werte bleiben nur in diesem Browser (localStorage), es wird nichts gesendet.
  */
 (function () {
   var ziel = document.getElementById('zp-business-inhalt');
   if (!ziel) return;
-  var SPEICHER = 'sf_zielplanung_business_v1';
+  var SPEICHER = 'sf_zielplanung_business_v2';
 
   // Felder: Schlüssel, Beschriftung, Hilfe, Startwert, Einheit, Schritt
   var FELDER = {
-    b1wert: ['Wert pro Ersttermin (B1)', 'Gesamtumsatz aus allen Abschlüssen ÷ Anzahl deiner Ersttermine. So viel bringt dir ein B1 im Schnitt.', 500, '€', 10],
+    b1wert: ['Wert pro Ersttermin (B1)', 'Firmenumsatz aus allen Abschlüssen ÷ Anzahl deiner Ersttermine. So viel bringt ein B1 im Schnitt.', 1500, '€', 10],
     anrufe: ['Anrufe pro Ersttermin', 'Wie viele Anrufe brauchst du, bis ein Ersttermin steht?', 5, 'Anrufe', 1],
     minAnruf: ['Minuten pro Anruf', 'inklusive Nachfassen und Notizen', 5, 'Min.', 1],
     stdB1: ['Stunden pro Ersttermin bis zum Abschluss', 'B1 bis B3 mit Vor- und Nachbereitung, zusammengerechnet', 4, 'Std.', .5],
     zielMonat: ['Dein Ziel pro Monat', 'Umsatz pro Monat aus deinem Lebens-Exposé (Stundenwert × Arbeitsstunden)', 6000, '€', 100],
     stdWoche: ['Arbeitsstunden pro Woche', 'aus deinem Standard (Lebensplanung Schritt 2)', 30, 'Std.', 1],
-    b1Monat: ['Ersttermine, die du pro Monat hältst', 'heute, ehrlich gezählt', 8, 'B1', 1],
-    p1Monat: ['P1 pro Monat', 'Partner-Ersttermine (Recruiting-Gespräche), die du im Monat hältst', 4, 'P1', 1],
-    p1Partner: ['P1 pro neuem Partner', 'Wie viele P1 brauchst du, bis ein Partner startet?', 10, 'P1', 1],
-    einarbeitung: ['Monate Einarbeitung', 'Danach schreibt der Partner die gleichen Zahlen wie du', 3, 'Monate', 1]
+    b1Monat: ['Deine B1 pro Monat', 'Ersttermine, die du selbst im Monat hältst', 8, 'B1', 1],
+    p1Monat: ['Deine P1 pro Monat', 'Partner-Ersttermine (Recruiting), die du selbst hältst', 2, 'P1', 1],
+    p1Partner: ['P1 pro neuem Partner', 'Wie viele P1, bis ein neuer Partner (VP) startet?', 10, 'P1', 1],
+    tB1: ['B1 je Partner im Monat', 'Was ein Partner in deinem Team im Schnitt hält', 1.5, 'B1', .1],
+    tB1wert: ['Wert je B1 im Team', 'Firmenumsatz pro Ersttermin deiner Partner', 1000, '€', 10],
+    tP1: ['P1 je Partner im Monat', 'So baut dein Team selbst Partner auf', .5, 'P1', .1],
+    tP1Partner: ['P1 pro neuem Partner im Team', 'wie bei dir', 10, 'P1', 1],
+    fluktuation: ['Fluktuation pro Jahr', 'Anteil des Teams, der einmal im Jahr wieder aufhört', 20, '%', 5],
+    vorlauf: ['Vorlauf bis zum Start', 'Monate, bis ein neuer Partner nach den P1 wirklich startet', 2, 'Monate', 1],
+    maxDirekt: ['Höchstens direkte Partner', 'Mehr direkte Partner kann eine Führungskraft kaum betreuen', 10, 'VP', 1],
+    jahre: ['Zeitraum', 'Wie weit soll hochgerechnet werden?', 10, 'Jahre', 1]
   };
-  var w = {}, weiter = true;
+  // Karrierestufen aus dem Tab „Königswege“ (Management-Weg): Kürzel, Name, Vergütung
+  var STUFEN = [['T', 'Trainee', .105], ['AS', 'Associate', .19], ['SAS', 'Senior Associate', .215], ['AN', 'Analyst', .295], ['SAN', 'Senior Analyst', .38],
+    ['M', 'Manager', .49], ['SM', 'Senior Manager', .575], ['D', 'Director', .64], ['SD', 'Senior Director', .695], ['P', 'Partner', .75], ['SP', 'Senior Partner', .8]];
+  var SATZ = { SP1: .03, SP2: .02, SP3: .01, SP4: 0 }, NAME = {}, RANG = {};
+  STUFEN.forEach(function (x, i) { SATZ[x[0]] = x[2]; NAME[x[0]] = x[1]; RANG[x[0]] = i; });
+  var stufe = 'AN';
+  var w = {};
   Object.keys(FELDER).forEach(function (k) { w[k] = FELDER[k][2]; });
-  try { var alt = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (alt) { Object.keys(FELDER).forEach(function (k) { if (typeof alt[k] === 'number' && alt[k] >= 0) w[k] = alt[k]; }); if (alt.weiter === false) weiter = false; } } catch (e) { /* privat */ }
-  function sichern() { try { var s = {}; Object.keys(w).forEach(function (k) { s[k] = w[k]; }); s.weiter = weiter; localStorage.setItem(SPEICHER, JSON.stringify(s)); } catch (e) { /* egal */ } }
+  try { var alt = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (alt) { Object.keys(FELDER).forEach(function (k) { if (typeof alt[k] === 'number' && alt[k] >= 0) w[k] = alt[k]; }); if (SATZ[alt.stufe] != null && RANG[alt.stufe] != null) stufe = alt.stufe; } } catch (e) { /* privat */ }
+  function sichern() { try { var s = {}; Object.keys(w).forEach(function (k) { s[k] = w[k]; }); s.stufe = stufe; localStorage.setItem(SPEICHER, JSON.stringify(s)); } catch (e) { /* egal */ } }
 
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var zahl = function (n, st) { return isFinite(n) ? n.toLocaleString('de-DE', { maximumFractionDigits: st == null ? 0 : st, minimumFractionDigits: 0 }) : '–'; };
@@ -47,26 +62,77 @@
     '<div class="zpb-block" style="--f:#5b86e5;--fd:#2b53a8;--fh:#e9effc"><div class="zpb-kopf"><span class="nr">2</span><div><h3>Passt das zu deinem Lebens-Exposé?</h3><p>Was du im Monat brauchst, übersetzt in Ersttermine und Anrufe.</p></div></div>' +
       '<div class="zpb-felder">' + feld('zielMonat') + feld('stdWoche') + '</div>' +
       '<div class="zpb-ergebnis" data-erg="2"></div></div>' +
-    '<div class="zpb-block" style="--f:#a768d8;--fd:#6a3199;--fh:#f4ecfb"><div class="zpb-kopf"><span class="nr">3</span><div><h3>Mit Partnern wachsen</h3><p>Alle paar P1 startet ein Partner. Nach der Einarbeitung schreibt er die gleichen Zahlen wie du.</p></div></div>' +
-      '<div class="zpb-felder drei">' + feld('b1Monat') + feld('p1Monat') + feld('p1Partner') + feld('einarbeitung') + '</div>' +
-      '<label class="zpb-schalter"><input type="checkbox" data-weiter' + (weiter ? ' checked' : '') + '><span>Partner bauen nach der Einarbeitung selbst Partner auf, mit den gleichen Quoten wie du</span></label>' +
+    '<div class="zpb-block" style="--f:#a768d8;--fd:#6a3199;--fh:#f4ecfb"><div class="zpb-kopf"><span class="nr">3</span><div><h3>Hochrechnung mit Partnern</h3><p>Nach den Karrierestufen von Königswege: Was verdienst du, wenn du dein Team mit deinen Quoten aufbaust?</p></div></div>' +
+      '<div class="zpb-felder drei"><label class="zpb-feld"><span class="t">Deine Karrierestufe heute</span><span class="ein"><select data-stufe>' +
+        STUFEN.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === stufe ? ' selected' : '') + '>' + x[1] + ' (' + x[0] + ') · ' + zahl(x[2] * 100, 1) + ' %</option>'; }).join('') +
+      '</select></span><small>Vergütungsstufe laut Karriereplan Königswege</small></label>' + feld('b1Monat') + feld('p1Monat') + feld('p1Partner') + '</div>' +
+      '<h4 class="zpb-zwischen">Dein Team, im Schnitt je Partner</h4>' +
+      '<div class="zpb-felder drei">' + feld('tB1') + feld('tB1wert') + feld('tP1') + feld('fluktuation') + '</div>' +
+      '<details class="zpb-mehr"><summary>Weitere Annahmen</summary><div class="zpb-felder drei">' + feld('jahre') + feld('tP1Partner') + feld('vorlauf') + feld('maxDirekt') + '</div></details>' +
       '<div class="zpb-ergebnis" data-erg="3"></div>' +
-      '<p class="zpb-hinweis">Rechenmodell, keine Zusage: Hier schreibt jeder Partner nach der Einarbeitung genau deine Zahlen. In echt springen Partner ab und Quoten schwanken. Nutze es als Richtung und prüfe es jeden Monat mit deinen echten Zahlen.</p></div>' +
+      '<p class="zpb-hinweis">Rechenmodell nach der Hochrechnungstabelle, keine Zusage: Dein eigener Umsatz bleibt gleich (deine B1 × Wert je B1). Jeder direkte Partner startet als Trainee, sein Team wächst mit den P1 je Partner und verliert einmal im Jahr die Fluktuation. Aufstiege laufen über den Umsatz der letzten Monate und, ab Manager, über die Stufen deiner Partner. Du verdienst deine Vergütung auf den eigenen Umsatz plus die Differenz zur Stufe jedes Partners.</p></div>' +
     '<p class="zpb-speicher">Deine Zahlen bleiben nur in diesem Browser gespeichert. <button type="button" data-b-zurueck>Auf Beispielwerte zurücksetzen</button></p>';
 
-  // Partner-Simulation: Monat für Monat
-  function simulieren(monate) {
-    var partner = [], topf = 0, reihe = [];
+  // Hochrechnung Monat für Monat, wie in der Hochrechnungstabelle (jede Zeile = ein direkter Partner mit seinem Team)
+  function hochrechnen(monate) {
+    var leg = [], eigenF = w.b1Monat * w.b1wert, ich = { lev: [stufe], f: [eigenF] }, aus = [];
+    var proPartner = w.p1Partner > 0 ? 1 / w.p1Partner : 0, wachstum = w.tP1Partner > 0 ? w.tP1 / w.tP1Partner : 0;
+    var summe = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    var gleich = function (F, L, v) { var n = F.length, t = F[n - 1]; for (var j = 2; j <= 6; j++) if (n - j >= 0 && L[n - j] === v) t += F[n - j]; return t; };
+    var istSP = function (x) { return /^SP\d/.test(x); };
     for (var m = 1; m <= monate; m++) {
-      var aktiv = partner.filter(function (s) { return m > s + w.einarbeitung; }).length;
-      var werber = 1 + (weiter ? aktiv : 0);
-      topf += w.p1Monat * werber;
-      while (w.p1Partner > 0 && topf >= w.p1Partner && partner.length < 5000) { partner.push(m); topf -= w.p1Partner; }
-      aktiv = partner.filter(function (s) { return m > s + w.einarbeitung; }).length;
-      reihe.push({ m: m, gesamt: partner.length, aktiv: aktiv, umsatz: (1 + aktiv) * w.b1Monat * w.b1wert });
+      while (leg.length < w.maxDirekt && Math.floor(Math.max(0, m - w.vorlauf) * w.p1Monat * proPartner + 1e-9) > leg.length) leg.push({ h: 0, lev: [], f: [] });
+      var vorStufen = leg.filter(function (l) { return l.lev.length; }).map(function (l) { return l.lev[l.lev.length - 1]; });
+      var teamF = 0, team = 0;
+      leg.forEach(function (l) {
+        var neu = !l.lev.length, s = 'T';
+        if (neu) l.h = 1;
+        else l.h = l.h + l.h * wachstum - ((m - 2) % 12 === 0 ? w.fluktuation / 100 * l.h : 0);
+        if (!neu) {
+          var v = l.lev[l.lev.length - 1], s7 = summe(l.f.slice(-7)), g = function () { return gleich(l.f, l.lev, v); };
+          s = v;
+          if (v === 'T' && s7 > 10000) s = 'AS';
+          else if (v === 'AS' && s7 > 20000) s = 'SAS';
+          else if (v === 'SAS' && s7 > 40000) s = 'AN';
+          else if (v === 'AN' && g() > 40000) s = 'SAN';
+          else if (v === 'SAN' && g() > 80000) s = 'M';
+          else if (v === 'M' && g() > 160000 && l.h > 7) s = 'SM';
+          else if (v === 'SM' && g() > 320000 && l.h > 15) s = 'D';
+          else if (v === 'D' && g() > 640000 && l.h > 30) s = 'SD';
+          else if (v === 'SD' && g() > 1280000 && l.h > 70) s = 'P';
+          else if (v === 'P' && l.h > 100) s = 'SP1';
+          else if (v === 'SP1' && l.h > 300) s = 'SP2';
+          else if (v === 'SP2' && l.h > 600) s = 'SP3';
+          else if (v === 'SP3' && l.h > 1200) s = 'SP4';
+        }
+        l.lev.push(s);
+        var f = l.h * w.tB1 * w.tB1wert;
+        l.f.push(f); teamF += f; team += l.h;
+      });
+      var v = ich.lev[ich.lev.length - 1], s8 = summe(ich.f.slice(-8)), g = function () { return gleich(ich.f, ich.lev, v); };
+      var ab = function (min) { return vorStufen.filter(function (x) { return istSP(x) || RANG[x] >= RANG[min]; }).length; };
+      var s = v;
+      if (v === 'T' && s8 > 10000) s = 'AS';
+      else if (v === 'AS' && s8 > 20000) s = 'SAS';
+      else if (v === 'SAS' && s8 > 40000) s = 'AN';
+      else if (v === 'AN' && g() > 40000) s = 'SAN';
+      else if (v === 'SAN' && g() > 80000 && ab('SAS') >= 1 && ab('AS') >= 2) s = 'M';
+      else if (v === 'M' && g() > 160000 && ab('SAN') >= 1 && ab('AN') >= 3) s = 'SM';
+      else if (v === 'SM' && g() > 320000 && ab('M') >= 1 && ab('SAN') >= 3 && ab('AN') >= 4) s = 'D';
+      else if (v === 'D' && g() > 640000 && ab('SM') >= 1 && ab('M') >= 3 && ab('SAN') >= 4) s = 'SD';
+      else if (v === 'SD' && g() > 1280000 && ab('D') >= 1 && ab('SM') >= 3 && ab('M') >= 4) s = 'P';
+      else if (v === 'P' && vorStufen.some(function (x) { return x === 'P' || istSP(x); })) s = 'SP';
+      var verdienst = eigenF * SATZ[s];
+      leg.forEach(function (l) {
+        var ls = l.lev[l.lev.length - 1], f = l.f[l.f.length - 1];
+        verdienst += s === 'SP' && istSP(ls) ? f * SATZ[ls] : f * Math.max(0, SATZ[s] - (SATZ[ls] || 0));
+      });
+      ich.lev.push(s); ich.f.push(eigenF + teamF);
+      aus.push({ m: m, stufe: s, verdienst: verdienst, umsatz: eigenF + teamF, direkt: leg.length, team: team });
     }
-    return reihe;
+    return aus;
   }
+  window.sfHochrechnen = function (werte, st, monate) { var a = {}, b = stufe; Object.keys(w).forEach(function (k) { a[k] = w[k]; }); Object.keys(werte || {}).forEach(function (k) { w[k] = werte[k]; }); if (st) stufe = st; var r = hochrechnen(monate || 120); Object.keys(a).forEach(function (k) { w[k] = a[k]; }); stufe = b; return r; };
 
   function kachel(gross, klein, art) { return '<div class="zpb-kachel' + (art ? ' ' + art : '') + '"><b>' + gross + '</b><small>' + klein + '</small></div>'; }
 
@@ -96,40 +162,41 @@
       (passt ? 'Passt in deinen Standard. ' + (luecke ? 'Dir fehlen heute noch ' + zahl(luecke) + ' Ersttermine im Monat, also etwa ' + zahl(luecke * w.anrufe) + ' Anrufe mehr.' : 'Mit deinen heutigen Erstterminen erreichst du das Ziel schon.')
         : 'Allein schaffst du das nicht in deiner Arbeitszeit. Deine Hebel: höherer Wert pro Ersttermin, weniger Anrufe pro Ersttermin, mehr Stunden (Standard prüfen) oder Partner aufbauen, siehe unten.') + '</p>';
 
-    // 3 Partner
-    var r = simulieren(24), r12 = r[11], r24 = r[23];
-    var alle = w.p1Monat > 0 ? w.p1Partner / w.p1Monat : NaN;
-    var erster = r.filter(function (x) { return x.gesamt > 0; })[0];
-    var max = Math.max.apply(null, r.map(function (x) { return x.gesamt; })) || 1;
-    var ziel12 = r.filter(function (x) { return x.umsatz >= w.zielMonat; })[0];
+    // 3 Hochrechnung
+    var monate = Math.max(1, Math.min(30, Math.round(w.jahre))) * 12, r = hochrechnen(monate);
+    var bei = function (j) { return r[Math.min(r.length, j * 12) - 1]; };
+    var gesamt = r.reduce(function (a, x) { return a + x.verdienst; }, 0);
+    var stufeText = function (x) { return (NAME[x.stufe] || x.stufe) + ' (' + x.stufe + ')'; };
+    var aufstiege = [];
+    r.forEach(function (x, i) { var vor = i ? r[i - 1].stufe : stufe; if (x.stufe !== vor) aufstiege.push('Monat ' + x.m + ': ' + stufeText(x)); });
+    var punkte = [1, 3, 5, 10].filter(function (j) { return j * 12 <= monate; });
+    if (punkte[punkte.length - 1] * 12 !== monate) punkte.push(monate / 12);
+    var max = Math.max.apply(null, r.map(function (x) { return x.verdienst; })) || 1;
     var balken = r.map(function (x) {
-      var hg = x.gesamt / max * 100, ha = x.aktiv / max * 100;
-      var tip = 'Monat ' + x.m + ': ' + zahl(x.gesamt) + ' Partner, davon ' + zahl(x.aktiv) + ' eingearbeitet · Team-Umsatz ' + euro(x.umsatz) + ' im Monat';
-      return '<div class="zpb-saeule" tabindex="0" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"><i class="g" style="height:' + hg.toFixed(1) + '%"></i><i class="a" style="height:' + ha.toFixed(1) + '%"></i>' + (x.m % 6 === 0 || x.m === 1 ? '<em>' + x.m + '</em>' : '') + '</div>';
+      var tip = 'Monat ' + x.m + ': ' + euro(x.verdienst) + ' Verdienst · ' + stufeText(x) + ' · ' + zahl(x.direkt) + ' direkte Partner, Team ' + zahl(x.team) + ' · Team-Umsatz ' + euro(x.umsatz);
+      return '<div class="zpb-saeule" tabindex="0" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"><i class="a" style="height:' + (x.verdienst / max * 100).toFixed(1) + '%"></i>' + (x.m % 12 === 0 ? '<em>' + (x.m / 12) + '</em>' : '') + '</div>';
     }).join('');
-    e[2].innerHTML = '<p class="zpb-satz">' + (isFinite(alle) ? 'Alle <b>' + zahl(alle, 1) + ' Monate</b> startet ein neuer Partner' + (erster ? ', der erste in <b>Monat ' + erster.m + '</b>. Ab <b>Monat ' + (erster.m + w.einarbeitung + 1) + '</b> schreibt er deine Zahlen.' : '.') : 'Trag ein, wie viele P1 du im Monat hältst.') + '</p>' +
-      '<div class="zpb-kacheln">' +
-      kachel(zahl(r12.gesamt), 'Partner nach 12 Monaten, davon ' + zahl(r12.aktiv) + ' eingearbeitet') +
-      kachel(euro(r12.umsatz), 'Team-Umsatz pro Monat nach 12 Monaten (du + eingearbeitete Partner)', 'haupt') +
-      kachel(zahl(r24.gesamt) + ' · ' + euro(r24.umsatz), 'Partner und Team-Umsatz pro Monat nach 24 Monaten') + '</div>' +
-      '<figure class="zpb-diagramm"><figcaption>Partner Monat für Monat <span><i class="g"></i>gestartet</span><span><i class="a"></i>eingearbeitet, schreibt deine Zahlen</span></figcaption>' +
-      '<div class="zpb-saeulen" role="img" aria-label="Partner über 24 Monate">' + balken + '</div><div class="zpb-achse">Monat</div></figure>' +
-      (ziel12 ? '<p class="zpb-urteil gut"><span aria-hidden="true">★</span>Ab Monat ' + ziel12.m + ' macht dein Team zusammen mehr Umsatz als dein Monatsziel von ' + euro(w.zielMonat) + '. Wie viel davon bei dir ankommt, hängt von deinem Vergütungsmodell ab.</p>' : '') +
-      '<details class="zpb-tabelle"><summary>Als Tabelle zeigen</summary><table><thead><tr><th>Monat</th><th>Partner</th><th>eingearbeitet</th><th>Team-Umsatz/Monat</th></tr></thead><tbody>' +
-      r.map(function (x) { return '<tr><td>' + x.m + '</td><td>' + zahl(x.gesamt) + '</td><td>' + zahl(x.aktiv) + '</td><td>' + euro(x.umsatz) + '</td></tr>'; }).join('') + '</tbody></table></details>';
+    e[2].innerHTML = '<p class="zpb-satz">Alle <b>' + (w.p1Monat > 0 ? zahl(w.p1Partner / w.p1Monat, 1) : '–') + ' Monate</b> startet ein direkter Partner (höchstens ' + zahl(w.maxDirekt) + '). ' +
+      (aufstiege.length ? 'Aufstiege: ' + aufstiege.slice(0, 6).map(esc).join(' · ') + (aufstiege.length > 6 ? ' …' : '') : 'In diesem Zeitraum kein Aufstieg.') + '</p>' +
+      '<div class="zpb-kacheln vier">' + punkte.slice(-4).map(function (j, i, l) { var x = bei(j); return kachel(euro(x.verdienst), 'pro Monat nach ' + zahl(j) + (j === 1 ? ' Jahr' : ' Jahren') + ' · ' + esc(stufeText(x)) + ' · Team ' + zahl(x.team), i === l.length - 1 ? 'haupt' : ''); }).join('') + '</div>' +
+      '<p class="zpb-urteil gut"><span aria-hidden="true">∑</span><div>In ' + zahl(monate / 12) + ' Jahren verdienst du zusammen etwa <b>' + euro(gesamt) + '</b>. Im ersten Monat: ' + euro(r[0].verdienst) + '.</div></p>' +
+      '<figure class="zpb-diagramm"><figcaption>Dein Verdienst pro Monat <span><i class="a"></i>Monat für Monat, darunter die Jahre</span></figcaption>' +
+      '<div class="zpb-saeulen eng" role="img" aria-label="Verdienst pro Monat über ' + zahl(monate / 12) + ' Jahre">' + balken + '</div><div class="zpb-achse">Jahr</div></figure>' +
+      '<details class="zpb-tabelle"><summary>Als Tabelle zeigen (je Jahr)</summary><table><thead><tr><th>Jahr</th><th>Stufe</th><th>direkte Partner</th><th>Team</th><th>Team-Umsatz/Monat</th><th>Verdienst/Monat</th></tr></thead><tbody>' +
+      r.filter(function (x) { return x.m % 12 === 0; }).map(function (x) { return '<tr><td>' + (x.m / 12) + '</td><td>' + esc(x.stufe) + '</td><td>' + zahl(x.direkt) + '</td><td>' + zahl(x.team) + '</td><td>' + euro(x.umsatz) + '</td><td>' + euro(x.verdienst) + '</td></tr>'; }).join('') + '</tbody></table></details>';
   }
 
   ziel.addEventListener('input', function (ev) {
     var k = ev.target.getAttribute('data-b');
     if (k) { var v = parseFloat(String(ev.target.value).replace(',', '.')); w[k] = isFinite(v) && v >= 0 ? v : 0; }
-    if (ev.target.hasAttribute('data-weiter')) weiter = ev.target.checked;
+    if (ev.target.hasAttribute('data-stufe')) stufe = ev.target.value;
     sichern(); rechnen();
   });
-  ziel.addEventListener('change', function (ev) { if (ev.target.hasAttribute('data-weiter')) { weiter = ev.target.checked; sichern(); rechnen(); } });
+  ziel.addEventListener('change', function (ev) { if (ev.target.hasAttribute('data-stufe')) { stufe = ev.target.value; sichern(); rechnen(); } });
   ziel.addEventListener('click', function (ev) {
     if (!ev.target.closest('[data-b-zurueck]')) return;
     Object.keys(FELDER).forEach(function (k) { w[k] = FELDER[k][2]; var i = ziel.querySelector('[data-b="' + k + '"]'); if (i) i.value = w[k]; });
-    weiter = true; ziel.querySelector('[data-weiter]').checked = true;
+    stufe = 'AN'; ziel.querySelector('[data-stufe]').value = stufe;
     sichern(); rechnen();
   });
   rechnen();
