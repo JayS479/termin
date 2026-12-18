@@ -158,10 +158,11 @@
   function oeffnen(name, scrollen) {
     var ziel = null;
     wurzel.querySelectorAll('.zp-kapitel').forEach(function (k) {
-      var an = k.getAttribute('data-kapitel-name') === name;
+      // data-kapitel-name kann mehrere Namen haben: Realitätscheck gehört zu beiden Wegen
+      var an = !!name && k.getAttribute('data-kapitel-name').split(' ').indexOf(name) >= 0;
       if (an && k.hidden) { k.hidden = false; window.sfAnimieren && window.sfAnimieren(k); }
       if (!an) k.hidden = true;
-      if (an) ziel = k;
+      if (an && !ziel) ziel = k;
     });
     document.querySelectorAll('.zp-weg').forEach(function (b) { b.setAttribute('aria-expanded', b.getAttribute('data-zp-oeffnen') === name); });
     window.sfSprung && window.sfSprung();
@@ -169,11 +170,11 @@
     fuellen();
   }
   window.sfZielOeffnen = oeffnen;
-  window.sfZielKapitel = function () { var k = wurzel.querySelector('.zp-kapitel:not([hidden])'); return k ? k.getAttribute('data-kapitel-name') : ''; };
+  window.sfZielKapitel = function () { var k = wurzel.querySelector('.zp-kapitel:not([hidden])'); return k ? k.getAttribute('data-kapitel-name').split(' ')[0] : ''; };
   function springe(id) {
     var el = document.getElementById(id); if (!el) return;
     var k = el.closest('.zp-kapitel');
-    if (k && k.hidden) oeffnen(k.getAttribute('data-kapitel-name'), false);
+    if (k && k.hidden) oeffnen(k.getAttribute('data-kapitel-name').split(' ')[0], false);
     if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
     // Abstand für Kopfzeile + Fortschrittsleiste selbst rechnen (zuverlässiger als scroll-margin, auch direkt nach dem Laden)
     var hin = function (sanft) {
