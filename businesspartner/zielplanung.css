@@ -744,3 +744,18 @@ body[data-bp="zielplanung"] #zp-business .kopfzeile h2 { background: linear-grad
 .zp-kurz > span:last-child { background: none; border: 0; padding: 7px 4px; color: var(--grau); }
 html.zp-rc-offen #zp-textfassung { display: none; }
 .zp-nur-kompakt { margin-bottom: 26px; }
+
+/* Lebensplanung: Schritte zugeklappt (Jay 18.12.), Kopf mit Nummer, Titel und Zeichnung, Klick klappt auf */
+.zp-auf { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; }
+.zp-auf:focus-visible { outline: 2px solid var(--f, var(--gold)); outline-offset: 4px; border-radius: 6px; }
+.zp-auf-pf { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--fh, #fff7de); border: 1.5px solid var(--f, var(--gold-hell)); color: var(--fd, var(--gold-text)); font: 700 16px/1 var(--sans); transition: transform .3s; }
+.zp-schritt:not(.zu) .zp-auf-pf { transform: rotate(180deg); }
+.zp-schritt.zu > .zp-schritt-inhalt { display: none; }
+.zp-schritt.zu { cursor: pointer; }
+.zp-schritt.zu > h3 { font-size: clamp(24px, 2.6vw, 32px); }
+.zp-schritt.zu > .unter { margin-bottom: 0; font-size: 15.5px; }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { margin-bottom: clamp(26px, 3vw, 38px); padding-top: clamp(16px, 2vw, 22px); padding-bottom: clamp(16px, 2vw, 22px); background: linear-gradient(90deg, var(--fh) 0, rgba(253, 250, 242, .93) 60%); transition: transform .25s, box-shadow .25s; }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(50, 70, 40, .16); }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu .nr { top: 10px; }
+.zp-schritt.zu .zp-bildikon { top: 50%; transform: translateY(-50%); width: clamp(56px, 6vw, 76px); animation: none; }
+@media (max-width: 620px) { .zp-schritt.zu .zp-bildikon { top: 14px; transform: none; width: 52px; } .zp-schritt.zu .nr { margin-bottom: 8px; } }

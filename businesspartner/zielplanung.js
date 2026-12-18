@@ -56,9 +56,12 @@
   function schritt(s, i) {
     var id = 'a' + (i + 1), h = '';
     if (R.von && i === R.von - 1) h += '<div class="zp-roots zeigen"><span aria-hidden="true">🌳</span><div><b>' + esc(R.text) + '</b><small>Ziel der Schritte ' + R.von + ' bis ' + R.bis + '</small></div></div>';
-    h += '<article class="zp-schritt anim farbig" id="zp-' + id + '" data-schritt="' + id + '" style="' + farbe(i) + '"><div class="nr">' + (i + 1) + '</div>' +
+    // Schritte starten zugeklappt (Jay 18.12.: Seite kompakter), Klick auf den Kopf klappt auf; Backup v1 bleibt offen
+    var zu = !window.ZP_AUSFUEHRLICH;
+    h += '<article class="zp-schritt anim farbig' + (zu ? ' zu' : '') + '" id="zp-' + id + '" data-schritt="' + id + '" style="' + farbe(i) + '"><div class="nr">' + (i + 1) + '</div>' +
       '<img class="zp-bildikon" src="/bilder/ziele/deko-' + IKONEN[i % IKONEN.length] + '.svg" alt="" loading="lazy">';
-    h += '<h3>' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>';
+    h += '<h3><button type="button" class="zp-auf" data-auf="' + id + '" aria-expanded="' + !zu + '" aria-controls="zp-' + id + '-inhalt">' + esc(s.t) + '<span class="zp-auf-pf" aria-hidden="true">▾</span></button></h3><p class="unter">' + esc(s.k) + '</p>';
+    h += '<div class="zp-schritt-inhalt" id="zp-' + id + '-inhalt">';
     h += '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>';
     if (s.bild) h += '<div class="zp-bilder">' + s.bild.map(function (b) { return '<figure>' + bild(b, '') + '</figure>'; }).join('') + '</div>';
     if (s.szene) h += '<div class="zp-szene">' + bild(s.szene, 'Strand bei Sonnenuntergang') + '<blockquote>„Ist es nicht wundervoll? Danke.“</blockquote></div>';
@@ -76,7 +79,7 @@
       return '<article class="zp-paket">' + (k.bild ? '<figure>' + bild(k.bild, k.n) + '</figure>' : '') + '<div><small>' + esc(k.w) + '</small><h5>' + esc(k.n) + '</h5><p>' + esc(k.x) + '</p><dl><dt>Allein</dt><dd>' + esc(k.a) + '</dd><dt>Familie (4)</dt><dd>' + esc(k.f) + '</dd></dl></div></article>';
     }).join('') + '</div>';
     if (s.bspnote) h += '<p class="zp-notiz">' + esc(s.bspnote) + '</p>';
-    h += auftrag(s.prompt) + tunLeiste(id) + '</article>';
+    h += auftrag(s.prompt) + tunLeiste(id) + '</div></article>';
     return h;
   }
 
@@ -220,8 +223,15 @@
   }
   window.sfZielOeffnen = oeffnen;
   window.sfZielKapitel = function () { var k = wurzel.querySelector('.zp-kapitel:not([hidden])'); return k ? k.getAttribute('data-kapitel-name').split(' ')[0] : ''; };
+  function schrittAuf(art, auf) {
+    if (!art || !art.classList.contains('zp-schritt') || window.ZP_AUSFUEHRLICH) return;
+    if (auf) wurzel.querySelectorAll('.zp-schritte > .zp-schritt:not(.zu)').forEach(function (x) { if (x !== art) schrittAuf(x, false); });
+    art.classList.toggle('zu', !auf);
+    var b = art.querySelector('.zp-auf'); b && b.setAttribute('aria-expanded', auf);
+  }
   function springe(id) {
     var el = document.getElementById(id); if (!el) return;
+    if (el.classList.contains('zp-schritt') && el.classList.contains('zu')) schrittAuf(el, true);
     var k = el.closest('.zp-kapitel');
     if (k && k.hidden) oeffnen(k.getAttribute('data-kapitel-name').split(' ')[0], false);
     if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
@@ -407,6 +417,12 @@
     }
     var rb = e.target.closest('[data-bereich]');
     if (rb) { rsel = +rb.getAttribute('data-bereich'); realitaet(); fortschritt(); return; }
+    var au = e.target.closest('[data-auf]') || (e.target.closest('.zp-schritt.zu') && !e.target.closest('a, button:not([data-auf])') ? e.target.closest('.zp-schritt.zu').querySelector('[data-auf]') : null);
+    if (au) {
+      var art = document.getElementById('zp-' + au.getAttribute('data-auf'));
+      if (art.classList.contains('zu')) springe(art.id); else schrittAuf(art, false);
+      return;
+    }
     var rm = e.target.closest('[data-rmodus]');
     if (rm) { rmodus = rm.getAttribute('data-rmodus'); realitaet(); fortschritt(); return; }
     var gh = e.target.closest('[data-gehe]');
