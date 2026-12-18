@@ -650,9 +650,9 @@ body[data-bp="zielplanung"] #zp-business .kopfzeile { margin-bottom: 18px; }
 .zpb-kachel.gut { box-shadow: inset 0 0 0 2px #3c8c5a; }
 .zpb-kachel.knapp { box-shadow: inset 0 0 0 2px #c0661f; }
 .zpb-urteil { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 15px; line-height: 1.45; }
-.zpb-urteil span { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 14px/24px var(--sans); text-align: center; }
-.zpb-urteil.gut { background: #e8f5ec; color: #1f4d30; } .zpb-urteil.gut span { background: #3c8c5a; }
-.zpb-urteil.knapp { background: #fdeee0; color: #6b3510; } .zpb-urteil.knapp span { background: #c0661f; }
+.zpb-urteil > span:first-child { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 14px/24px var(--sans); text-align: center; }
+.zpb-urteil.gut { background: #e8f5ec; color: #1f4d30; } .zpb-urteil.gut > span:first-child { background: #3c8c5a; }
+.zpb-urteil.knapp { background: #fdeee0; color: #6b3510; } .zpb-urteil.knapp > span:first-child { background: #c0661f; }
 .zpb-satz { margin: 0 0 12px; font-size: 16px; }
 .zpb-schalter { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; font-size: 14.5px; color: var(--text); cursor: pointer; }
 .zpb-schalter input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--fd); }
@@ -685,3 +685,14 @@ body[data-bp="zielplanung"] #zp-business .kopfzeile { margin-bottom: 18px; }
 .zp-textfassung-inhalt h3 { margin: 22px 0 8px; font-size: 22px; }
 .zp-textfassung-inhalt h4 { margin: 18px 0 6px; font: 700 16px/1.35 var(--sans); }
 .zp-textfassung-inhalt p, .zp-textfassung-inhalt ul { margin: 4px 0 8px; }
+.zpb-feld select { width: 100%; min-width: 0; font: 600 15px/1.3 var(--sans); color: var(--text); border: 1.5px solid var(--rand); border-radius: 10px; padding: 10px; background: #fffdf7; }
+.zpb-feld select:focus { outline: none; border-color: var(--f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 22%, transparent); }
+.zpb-zwischen { margin: 16px 0 8px; font: 700 13px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--fd); }
+.zpb-saeulen.eng { gap: 1px; height: 170px; }
+.zpb-saeulen.eng .zpb-saeule i { left: 0; right: 0; border-radius: 2px 2px 0 0; }
+.zpb-saeulen.eng .zpb-saeule em { bottom: -20px; }
+.zpb-kacheln.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .zpb-kacheln.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.zpb-rechenweg { margin: 10px 0 0; font-size: 13.5px; color: var(--grau); }
+.zpb-felder.dreier { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .zpb-felder.dreier { grid-template-columns: 1fr; } }
