@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 Stunde mit Justin · Sabo Finanzen</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="1-Stunde-Call mit Justin Sabo online buchen.">
+<link rel="icon" type="image/png" href="/bilder/favicon.png">
+<link rel="stylesheet" href="/schriften/schriften.css">
+<link rel="stylesheet" href="/stil.css">
+<style>
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; }
+  .rahmen { flex: 1; position: relative; }
+  .rahmen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--hg); }
+  /* Sobald das Buchungstool seine Höhe meldet: Rahmen so hoch wie der Inhalt, die Seite scrollt selbst (buchungsrahmen.js). */
+  html.rahmen-hoehe, html.rahmen-hoehe body { height: auto; }
+  html.rahmen-hoehe body { display: block; }
+  html.rahmen-hoehe .rahmen { position: static; }
+  html.rahmen-hoehe .rahmen iframe { position: static; display: block; }
+</style>
+<script src="/konfig.js"></script>
+</head>
+<body data-seite="business">
+<header id="kopf"></header>
+<div class="rahmen"><iframe id="tool" title="1-Stunde-Call buchen" allow="clipboard-write"></iframe></div>
+<noscript><p style="padding:16px">Bitte JavaScript einschalten, um den Call zu buchen.</p></noscript>
+<script>
+  // 1-Stunde-Call (Jay 18.12.): nur über den Knopf „1-Stunde-Call anfragen“ erreichbar, frei für jeden buchbar.
+  // Buchungstool-Terminart C („1 Stunde mit Justin“, im Kalender Kürzel P). Weitere Parameter werden durchgereicht.
+  var such = new URLSearchParams(window.location.search); such.set('art', 'C');
+  document.getElementById('tool').src = SF.BUCHUNGSTOOL + '?' + such.toString();
+</script>
+<script src="/buchungsrahmen.js?v=1" data-rahmen="tool"></script>
+<script src="/seite.js"></script>
+</body>
+</html>
