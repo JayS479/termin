@@ -47,24 +47,33 @@
   var GEZ = [['💶', 'Geld'], ['⚡', 'Energie'], ['⏳', 'Zeit']];
   var symbole = function (a) { return '<div class="zp-symbole">' + a.map(function (s, i) { return '<span style="--i:' + i + '"><i aria-hidden="true">' + s[0] + '</i>' + s[1] + '</span>'; }).join('') + '</div>'; };
 
+  // Jeder Schritt hat eigene Farbe + eigene Zeichnung (Traumwelt, Jay 18.12.): Sonnenaufgang → Meer → Abendrot
+  var FARBEN = [['#ef7d57', '#b8482a', '#fff0e9'], ['#f29b38', '#a85c0a', '#fff3e4'], ['#e9b730', '#8a6600', '#fff8df'], ['#9cc23f', '#56740f', '#f4f9e4'],
+    ['#4cb07a', '#21714a', '#e8f6ee'], ['#2fb3a3', '#126e62', '#e4f6f3'], ['#3aa5dd', '#166594', '#e5f3fb'], ['#5b86e5', '#2b53a8', '#e9effc'],
+    ['#7a6ee0', '#473ca8', '#eeecfb'], ['#a768d8', '#6a3199', '#f4ecfb'], ['#d763b0', '#952a73', '#fbecf6'], ['#ec6a86', '#ab3250', '#fdecf0'], ['#e0a030', '#8c5d08', '#fdf4e2']];
+  var IKONEN = ['ballon', 'haus', 'koffer', 'baum', 'schatz', 'schloss', 'leuchtturm', 'muehle', 'insel', 'kirschbaum', 'portal', 'steine', 'lagerfeuer'];
+  function farbe(i) { var f = FARBEN[i % FARBEN.length]; return '--f:' + f[0] + ';--fd:' + f[1] + ';--fh:' + f[2]; }
+
   function schritt(s, i) {
     var id = 'a' + (i + 1), h = '';
     if (R.von && i === R.von - 1) h += '<div class="zp-roots zeigen"><span aria-hidden="true">🌳</span><div><b>' + esc(R.text) + '</b><small>Ziel der Schritte ' + R.von + ' bis ' + R.bis + '</small></div></div>';
-    h += '<article class="zp-schritt anim" id="zp-' + id + '" data-schritt="' + id + '"><div class="nr">' + (i + 1) + '</div>';
+    h += '<article class="zp-schritt anim farbig" id="zp-' + id + '" data-schritt="' + id + '" style="' + farbe(i) + '"><div class="nr">' + (i + 1) + '</div>' +
+      '<img class="zp-bildikon" src="/bilder/ziele/deko-' + IKONEN[i % IKONEN.length] + '.svg" alt="" loading="lazy">';
     h += '<h3>' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>';
+    h += '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>';
     if (s.bild) h += '<div class="zp-bilder">' + s.bild.map(function (b) { return '<figure>' + bild(b, '') + '</figure>'; }).join('') + '</div>';
     if (s.szene) h += '<div class="zp-szene">' + bild(s.szene, 'Strand bei Sonnenuntergang') + '<blockquote>„Ist es nicht wundervoll? Danke.“</blockquote></div>';
     if (s.sinne) h += symbole(SINNE);
     if (s.gez) h += symbole(GEZ);
-    h += '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>';
     if (s.timeline) h += '<div class="zp-zeit">' + s.timeline.map(function (t, j) { return '<span style="--i:' + j + '">' + esc(t) + '</span>'; }).join('') + '</div><p class="zp-hilfe">Jede Leitfrage für jede Lebensphase beantworten. Varianten nebeneinander aufschreiben.</p>';
     (s.gruppen || []).forEach(function (g, j) { h += '<details class="zp-lf"' + (j === 0 ? ' open' : '') + '><summary>Leitfragen: ' + esc(g.g) + '</summary>' + liste(g.q) + '</details>'; });
     var r = [];
-    if (s.fragen && s.fragen.length) r.push(karte('Leitfragen', liste(s.fragen)));
     if (s.bsp && s.bsp.length) r.push(karte('Beispiele', liste(s.bsp)));
     r.push(karte('Fertig, wenn …', '<p>' + esc(s.fertig) + '</p>', 'ok'));
-    h += '<div class="zp-raster">' + r.join('') + '</div>';
-    if (s.pakete) h += '<h4 class="zp-pakete-titel">Beispielpakete</h4><div class="zp-pakete karussell">' + s.pakete.map(function (k) {
+    h += '<div class="zp-raster zwei">' + r.join('') + '</div>';
+    if (s.fragen && s.fragen.length) h += '<button type="button" class="zp-mehrknopf" data-mehr aria-expanded="false">Leitfragen zeigen <span aria-hidden="true">▾</span></button>' +
+      '<div class="zp-raster leitfragen">' + karte('Leitfragen', liste(s.fragen)) + '</div>';
+    if (s.pakete) h += '<h4 class="zp-pakete-titel">Bereits fertig gepackte <span>(Inspiration)</span></h4><div class="zp-pakete karussell">' + s.pakete.map(function (k) {
       return '<article class="zp-paket">' + (k.bild ? '<figure>' + bild(k.bild, k.n) + '</figure>' : '') + '<div><small>' + esc(k.w) + '</small><h5>' + esc(k.n) + '</h5><p>' + esc(k.x) + '</p><dl><dt>Allein</dt><dd>' + esc(k.a) + '</dd><dt>Familie (4)</dt><dd>' + esc(k.f) + '</dd></dl></div></article>';
     }).join('') + '</div>';
     if (s.bspnote) h += '<p class="zp-notiz">' + esc(s.bspnote) + '</p>';
@@ -74,22 +83,20 @@
 
   var lp = document.getElementById('zp-lebensplanung-inhalt');
   lp.innerHTML =
-    '<div class="zp-fortschritt" data-fortschritt><b></b><div class="balken"><i></i></div><button type="button" data-zuruecksetzen>Zurücksetzen</button></div>' +
+    '<div class="zp-fortschritt" data-fortschritt><button type="button" class="zp-naechster" data-naechster title="Zum ersten offenen Schritt"><b></b><span aria-hidden="true">→</span></button><div class="balken"><i></i></div><button type="button" data-zuruecksetzen>Zurücksetzen</button></div>' +
     '<div class="zp-hinweise">' +
-      '<div class="zeigen"><span class="sym" aria-hidden="true">⚠️</span><h4>Hinweis</h4><p>' + esc(A.hinweis) + '</p></div>' +
+      '<div class="zeigen breit"><span class="sym" aria-hidden="true">⚠️</span><h4>Hinweis</h4><p>' + esc(A.hinweis) + '</p></div>' +
       '<div class="zeigen" style="--v:.1s"><span class="sym" aria-hidden="true">⏳</span><h4>Zeit</h4><p>' + esc(A.zeit) + '</p></div>' +
       '<div class="zeigen" style="--v:.2s"><span class="sym" aria-hidden="true">📖</span><h4>Tipp</h4><p>' + esc(A.tipp) + '</p></div>' +
     '</div>' +
-    '<div class="zp-glas"><div class="augenbraue">Teil 1 · Zielausarbeitung</div><h2 style="margin-bottom:10px">Dreizehn Schritte, von oben nach unten.</h2>' +
-    '<p class="lead" style="margin-bottom:26px">Vom ersten Wunsch bis zum Gespräch mit anderen. Wo eine KI hilft, steht der Auftrag zum Kopieren dabei. Hak ab, was erledigt ist.</p></div>' +
     '<nav class="zp-uebersicht" aria-label="Schritte der Lebensplanung">' + A.t1.map(function (s, i) {
-      return '<a href="#zp-a' + (i + 1) + '" data-zu="a' + (i + 1) + '"><b>' + (i + 1) + '</b><div><span>' + esc(s.t) + '</span><small>' + esc(s.k) + '</small>' + (R.von && i >= R.von - 1 && i <= R.bis - 1 ? '<span class="rt">🌳 Roots</span>' : '') + '</div></a>';
+      return '<a href="#zp-a' + (i + 1) + '" data-zu="a' + (i + 1) + '" class="farbig" style="' + farbe(i) + '"><b>' + (i + 1) + '</b><div><span>' + esc(s.t) + '</span><small>' + esc(s.k) + '</small>' + (R.von && i >= R.von - 1 && i <= R.bis - 1 ? '<span class="rt">🌳 Roots</span>' : '') + '</div></a>';
     }).join('') +
       '<a class="x" href="#zp-zwischen"><b>★</b><div><span>Zwischenziel</span><small>Ziele ausgearbeitet</small></div></a>' +
       '<a class="x" href="#zp-realitaet"><b>→</b><div><span>Realitätscheck</span><small>' + A.t2.map(function (x) { return esc(x.t); }).join(' · ') + '</small></div></a>' +
     '</nav>' +
     '<div class="zp-schritte" style="margin-top:56px"><span class="fuellung" aria-hidden="true"></span>' + A.t1.map(schritt).join('') + '</div>' +
-    '<div class="zp-zwischen zeigen" id="zp-zwischen"><b>★</b><p>' + esc(A.zwischen) + '</p></div>' +
+    '<div class="zp-zwischen zeigen" id="zp-zwischen"><img class="zp-bildikon" src="/bilder/ziele/deko-gipfel.svg" alt="" loading="lazy"><b>★</b><p>' + esc(A.zwischen) + '</p></div>' +
     callKasten('Ziele ausgearbeitet? Lass uns drüber sprechen.', 'In einem Call schauen wir gemeinsam auf dein Lebens-Exposé, deinen Stundenwert und den Weg dorthin.');
 
 
@@ -148,7 +155,7 @@
       '<div class="zp-detail" data-schritt="' + id + '"><h3>' + esc(s.e) + ' ' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>' +
       '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>' +
       (s.spalten ? '<h4 class="zp-fotos-titel">So kann deine Seite oben aussehen</h4>' + fotoSpalten(s.spalten) : '') +
-      '<div class="zp-raster">' + karte('Leitfragen', liste(s.fragen)) + karte('Beispiele', liste(s.bsp)) + '</div>' +
+      '<div class="zp-raster">' + karte('Beispiele', liste(s.bsp)) + karte('Leitfragen', liste(s.fragen)) + '</div>' +
       auftrag(s.prompt) + tunLeiste(id) + weiterLeiste(rsel) + '</div>' +
       '<p class="zp-parallel">Parallel statt nacheinander: Alle Bereiche wirken aufeinander zurück.</p>';
   }
@@ -191,6 +198,7 @@
     });
     document.querySelectorAll('.zp-weg').forEach(function (b) { b.setAttribute('aria-expanded', b.getAttribute('data-zp-oeffnen') === name); });
     window.sfSprung && window.sfSprung();
+    window.sfZielLand && window.sfZielLand();
     if (ziel && scrollen !== false) setTimeout(function () { ziel.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' }); }, 30);
     fuellen();
   }
@@ -217,24 +225,63 @@
   // Je weiter unten, desto kühler (warm → kalt).
   (function () {
     var land = document.createElement('div');
-    land.className = 'zp-land'; land.setAttribute('aria-hidden', 'true');
+    land.className = 'zp-land'; land.setAttribute('aria-hidden', 'true'); land.setAttribute('data-welt', 'leben');
+    // Drei Welten (Jay 18.12.): Lebensplanung = grüner Weg am Tag, Shortcut = Küstenweg in den Sonnenuntergang,
+    // Realitätscheck = Blaue Stunde mit Sternen. Gewechselt wird weich beim Scrollen, je nachdem, welches Kapitel gerade oben ist.
+    var welt = function (name, extra) {
+      return '<div class="zp-welt" data-welt="' + name + '"><div class="wh"></div><i class="ws"></i>' + extra +
+        '<div class="wb"></div><div class="wg"></div><div class="wd"></div></div>';
+    };
+    var STERNE = '';
+    for (var st = 0; st < 46; st++) STERNE += '<i style="left:' + ((st * 37.3) % 100).toFixed(1) + '%;top:' + ((st * 53.7) % 92).toFixed(1) + '%;--d:' + ((st % 7) * .6).toFixed(1) + 's"></i>';
     land.innerHTML = '<div class="himmel"></div><i class="sonne"></i><img class="berge" src="/bilder/ziele/land-berge.svg" alt="">' +
       '<img class="huegel" src="/bilder/ziele/land-huegel.svg" alt=""><div class="kachel"></div><img class="wiese" src="/bilder/ziele/land-wiese.svg" alt="">' +
-      '<div class="deko"></div><div class="kuehl"></div>';
+      '<div class="deko"></div><div class="kuehl"></div>' +
+      welt('shortcut', '<svg class="wf" viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 120V96q90-30 180-8q60-40 150-22q70 10 120 34zM980 120q40-46 110-52q50-30 96-4q60-6 96 30q60-20 120 0q60 4 198 8v20z" fill="#3b2f5e" opacity=".55"/><path d="M0 116h1600v4H0z" fill="#fff" opacity=".35"/></svg>') +
+      welt('realitaet', '<div class="wst">' + STERNE + '</div><svg class="wf" viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 120V70l90-34l70 26l110-50l120 54l80-22l130 46l90-30l140-48l120 50l90-18l120 44l110-56l130 48l90-20l100 30v54z" fill="#2a2d5c"/><path d="M0 120V92l140-18l120 20l160-26l150 24l170-14l130 18l160-22l150 20l120-12l100 10v28z" fill="#3c3f72"/></svg>');
     document.body.insertBefore(land, document.body.firstChild);
-    // Traumwelt am Wegesrand: eigene Zeichnungen, abwechselnd links/rechts (Jay 18.12.)
-    var DEKO = ['schloss', 'ballon', 'muehle', 'insel', 'regenbogen', 'leuchtturm'];
-    var deko = land.querySelector('.deko'), wiese = land.querySelector('.wiese'), kachel = land.querySelector('.kachel');
-    for (var n = 0; n < 24; n++) {
-      var d = document.createElement('img');
-      d.src = '/bilder/ziele/deko-' + DEKO[n % DEKO.length] + '.svg'; d.alt = '';
-      d.className = 'deko-' + DEKO[n % DEKO.length] + (n % 2 ? ' rechts' : ' links');
-      d.style.setProperty('--n', n);
-      deko.appendChild(d);
+
+    // Zeichnungen am Wegesrand, je Welt eigene Akzente, abwechselnd links/rechts (eigene Zeichnungen, nichts nachgebaut)
+    function streuen(ziel, liste, anzahl) {
+      for (var n = 0; n < anzahl; n++) {
+        var d = document.createElement('img'), name = liste[n % liste.length];
+        d.src = '/bilder/ziele/deko-' + name + '.svg'; d.alt = ''; d.loading = 'lazy';
+        d.className = 'deko-' + name + (n % 2 ? ' rechts' : ' links');
+        d.style.setProperty('--n', n);
+        ziel.appendChild(d);
+      }
     }
+    var deko = land.querySelector('.deko'), wiese = land.querySelector('.wiese'), kachel = land.querySelector('.kachel');
+    streuen(deko, ['schloss', 'ballon', 'haus', 'muehle', 'kirschbaum', 'insel', 'baum', 'regenbogen', 'koffer', 'schatz', 'portal', 'leuchtturm'], 24);
+    var W = {};
+    [['shortcut', ['segelboot', 'palme', 'insel', 'leuchtturm', 'ballon', 'palme', 'segelboot', 'schatz']], ['realitaet', ['wegweiser', 'lagerfeuer', 'gipfel', 'steine', 'portal', 'schatz']]].forEach(function (w) {
+      var el = land.querySelector('.zp-welt[data-welt="' + w[0] + '"]');
+      W[w[0]] = { el: el, h: el.querySelector('.wh'), s: el.querySelector('.ws'), b: el.querySelector('.wb'), g: el.querySelector('.wg'), d: el.querySelector('.wd') };
+      streuen(W[w[0]].d, w[1], 16);
+    });
+
+    // Himmel im Shortcut: golden → Abendrot → Blau/Lila (Farben werden beim Scrollen gemischt)
+    var ABEND = [
+      { p: 0, h: ['#ffe7b8', '#ffd59a', '#ffc98a'], s: '#fff3cc', y: 5, t: [255, 200, 140, .12] },
+      { p: .5, h: ['#ee6f5c', '#ff9a5a', '#ffc46c'], s: '#ffd27a', y: 15, t: [255, 120, 90, .26] },
+      { p: 1, h: ['#26336d', '#6a4c99', '#f08a8c'], s: '#ff7f5a', y: 27, t: [28, 36, 96, .4] }
+    ];
+    var hex = function (c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; };
+    var mische = function (a, b, t) { a = hex(a); b = hex(b); return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')'; };
+    function abend(p) {
+      var i = p < .5 ? 0 : 1, a = ABEND[i], b = ABEND[i + 1], t = (p - a.p) / (b.p - a.p), w = W.shortcut;
+      w.h.style.background = 'linear-gradient(180deg,' + mische(a.h[0], b.h[0], t) + ' 0%,' + mische(a.h[1], b.h[1], t) + ' 55%,' + mische(a.h[2], b.h[2], t) + ' 100%)';
+      w.s.style.background = mische(a.s, b.s, t);
+      w.s.style.boxShadow = '0 0 70px 34px ' + mische(a.s, b.s, t).replace('rgb', 'rgba').replace(')', ',.55)');
+      w.s.style.top = (a.y + (b.y - a.y) * t).toFixed(2) + 'vh';
+      var c = a.t.map(function (v, k) { return v + (b.t[k] - v) * t; });
+      w.g.style.background = 'linear-gradient(180deg, rgba(' + c.slice(0, 3).map(Math.round).join(',') + ',' + Math.min(.75, c[3] * 2.2).toFixed(2) + ') 0%, rgba(' + c.slice(0, 3).map(Math.round).join(',') + ',' + c[3].toFixed(2) + ') 30%, rgba(' + c.slice(0, 3).map(Math.round).join(',') + ',' + (c[3] * .6).toFixed(2) + ') 100%)';
+    }
+
     var ebenen = [['sonne', .05], ['berge', .14], ['huegel', .32]].map(function (e) { return [land.querySelector('.' + e[0]), e[1]]; });
     var kuehl = land.querySelector('.kuehl'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, wartet = false;
-    var WIESE = .62;
+    var scK = document.getElementById('zp-shortcut'), rcK = document.getElementById('zp-realitaet-kapitel');
+    var WIESE = .62, jetzt = 'leben', letzteP = -1;
     function bewegen() {
       wartet = false;
       if (document.body.getAttribute('data-bp') !== 'zielplanung') return;
@@ -246,12 +293,27 @@
       kachel.style.top = Math.max(0, kachelOben).toFixed(1) + 'px';
       kachel.style.backgroundPositionY = (Math.min(0, kachelOben) % startH).toFixed(1) + 'px';
       deko.style.transform = 'translate3d(0,' + oben.toFixed(1) + 'px,0)';
-      kuehl.style.opacity = Math.max(0, Math.min(.85, (window.scrollY - 150) / 1500)).toFixed(3);
+      kuehl.style.opacity = Math.max(0, Math.min(.45, (window.scrollY - 150) / 2500)).toFixed(3);
+
+      // Welche Welt? Das Kapitel, das gerade die obere Bildhälfte füllt
+      var neu = 'leben', p = 0, sc = scK && !scK.hidden ? scK.getBoundingClientRect() : null, rc = rcK && !rcK.hidden ? rcK.getBoundingClientRect() : null;
+      if (sc && sc.top < vh * .55 && sc.bottom > vh * .3) { neu = 'shortcut'; p = Math.max(0, Math.min(1, (vh * .55 - sc.top) / Math.max(1, sc.height - vh * .5))); }
+      if (rc && rc.top < vh * .55) { neu = 'realitaet'; p = 1; }
+      if (neu !== jetzt) { jetzt = neu; land.setAttribute('data-welt', neu); }
+      if (scK && !scK.hidden && Math.abs(p - letzteP) > .002) { letzteP = p; abend(p); }
+      ['shortcut', 'realitaet'].forEach(function (n) {
+        var w = W[n], k = n === 'shortcut' ? sc : rc;
+        if (!k) return;
+        var weg = (vh - (k.top)) * WIESE;   // ab dem Moment, wo das Kapitel unten auftaucht
+        w.b.style.backgroundPositionY = (-(y * WIESE) % (5.2 * vh)).toFixed(1) + 'px';
+        w.d.style.transform = 'translate3d(0,' + (-weg).toFixed(1) + 'px,0)';
+      });
     }
     window.addEventListener('scroll', function () { if (!wartet) { wartet = true; requestAnimationFrame(bewegen); } }, { passive: true });
     window.addEventListener('resize', bewegen);
+    window.sfZielLand = bewegen;
     new MutationObserver(bewegen).observe(document.body, { attributes: true, attributeFilter: ['data-bp'] });
-    bewegen();
+    abend(0); bewegen();
   })();
 
   // ---------- Logo „Sabo Finanzen“ (Jay 18.12.): in der Zielplanung erst ganz nach oben, erst von oben aus zur Startseite ----------
@@ -314,6 +376,15 @@
     if (rb) { rsel = +rb.getAttribute('data-bereich'); realitaet(); fortschritt(); return; }
     var gh = e.target.closest('[data-gehe]');
     if (gh) { rsel = +gh.getAttribute('data-gehe'); realitaet(); fortschritt(); springe('zp-realitaet'); return; }
+    // Fortschritt antippen → zum ersten Schritt, der noch nicht erledigt ist (Jay 18.12.)
+    if (e.target.closest('[data-naechster]')) {
+      var offenIdx = -1;
+      A.t1.some(function (_, i) { if (!stand.erledigt['a' + (i + 1)]) { offenIdx = i; return true; } return false; });
+      springe(offenIdx < 0 ? 'zp-zwischen' : 'zp-a' + (offenIdx + 1));
+      return;
+    }
+    var mk = e.target.closest('[data-mehr]');
+    if (mk) { var ar = mk.closest('.zp-schritt'); var auf = !ar.classList.contains('mehr-offen'); ar.classList.toggle('mehr-offen', auf); mk.setAttribute('aria-expanded', auf); mk.firstChild.textContent = auf ? 'Leitfragen ausblenden ' : 'Leitfragen zeigen '; return; }
     var z = e.target.closest('[data-zuruecksetzen]');
     if (z) { stand = { erledigt: {}, notizen: {} }; sichern(); wurzel.querySelectorAll('[data-notiz]').forEach(function (t) { t.value = ''; }); wurzel.querySelectorAll('[data-erledigt]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.textContent = 'Als erledigt markieren'; }); realitaet(); fortschritt(); }
   });

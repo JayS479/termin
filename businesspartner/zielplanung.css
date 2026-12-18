@@ -407,3 +407,130 @@ body[data-bp="zielplanung"] .abschluss .nur-ziel::after { content: '★'; positi
 .zp-auftragskiste .zp-kern ul { counter-reset: zpk; }
 .zp-auftragskiste .zp-kern li { counter-increment: zpk; padding-left: 46px; min-height: 34px; }
 .zp-auftragskiste .zp-kern li::before { content: counter(zpk); transform: none; left: 0; top: .05em; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--text); font: 800 15px/32px var(--sans); text-align: center; }
+
+/* ===================== Traumwelten (Jay 18.12.) ===================== */
+/* Shortcut = Küstenweg in den Sonnenuntergang, Realitätscheck = Blaue Stunde. Weich überblendet. */
+.zp-land .zp-welt { top: 0; height: 100%; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s 1s; will-change: opacity; }
+.zp-land[data-welt="shortcut"] .zp-welt[data-welt="shortcut"], .zp-land[data-welt="realitaet"] .zp-welt[data-welt="realitaet"] { opacity: 1; visibility: visible; transition: opacity 1s ease, visibility 0s; }
+.zp-welt > * { position: absolute; left: 0; width: 100%; }
+.zp-welt .wh { top: 0; height: 32vh; }
+.zp-welt .ws { left: auto; right: 5%; width: clamp(70px, 9vw, 130px); aspect-ratio: 1; border-radius: 50%; }
+.zp-welt .wf { top: calc(32vh - 9vh); height: 9vh; }
+.zp-welt .wb { top: 32vh; bottom: 0; height: auto; }
+.zp-welt .wg { top: 32vh; bottom: 0; height: auto; }
+.zp-welt .wd { top: 32vh; height: 0; }
+.zp-welt .wd img { position: absolute; top: calc(30vh + var(--n) * 62vh); width: clamp(100px, 12vw, 200px); height: auto; filter: drop-shadow(0 10px 14px rgba(20, 30, 60, .25)); }
+.zp-welt .wd img.links { left: clamp(4px, 3vw, 60px); }
+.zp-welt .wd img.rechts { right: clamp(4px, 3vw, 60px); }
+.zp-welt .wd img.deko-segelboot { animation: zp-schaukeln 6s ease-in-out infinite; }
+.zp-welt .wd img.deko-ballon { animation: zp-schweben 7s ease-in-out infinite; }
+@keyframes zp-schaukeln { 50% { rotate: 3deg; translate: 0 -6px; } }
+/* Küste */
+.zp-welt[data-welt="shortcut"] .wb { background: url(/bilder/ziele/land-kueste-kachel.svg) 0 0 / 100% 520vh repeat-y; }
+.zp-welt[data-welt="shortcut"] .ws { top: 5vh; z-index: 0; }
+.zp-welt[data-welt="shortcut"] .wf, .zp-welt[data-welt="shortcut"] .wb, .zp-welt[data-welt="shortcut"] .wg, .zp-welt[data-welt="shortcut"] .wd { z-index: 1; }
+.zp-welt[data-welt="shortcut"] .wg { mix-blend-mode: multiply; }
+/* Blaue Stunde */
+.zp-welt[data-welt="realitaet"] .wh { background: linear-gradient(180deg, #141a3d 0%, #34397a 55%, #d98c7a 100%); }
+.zp-welt[data-welt="realitaet"] .wst { top: 0; height: 30vh; }
+.zp-welt[data-welt="realitaet"] .wst i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: zp-funkeln 3.2s var(--d) ease-in-out infinite; }
+@keyframes zp-funkeln { 50% { opacity: .25; } }
+.zp-welt[data-welt="realitaet"] .ws { top: 6vh; right: 22%; width: clamp(46px, 5vw, 74px); background: transparent; box-shadow: inset -14px -4px 0 0 #fff4cf; filter: drop-shadow(0 0 18px rgba(255, 240, 190, .7)); }
+.zp-welt[data-welt="realitaet"] .wb { background: url(/bilder/ziele/land-wiese-kachel.svg) 0 0 / 100% 520vh repeat-y; filter: brightness(.78) saturate(.85); }
+.zp-welt[data-welt="realitaet"] .wg { background: linear-gradient(180deg, rgba(217, 140, 122, .35), rgba(40, 50, 110, .38) 35%, rgba(30, 36, 90, .45)); }
+.zp-welt[data-welt="realitaet"] .wd img.deko-lagerfeuer { filter: drop-shadow(0 0 22px rgba(255, 170, 60, .85)); animation: zp-flackern 2.4s ease-in-out infinite; }
+@keyframes zp-flackern { 50% { filter: drop-shadow(0 0 34px rgba(255, 150, 50, 1)); } }
+@media (prefers-reduced-motion: reduce) { .zp-welt * { animation: none !important; } }
+@media (max-width: 620px) { .zp-welt .wd img { width: 84px; opacity: .9; } .zp-land .deko img { width: 92px; } }
+
+/* Realitätscheck liegt jetzt auch in der Landschaft: Milchglas statt Sand */
+body[data-bp="zielplanung"] #zp-realitaet.zp-sand { background: transparent; border: 0; }
+body[data-bp="zielplanung"] #zp-realitaet .kopfzeile, body[data-bp="zielplanung"] #zp-realitaet-inhalt { background: rgba(253, 250, 242, .93); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 24px; padding: clamp(18px, 2.6vw, 30px); box-shadow: 0 16px 40px rgba(20, 26, 70, .25); }
+body[data-bp="zielplanung"] #zp-realitaet .kopfzeile { margin-bottom: 18px; }
+body[data-bp="zielplanung"] #zp-realitaet .kopfzeile h2 { background: linear-gradient(90deg, #2b2f63, #e08a1e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- Bunte Schritt-Karten: jede mit eigener Farbe + Zeichnung ---------- */
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.farbig { border-top: 7px solid var(--f); background: linear-gradient(180deg, var(--fh) 0, rgba(253, 250, 242, .93) 170px); }
+.zp-schritt.farbig .nr { border-color: var(--f); color: var(--fd); }
+.zp-schritt.farbig.sichtbar .nr { background: var(--f); border-color: var(--f); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); box-shadow: 0 0 0 6px color-mix(in srgb, var(--f) 22%, transparent); }
+.zp-schritt.farbig.erledigt .nr { background: #15130e; border-color: #15130e; color: var(--gold-hell); }
+.zp-schritt.farbig > .unter { color: var(--fd); font-weight: 600; }
+.zp-schritt.farbig > h3 { padding-right: clamp(80px, 12vw, 140px); }
+.zp-schritt .zp-bildikon { position: absolute; right: clamp(10px, 2vw, 26px); top: -54px; width: clamp(86px, 10vw, 136px); height: auto; filter: drop-shadow(0 12px 14px rgba(40, 40, 30, .2)); animation: zp-schweben 8s ease-in-out infinite; pointer-events: none; }
+.zp-schritt.farbig .zp-kern { background: linear-gradient(135deg, #15130e 60%, color-mix(in srgb, var(--f) 35%, #15130e)); }
+.zp-schritt.farbig .zp-kern::before { background: radial-gradient(circle, color-mix(in srgb, var(--f) 45%, transparent), transparent 70%); }
+.zp-schritt.farbig .zp-kern h4 { color: color-mix(in srgb, var(--f) 55%, #fff); }
+.zp-schritt.farbig .zp-kern li::before { background: var(--f); }
+.zp-schritt.farbig .zp-karte { border-color: color-mix(in srgb, var(--f) 30%, #fff); }
+.zp-schritt.farbig .zp-karte h4 { color: var(--fd); }
+.zp-schritt.farbig .zp-karte.ok { background: var(--fh); border: 1.5px solid var(--f); }
+.zp-uebersicht a.farbig { border-left: 5px solid var(--f); }
+.zp-uebersicht a.farbig b { color: var(--fd); }
+.zp-uebersicht a.farbig:hover { border-color: var(--f); background: var(--fh); }
+.zp-zwischen .zp-bildikon { flex: none; width: clamp(70px, 8vw, 110px); order: 3; margin-left: auto; position: relative; z-index: 1; }
+@media (max-width: 620px) {
+  .zp-schritt .zp-bildikon { top: -40px; width: 78px; }
+  .zp-schritt.farbig > h3 { padding-right: 0; }
+}
+
+/* ---------- Fortschritt antippen = zum ersten offenen Schritt ---------- */
+.zp-fortschritt .zp-naechster { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 0; color: var(--text); background: none; }
+.zp-fortschritt .zp-naechster span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--text); font: 700 14px/1 var(--sans); transition: transform .25s; }
+.zp-fortschritt .zp-naechster:hover { background: none; }
+.zp-fortschritt .zp-naechster:hover span { transform: translateX(3px); }
+
+/* „Dein Auftrag“-Etikett im Fluss, damit nichts übereinander liegt */
+.zp-auftragskiste > .etikett { position: relative; top: auto; left: auto; margin: calc(-1 * clamp(22px, 3vw, 38px) - 17px) 0 18px; }
+
+/* Leitfragen & Beispiele: am Laptop immer offen, am Handy auf Knopfdruck */
+.zp-mehrknopf { display: none; }
+
+/* ---------- Handy (Jay 18.12.): weniger lesen, sauber übereinander ---------- */
+@media (max-width: 620px) {
+  .zp-weg .marke-klein { position: static; align-self: flex-start; margin-bottom: 14px; }
+  .zp-weg h3 { font-size: 32px; }
+  #zp-lebensplanung .zp-uebersicht { display: none; }
+  .zp-mehrknopf { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 6px; font: 700 14px/1 var(--sans); color: var(--fd, var(--gold-text)); background: var(--fh, #fff); border: 1.5px solid var(--f, var(--gold-hell)); border-radius: 999px; padding: 11px 16px; cursor: pointer; }
+  .zp-mehrknopf[aria-expanded="true"] span { display: inline-block; transform: rotate(180deg); }
+  .zp-schritt:not(.mehr-offen) > .zp-raster.leitfragen { display: none; }
+  .zp-schritt > .zp-hilfe, .zp-schritt:not(.mehr-offen) > .zp-notiz { display: none; }
+  .zp-auftragskiste .zp-raster > .zp-karte:not(.ok) { display: none; }
+  .zp-fortschritt { padding-left: 12px; }
+}
+
+/* ===================== Leicht lesbar (Jay 18.12.: „ADHS-freundlich“, Tiefe bleibt) ===================== */
+#zielplanung { --f: #cc9b00; --fd: #7d5f00; --fh: #fff7df; }
+/* Hinweis breit oben, Zeit + Tipp darunter */
+.zp-hinweise { grid-template-columns: 1fr 1fr; }
+.zp-hinweise > .breit { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; background: linear-gradient(120deg, #fff4d6, #fffaf0); border: 2px solid var(--gold); }
+.zp-hinweise > .breit .sym { margin: 0; font-size: 34px; }
+.zp-hinweise > .breit h4 { margin-bottom: 2px; }
+.zp-hinweise > .breit p { color: var(--text); font-size: 16.5px; font-weight: 500; }
+@media (max-width: 620px) { .zp-hinweise { grid-template-columns: 1fr; gap: 12px; margin-bottom: 26px; } .zp-hinweise > .breit { align-items: flex-start; } }
+/* „Was zu tun ist“: hell, eingerahmt, in der Farbe des Schritts, klare Schrift */
+#zielplanung .zp-kern, .zp-schritt.farbig .zp-kern { background: linear-gradient(180deg, #fff, var(--fh)); color: var(--text); border: 2.5px solid var(--f); border-radius: 20px; box-shadow: 0 10px 26px color-mix(in srgb, var(--f) 18%, transparent); padding: clamp(18px, 2.6vw, 28px); }
+#zielplanung .zp-kern::before { display: none; }
+#zielplanung .zp-kern h4, .zp-schritt.farbig .zp-kern h4 { display: inline-block; background: var(--f); color: #fff; padding: 8px 14px; border-radius: 999px; letter-spacing: .14em; margin-bottom: 14px; text-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
+#zielplanung .zp-kern li { font: 500 clamp(16.5px, 1.6vw, 18.5px)/1.55 var(--sans); padding-left: 30px; }
+#zielplanung .zp-kern li::before { content: '✓'; transform: none; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 50%; background: var(--f); color: #fff; font: 800 12px/20px var(--sans); text-align: center; }
+#zielplanung .zp-auftragskiste .zp-kern li { padding-left: 46px; }
+#zielplanung .zp-auftragskiste .zp-kern li::before { content: counter(zpk); top: .05em; width: 32px; height: 32px; font: 800 15px/32px var(--sans); background: var(--gold); color: var(--text); }
+.zp-sand .zp-kern { border-left-width: 2.5px !important; }
+/* Bilder unter „Was zu tun ist“ */
+.zp-schritt > .zp-bilder, .zp-schritt > .zp-szene, .zp-schritt > .zp-symbole { margin-top: 16px; }
+/* Beispiele + „Fertig, wenn“ nebeneinander, Leitfragen darunter */
+.zp-raster.zwei { grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) { .zp-raster.zwei { grid-template-columns: 1fr; } }
+.zp-raster.leitfragen .zp-karte ul { columns: 2 260px; column-gap: 28px; display: block; }
+.zp-raster.leitfragen .zp-karte li { break-inside: avoid; margin-bottom: 7px; }
+.zp-karte ul { font-size: 16px; line-height: 1.5; }
+.zp-pakete-titel span { font: 600 15px/1 var(--sans); color: var(--grau); }
+/* Realitätscheck kurz in drei Chips statt Absatz */
+.zp-kurz { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
+.zp-kurz span { background: #fff; border: 1px solid var(--gold-hell); border-radius: 999px; padding: 7px 14px; font-size: 14.5px; }
+.zp-kurz span:first-child { border-color: #e08a1e; } .zp-kurz span:first-child b { color: #a95f08; }
+.zp-kurz span:nth-child(2) { border-color: #2b2f63; } .zp-kurz span:nth-child(2) b { color: #2b2f63; }
+/* Zahlen klar lesbar (keine Mediävalziffern: „1“ sah aus wie „I“) */
+.zp-schritt .nr, .zp-uebersicht a b { font-family: var(--sans); font-weight: 800; font-variant-numeric: lining-nums; }
+.zp-uebersicht a b { font-size: 24px; }
+@media (max-width: 620px) { .zp-hinweise > .breit { flex-wrap: wrap; gap: 6px 12px; } .zp-hinweise > .breit p { flex-basis: 100%; } }

@@ -158,12 +158,13 @@
 
   var beobachter = 'IntersectionObserver' in window ? new IntersectionObserver(function (eintraege) {
     eintraege.forEach(function (e) {
-      if (!e.isIntersecting) return;
+      // Hohe Elemente (z. B. lange Kästen auf dem Handy) schon zeigen, sobald ein gutes Stück im Bild ist
+      if (!e.isIntersecting || (e.intersectionRatio < .18 && e.intersectionRect.height < 140)) return;
       e.target.classList.add('sichtbar');
       if (e.target.hasAttribute('data-zahl')) zaehlen(e.target);
       beobachter.unobserve(e.target);
     });
-  }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' }) : null;
+  }, { threshold: [0, .05, .1, .18], rootMargin: '0px 0px -40px 0px' }) : null;
 
   /** Elemente (neu) für Einblend-Animationen anmelden – auch nach dem Umschalten aufrufbar. */
   window.sfAnimieren = function (wurzel) {
