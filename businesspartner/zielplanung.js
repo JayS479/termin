@@ -27,7 +27,6 @@
   // „Lebensplanung Punkt 8“ im Text wird zum Knopf, der genau dorthin springt
   var verlinken = function (t) { return esc(t).replace(/Lebensplanung Punkt (\d+)/g, function (m, n) { return '<a class="zp-sprung" href="#zp-a' + n + '">Lebensplanung Punkt ' + n + ' →</a>'; }); };
   var liste = function (a) { return '<ul>' + (a || []).map(function (x) { return '<li>' + verlinken(x) + '</li>'; }).join('') + '</ul>'; };
-  var callKasten = function (titel, text) { return '<div class="zp-call zeigen"><div><h4>' + titel + '</h4><p>' + text + '</p></div><a class="knopf dunkel" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a></div>'; };
   var karte = function (titel, inhalt, extra) { return '<div class="zp-karte' + (extra ? ' ' + extra : '') + '"><h4>' + titel + '</h4>' + inhalt + '</div>'; };
   var AUFTRAEGE = [];
   function auftrag(text) {
@@ -97,7 +96,8 @@
     '</nav>' +
     '<div class="zp-schritte" style="margin-top:56px"><span class="fuellung" aria-hidden="true"></span>' + A.t1.map(schritt).join('') + '</div>' +
     '<div class="zp-zwischen zeigen" id="zp-zwischen"><img class="zp-bildikon" src="/bilder/ziele/deko-gipfel.svg" alt="" loading="lazy"><b>★</b><p>' + esc(A.zwischen) + '</p></div>' +
-    callKasten('Ziele ausgearbeitet? Lass uns drüber sprechen.', 'In einem Call schauen wir gemeinsam auf dein Lebens-Exposé, deinen Stundenwert und den Weg dorthin.');
+    // Statt Call-Kasten (Jay 18.12.): bei Fragen einfach eine E-Mail
+    '<div class="zp-call zp-fragen zeigen"><div><h4>Hast du Fragen?</h4><p>Dann schreib mir gerne eine E-Mail.</p></div><a class="knopf hell ziel-mail" href="mailto:' + ((window.SF && SF.MAIL) || 'justin.sabo@koenigswege.com') + '">✉ ' + ((window.SF && SF.MAIL) || 'justin.sabo@koenigswege.com') + '</a></div>';
 
 
   // Gezeichnete Platzhalter für die Foto-Kästchen der 6-Monats-Strategie
@@ -238,6 +238,7 @@
       '<img class="huegel" src="/bilder/ziele/land-huegel.svg" alt=""><div class="kachel"></div><img class="wiese" src="/bilder/ziele/land-wiese.svg" alt="">' +
       '<div class="deko"></div><div class="kuehl"></div>' +
       welt('shortcut', '<svg class="wf" viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 120V96q90-30 180-8q60-40 150-22q70 10 120 34zM980 120q40-46 110-52q50-30 96-4q60-6 96 30q60-20 120 0q60 4 198 8v20z" fill="#3b2f5e" opacity=".55"/><path d="M0 116h1600v4H0z" fill="#fff" opacity=".35"/></svg>') +
+      welt('alltag', '<svg class="wf" viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 120V84q120-40 260-16q140-34 300 4q160-36 320-2q150-30 300 6q140-26 420-6v50z" fill="#9cc27a"/><path d="M0 120V100q200-20 420-4q220-18 420 2q220-16 760-6v28z" fill="#86b468"/></svg>') +
       welt('realitaet', '<div class="wst">' + STERNE + '</div><svg class="wf" viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 120V70l90-34l70 26l110-50l120 54l80-22l130 46l90-30l140-48l120 50l90-18l120 44l110-56l130 48l90-20l100 30v54z" fill="#2a2d5c"/><path d="M0 120V92l140-18l120 20l160-26l150 24l170-14l130 18l160-22l150 20l120-12l100 10v28z" fill="#3c3f72"/></svg>');
     document.body.insertBefore(land, document.body.firstChild);
 
@@ -252,9 +253,9 @@
       }
     }
     var deko = land.querySelector('.deko'), wiese = land.querySelector('.wiese'), kachel = land.querySelector('.kachel');
-    streuen(deko, ['schloss', 'ballon', 'haus', 'muehle', 'kirschbaum', 'insel', 'baum', 'regenbogen', 'koffer', 'schatz', 'portal', 'leuchtturm'], 24);
+    streuen(deko, ['schloss', 'ballon', 'haus', 'kamera', 'muehle', 'kirschbaum', 'gitarre', 'insel', 'baum', 'kompass', 'regenbogen', 'koffer', 'polarlicht', 'schatz', 'buch', 'portal', 'fernglas', 'leuchtturm'], 36);
     var W = {};
-    [['shortcut', ['segelboot', 'palme', 'insel', 'leuchtturm', 'ballon', 'palme', 'segelboot', 'schatz']], ['realitaet', ['wegweiser', 'lagerfeuer', 'gipfel', 'steine', 'portal', 'schatz']]].forEach(function (w) {
+    [['shortcut', ['segelboot', 'palme', 'fisch', 'surfbrett', 'insel', 'leuchtturm', 'ballon', 'fisch', 'palme', 'kamera']], ['alltag', ['wecker', 'kaffee', 'laufschuh', 'checkliste', 'sonnenaufgang', 'hantel', 'buch', 'kompass']], ['realitaet', ['wegweiser', 'lagerfeuer', 'fernglas', 'gipfel', 'kompass', 'steine', 'polarlicht', 'buch', 'portal', 'schatz']]].forEach(function (w) {
       var el = land.querySelector('.zp-welt[data-welt="' + w[0] + '"]');
       W[w[0]] = { el: el, h: el.querySelector('.wh'), s: el.querySelector('.ws'), b: el.querySelector('.wb'), g: el.querySelector('.wg'), d: el.querySelector('.wd') };
       streuen(W[w[0]].d, w[1], 16);
@@ -280,7 +281,7 @@
 
     var ebenen = [['sonne', .05], ['berge', .14], ['huegel', .32]].map(function (e) { return [land.querySelector('.' + e[0]), e[1]]; });
     var kuehl = land.querySelector('.kuehl'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, wartet = false;
-    var scK = document.getElementById('zp-shortcut'), rcK = document.getElementById('zp-realitaet-kapitel');
+    var scK = document.getElementById('zp-shortcut'), rcK = document.getElementById('zp-realitaet-kapitel'), rcSek = document.getElementById('zp-realitaet'), rcIn = document.getElementById('zp-realitaet-inhalt');
     var WIESE = .62, jetzt = 'leben', letzteP = -1;
     function bewegen() {
       wartet = false;
@@ -299,10 +300,13 @@
       var neu = 'leben', p = 0, sc = scK && !scK.hidden ? scK.getBoundingClientRect() : null, rc = rcK && !rcK.hidden ? rcK.getBoundingClientRect() : null;
       if (sc && sc.top < vh * .55 && sc.bottom > vh * .3) { neu = 'shortcut'; p = Math.max(0, Math.min(1, (vh * .55 - sc.top) / Math.max(1, sc.height - vh * .5))); }
       if (rc && rc.top < vh * .55) { neu = 'realitaet'; p = 1; }
+      // Nach der Grenzkontrolle: ein neuer Tag beginnt, ab morgen tägliches Doing
+      var ar = rc && !rcSek.classList.contains('zu') ? rcSek.querySelector('.kopfzeile').getBoundingClientRect() : null;
+      if (ar && ar.top < vh * .6) neu = 'alltag';
       if (neu !== jetzt) { jetzt = neu; land.setAttribute('data-welt', neu); }
       if (scK && !scK.hidden && Math.abs(p - letzteP) > .002) { letzteP = p; abend(p); }
-      ['shortcut', 'realitaet'].forEach(function (n) {
-        var w = W[n], k = n === 'shortcut' ? sc : rc;
+      ['shortcut', 'realitaet', 'alltag'].forEach(function (n) {
+        var w = W[n], k = n === 'shortcut' ? sc : n === 'alltag' ? ar : rc;
         if (!k) return;
         var weg = (vh - (k.top)) * WIESE;   // ab dem Moment, wo das Kapitel unten auftaucht
         w.b.style.backgroundPositionY = (-(y * WIESE) % (5.2 * vh)).toFixed(1) + 'px';
@@ -375,7 +379,7 @@
     var rb = e.target.closest('[data-bereich]');
     if (rb) { rsel = +rb.getAttribute('data-bereich'); realitaet(); fortschritt(); return; }
     var gh = e.target.closest('[data-gehe]');
-    if (gh) { rsel = +gh.getAttribute('data-gehe'); realitaet(); fortschritt(); springe('zp-realitaet'); return; }
+    if (gh) { rsel = +gh.getAttribute('data-gehe'); realitaet(); fortschritt(); springe('zp-realitaet-inhalt'); return; }
     // Fortschritt antippen → zum ersten Schritt, der noch nicht erledigt ist (Jay 18.12.)
     if (e.target.closest('[data-naechster]')) {
       var offenIdx = -1;
@@ -385,6 +389,20 @@
     }
     var mk = e.target.closest('[data-mehr]');
     if (mk) { var ar = mk.closest('.zp-schritt'); var auf = !ar.classList.contains('mehr-offen'); ar.classList.toggle('mehr-offen', auf); mk.setAttribute('aria-expanded', auf); mk.firstChild.textContent = auf ? 'Leitfragen ausblenden ' : 'Leitfragen zeigen '; return; }
+    // Grenzkontrolle: Schranke hoch, Ampel grün, dann geht der Weg weiter (Paket kompakt, 6-Monats-Strategie)
+    if (e.target.closest('[data-grenze]')) {
+      var sek = document.getElementById('zp-realitaet');
+      sek.classList.add('offen');
+      setTimeout(function () {
+        sek.classList.remove('zu'); rsel = 0; realitaet(); fortschritt();
+        window.sfAnimieren && window.sfAnimieren(sek);
+        window.sfZielLand && window.sfZielLand();
+        var ziel = document.getElementById('zp-realitaet-inhalt');
+        var kopf = (document.getElementById('kopf') || {}).offsetHeight || 0, sprung = document.querySelector('.sprung');
+        window.scrollTo({ top: ziel.getBoundingClientRect().top + window.scrollY - kopf - (sprung ? sprung.offsetHeight : 0) - 20, behavior: ruhig ? 'auto' : 'smooth' });
+      }, ruhig ? 0 : 900);
+      return;
+    }
     var z = e.target.closest('[data-zuruecksetzen]');
     if (z) { stand = { erledigt: {}, notizen: {} }; sichern(); wurzel.querySelectorAll('[data-notiz]').forEach(function (t) { t.value = ''; }); wurzel.querySelectorAll('[data-erledigt]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.textContent = 'Als erledigt markieren'; }); realitaet(); fortschritt(); }
   });
