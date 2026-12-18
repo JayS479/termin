@@ -133,7 +133,7 @@
     // Paket ganzheitlich = alle vier, darin Paket kompakt = die ersten zwei (Jay 18.12.)
     rc.innerHTML = '<div class="zp-rpaket ganz"><div class="etikett"><b>Paket ganzheitlich</b><span>alle vier Bereiche</span></div>' +
       '<div class="zp-bereiche">' +
-        '<div class="zp-rpaket kompakt"><div class="etikett"><b>Paket kompakt</b><span>Dauer: 30 Min.</span></div><div class="reihe">' + A.t2.slice(0, 2).map(knopf).join('') + '</div></div>' +
+        '<div class="zp-rpaket kompakt"><div class="etikett"><b>Paket kompakt</b><span>Dauer: <b>30 Min.</b></span></div><div class="reihe">' + A.t2.slice(0, 2).map(knopf).join('') + '</div></div>' +
         '<div class="reihe rest">' + A.t2.slice(2).map(function (x, i) { return knopf(x, i + 2); }).join('') + '</div>' +
       '</div></div>' +
       '<div class="zp-detail" data-schritt="' + id + '"><h3>' + esc(s.e) + ' ' + esc(s.t) + '</h3><p class="unter">' + esc(s.k) + '</p>' +
@@ -202,6 +202,30 @@
     if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(function () { hin(false); }, 50); }, { once: true });
   }
   window.sfZielSprung = springe;
+
+  // ---------- Landschaft mit Parallax hinter Kopf + Überblick (Jay 18.12.) ----------
+  // Himmel steht, Berge wandern langsam, Hügel mittel, Wiese mit Weg am schnellsten → man „geht“ den Weg beim Scrollen.
+  // Je weiter unten, desto kühler (warm → kalt).
+  (function () {
+    var land = document.createElement('div');
+    land.className = 'zp-land'; land.setAttribute('aria-hidden', 'true');
+    land.innerHTML = '<div class="himmel"></div><i class="sonne"></i><img class="berge" src="/bilder/ziele/land-berge.svg" alt="">' +
+      '<img class="huegel" src="/bilder/ziele/land-huegel.svg" alt=""><img class="wiese" src="/bilder/ziele/land-wiese.svg" alt=""><div class="kuehl"></div>';
+    document.body.insertBefore(land, document.body.firstChild);
+    var ebenen = [['sonne', .05], ['berge', .14], ['huegel', .32], ['wiese', .62]].map(function (e) { return [land.querySelector('.' + e[0]), e[1]]; });
+    var kuehl = land.querySelector('.kuehl'), still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, wartet = false;
+    function bewegen() {
+      wartet = false;
+      if (document.body.getAttribute('data-bp') !== 'zielplanung') return;
+      var y = window.scrollY;
+      if (!still) ebenen.forEach(function (e) { e[0].style.transform = 'translate3d(0,' + (-y * e[1]).toFixed(1) + 'px,0)'; });
+      kuehl.style.opacity = Math.max(0, Math.min(1, (y - 150) / 1500)).toFixed(3);
+    }
+    window.addEventListener('scroll', function () { if (!wartet) { wartet = true; requestAnimationFrame(bewegen); } }, { passive: true });
+    window.addEventListener('resize', bewegen);
+    new MutationObserver(bewegen).observe(document.body, { attributes: true, attributeFilter: ['data-bp'] });
+    bewegen();
+  })();
 
   // ---------- Zeitleiste füllt sich beim Scrollen ----------
   var spur = wurzel.querySelector('.zp-schritte'), fuellung = spur.querySelector('.fuellung'), wartet = false;
