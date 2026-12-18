@@ -136,17 +136,17 @@ window.SF_ZIELPLANUNG = {
         "bsp": ["Engpass Zeit: Assistenz einstellen"]
       },
       {
-        "t": "Tägliche Aktivitäten & Umfeld", "k": "die Person werden, die du sein willst", "e": "🧭",
-        "tun": ["Erstelle eine Kalendereinladung namens „Dominos“, die Montag bis Freitag immer drin ist. Hinterlege darin dein Lebens-Exposé, deinen Podcast und alles, was dich irgendwie an deine Ziele erinnert.", "Täglich: Dominos öffnen und die 6-Monats-Strategie mindestens einmal anschauen.", "Lege deine täglichen Aktivitäten darauf aus, die Person zu werden, die du sein willst, deine Ziele zu erreichen und deinen Rahmen einzuhalten.", "Business-Aktivitäten.", "Musik von Menschen hören, die die Lebenseinstellung haben, die du haben willst.", "Serien schauen, deren Hauptfigur diese Lebenseinstellung hat.", "Dich mit Menschen umgeben, die eine ähnliche Lebenseinstellung haben oder dich in einem Bereich weiterbringen: Spaß, Entwicklung, Polarität."],
-        "fragen": ["Welche Aktivitäten bringen mich jeden Tag meinem Ziel näher?", "Welche Musik, Serien und Menschen in meinem Umfeld helfen mir, mein Denken, Reden und Handeln in Einklang zu bringen und zu meiner Wunschidentität zu kommen?", "Denken → Reden → Handeln: Nur wenn die im Einklang sind, bist du authentisch."],
-        "bsp": ["Täglich: Lesen, etwas, das Geld bringt, Sport, Meditation, Dehnen, ein Umfeld, das passt"]
-      },
-      {
         "t": "6-Monats-Strategie", "k": "Body, Being, Business, Balance", "e": "🎯",
         "tun": ["Entwirf eine 6-Monats-Strategie mit vier Bereichen.", "Body: welche sportlichen und körperlichen Ziele du hast.", "Being: welche Ziele du als Person hast, zum Beispiel Bücher lesen.", "Business: welche Business-Ziele du in den nächsten 6 Monaten hast.", "Balance: was dich im Gleichgewicht hält.", "Mach zu jedem Ziel ein Bild von dir selbst in der Situation, und darunter in Stichpunkten beschrieben, was es ist.", "Als PDF oder Bild, mit den einzelnen Schritten, die dich dorthin führen, sodass du es jeden Tag anschauen kannst. Hinterlege es in Dominos."],
         "fragen": ["Wo will ich in 6 Monaten körperlich stehen?", "Wer will ich in 6 Monaten als Person sein?", "Was will ich in 6 Monaten im Business erreicht haben?", "Was hält mich dabei im Gleichgewicht?"],
         "bsp": ["Body: Kniebeuge 160 kg, Kreuzheben 160 kg, Bankdrücken 95–100 kg", "Being: Buch fertig überarbeiten, 6 Bücher im Jahr, täglich 5 Minuten atmen", "Business: Ziel aus deinem Machbarkeitscheck", "Balance: Asien-Reise starten, Wing Chun, Meditation"],
         "prompt": "Erstelle aus meinem Lebens-Exposé eine 6-Monats-Strategie auf einer Seite, als PDF oder Bild zum täglichen Anschauen. Vier Bereiche: Body (sportliche und körperliche Ziele), Being (Ziele als Person, zum Beispiel Bücher), Business (Business-Ziele) und Balance (was mich im Gleichgewicht hält). Zu jedem Ziel ein Bild von mir selbst in der Situation (ich lade Fotos von mir hoch), darunter in kurzen Stichpunkten, was es ist und welche Schritte dorthin führen, Monat für Monat. Klar gestaltet und auf einen Blick lesbar."
+      },
+      {
+        "t": "Tägliche Aktivitäten & Umfeld", "k": "die Person werden, die du sein willst", "e": "🧭",
+        "tun": ["Erstelle eine Kalendereinladung namens „Dominos“, die Montag bis Freitag immer drin ist. Hinterlege darin dein Lebens-Exposé, deinen Podcast und alles, was dich irgendwie an deine Ziele erinnert.", "Täglich: Dominos öffnen und die 6-Monats-Strategie mindestens einmal anschauen.", "Lege deine täglichen Aktivitäten darauf aus, die Person zu werden, die du sein willst, deine Ziele zu erreichen und deinen Rahmen einzuhalten.", "Business-Aktivitäten.", "Musik von Menschen hören, die die Lebenseinstellung haben, die du haben willst.", "Serien schauen, deren Hauptfigur diese Lebenseinstellung hat.", "Dich mit Menschen umgeben, die eine ähnliche Lebenseinstellung haben oder dich in einem Bereich weiterbringen: Spaß, Entwicklung, Polarität."],
+        "fragen": ["Welche Aktivitäten bringen mich jeden Tag meinem Ziel näher?", "Welche Musik, Serien und Menschen in meinem Umfeld helfen mir, mein Denken, Reden und Handeln in Einklang zu bringen und zu meiner Wunschidentität zu kommen?", "Denken → Reden → Handeln: Nur wenn die im Einklang sind, bist du authentisch."],
+        "bsp": ["Täglich: Lesen, etwas, das Geld bringt, Sport, Meditation, Dehnen, ein Umfeld, das passt"]
       }
     ],
     "roots": { "von": 10, "bis": 12, "text": "Roots: Schaffe Dinge, die dich daran erinnern, wer du bist und wer du sein willst." },
