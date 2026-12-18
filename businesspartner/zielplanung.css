@@ -209,3 +209,20 @@ details.zp-notizen small { display: block; color: var(--grau); font-size: 12.5px
 .zp-blitz { display: inline-block; animation: zp-blitz 2.8s ease-in-out infinite; }
 @keyframes zp-blitz { 0%, 86%, 100% { transform: none; filter: none; } 90% { transform: scale(1.25) rotate(-8deg); filter: drop-shadow(0 0 8px rgba(204, 155, 0, .9)); } }
 .zp-weiter { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Sprung-Knopf im Text (z. B. „Lebensplanung Punkt 8“) */
+.zp-sprung { display: inline-block; background: var(--gold); color: var(--text); font: 700 14px/1.2 var(--sans); text-decoration: none; padding: 5px 12px; border-radius: 999px; margin-left: 2px; vertical-align: 1px; transition: background .2s, transform .2s; }
+.zp-sprung:hover { background: #d9a800; transform: translateY(-1px); }
+.zp-schritt.blitz > h3 { animation: zp-blitzen 1.8s ease; }
+@keyframes zp-blitzen { 0%, 100% { color: inherit; } 25%, 60% { color: var(--gold-dunkel); } }
+
+/* Call-Kasten am Ende der Kapitel */
+.zp-call { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between; background: var(--weiss); border: 1px solid var(--gold-hell); border-radius: 20px; padding: clamp(20px, 3vw, 30px); margin-top: 26px; box-shadow: var(--schatten); }
+.zp-call h4 { margin: 0 0 4px; font: 500 clamp(22px, 2.4vw, 28px)/1.2 var(--serif); }
+.zp-call p { margin: 0; color: var(--grau); max-width: 560px; }
+@media (max-width: 620px) { .zp-call .knopf { width: 100%; justify-content: center; } }
+
+/* Kontakt unten: eigener Text für die Zielplanung */
+.nur-ziel { display: none; }
+body[data-bp="zielplanung"] .nur-ziel { display: block; }
+body[data-bp="zielplanung"] .ohne-ziel { display: none; }

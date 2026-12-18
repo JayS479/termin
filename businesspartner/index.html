@@ -410,6 +410,7 @@
           <div class="knoepfe">
             <button type="button" class="knopf" data-zp-oeffnen="lebensplanung">Lebensplanung öffnen <span class="pfeil">→</span></button>
             <button type="button" class="knopf hell" data-zp-oeffnen="shortcut">Shortcut</button>
+            <a class="knopf hell" data-call href="/buchen/">1-Stunde-Call anfragen</a>
           </div>
         </div>
         <svg class="weg-svg" viewBox="0 0 200 200" aria-hidden="true">
@@ -1020,8 +1021,10 @@
 <section data-kapitel="Kontakt" class="abschnitt creme abschluss">
   <div class="weite zeigen">
     <div class="augenbraue">Nächster Schritt</div>
-    <h2>Lassen Sie uns kurz sprechen.</h2>
-    <p class="lead">In einem Erstgespräch klären wir, wer aus Ihrem Team dabei ist, wo Ihre Leute stehen und welches Format passt. Danach wissen Sie genau, was Sie bekommen und was es kostet.</p>
+    <h2 class="ohne-ziel">Lassen Sie uns kurz sprechen.</h2>
+    <p class="lead ohne-ziel">In einem Erstgespräch klären wir, wer aus Ihrem Team dabei ist, wo Ihre Leute stehen und welches Format passt. Danach wissen Sie genau, was Sie bekommen und was es kostet.</p>
+    <h2 class="nur-ziel">Lass uns über deine Ziele sprechen.</h2>
+    <p class="lead nur-ziel">Im Call schauen wir gemeinsam, wo du stehst, was dein Lebens-Exposé kostet und welcher nächste Schritt dich dorthin bringt.</p>
     <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
     <div class="kontakt"><span>Ansprechpartner Justin Sabo</span><a id="tel" href="#">Telefon</a><a id="mail" href="#">E-Mail</a></div>
   </div>
@@ -1062,6 +1065,7 @@
   function zeige(ziel, scrollen) {
     if (!namen[ziel] || (window.sfAbschnittAus && window.sfAbschnittAus(ziel))) ziel = 'beratung';
     schalter.setAttribute('data-an', ziel);
+    document.body.setAttribute('data-bp', ziel);
     schalter.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-ziel') === ziel); });
     document.querySelectorAll('.ansicht').forEach(function (a) {
       var an = a.getAttribute('data-ansicht') === ziel;
@@ -1087,6 +1091,7 @@
   function ausHash() {
     var h = location.hash.replace('#', '');
     if (h === 'fuehrung' || h === 'führung') h = 'partnerentwicklung';
+    if (/^zp-/.test(h)) { zeige('zielplanung'); window.sfZielSprung && window.sfZielSprung(h); return; }
     if (h === 'lebensplanung' || h === 'shortcut') { zeige('zielplanung'); window.sfZielOeffnen && window.sfZielOeffnen(h); return; }
     if (namen[h]) zeige(h);
   }

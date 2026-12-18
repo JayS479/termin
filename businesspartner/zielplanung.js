@@ -14,7 +14,10 @@
 
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var bild = function (n, alt) { return '<img src="/bilder/ziele/' + esc(n) + '.webp" alt="' + esc(alt || '') + '" loading="lazy" decoding="async">'; };
-  var liste = function (a) { return '<ul>' + (a || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+  // „Lebensplanung Punkt 8“ im Text wird zum Knopf, der genau dorthin springt
+  var verlinken = function (t) { return esc(t).replace(/Lebensplanung Punkt (\d+)/g, function (m, n) { return '<a class="zp-sprung" href="#zp-a' + n + '">Lebensplanung Punkt ' + n + ' →</a>'; }); };
+  var liste = function (a) { return '<ul>' + (a || []).map(function (x) { return '<li>' + verlinken(x) + '</li>'; }).join('') + '</ul>'; };
+  var callKasten = function (titel, text) { return '<div class="zp-call zeigen"><div><h4>' + titel + '</h4><p>' + text + '</p></div><a class="knopf dunkel" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a></div>'; };
   var karte = function (titel, inhalt, extra) { return '<div class="zp-karte' + (extra ? ' ' + extra : '') + '"><h4>' + titel + '</h4>' + inhalt + '</div>'; };
   var AUFTRAEGE = [];
   function auftrag(text) {
@@ -76,7 +79,8 @@
       '<a class="x" href="#zp-realitaet"><b>→</b><div><span>Realitätscheck</span><small>' + A.t2.map(function (x) { return esc(x.t); }).join(' · ') + '</small></div></a>' +
     '</nav>' +
     '<div class="zp-schritte" style="margin-top:56px"><span class="fuellung" aria-hidden="true"></span>' + A.t1.map(schritt).join('') + '</div>' +
-    '<div class="zp-zwischen zeigen" id="zp-zwischen"><b>★</b><p>' + esc(A.zwischen) + '</p></div>';
+    '<div class="zp-zwischen zeigen" id="zp-zwischen"><b>★</b><p>' + esc(A.zwischen) + '</p></div>' +
+    callKasten('Ziele ausgearbeitet? Lass uns drüber sprechen.', 'In einem Call schauen wir gemeinsam auf dein Lebens-Exposé, deinen Stundenwert und den Weg dorthin.');
 
   // Realitätscheck (eigener dunkler Abschnitt)
   var rc = document.getElementById('zp-realitaet-inhalt'), rsel = 0;
@@ -101,7 +105,8 @@
     '<div class="zp-kern"><h4>So gehst du vor</h4>' + liste(S.tun) + '</div>' +
     '<div class="zp-raster">' + karte('Was dabei fehlt', liste(S.fehlt)) + karte('Fertig, wenn …', '<p>' + esc(S.fertig) + '</p>', 'ok') + '</div>' +
     auftrag(S.prompt) + tunLeiste('s1') + '</article>' +
-    '<div class="zp-weiter"><p style="margin:0;color:var(--grau)">Mehr Wirkung? Geh den ausführlichen Weg und nutze deinen Entwurf als Startpunkt.</p><button type="button" class="knopf hell" data-zp-oeffnen="lebensplanung">Zur Lebensplanung <span class="pfeil">→</span></button></div>';
+    '<div class="zp-weiter"><p style="margin:0;color:var(--grau)">Mehr Wirkung? Geh den ausführlichen Weg und nutze deinen Entwurf als Startpunkt.</p><button type="button" class="knopf hell" data-zp-oeffnen="lebensplanung">Zur Lebensplanung <span class="pfeil">→</span></button></div>' +
+    callKasten('Erster Entwurf steht?', 'Im Call gehen wir dein Ergebnis gemeinsam durch und schauen, wo es noch hakt.');
 
   // ---------- Fortschritt ----------
   function fortschritt() {
@@ -132,6 +137,21 @@
     fuellen();
   }
   window.sfZielOeffnen = oeffnen;
+  function springe(id) {
+    var el = document.getElementById(id); if (!el) return;
+    var k = el.closest('.zp-kapitel');
+    if (k && k.hidden) oeffnen(k.getAttribute('data-kapitel-name'), false);
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    // Abstand für Kopfzeile + Fortschrittsleiste selbst rechnen (zuverlässiger als scroll-margin, auch direkt nach dem Laden)
+    var hin = function (sanft) {
+      var kopf = (document.getElementById('kopf') || {}).offsetHeight || 0, sprung = document.querySelector('.sprung');
+      var y = el.getBoundingClientRect().top + window.scrollY - kopf - (sprung ? sprung.offsetHeight : 0) - 84;
+      window.scrollTo({ top: Math.max(0, y), behavior: sanft && !ruhig ? 'smooth' : 'auto' });
+    };
+    setTimeout(function () { hin(document.readyState === 'complete'); el.classList.add('blitz'); setTimeout(function () { el.classList.remove('blitz'); }, 1800); }, 60);
+    if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(function () { hin(false); }, 50); }, { once: true });
+  }
+  window.sfZielSprung = springe;
 
   // ---------- Zeitleiste füllt sich beim Scrollen ----------
   var spur = wurzel.querySelector('.zp-schritte'), fuellung = spur.querySelector('.fuellung'), wartet = false;
@@ -152,6 +172,8 @@
     oeffnen(b.getAttribute('data-zp-oeffnen'));
   });
   wurzel.addEventListener('click', function (e) {
+    var sp = e.target.closest('a[href^="#zp-"]');
+    if (sp) { e.preventDefault(); springe(sp.getAttribute('href').slice(1)); return; }
     var b = e.target.closest('[data-zp-oeffnen]');
     if (b) {
       var name = b.getAttribute('data-zp-oeffnen');
