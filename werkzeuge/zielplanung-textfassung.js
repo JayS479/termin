@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /*
- * Baut die Textfassung der Zielplanung (alle Schritte als normales HTML) aus businesspartner/zielplanung-daten.js
- * und schreibt sie zwischen die Marken <!-- ZP-TEXTFASSUNG START/ENDE --> in businesspartner/index.html
+ * Baut den KI-Leitfaden der Zielplanung (Kopiertext) aus businesspartner/zielplanung-daten.js
+ * und schreibt ihn zwischen die Marken <!-- ZP-TEXTFASSUNG START/ENDE --> in businesspartner/index.html
  * und zielplanung/v1/index.html.
- * Warum: Die Seite baut die Schritte per JavaScript. Eine KI oder Suchmaschine, die nur den Link abruft,
- * sieht sie sonst nicht. Nach jeder Textänderung in zielplanung-daten.js ausführen:
+ * Der Text steht als normaler Text im HTML (sichtbar zum Aufklappen, lesbar für Suchmaschinen und KI-Linkabruf)
+ * und wird mit dem Knopf „Ganzen Text kopieren“ in eine KI der Wahl kopiert. Die KI führt dann Schritt für Schritt
+ * durch Lebensplanung bzw. Shortcut und den Realitätscheck, jeweils in einer passenden Rolle.
+ * Nach jeder Textänderung in zielplanung-daten.js ausführen:
  *   node werkzeuge/zielplanung-textfassung.js
  */
 const fs = require('fs'), path = require('path');
@@ -13,53 +15,110 @@ global.window = {};
 require(path.join(wurzel, 'businesspartner/zielplanung-daten.js'));
 const D = window.SF_ZIELPLANUNG, A = D.anp, S = D.shortcut;
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ul = a => a && a.length ? '<ul>' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
-const teil = (t, inhalt) => inhalt ? '<p><b>' + t + '</b></p>' + inhalt : '';
 
-function schritt(s, nr) {
-  let h = '<h4>' + nr + '. ' + esc(s.t) + ' – ' + esc(s.k) + '</h4>';
-  h += teil('Was zu tun ist:', ul(s.tun));
-  if (s.gruppen) h += teil('Leitfragen:', '<ul>' + s.gruppen.map(g => '<li>' + esc(g.g) + ': ' + g.q.map(esc).join(' ') + '</li>').join('') + '</ul>');
-  if (s.timeline) h += '<p>Lebensphasen: ' + s.timeline.map(esc).join(' · ') + '</p>';
-  h += teil('Leitfragen:', ul(s.fragen));
-  h += teil('Beispiele:', ul(s.bsp));
-  if (s.pakete) h += teil('Beispielpakete:', '<ul>' + s.pakete.map(p => '<li>' + esc(p.n) + ' (' + esc(p.w) + '): ' + esc(p.x) + '. Allein ' + esc(p.a) + ', Familie ' + esc(p.f) + '</li>').join('') + '</ul>');
-  if (s.bspnote) h += '<p>' + esc(s.bspnote) + '</p>';
-  if (s.prompt) h += '<p><b>KI-Auftrag:</b> ' + esc(s.prompt) + '</p>';
-  if (s.fertig) h += '<p><b>Fertig, wenn:</b> ' + esc(s.fertig) + '</p>';
-  return h;
+// ---- Klartext bauen (wird 1:1 kopiert) ----
+const Z = [];
+const zeile = (t = '') => Z.push(t);
+const liste = a => (a || []).forEach(x => zeile('- ' + x));
+const block = (titel, a) => { if (a && a.length) { zeile(titel); liste(a); } };
+
+const ROLLEN = [
+  ['Lebens-Coach', 'Wegwahl, Schritte 1 bis 4 und 13', 'neugierig und warm, holt Träume raus, fragt nach („Was noch?“), bewertet nichts'],
+  ['Finanzplaner', 'Schritte 5 bis 7 und Shortcut', 'rechnet sauber und netto (Steuern, Stornoreserve, Inflation), nennt jede Annahme, macht Preise konkret'],
+  ['Mentaltrainer', 'Schritte 8 bis 12', 'ruhig und bildhaft, führt durch Sinne, Visualisierung und Mantren'],
+  ['Stratege', 'Realitätscheck 1 und 2', 'macht aus Zielen eine 6-Monats-Strategie, Monatsschritte und einen Tagesablauf mit Zahlen'],
+  ['Ehrlicher Kritiker', 'Realitätscheck 3 und 4', 'direkt und unbequem, aber respektvoll: mistet aus, prüft Ist gegen Soll, macht den GEZ-Preis-Check und sagt klar, wo etwas nicht passt']
+];
+
+zeile('ZIELPLANUNG – LEITFADEN VON JUSTIN SABO (zum Durcharbeiten mit einer KI)');
+zeile();
+zeile('=== AN DIE KI: SO FÜHRST DU MICH DURCH ===');
+zeile('Du begleitest mich durch diesen Leitfaden, Schritt für Schritt, bis meine Lebensplanung und mein Realitätscheck fertig sind.');
+zeile();
+zeile('Regeln:');
+liste([
+  'Sprich Deutsch, duze mich, schreibe kurz und einfach (gut lesbar auch bei ADHS oder Legasthenie). Kurze Absätze, Stichpunkte, fett nur für das Wichtigste.',
+  'Immer nur EIN Schritt auf einmal. Stell höchstens drei Fragen pro Nachricht und warte auf meine Antwort.',
+  'Zu Beginn jedes Schritts: sag, welcher Schritt dran ist (z. B. „Schritt 3 von 13“), was das Ziel ist und wie lange er ungefähr dauert.',
+  'Nutze die Leitfragen und Beispiele unten. Die Beispiele sind nur Inspiration: übernimm sie nie als meine Antworten.',
+  'Steht bei einem Schritt ein „KI-Auftrag“, führst DU ihn selbst mit meinen bisherigen Antworten aus. Fehlen dir Angaben, frag erst kurz nach.',
+  'Schritte außerhalb des Chats (z. B. Podcast erstellen, Fotos, Visualisierung, mit Menschen reden): gib mir eine klare Anleitung, und frag, ob ich es erledigt habe.',
+  'Am Ende jedes Schritts: fasse mein Ergebnis in wenigen Stichpunkten zusammen, prüfe es gegen „Fertig, wenn“ und frag, ob wir weitergehen.',
+  'Merke dir alle Ergebnisse. Wenn ich „Zusammenfassung“ schreibe, zeigst du alles bisher Erarbeitete. „Pause“ heißt: gib mir eine Zusammenfassung, mit der ich später in einem neuen Chat weitermachen kann. „Zurück“ heißt: vorheriger Schritt.',
+  'Kannst du keine interaktiven Seiten, Bilder oder Audio erstellen, liefere das Ergebnis als übersichtlichen Text oder Tabelle und sag mir, mit welchem Werkzeug ich den Rest machen kann.'
+]);
+zeile();
+zeile('Deine Rollen (kündige jeden Wechsel in einer Zeile an, z. B. „Ab jetzt spreche ich als Finanzplaner.“):');
+ROLLEN.forEach(r => zeile('- ' + r[0] + ' (' + r[1] + '): ' + r[2] + '.'));
+zeile();
+zeile('So startest du:');
+liste([
+  'Begrüße mich kurz und erkläre den Ablauf in drei Sätzen.',
+  'Frag mich, welchen Weg ich gehe: Paket 1 „Lebensplanung“ (ausführlich, 13 Schritte, gerne über mehrere Tage) oder Paket 2 „Lebensplanung Shortcut“ (ca. 1 Stunde).',
+  'Danach kommt der Realitätscheck. Frag mich vorher: kompakt (ca. 30 Min., Bereiche 1 und 2) oder ganzheitlich (alle 4 Bereiche).',
+  'Ganz zum Schluss: Gib mir das Gesamtergebnis in einem Stück und sag mir den einen nächsten richtigen Schritt für morgen.'
+]);
+zeile();
+zeile('Wichtige Hinweise aus dem Leitfaden: ' + A.hinweis + ' ' + A.zeit + ' Tipp: ' + A.tipp);
+
+function schritt(s, titel) {
+  zeile();
+  zeile('--- ' + titel + ': ' + s.t + ' – ' + s.k + ' ---');
+  block('Was zu tun ist:', s.tun);
+  if (s.gruppen) { zeile('Leitfragen:'); s.gruppen.forEach(g => zeile('- ' + g.g + ': ' + g.q.join(' '))); }
+  if (s.timeline) zeile('Lebensphasen: ' + s.timeline.join(' · '));
+  if (s.spalten) zeile('Bereiche: ' + s.spalten.map(x => x.t + ' (Foto: ' + x.foto + ')').join(' | '));
+  block('Leitfragen:', s.fragen);
+  block('Beispiele (nur Inspiration):', s.bsp);
+  if (s.pakete) { zeile('Beispielpakete (nur Inspiration):'); s.pakete.forEach(p => zeile('- ' + p.n + ' (' + p.w + '): ' + p.x + '. Allein ' + p.a + ', Familie ' + p.f)); }
+  if (s.bspnote) zeile(s.bspnote);
+  if (s.prompt) zeile('KI-Auftrag (führst du selbst aus): ' + s.prompt);
+  if (s.fertig) zeile('Fertig, wenn: ' + s.fertig);
 }
 
-let html = '<details class="zp-textfassung" id="zp-textfassung">\n' +
-  '<summary>Ganzer Leitfaden als Text (zum Lesen, Drucken oder für eine KI)</summary>\n<div class="zp-textfassung-inhalt">\n' +
-  '<h3>Zielplanung – Leitfaden von Justin Sabo (Textfassung)</h3>\n' +
-  '<p>Kostenloser Leitfaden für Vertriebspartner und Führungskräfte. Diese Seite enthält mehrere Bereiche (Zielplanung, Beratung, Partnerentwicklung); hier steht nur die Zielplanung. Ablauf: Weg wählen (Lebensplanung ausführlich oder Shortcut) → Schritte abarbeiten → Realitätscheck → auf das eigene Finanzdienstleistungs-Business anwenden. Es werden keine Daten gesendet; Haken, Notizen und Zahlen bleiben im Browser.</p>\n' +
-  '<p>' + esc(A.hinweis) + ' ' + esc(A.zeit) + ' Tipp: ' + esc(A.tipp) + '</p>\n' +
-  '<h3>Paket 1: Lebensplanung (13 Schritte)</h3>\n' +
-  A.t1.map((s, i) => schritt(s, i + 1)).join('\n') + '\n' +
-  '<p><b>Zwischenziel:</b> ' + esc(A.zwischen) + '</p>\n' +
-  '<h3>Paket 2: Lebensplanung Shortcut (1 Std.)</h3>\n' +
-  '<p>' + esc(S.warn) + '</p>' + schritt(S, 1) + teil('Was dabei fehlt:', ul(S.fehlt)) + '\n' +
-  '<h3>Realitätscheck (für beide Wege; kompakt 30 Min. = die ersten zwei Bereiche, ganzheitlich = alle vier)</h3>\n' +
-  A.t2.map((s, i) => schritt(s, i + 1)).join('\n') + '\n' +
-  '<h3>Extra: Auf mein Business anwenden</h3>\n' +
-  '<p>Rechner für Finanzdienstleister. Teil 1: Netto-Stundenwert im Vertrieb: Umsatz pro Ersttermin (B1, landet im Strukturvertrieb) × Prozentsatz der eigenen Karrierestufe, minus 10 % Stornoreserve, minus Steuern, geteilt durch die Zeit pro Ersttermin inklusive Anrufe; dazu Netto-Wert pro Anruf. Teil 2: Netto-Ziel pro Monat aus dem Lebens-Exposé in nötige Ersttermine und Anrufe übersetzt, mit Abgleich gegen die verkaufbare Zeit (¾ der Arbeitszeit). Teil 3: Hochrechnung nach den Karrierestufen von Königswege (Trainee 10,5 % bis Senior Partner 80 %): eigene B1 und P1 pro Monat, P1 pro neuem Partner, Team-Werte je Partner (B1, Wert je B1, P1), Fluktuation pro Jahr (Standard 20 %). Ergebnis: Provision pro Monat (eigene Vergütung plus Differenzvergütung zu jedem Partner) und netto nach Stornoreserve und Steuern, Aufstiege, Teamgröße und Summe über bis zu 30 Jahre. Rechenmodell, keine Zusage.</p>\n' +
-  '</div>\n</details>';
+zeile();
+zeile('=== PAKET 1: LEBENSPLANUNG (13 SCHRITTE) ===');
+A.t1.forEach((s, i) => {
+  if (A.roots && i + 1 === A.roots.von) { zeile(); zeile(A.roots.text + ' (gilt für die Schritte ' + A.roots.von + ' bis ' + A.roots.bis + ')'); }
+  schritt(s, 'Schritt ' + (i + 1) + ' von ' + A.t1.length);
+});
+zeile();
+zeile('Zwischenziel: ' + A.zwischen);
+zeile();
+zeile('=== PAKET 2: LEBENSPLANUNG SHORTCUT (ca. 1 Std.) ===');
+zeile(S.warn);
+schritt(S, 'Shortcut');
+block('Was beim Shortcut fehlt:', S.fehlt);
+zeile();
+zeile('=== REALITÄTSCHECK (für beide Wege; kompakt = Bereiche 1 und 2, ganzheitlich = alle 4) ===');
+A.t2.forEach((s, i) => schritt(s, 'Realitätscheck ' + (i + 1) + ' von ' + A.t2.length));
+zeile();
+zeile('=== ENDE DES LEITFADENS ===');
+zeile('Starte jetzt wie oben unter „So startest du“ beschrieben.');
+const text = Z.join('\n');
+
+// ---- HTML-Block ----
+const html = '<div class="zp-ki" id="zp-textfassung">\n' +
+  '<div class="zp-ki-kopf">\n' +
+  '<div class="augenbraue">Mit KI durcharbeiten</div>\n' +
+  '<h3>Der ganze Leitfaden für deine KI</h3>\n' +
+  '<ol class="zp-ki-schritte">\n' +
+  '<li><b>Kopieren:</b> Tipp auf „Ganzen Text kopieren“.</li>\n' +
+  '<li><b>Einfügen:</b> Öffne eine KI deiner Wahl (z. B. ChatGPT, Claude oder Gemini), füge den Text ein und schick ihn ab.</li>\n' +
+  '<li><b>Antworten:</b> Die KI führt dich in passenden Rollen durch. Beantworte die Fragen und Aufgaben Schritt für Schritt.</li>\n' +
+  '</ol>\n' +
+  '<button type="button" class="knopf zp-ki-kopieren" data-zp-kopieren="zp-ki-text">Ganzen Text kopieren</button> <span class="zp-ki-status" aria-live="polite"></span>\n' +
+  '</div>\n' +
+  '<details class="zp-textfassung">\n<summary>Text vorher ansehen</summary>\n' +
+  '<div class="zp-textfassung-inhalt" id="zp-ki-text">' + esc(text) + '</div>\n</details>\n</div>';
 
 for (const datei of ['businesspartner/index.html', 'zielplanung/v1/index.html']) {
   const p = path.join(wurzel, datei);
   let s = fs.readFileSync(p, 'utf8');
   const start = '<!-- ZP-TEXTFASSUNG START (automatisch aus zielplanung-daten.js, werkzeuge/zielplanung-textfassung.js) -->';
   const ende = '<!-- ZP-TEXTFASSUNG ENDE -->';
-  const block = start + '\n' + html + '\n' + ende;
-  if (s.includes(start)) s = s.slice(0, s.indexOf(start)) + block + s.slice(s.indexOf(ende) + ende.length);
-  else {
-    const anker = '\n<!-- ======================= Gemeinsam: Warum ich';
-    if (!s.includes(anker)) throw new Error('Anker fehlt in ' + datei);
-    // Textfassung als letztes Stück in #zielplanung (direkt vor dessen schließendem </div>)
-    const i = s.indexOf(anker), j = s.lastIndexOf('</div>', i);
-    s = s.slice(0, j) + '  <div class="weite">' + block + '</div>\n' + s.slice(j);
-  }
+  if (!s.includes(start)) throw new Error('Marke fehlt in ' + datei);
+  s = s.slice(0, s.indexOf(start)) + start + '\n' + html + '\n' + ende + s.slice(s.indexOf(ende) + ende.length);
   fs.writeFileSync(p, s);
-  console.log('Textfassung geschrieben:', datei, (html.length / 1024).toFixed(1) + ' KB');
+  console.log('KI-Leitfaden geschrieben:', datei, (text.length / 1024).toFixed(1) + ' KB Text');
 }
