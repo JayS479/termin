@@ -125,6 +125,15 @@
 
   // Realitätscheck (eigener dunkler Abschnitt)
   var rc = document.getElementById('zp-realitaet-inhalt'), rsel = 0;
+  // Weiter/Zurück zwischen den Bereichen (Jay 18.12.): nach Tägliche Aktivitäten geht es blau „Zu Paket ganzheitlich“ weiter
+  function weiterLeiste(i) {
+    var t = function (k) { return esc(A.t2[k].t); }, h = '';
+    if (i > 0) h += '<button type="button" class="zp-gehe zurueck" data-gehe="' + (i - 1) + '"><span class="pf">←</span><span><small>Zurück zu</small>' + t(i - 1) + '</span></button>';
+    else h += '<span></span>';
+    if (i === 1) h += '<button type="button" class="zp-gehe vor ganz" data-gehe="2"><span><small>Weiter zu</small>Paket ganzheitlich</span><span class="pf">→</span></button>';
+    else if (i < A.t2.length - 1) h += '<button type="button" class="zp-gehe vor' + (i === 0 ? ' kompakt' : '') + '" data-gehe="' + (i + 1) + '"><span><small>Weiter zu</small>' + t(i + 1) + '</span><span class="pf">→</span></button>';
+    return '<nav class="zp-weiterleiste" aria-label="Bereiche">' + h + '</nav>';
+  }
   function realitaet() {
     var s = A.t2[rsel], id = 'r' + (rsel + 1);
     var knopf = function (x, i) {
@@ -140,7 +149,7 @@
       '<div class="zp-kern"><h4>Was zu tun ist</h4>' + liste(s.tun) + '</div>' +
       (s.spalten ? '<h4 class="zp-fotos-titel">So kann deine Seite oben aussehen</h4>' + fotoSpalten(s.spalten) : '') +
       '<div class="zp-raster">' + karte('Leitfragen', liste(s.fragen)) + karte('Beispiele', liste(s.bsp)) + '</div>' +
-      auftrag(s.prompt) + tunLeiste(id) + '</div>' +
+      auftrag(s.prompt) + tunLeiste(id) + weiterLeiste(rsel) + '</div>' +
       '<p class="zp-parallel">Parallel statt nacheinander: Alle Bereiche wirken aufeinander zurück.</p>';
   }
   realitaet();
@@ -276,6 +285,8 @@
     }
     var rb = e.target.closest('[data-bereich]');
     if (rb) { rsel = +rb.getAttribute('data-bereich'); realitaet(); fortschritt(); return; }
+    var gh = e.target.closest('[data-gehe]');
+    if (gh) { rsel = +gh.getAttribute('data-gehe'); realitaet(); fortschritt(); springe('zp-realitaet'); return; }
     var z = e.target.closest('[data-zuruecksetzen]');
     if (z) { stand = { erledigt: {}, notizen: {} }; sichern(); wurzel.querySelectorAll('[data-notiz]').forEach(function (t) { t.value = ''; }); wurzel.querySelectorAll('[data-erledigt]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.textContent = 'Als erledigt markieren'; }); realitaet(); fortschritt(); }
   });
