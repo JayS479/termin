@@ -145,6 +145,12 @@
   window.addEventListener('resize', fuellen);
 
   // ---------- Klicks + Eingaben ----------
+  // Knöpfe im Kopf („Lebensplanung öffnen“, „Shortcut“) liegen außerhalb von #zielplanung → am Dokument lauschen
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-zp-oeffnen]');
+    if (!b || wurzel.contains(b)) return;
+    oeffnen(b.getAttribute('data-zp-oeffnen'));
+  });
   wurzel.addEventListener('click', function (e) {
     var b = e.target.closest('[data-zp-oeffnen]');
     if (b) {
