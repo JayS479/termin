@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="/bilder/favicon.png">
 <link rel="stylesheet" href="/schriften/schriften.css">
 <link rel="stylesheet" href="/stil.css">
-<link rel="stylesheet" href="/zielplanung/v1/zielplanung.css">
+<link rel="stylesheet" href="/businesspartner/zielplanung.css">
 <script src="/konfig.js"></script>
 <style>
   /* ---------- Umschalter ---------- */
@@ -341,11 +341,11 @@
   }
 </style>
 </head>
-<body data-seite="business">
+<body data-seite="business" class="zp-voll">
 <header id="kopf"></header>
 
 <main>
-<div style="background:#15130e;color:#f3eee0;text-align:center;padding:10px 16px;font:600 14px/1.4 var(--sans,sans-serif)">Backup · <b>Ausführliche Zielplanung, Version 1.0</b> (Stand 18.12.2026, volle Tiefe) · <a href="/businesspartner/#zielplanung" style="color:#f5d46e">Zur aktuellen Version 1.ADHS →</a></div>
+<div style="background:#15130e;color:#f3eee0;text-align:center;padding:10px 16px;font:600 14px/1.4 sans-serif">Backup · <b>Ausführliche Zielplanung, Version 1.0</b> (alle Texte, Design wie live) · <a href="/businesspartner/#zielplanung" style="color:#f5d46e">Zur Version 1.ADHS →</a></div>
 <!-- ======================= Kopf mit Umschalter ======================= -->
 <section class="held">
   <img class="ss" src="/bilder/logo-ss.png" alt="">
@@ -1010,11 +1010,41 @@
 
   <!-- Realitätscheck: eigenes Kapitel, erscheint nach Lebensplanung UND nach Shortcut, oder direkt über die Straße im Kopf -->
   <div class="zp-kapitel" id="zp-realitaet-kapitel" data-kapitel-name="realitaet lebensplanung shortcut" hidden>
-    <section data-kapitel="Realitätscheck" class="abschnitt zp-sand" id="zp-realitaet">
+    <section data-kapitel="Realitätscheck" class="abschnitt zp-sand zu" id="zp-realitaet">
       <div class="weite">
+        <!-- Grenzkontrolle (Jay 18.12.): erst die Schranke, dann geht der Weg weiter -->
+        <div class="zp-grenze" id="zp-grenze">
+          <svg class="zp-grenze-bild" viewBox="0 0 800 300" aria-hidden="true">
+            <ellipse cx="400" cy="292" rx="390" ry="30" fill="#7fae6a" opacity=".55"/>
+            <path d="M340 0 h120 l120 300 h-360z" fill="#ecd8a8"/><path d="M400 0 v300" stroke="#c9a04a" stroke-width="4" stroke-dasharray="18 16"/>
+            <g stroke="#5a4630" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M120 120 l70-44 l70 44z" fill="#5b86e5"/><rect x="132" y="120" width="116" height="128" rx="6" fill="#fff8ea"/>
+              <rect x="150" y="140" width="50" height="40" rx="4" fill="#bfe3f5"/><path d="M175 140 v40 M150 160 h50" stroke-width="2"/>
+              <rect x="210" y="176" width="26" height="72" rx="3" fill="#a5643f"/><circle cx="230" cy="214" r="2.6" fill="#5a4630"/>
+              <rect x="144" y="92" width="92" height="22" rx="4" fill="#f2c35a"/>
+              <path d="M70 248 v-110" fill="none"/><path d="M70 140 q22-8 40 0 q-18 8-40 6z" fill="#ef6a5a"/>
+              <rect x="292" y="150" width="18" height="100" rx="4" fill="#6b6f80"/>
+              <rect x="320" y="92" width="44" height="64" rx="10" fill="#2b2f45"/><path d="M310 150 h10" fill="none"/>
+              <g class="arm"><rect x="300" y="160" width="330" height="22" rx="11" fill="#fff"/><path d="M340 160 h34 v22 h-34z M414 160 h34 v22 h-34z M488 160 h34 v22 h-34z M562 160 h34 v22 h-34z" fill="#ef6a5a" stroke="none"/><rect x="300" y="160" width="330" height="22" rx="11" fill="none"/><circle cx="301" cy="171" r="9" fill="#6b6f80"/></g>
+              <path d="M650 248 v-96" fill="none"/><rect x="590" y="100" width="150" height="58" rx="10" fill="#2b2f63"/>
+            </g>
+            <circle class="ampel rot" cx="342" cy="111" r="10" fill="#ef4f4f"/><circle class="ampel gruen" cx="342" cy="137" r="10" fill="#3c5a44"/>
+            <text x="190" y="108" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#5a4630">GRENZE</text>
+            <text x="665" y="125" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="13" letter-spacing="1.5" fill="#f3dc9a">REALITÄTSCHECK</text>
+            <text x="665" y="146" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="13" fill="#fff">30 Min. · kompakt</text>
+          </svg>
+          <div class="zp-grenze-text">
+            <div class="augenbraue">Grenzkontrolle · für beide Wege</div>
+            <h2>Halt! Realitätscheck</h2>
+            <p class="lead">Hier prüfen wir deine Ziele an der Wirklichkeit. Dauer bei der Grenzkontrolle: <b>30 Min.</b></p>
+            <button type="button" class="knopf zp-grenze-los" data-grenze>Ich möchte trotzdem weiter: Paket kompakt starten <span class="pfeil">→</span></button>
+            <p class="zp-grenze-ok">✓ Grenze passiert. Der Weg geht weiter.</p>
+          </div>
+        </div>
         <div class="kopfzeile">
-          <div class="augenbraue">Für beide Wege · parallel</div>
+          <div class="augenbraue">Ab morgen: tägliches Doing</div>
           <h2>Realitätscheck</h2>
+          <p class="zp-morgen"><span aria-hidden="true">☀️</span> Ab jetzt bereitest du alles vor. <b>Morgen früh startest du mit Visualisieren.</b></p>
           <p class="lead">Kompakt: die ersten zwei Bereiche, etwa 30 Minuten. Ganzheitlich: alle vier. Klick auf einen, die Reihenfolge ist offen. Und halte die Augen offen: Erkenne Chancen, wo du wenig reingeben musst und viel rausbekommen kannst.</p>
         </div>
         <div id="zp-realitaet-inhalt"></div>
@@ -1069,8 +1099,9 @@
 </section>
 </main>
 
-<script src="/zielplanung/v1/zielplanung-daten.js"></script>
-<script src="/zielplanung/v1/zielplanung.js"></script>
+<script>window.ZP_AUSFUEHRLICH = true;</script>
+<script src="/businesspartner/zielplanung-daten.js"></script>
+<script src="/businesspartner/zielplanung.js"></script>
 
 <div class="call-schwebend"><a class="knopf dunkel" data-call href="/buchen/">1-Stunde-Call anfragen</a></div>
 <footer id="fuss"></footer>
