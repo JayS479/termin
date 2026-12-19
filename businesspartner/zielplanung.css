@@ -799,3 +799,13 @@ body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { text-al
 .zp-land.gleiten .berge, .zp-land.gleiten .huegel, .zp-land.gleiten .sonne, .zp-land.gleiten .wiese, .zp-land.gleiten .deko { transition: transform 1s cubic-bezier(.25, .8, .25, 1); }
 .zp-land.gleiten .kachel { transition: top 1s cubic-bezier(.25, .8, .25, 1), background-position 1s cubic-bezier(.25, .8, .25, 1); }
 @media (prefers-reduced-motion: reduce) { .zp-land.gleiten * { transition: none !important; } }
+
+/* Weg gleitet etwas langsamer (Jay 18.12.) */
+.zp-land.gleiten .berge, .zp-land.gleiten .huegel, .zp-land.gleiten .sonne, .zp-land.gleiten .wiese, .zp-land.gleiten .deko { transition-duration: 1.4s; }
+.zp-land.gleiten .kachel { transition-duration: 1.4s; }
+
+/* „Alle einklappen“ in der Fortschrittsleiste (Jay 18.12.) */
+.zp-fortschritt .zp-alle-zu { flex: none; color: var(--text); background: #fff7de; border: 1.5px solid var(--gold-hell); padding: 9px 14px; white-space: nowrap; }
+.zp-fortschritt .zp-alle-zu:hover { background: var(--gold); border-color: var(--gold); }
+.zp-fortschritt .zp-alle-zu[hidden] { display: none; }
+@media (max-width: 620px) { .zp-fortschritt .zp-alle-zu { padding: 8px 10px; font-size: 12px; } }

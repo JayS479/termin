@@ -85,7 +85,7 @@
 
   var lp = document.getElementById('zp-lebensplanung-inhalt');
   lp.innerHTML =
-    '<div class="zp-fortschritt" data-fortschritt><button type="button" class="zp-naechster" data-naechster title="Zum ersten offenen Schritt"><b></b><span aria-hidden="true">→</span></button><div class="balken"><i></i></div><button type="button" data-zuruecksetzen>Zurücksetzen</button></div>' +
+    '<div class="zp-fortschritt" data-fortschritt><button type="button" class="zp-naechster" data-naechster title="Zum ersten offenen Schritt"><b></b><span aria-hidden="true">→</span></button><div class="balken"><i></i></div><button type="button" class="zp-alle-zu" data-alle-zu hidden><span aria-hidden="true">▴</span> Alle einklappen</button><button type="button" data-zuruecksetzen>Zurücksetzen</button></div>' +
     '<div class="zp-hinweise">' +
       '<div class="zeigen breit"><span class="sym" aria-hidden="true">⚠️</span><h4>Hinweis</h4><p>' + esc(A.hinweis) + '</p></div>' +
       '<div class="zeigen" style="--v:.1s"><span class="sym" aria-hidden="true">⏳</span><h4>Zeit</h4><p>' + esc(A.zeit) + '</p></div>' +
@@ -223,11 +223,33 @@
   }
   window.sfZielOeffnen = oeffnen;
   window.sfZielKapitel = function () { var k = wurzel.querySelector('.zp-kapitel:not([hidden])'); return k ? k.getAttribute('data-kapitel-name').split(' ')[0] : ''; };
-  function schrittAuf(art, auf) {
+  function schrittAuf(art, auf, still) {
     if (!art || !art.classList.contains('zp-schritt')) return;
-    if (auf) wurzel.querySelectorAll('.zp-schritte > .zp-schritt:not(.zu)').forEach(function (x) { if (x !== art) schrittAuf(x, false); });
+    // Der angeklickte Schritt bleibt beim Umklappen an seiner Stelle am Bildschirm (Jay 18.12.): Schließt sich ein Schritt
+    // darüber, wird die Seite sofort um genau diese Höhe verschoben. So springt der Weg im Hintergrund nicht erst hoch,
+    // sondern läuft von 7 nach 8 nur nach unten und von 8 nach 7 nur nach oben.
+    var vorher = art.getBoundingClientRect().top;
     art.classList.toggle('zu', !auf);
     var b = art.querySelector('.zp-auf'); b && b.setAttribute('aria-expanded', auf);
+    if (auf) window.sfZielZuletzt = art.id;
+    alleZuKnopf();
+    if (still) return;
+    var versatz = art.getBoundingClientRect().top - vorher;
+    if (Math.abs(versatz) > 1) window.scrollTo({ top: window.scrollY + versatz, behavior: 'auto' });
+    window.sfZielLandGleiten && window.sfZielLandGleiten();
+  }
+  function alleZuKnopf() {
+    var k = wurzel.querySelector('[data-alle-zu]');
+    if (k) k.hidden = !wurzel.querySelector('.zp-schritte > .zp-schritt:not(.zu)');
+  }
+  // „Alle einklappen“ (Jay 18.12.): alle Schritte zu, der Schritt oben am Bildschirm bleibt an seiner Stelle
+  function alleZu() {
+    var alle = [].slice.call(wurzel.querySelectorAll('.zp-schritte > .zp-schritt')), kopf = (document.getElementById('kopf') || {}).offsetHeight || 0;
+    var anker = alle.filter(function (a) { return a.getBoundingClientRect().bottom > kopf + 80; })[0] || alle[0];
+    var vorher = anker.getBoundingClientRect().top;
+    alle.forEach(function (a) { schrittAuf(a, false, true); });
+    var nachher = anker.getBoundingClientRect().top;
+    window.scrollTo({ top: Math.max(0, window.scrollY + Math.min(nachher - vorher, nachher - kopf - 160)), behavior: 'auto' });
     window.sfZielLandGleiten && window.sfZielLandGleiten();
   }
   function springe(id) {
@@ -334,8 +356,8 @@
       messen();
       // Nur die Schritte VOR dem geöffneten (oder zuletzt geöffneten) zählen voll, so läuft der Weg beim Scrollen normal
       // und springt beim Öffnen eines Schritts an die Stelle, an der man wäre, wenn alle davor offen wären.
-      var alle = [].slice.call(spur.querySelectorAll(':scope > .zp-schritt')), offen = spur.querySelector(':scope > .zp-schritt:not(.zu)');
-      if (offen) zuletzt = alle.indexOf(offen);
+      var alle = [].slice.call(spur.querySelectorAll(':scope > .zp-schritt')), z = window.sfZielZuletzt && document.getElementById(window.sfZielZuletzt);
+      if (z) zuletzt = alle.indexOf(z);
       var extra = 0;
       alle.forEach(function (a, i) { if (i < zuletzt && a.classList.contains('zu')) extra += Math.max(0, (vollH[a.id] || 0) - platz(a)); });
       return extra;
@@ -374,7 +396,7 @@
     window.addEventListener('resize', bewegen);
     window.sfZielLand = bewegen;
     // Beim Auf-/Zuklappen springt die Seite; der Weg gleitet dann weich an die neue Stelle
-    window.sfZielLandGleiten = function () { land.classList.add('gleiten'); clearTimeout(land._g); land._g = setTimeout(function () { land.classList.remove('gleiten'); }, 1100); bewegen(); };
+    window.sfZielLandGleiten = function () { land.classList.add('gleiten'); clearTimeout(land._g); land._g = setTimeout(function () { land.classList.remove('gleiten'); }, 1600); bewegen(); };
     new MutationObserver(bewegen).observe(document.body, { attributes: true, attributeFilter: ['data-bp'] });
     abend(0); bewegen();
   })();
@@ -456,6 +478,7 @@
       if (art.classList.contains('zu')) springe(art.id); else schrittAuf(art, false);
       return;
     }
+    if (e.target.closest('[data-alle-zu]')) { alleZu(); return; }
     var rm = e.target.closest('[data-rmodus]');
     if (rm) { rmodus = rm.getAttribute('data-rmodus'); realitaet(); fortschritt(); return; }
     var gh = e.target.closest('[data-gehe]');
