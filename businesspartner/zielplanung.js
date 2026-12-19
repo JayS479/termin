@@ -440,6 +440,17 @@
   document.addEventListener('click', function (e) {
     var sp = e.target.closest('[data-zp-sprung]');
     if (sp) { springe(sp.getAttribute('data-zp-sprung')); return; }
+    // Anleitung Schritt 1 (Jay 19.12.): runter, bis Paket 1 (und am Laptop Paket 2) oben am Bildschirmrand steht, Realitätscheck darunter
+    if (e.target.closest('[data-zp-wege]')) {
+      var wg = document.getElementById('zp-wege');
+      if (wg) {
+        // Handy: Kopfzeile verschwindet beim Runterscrollen → nur kleiner Abstand
+        var kh = window.matchMedia('(max-width: 760px)').matches ? 0 : ((document.getElementById('kopf') || {}).offsetHeight || 0);
+        window.scrollTo({ top: Math.max(0, wg.getBoundingClientRect().top + window.scrollY - kh - 12), behavior: ruhig ? 'auto' : 'smooth' });
+        wg.classList.remove('blitz'); void wg.offsetWidth; wg.classList.add('blitz'); setTimeout(function () { wg.classList.remove('blitz'); }, 1800);
+      }
+      return;
+    }
     var b = e.target.closest('[data-zp-oeffnen]');
     if (!b || wurzel.contains(b)) return;
     oeffnen(b.getAttribute('data-zp-oeffnen'));

@@ -809,3 +809,9 @@ body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { text-al
 .zp-fortschritt .zp-alle-zu:hover { background: var(--gold); border-color: var(--gold); }
 .zp-fortschritt .zp-alle-zu[hidden] { display: none; }
 @media (max-width: 620px) { .zp-fortschritt .zp-alle-zu { padding: 8px 10px; font-size: 12px; } }
+/* Anleitung: großes, auffälliges „Anleitung“ (Jay 19.12.) */
+.zp-anleitung h2 .zp-anl-gross { display: block; font-size: clamp(38px, 5vw, 60px); line-height: 1; letter-spacing: -.01em; margin-bottom: 8px; color: var(--gold-text, #9a7300); background: linear-gradient(90deg, #b8860b, #e0a82e 55%, #c98a1a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.zp-anleitung h2 .zp-anl-unter { display: block; }
+.zp-wege.blitz .zp-weg { animation: zpWegeBlitz 1.6s ease; }
+@keyframes zpWegeBlitz { 0%, 100% { outline: 0 solid rgba(224, 168, 46, 0); outline-offset: 0; } 30% { outline: 4px solid rgba(224, 168, 46, .7); outline-offset: 3px; } }
+.zp-anleitung li button { display: flex; flex-direction: column; justify-content: flex-start; }
