@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="/bilder/favicon.png">
 <link rel="stylesheet" href="/schriften/schriften.css">
 <link rel="stylesheet" href="/stil.css">
-<link rel="stylesheet" href="/businesspartner/zielplanung.css?v=202612181715">
+<link rel="stylesheet" href="/businesspartner/zielplanung.css?v=202612190130">
 <script src="/konfig.js"></script>
 <style>
   /* ---------- Umschalter ---------- */
@@ -417,9 +417,9 @@
       <p class="lead">Wähle ein Paket und arbeite es von oben nach unten durch. Haken und Notizen bleiben in deinem Browser, nichts wird gesendet.</p>
       <!-- Kurze Anleitung vor den zwei Wegen (Jay 18.12.): was auf einen zukommt -->
       <section class="zp-anleitung zeigen" aria-labelledby="zp-anleitung-titel">
-        <h2 id="zp-anleitung-titel"><span class="augenbraue">Zielplanung · so läuft es ab</span>Erst das Leben planen, dann den Alltag danach ausrichten.</h2>
+        <h2 id="zp-anleitung-titel"><span class="zp-anl-gross">Anleitung</span><span class="zp-anl-unter">Erst das Leben planen, dann den Alltag danach ausrichten.</span></h2>
         <ol>
-          <li><b>Weg wählen</b><span><em>Lebensplanung:</em> 13 Schritte, in Ruhe über mehrere Wochen, volle Wirkung. <em>Shortcut:</em> ein KI-Auftrag, 1 Std., erster Entwurf.</span></li>
+          <li><button type="button" data-zp-wege><b>Weg wählen</b><span><em>Lebensplanung:</em> 13 Schritte, in Ruhe über mehrere Wochen, volle Wirkung. <em>Shortcut:</em> ein KI-Auftrag, 1 Std., erster Entwurf.</span></button></li>
           <li><b>Schritte abarbeiten</b><span>Jeder Schritt: was zu tun ist, Beispiele, Leitfragen und fertige KI-Aufträge zum Kopieren. Haken und Notizen bleiben nur in deinem Browser.</span></li>
           <li><button type="button" data-zp-sprung="zp-realitaet"><b>Realitätscheck</b><span>Bist du bereit, den Preis zu zahlen? Dann den Alltag ab morgen danach ausrichten. Kompakt 30 Min.</span></button></li>
         </ol>
@@ -430,7 +430,7 @@
           <span class="zp-ein-prompt-knoepfe"><button type="button" class="zp-ein-prompt-knopf zp-ki-kopieren" data-zp-kopieren="zp-ki-text">Prompt kopieren</button><a href="#zp-textfassung">Erst ansehen</a><span class="zp-ki-status" aria-live="polite"></span></span>
         </div>
       </section>
-      <div class="zp-wege zp-wege-oben">
+      <div class="zp-wege zp-wege-oben" id="zp-wege">
         <button type="button" class="zp-weg zeigen" data-zp-oeffnen="lebensplanung" aria-expanded="false" aria-controls="zp-lebensplanung">
           <img src="/bilder/ziele/hero.webp" alt="" decoding="async">
           <span class="marke-klein">Paket 1 · ausführlich</span>
@@ -1531,9 +1531,9 @@ Starte jetzt wie oben unter „So startest du“ beschrieben.</div>
 </main>
 
 <script>window.ZP_AUSFUEHRLICH = true;</script>
-<script src="/businesspartner/zielplanung-daten.js?v=202612181715"></script>
-<script src="/businesspartner/zielplanung.js?v=202612181715"></script>
-<script src="/businesspartner/zielplanung-business.js?v=202612181715"></script>
+<script src="/businesspartner/zielplanung-daten.js?v=202612190130"></script>
+<script src="/businesspartner/zielplanung.js?v=202612190130"></script>
+<script src="/businesspartner/zielplanung-business.js?v=202612190130"></script>
 
 <div class="call-schwebend"><a class="knopf dunkel" data-call href="/buchen/">1-Stunde-Call anfragen</a></div>
 <footer id="fuss"></footer>
