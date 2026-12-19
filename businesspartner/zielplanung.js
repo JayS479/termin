@@ -251,6 +251,10 @@
     var nachher = anker.getBoundingClientRect().top;
     window.scrollTo({ top: Math.max(0, window.scrollY + Math.min(nachher - vorher, nachher - kopf - 160)), behavior: 'auto' });
     window.sfZielLandGleiten && window.sfZielLandGleiten();
+    // Jay 19.12.: danach hoch zur Übersicht 1 bis 13 (Handy ohne Übersicht: zum ersten Schritt)
+    var ueb = wurzel.querySelector('.zp-uebersicht');
+    var ziel = ueb && ueb.offsetHeight && getComputedStyle(ueb).display !== 'none' ? ueb : alle[0];
+    if (ziel) window.scrollTo({ top: Math.max(0, ziel.getBoundingClientRect().top + window.scrollY - kopf - (ziel === ueb ? ((wurzel.querySelector('.zp-fortschritt') || {}).offsetHeight || 0) + 34 : 150)), behavior: ruhig ? 'auto' : 'smooth' });
   }
   function springe(id) {
     var el = document.getElementById(id); if (!el) return;
