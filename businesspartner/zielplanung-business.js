@@ -22,7 +22,7 @@
     storno: ['Stornoreserve', 'wird von deiner Provision einbehalten', 10, '%', 1],
     steuern: ['Steuern und Abgaben', 'grob geschätzt, frag im Zweifel deinen Steuerberater', 30, '%', 1],
     stdWoche: ['Arbeitsstunden pro Woche', 'aus deinem Standard (Lebensplanung Schritt 2)', 30, 'Std.', 1],
-    b1Monat: ['Deine B1 pro Monat', 'Ersttermine, die du selbst im Monat hältst', 8, 'B1', 1],
+    b1Monat: ['Deine B1 pro Monat', 'Ersttermine, die du selbst im Monat hältst', 5, 'B1', 1],
     p1Monat: ['Deine P1 pro Monat', 'Partner-Ersttermine (Recruiting), die du selbst hältst', 2, 'P1', 1],
     p1Partner: ['P1 pro neuem Partner', 'Wie viele P1, bis ein neuer Partner (VP) startet?', 10, 'P1', 1],
     tB1: ['B1 je Partner im Monat', 'Was ein Partner in deinem Team im Schnitt hält', 1.5, 'B1', .1],
@@ -48,18 +48,19 @@
   var ziele = ZIELE_START();
   var w = {};
   Object.keys(FELDER).forEach(function (k) { w[k] = FELDER[k][2]; });
-  try { var alt = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (alt) { Object.keys(FELDER).forEach(function (k) { if (typeof alt[k] === 'number' && alt[k] >= 0) w[k] = alt[k]; }); if (SATZ[alt.stufe] != null && RANG[alt.stufe] != null) stufe = alt.stufe; if (Array.isArray(alt.ziele)) ziele = alt.ziele.filter(function (z) { return z && isFinite(z.m) && isFinite(z.n); }); } } catch (e) { /* privat */ }
-  function sichern() { try { var s = {}; Object.keys(w).forEach(function (k) { s[k] = w[k]; }); s.stufe = stufe; s.ziele = ziele; localStorage.setItem(SPEICHER, JSON.stringify(s)); } catch (e) { /* egal */ } }
+  try { var alt = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (alt) { Object.keys(FELDER).forEach(function (k) { if (typeof alt[k] === 'number' && alt[k] >= 0) w[k] = alt[k]; }); if (SATZ[alt.stufe] != null && RANG[alt.stufe] != null) stufe = alt.stufe; if (alt.b1Monat === 8 && !alt.b1neu) w.b1Monat = 5; /* alter Beispielwert 8 → neu 5 (Jay 19.12.) */ if (Array.isArray(alt.ziele)) ziele = alt.ziele.filter(function (z) { return z && isFinite(z.m) && isFinite(z.n); }); } } catch (e) { /* privat */ }
+  function sichern() { try { var s = {}; Object.keys(w).forEach(function (k) { s[k] = w[k]; }); s.stufe = stufe; s.ziele = ziele; s.b1neu = 1; localStorage.setItem(SPEICHER, JSON.stringify(s)); } catch (e) { /* egal */ } }
 
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var zahl = function (n, st) { return isFinite(n) ? n.toLocaleString('de-DE', { maximumFractionDigits: st == null ? 0 : st, minimumFractionDigits: 0 }) : '–'; };
   var euro = function (n) { return zahl(Math.round(n)) + ' €'; };
 
-  function feld(k) {
-    var f = FELDER[k];
-    return '<label class="zpb-feld"><span class="t">' + esc(f[0]) + '</span>' +
-      '<span class="ein"><input type="number" inputmode="decimal" min="0" step="' + f[4] + '" data-b="' + k + '" value="' + w[k] + '" aria-describedby="zpb-h-' + k + '">' + (k === 'b1Monat' || k === 'p1Monat' ? '<em class="zpb-zielzahl" data-zielzahl="' + k + '" title="Zielzahl für deine Ziele" hidden></em>' : '') + '<i>' + esc(f[3]) + '</i></span>' +
-      '<small id="zpb-h-' + k + '">' + esc(f[1]) + '</small></label>';
+  // t/h = eigene Beschriftung, wenn ein Feld an zwei Stellen steht (z. B. B1 pro Monat schon beim Stundenwert)
+  function feld(k, t, h) {
+    var f = FELDER[k], id = 'zpb-h-' + k + (t ? '-2' : '');
+    return '<label class="zpb-feld"><span class="t">' + esc(t || f[0]) + '</span>' +
+      '<span class="ein"><input type="number" inputmode="decimal" min="0" step="' + f[4] + '" data-b="' + k + '" value="' + w[k] + '" aria-describedby="' + id + '">' + (!t && (k === 'b1Monat' || k === 'p1Monat') ? '<em class="zpb-zielzahl" data-zielzahl="' + k + '" title="Zielzahl für deine Ziele" hidden></em>' : '') + '<i>' + esc(f[3]) + '</i></span>' +
+      '<small id="' + id + '">' + esc(h || f[1]) + '</small></label>';
   }
 
   function stufeFeld() {
@@ -101,7 +102,7 @@
 
   ziel.innerHTML = '<div id="zp-business-wahl">' + wahl() + '</div>' +
     kopf(0) +
-      '<div class="zpb-felder dreier">' + stufeFeld() + feld('b1wert') + feld('anrufe') + '</div>' +
+      '<div class="zpb-felder drei">' + stufeFeld() + feld('b1wert') + feld('anrufe') + feld('b1Monat', 'Anzahl Ersttermine (B1) pro Monat', 'Wie viele B1 hältst du heute im Monat?') + '</div>' +
       '<details class="zpb-mehr"><summary>Abzüge und Zeiten anpassen</summary><div class="zpb-felder drei">' + feld('storno') + feld('steuern') + feld('minAnruf') + feld('stdB1') + '</div></details>' +
       '<div class="zpb-ergebnis" data-erg="1"></div>' + leiste(0) + '</div>' +
     kopf(1) +
@@ -246,10 +247,11 @@
     var stdProB1 = w.anrufe * w.minAnruf / 60 + w.stdB1;
     var stundenwert = stdProB1 > 0 ? proB1Netto / stdProB1 : NaN;
     var proAnruf = w.anrufe > 0 ? proB1Netto / w.anrufe : NaN;
-    e[0].innerHTML = '<div class="zpb-kacheln">' +
+    e[0].innerHTML = '<div class="zpb-kacheln vier">' +
       kachel(isFinite(stundenwert) ? euro(stundenwert) : '–', 'dein Stundenwert netto, vom ersten Anruf bis zum Abschluss (' + zahl(stdProB1, 1) + ' Std. pro Ersttermin)', 'haupt') +
       kachel(isFinite(proAnruf) ? euro(proAnruf) : '–', 'netto ist jeder einzelne Anruf wert, auch der mit „Nein“') +
-      kachel(euro(proB1Netto), 'bleiben dir netto von ' + euro(w.b1wert) + ' Umsatz pro Ersttermin') + '</div>' +
+      kachel(euro(proB1Netto), 'bleiben dir netto von ' + euro(w.b1wert) + ' Umsatz pro Ersttermin') +
+      kachel(euro(proB1Netto * w.b1Monat), 'netto im Monat heute, bei ' + zahl(w.b1Monat) + ' Ersttermin' + (w.b1Monat === 1 ? '' : 'en') + ' (' + zahl(w.b1Monat * stdProB1, 0) + ' Std. Arbeit)') + '</div>' +
       '<p class="zpb-rechenweg">' + euro(w.b1wert) + ' Umsatz × ' + zahl(SATZ[stufe] * 100, 1) + ' % (' + esc(NAME[stufe]) + ') = ' + euro(w.b1wert * SATZ[stufe]) + ' Provision, minus ' + zahl(w.storno) + ' % Stornoreserve, minus ' + zahl(w.steuern) + ' % Steuern = ' + euro(proB1Netto) + ' netto.</p>';
 
     // 2 Ziel aus dem Exposé (netto) → nötige Ersttermine
@@ -260,11 +262,15 @@
     var passt = stdNoetig <= stdDa;
     var luecke = isFinite(b1Noetig) ? Math.max(0, b1Noetig - w.b1Monat) : 0;
     e[1].innerHTML = '<div class="zpb-kacheln">' +
-      kachel(isFinite(b1Noetig) ? zahl(b1Noetig) : '–', 'Ersttermine pro Monat (' + (isFinite(b1Noetig) ? euro(b1Noetig * w.b1wert) : '–') + ' Umsatz)', 'haupt') +
+      kachel(isFinite(b1Noetig) ? zahl(b1Noetig) : '–', 'Ersttermine pro Monat nötig, heute machst du ' + zahl(w.b1Monat) + ' (' + (isFinite(b1Noetig) ? euro(b1Noetig * w.b1wert) : '–') + ' Umsatz)', 'haupt') +
       kachel(isFinite(anrufeNoetig) ? zahl(anrufeNoetig) : '–', 'Anrufe pro Monat, etwa ' + (isFinite(anrufeNoetig) ? zahl(anrufeNoetig / 21.7, 0) : '–') + ' pro Arbeitstag') +
       kachel(zahl(stdNoetig, 0) + ' von ' + zahl(stdDa, 0) + ' Std.', 'Zeitbedarf im Monat von deiner verkaufbaren Zeit (¾ deiner Arbeitszeit)', passt ? 'gut' : 'knapp') + '</div>' +
+      (isFinite(b1Noetig) ? '<div class="zpb-realitaet ' + (luecke ? 'luecke' : 'ok') + '"><b>Realitätscheck</b>' +
+        '<div class="zpb-rc-zeile"><span>Heute</span><strong>' + zahl(w.b1Monat) + ' B1</strong><em>' + euro(proB1Netto * w.b1Monat) + ' netto</em></div>' +
+        '<div class="zpb-rc-zeile"><span>Dein Lebens-Exposé</span><strong>' + zahl(b1Noetig) + ' B1</strong><em>' + euro(w.zielMonat) + ' netto</em></div>' +
+        '<p>' + (luecke ? 'So musst du eigentlich agieren: ab morgen <b>' + zahl(luecke) + ' Ersttermine mehr</b> im Monat, also etwa <b>' + zahl(luecke * w.anrufe) + ' Anrufe mehr</b> (rund ' + zahl(luecke * w.anrufe / 21.7, 0) + ' pro Arbeitstag).' : 'Mit deinen heutigen Erstterminen erreichst du dein Ziel schon. Halte das Tempo.') + '</p></div>' : '') +
       '<p class="zpb-urteil ' + (passt ? 'gut' : 'knapp') + '"><span aria-hidden="true">' + (passt ? '✓' : '!') + '</span>' +
-      (passt ? 'Passt in deinen Standard. ' + (luecke ? 'Dir fehlen heute noch ' + zahl(luecke) + ' Ersttermine im Monat, also etwa ' + zahl(luecke * w.anrufe) + ' Anrufe mehr.' : 'Mit deinen heutigen Erstterminen erreichst du das Ziel schon.')
+      (passt ? 'Passt in deinen Standard: Die nötigen Ersttermine schaffst du in deiner Arbeitszeit.'
         : 'Allein schaffst du das nicht in deiner Arbeitszeit. Deine Hebel: höhere Karrierestufe, höherer Umsatz pro Ersttermin, weniger Anrufe pro Ersttermin, mehr Stunden (Standard prüfen) oder Partner aufbauen, siehe unten.') + '</p>';
 
     // 3 Hochrechnung
@@ -297,7 +303,8 @@
     if (zm != null) { var t = String(ev.target.value).split('-'); if (t.length === 2) { ziele[+zm].m = Math.max(JETZT + 1, (+t[0]) * 12 + (+t[1]) - 1); sichern(); rechnen(); } return; }
     if (zn != null) { var nv = parseFloat(String(ev.target.value).replace(',', '.')); ziele[+zn].n = isFinite(nv) && nv >= 0 ? nv : 0; sichern(); rechnen(); return; }
     var k = ev.target.getAttribute('data-b');
-    if (k) { var v = parseFloat(String(ev.target.value).replace(',', '.')); w[k] = isFinite(v) && v >= 0 ? v : 0; }
+    if (k) { var v = parseFloat(String(ev.target.value).replace(',', '.')); w[k] = isFinite(v) && v >= 0 ? v : 0;
+      ziel.querySelectorAll('[data-b="' + k + '"]').forEach(function (i) { if (i !== ev.target) i.value = w[k]; }); }
     if (ev.target.hasAttribute('data-stufe')) stufe = ev.target.value;
     sichern(); rechnen();
   });
@@ -311,9 +318,9 @@
     var zw = ev.target.closest('[data-ziel-weg]');
     if (zw) { ziele.splice(+zw.getAttribute('data-ziel-weg'), 1); sichern(); zieleZeilen(); rechnen(); return; }
     var zu = ev.target.closest('[data-ziel-uebernehmen]');
-    if (zu) { w.b1Monat = +zu.getAttribute('data-ziel-uebernehmen'); var bi = ziel.querySelector('[data-b="b1Monat"]'); if (bi) bi.value = w.b1Monat; sichern(); rechnen(); return; }
+    if (zu) { w.b1Monat = +zu.getAttribute('data-ziel-uebernehmen'); ziel.querySelectorAll('[data-b="b1Monat"]').forEach(function (bi) { bi.value = w.b1Monat; }); sichern(); rechnen(); return; }
     if (!ev.target.closest('[data-b-zurueck]')) return;
-    Object.keys(FELDER).forEach(function (k) { w[k] = FELDER[k][2]; var i = ziel.querySelector('[data-b="' + k + '"]'); if (i) i.value = w[k]; });
+    Object.keys(FELDER).forEach(function (k) { w[k] = FELDER[k][2]; ziel.querySelectorAll('[data-b="' + k + '"]').forEach(function (i) { i.value = w[k]; }); });
     stufe = 'AN'; ziel.querySelector('[data-stufe]').value = stufe;
     ziele = ZIELE_START(); zieleZeilen();
     sichern(); rechnen();
