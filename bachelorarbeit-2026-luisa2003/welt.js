@@ -26,7 +26,7 @@
     p2: {
       boden: 'land-wiese-kachel.svg',
       himmel: [[0, '#fdf3dc', '#f7dcb0'], [.35, '#ffe1a0', '#ffc07a'], [.62, '#ff9a64', '#e8708a'], [.82, '#7b5a9e', '#e88a7a'], [1, '#1d2452', '#5a4a8e']],
-      licht: [[0, [255, 255, 255, 0]], [.35, [255, 190, 90, .1]], [.62, [240, 110, 90, .18]], [.82, [110, 80, 150, .28]], [1, [28, 34, 84, .45]]],
+      licht: [[0, [255, 255, 255, 0]], [.35, [255, 190, 90, .1]], [.62, [240, 110, 90, .18]], [.82, [110, 80, 150, .24]], [1, [40, 44, 96, .34]]],
       sonne: { oben: [9, 30], farbe: ['#fff6d8', '#ff7a4a'], schein: [.75, 1] },
       sterne: [.72, 1],
       fern: `<svg viewBox="0 0 1600 200" preserveAspectRatio="none">
@@ -72,8 +72,8 @@
   let aktiv = null, hoehe = 0;
   function dekoSetzen(k) {
     const W = WELTEN[k], de = land.querySelector(`.w[data-w="${k}"] .de`), vh = innerHeight;
-    const n = Math.max(4, Math.ceil((hoehe - .3 * vh) / (.95 * vh)));
-    de.innerHTML = Array.from({ length: n }, (_, i) => `<img src="${B('deko-' + W.deko[i % W.deko.length] + '.svg')}" alt="" loading="lazy" class="${i % 2 ? 'rechts' : 'links'} deko-${W.deko[i % W.deko.length]}" style="top:${Math.round((.38 + i * .95) * vh)}px">`).join('');
+    const n = Math.max(4, Math.ceil((hoehe) / (.95 * vh)));
+    de.innerHTML = Array.from({ length: n }, (_, i) => `<img src="${B('deko-' + W.deko[i % W.deko.length] + '.svg')}" alt="" loading="lazy" class="${i % 2 ? 'rechts' : 'links'} deko-${W.deko[i % W.deko.length]}" style="top:${Math.round((.12 + i * .95) * vh)}px">`).join('');
   }
   function groesse() {
     hoehe = document.documentElement.scrollHeight;
