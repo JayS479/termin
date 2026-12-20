@@ -508,17 +508,28 @@
     var mk = e.target.closest('[data-mehr]');
     if (mk) { var ar = mk.closest('.zp-schritt'); var auf = !ar.classList.contains('mehr-offen'); ar.classList.toggle('mehr-offen', auf); mk.setAttribute('aria-expanded', auf); mk.firstChild.textContent = auf ? 'Leitfragen ausblenden ' : 'Leitfragen zeigen '; return; }
     // Grenzkontrolle: Schranke hoch, Ampel grün, dann geht der Weg weiter (Paket kompakt, 6-Monats-Strategie)
-    if (e.target.closest('[data-grenze]')) {
+    var gk = e.target.closest('[data-grenze]');
+    if (gk) {
+      if (gk.classList.contains('laedt')) return;
       var sek = document.getElementById('zp-realitaet');
-      sek.classList.add('offen');
+      // Button to Progress (Jay 20.12.): Knopf wird zum Ladebalken, Schranke geht hoch, dann ✓ und weiter
+      if (!gk.querySelector('.btp-roh')) { var roh = document.createElement('span'); roh.className = 'btp-roh'; while (gk.firstChild) roh.appendChild(gk.firstChild); gk.appendChild(roh); }
+      if (!gk.querySelector('.btp-balken')) gk.insertAdjacentHTML('beforeend', '<i class="btp-balken" aria-hidden="true"></i><span class="btp-text" aria-live="polite"><i class="btp-kreis" aria-hidden="true"></i><span>Grenze wird geöffnet …</span></span>');
+      var txt = gk.querySelector('.btp-text > span');
+      txt.textContent = 'Grenze wird geöffnet …';
+      gk.style.minWidth = gk.offsetWidth + 'px'; gk.classList.remove('fertig'); void gk.offsetWidth; gk.classList.add('laedt');
+      var dauer = ruhig ? 0 : 1600;
+      setTimeout(function () { sek.classList.add('offen'); }, ruhig ? 0 : 700);
+      setTimeout(function () { gk.classList.add('fertig'); txt.textContent = '✓ Frei, Paket kompakt startet'; }, dauer);
       setTimeout(function () {
+        gk.classList.remove('laedt', 'fertig');
         sek.classList.remove('zu'); document.documentElement.classList.add('zp-rc-offen'); rsel = 0; rmodus = document.querySelector('[data-rmodus]') ? 'kompakt' : 'ganz'; realitaet(); fortschritt();
         window.sfAnimieren && window.sfAnimieren(sek);
         window.sfZielLand && window.sfZielLand();
         var ziel = sek.querySelector('.kopfzeile') || document.getElementById('zp-realitaet-inhalt');
         var kopf = (document.getElementById('kopf') || {}).offsetHeight || 0, sprung = document.querySelector('.sprung');
         window.scrollTo({ top: ziel.getBoundingClientRect().top + window.scrollY - kopf - (sprung ? sprung.offsetHeight : 0) - 20, behavior: ruhig ? 'auto' : 'smooth' });
-      }, ruhig ? 0 : 900);
+      }, ruhig ? 0 : dauer + 700);
       return;
     }
     var z = e.target.closest('[data-zuruecksetzen]');

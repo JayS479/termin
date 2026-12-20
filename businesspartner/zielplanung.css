@@ -834,3 +834,18 @@ body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { text-al
 .zpb-team li span { font-size: 13px; color: var(--grau); }
 .zpb-team li strong { font-size: 22px; }
 @media (max-width: 560px) { .zpb-team ul { grid-template-columns: 1fr; } .zpb-team li { flex-direction: row; justify-content: space-between; align-items: baseline; } }
+/* Button to Progress (Realitätscheck-Grenze, Jay 20.12.) */
+.zp-grenze-los { position: relative; overflow: hidden; isolation: isolate; transition: transform .2s, box-shadow .3s; }
+.zp-grenze-los .btp-balken { position: absolute; inset: 0; z-index: -1; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #f6b36b, #e8913b); }
+.zp-grenze-los .btp-text { display: none; }
+.zp-grenze-los.laedt { pointer-events: none; }
+.zp-grenze-los.laedt > :not(.btp-balken):not(.btp-text), .zp-grenze-los.laedt > .btp-roh { display: none; }
+.zp-grenze-los.laedt .btp-text { display: inline-flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.zp-grenze-los.laedt .btp-balken { transition: transform 1.6s cubic-bezier(.4, .1, .3, 1); transform: scaleX(1); }
+.zp-grenze-los.fertig { box-shadow: 0 0 0 4px rgba(47, 179, 163, .35); }
+.zp-grenze-los.fertig .btp-balken { background: linear-gradient(90deg, #4cc3b2, #2fb3a3); transition: background .3s; }
+.zp-grenze-los.fertig { color: #fff !important; }
+.btp-kreis { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid rgba(63, 38, 4, .25); border-top-color: #3f2604; animation: btp-dreh .7s linear infinite; }
+.zp-grenze-los.fertig .btp-kreis { display: none; }
+@keyframes btp-dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .zp-grenze-los.laedt .btp-balken { transition: none; } .btp-kreis { animation: none; } }
