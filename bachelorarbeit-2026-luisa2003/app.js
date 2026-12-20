@@ -139,6 +139,7 @@ function promptKarte(id, p, modusAnzeige) {
 }
 /* Welcher KI-Prompt passt zu welchem LaTeX-Schritt (Index in LATEX_PROMPTS) */
 function kiPrompt(text) {
+  if (/^Formvorgaben/.test(text)) return 3;
   if (/logo_uni/.test(text)) return 2;
   if (/einstellungen\.tex/.test(text)) return 1;
   return 0;
@@ -146,10 +147,10 @@ function kiPrompt(text) {
 function renderLatexStatus() {
   const L = LATEX[S.tab]; if (!L || !$('#lp-0')) return;
   const erledigt = j => {
-    const zu = L.steps.map((t, i) => i).filter(i => kiPrompt(L.steps[i]) === j || j === 0);
+    const zu = L.steps.map((t, i) => i).filter(i => kiPrompt(L.steps[i]) === j || (j === 0 && kiPrompt(L.steps[i]) !== 3));
     return zu.length > 0 && zu.every(i => S.latex[S.tab + i]);
   };
-  LATEX_PROMPTS.forEach((p, j) => { const el = $('#lp-' + j); if (el) el.classList.toggle('ok', j < 3 && erledigt(j)); });
+  LATEX_PROMPTS.forEach((p, j) => { const el = $('#lp-' + j); if (el) el.classList.toggle('ok', erledigt(j)); });
 }
 function renderLatex() {
   const lt = $('#ltabs');
@@ -159,7 +160,7 @@ function renderLatex() {
   const L = LATEX[S.tab]; $('#lnote').textContent = L.note;
   const abo = ABO[S.pkg];
   $('#abo').hidden = !abo;
-  if (abo) $('#aboListe').innerHTML = abo.map((s, i) => { const id = 'abo' + S.pkg + i, ok = S.latex[id]; return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="${esc(s.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></div></li>`; }).join('');
+  if (abo) $('#aboListe').innerHTML = abo.map((s, i) => { const id = 'abo' + S.pkg + i, ok = S.latex[id]; return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="${esc(s.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span>${s.link ? `<a class="kihilfe" href="${s.link}">${esc(s.linkT)}</a>` : ''}</div></li>`; }).join('');
   $('#lsteps').innerHTML = L.steps.map((s, i) => {
     const id = S.tab + i, ok = S.latex[id];
     return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="Schritt ${i + 1} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>Schritt ${i + 1}</strong><span>${esc(s)}</span><a class="kihilfe" href="#lp-${kiPrompt(s)}">🤖 Mit KI helfen lassen ↓</a></div>${s.startsWith('Vorlage herunterladen') ? `<a class="btn petrol dl" href="${VORLAGE_ZIP}" download>⬇ Download</a>` : ''}</li>`;
