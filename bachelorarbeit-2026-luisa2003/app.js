@@ -191,6 +191,15 @@ function renderEinr() {
 }
 
 /* ---------- Stationen ---------- */
+/* Station direkt unter die klebende Fortschrittsleiste schieben (wie in der Zielplanung) */
+function unterLeiste(el, sanft) {
+  if (!el) return;
+  const hin = weich => {
+    const kopf = ($('header.kopf') || {}).offsetHeight || 0, leiste = ($('#weg .sticky') || {}).offsetHeight || 0;
+    scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - kopf - leiste - 30), behavior: weich ? 'smooth' : 'auto' });
+  };
+  requestAnimationFrame(() => hin(sanft));
+}
 const TOOLKEY = { master: 'chat', buecher: 'search', auslesen: 'books', stil: 'style', latexfinal: 'latex', rohtext: 'chat', gliederung1: 'chat', gliederung2: 'chat', pruefer: 'chat', expose: 'chat', regeln: 'chat', pruefen: 'ref', abgabe: 'chat' };
 function promptText(p) { if (p.roh) return p.a; const t = (S.mode === 'a' || !p.b) ? p.a : p.b; return t.includes('DATEI-REGEL') ? t : t + DATEI_REGEL; }
 function renderStationen() {
@@ -214,6 +223,7 @@ function renderStationen() {
     </div></div></article>`;
   }).join('');
   const n = STEPS.filter(s => S.done[s.id]).length;
+  $('#allezu').hidden = !STEPS.some(x => S.open[x.id]);
   $('#stZ').textContent = n + ' von ' + STEPS.length + ' erledigt'; $('#stB').style.width = n / STEPS.length * 100 + '%';
   $$('#mwahl button').forEach(b => b.setAttribute('aria-pressed', S.mode === b.dataset.m));
   const mw = $('#mwahl'); mw.classList.add('gleit'); gleite(mw, mw.querySelector('[aria-pressed=true]'));
@@ -274,10 +284,10 @@ document.addEventListener('click', e => {
   if (t.dataset.m) { S.mode = t.dataset.m; save(); renderStationen(); return toast('Modus ' + S.mode.toUpperCase() + ' aktiv – Prompts angepasst'); }
   if (t.dataset.auf) {
     const id = t.dataset.auf; S.open[id] = !S.open[id]; save(); renderStationen();
-    if (S.open[id]) setTimeout(() => document.getElementById('st-' + id).scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    unterLeiste(document.getElementById('st-' + id), S.open[id]);
     return;
   }
-  if (t.dataset.go) { S.open[t.dataset.go] = true; save(); renderStationen(); return; }
+  if (t.dataset.go) { e.preventDefault(); S.open[t.dataset.go] = true; save(); renderStationen(); unterLeiste(document.getElementById('st-' + t.dataset.go), true); return; }
   if (t.dataset.p) return kopiere(promptText(findePrompt(t.dataset.p)));
   if (t.dataset.zeig) { const p = document.getElementById('pr-' + t.dataset.zeig); p.hidden = !p.hidden; t.textContent = p.hidden ? 'ansehen ▾' : 'verbergen ▴'; return; }
   if (t.dataset.done) {
@@ -286,13 +296,14 @@ document.addEventListener('click', e => {
       S.open[id] = false; const i = STEPS.findIndex(s => s.id === id), nx = STEPS[i + 1];
       if (nx && !S.done[nx.id]) S.open[nx.id] = true;
       save(); renderStationen(); toast('Station erledigt ✓');
-      if (nx) setTimeout(() => document.getElementById('st-' + nx.id).scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+      if (nx) unterLeiste(document.getElementById('st-' + nx.id), true);
     } else { save(); renderStationen(); }
     return;
   }
   const dz = e.target.closest('[data-ziel]');
   if (dz) { const z = document.getElementById(dz.dataset.ziel); if (z) { e.preventDefault(); z.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } }
-  if (t.id === 'allezu') { S.open = {}; save(); renderStationen(); return $('#uebersicht').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  if (t.id === 'allezu') { S.open = {}; save(); renderStationen(); return unterLeiste($('#uebersicht'), true); }
+  if (t.id === 'naechste') { const nx = STEPS.find(x => !S.done[x.id]) || STEPS[STEPS.length - 1]; S.open[nx.id] = true; save(); renderStationen(); return unterLeiste(document.getElementById('st-' + nx.id), true); }
   if (t.id === 'nachOben') {
     if (t.classList.contains('weiter')) return zumStand();
     return scrollTo({ top: 0, behavior: 'smooth' });
