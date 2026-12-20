@@ -182,6 +182,9 @@ const SETUP = {
    mode: "a" = KI-Text mit Kennzeichnung erlaubt, "b" = nur Recherche/Feedback/Korrektur.
    prompts: [{ t: Titel, a: Text Modus A, b: Text Modus B (fehlt = gleich) }] */
 
+/* Gilt für jeden Prompt: Ausgabe als saubere Datei zum Kopieren (Claude, NotebookLM, ChatGPT …) */
+const DATEI_REGEL = "\n\nDATEI-REGEL: Wenn deine Antwort etwas enthält, das in meine LaTeX-Dateien gehört (literatur.bib, kapitel/….tex, einstellungen.tex, abkuerzungen.tex, ki-verzeichnis.tex), gib es als saubere Datei zum Kopieren aus: Dateiname als Überschrift, darunter EIN Code-Block mit dem kompletten Inhalt, ohne Erklärungen oder Auslassungen („…“) im Block. Bei literatur.bib immer die komplette Datei mit allen bisherigen Einträgen, die ich dir gegeben habe, plus den neuen. Bei .tex-Dateien die komplette Datei oder den kompletten Abschnitt, den ich 1:1 ersetzen kann, und sag mir in einem Satz, welche Datei ich in Overleaf öffne und was ich ersetze. Kannst du Dateien erstellen, gib sie zusätzlich als Datei zum Herunterladen aus.";
+
 const PROTO = "\n\nBeende jede Antwort mit EINER Zeile für mein KI-Protokoll, genau in diesem Format:\nDatum | Tool und Modell | Art der Hilfe (Recherche / Gliederung / Feedback / Korrektur / Übersetzung / Textentwurf) | Stelle in meiner Arbeit (Kapitel) | Umfang: was genau von dir stammt | was ich prüfen muss\nBenenne die Art der Hilfe ehrlich und vollständig: Hast du Sätze oder Absätze formuliert, die in meine Arbeit können, ist das „Textentwurf“, nicht „Formulierungshilfe“.";
 
 const TEAM = String.raw`Du arbeitest für mich als eingespieltes Team. Jede Antwort beginnt mit der Rolle, die gerade spricht, z. B. [KOORDINATORIN]. Es spricht immer nur die Rolle, die für meine Frage zuständig ist; wenn eine andere Rolle etwas Wichtiges ergänzen muss, meldet sie sich in einem kurzen Zusatz.

@@ -199,7 +199,7 @@ function renderEinr() {
 
 /* ---------- Stationen ---------- */
 const TOOLKEY = { master: 'chat', buecher: 'search', auslesen: 'books', stil: 'style', latexfinal: 'latex', rohtext: 'chat', gliederung1: 'chat', gliederung2: 'chat', pruefer: 'chat', expose: 'chat', regeln: 'chat', pruefen: 'ref', abgabe: 'chat' };
-function promptText(p) { return (S.mode === 'a' || !p.b) ? p.a : p.b; }
+function promptText(p) { const t = (S.mode === 'a' || !p.b) ? p.a : p.b; return t.includes('DATEI-REGEL') ? t : t + DATEI_REGEL; }
 function renderStationen() {
   const pk = S.pkg || 'p2';
   $('#uebersicht').innerHTML = STEPS.map((s, i) => `<a href="#st-${s.id}" class="${S.done[s.id] ? 'ok' : ''}" data-go="${s.id}" style="--c:${FARBEN[i]}"><b>${i + 1}</b><span>${esc(s.title)}<small>${esc(s.why.split('.')[0])}.</small></span></a>`).join('') +
@@ -385,7 +385,7 @@ new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(deko, 300); }).obse
     if (v('form')) z.push(`So soll die Antwort aussehen: ${v('form')}.`);
     z.push(`Regeln: ${PROMPT_GRENZEN[S.mode === 'a' ? 'a' : 'b']}${v('grenzen') ? ' ' + v('grenzen') : ''}`);
     z.push('Wenn dir etwas fehlt, frag mich zuerst nach, bevor du antwortest.');
-    return z.join('\n');
+    return z.join('\n') + DATEI_REGEL;
   };
   const zeige = () => {
     $('#phText').textContent = text();
