@@ -379,4 +379,6 @@ ol.check li.ok .kihilfe { opacity: .6; }
 
 .kopf .zurueck { margin-left: auto; min-height: 40px; font-size: 14px; }
 .nurtext { min-height: 100vh; background: #a9c690; }
-.nav a.extra { border: 1px dashed var(--gold); }
+.nav.statisch a.an { background: var(--text); }
+.kopf .nav { margin-left: auto; }
+@media (max-width: 760px) { .paketpill { display: none; } }

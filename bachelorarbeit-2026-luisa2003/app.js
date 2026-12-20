@@ -268,13 +268,7 @@ function deko() {
 
 /* ---------- Navigation markieren ---------- */
 function navBeobachten() {
-  const links = $$('.nav a');
-  const obs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { links.forEach(a => a.classList.toggle('an', a.getAttribute('href') === '#' + e.target.id)); const a = $('.nav a.an'), nav = $('.nav'); gleite(nav, a); if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 12, behavior: 'smooth' }); }
-  }), { rootMargin: '-40% 0px -55% 0px' });
-  const start = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('an')); gleite($('.nav'), null); } }), { rootMargin: '-40% 0px -55% 0px' });
-  start.observe(document.getElementById('start'));
-  ['pakete', 'latex', 'einrichtung', 'weg', 'skills'].forEach(id => obs.observe(document.getElementById(id)));
+  gleite($('.nav'), $('.nav a.an'));
 }
 
 /* ---------- Ereignisse ---------- */
@@ -360,6 +354,7 @@ document.fonts?.ready.then(alleGleiter);
 renderKarten(); renderVgl(); zeichneWege(); renderLatex(); renderLatexFix(); renderEinr(); renderStationen(); renderSkills();
 $$('.chips').forEach(c => { const v = S.q[c.dataset.q]; c.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }); rat();
 navBeobachten();
+if (location.hash.length > 1) setTimeout(() => { const z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView(); }, 400);
 setTimeout(deko, 100);
 new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(deko, 300); }).observe(document.body);
 /* ---------- Promptanleitung ---------- */
