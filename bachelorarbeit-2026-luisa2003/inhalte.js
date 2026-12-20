@@ -48,6 +48,22 @@ const PKG = {
 
 const PRICE_NOTE = "Preise Stand Dezember 2026, inkl. MwSt. Bei Claude rechnet Anthropic in Dollar ab, die Euro-Beträge sind Kassenwerte. Vor dem Kauf an der Kasse prüfen.";
 
+/* ---------- Vor LaTeX: KI-Abo (nur Pakete mit Claude) ---------- */
+const ABO = {
+  p1: [
+    { t: "Kostenloses KI-Konto anlegen", d: "claude.ai öffnen → mit Google oder E-Mail anmelden (kostenlos). Alternativ chatgpt.com. Am besten zusätzlich die Desktop-App von claude.ai/download installieren. Ab jetzt kopierst du alle Prompts dort hinein, auch gleich den für LaTeX unten." }
+  ],
+  p2: [
+    { t: "Claude Pro abschließen", d: "claude.ai öffnen → Konto anlegen oder anmelden → links unten auf deinen Namen → „Upgrade“ → Pro, monatlich (ca. 21 €). Kündigen nicht vergessen, siehe unten." },
+    { t: "Claude-Desktop-App installieren", d: "claude.ai/download → App für Mac oder Windows herunterladen, installieren, mit demselben Konto anmelden. Ab jetzt arbeitest du in der App: Hier kopierst du alle Prompts hinein, und die Skills lassen sich später automatisch einrichten." },
+    { t: "Kündigen nicht vergessen", d: "Sobald du weißt, dass du in einem Monat fertig bist, kündigst du gleich: in Claude links unten auf deinen Namen → „Einstellungen“ → „Abrechnung“ → „Kündigen“. Das Abo läuft trotzdem bis zum Ende des bezahlten Monats weiter, du verlierst also nichts. Trag dir dafür jetzt schon eine Erinnerung ein, ca. 5 Wochen vor der Abgabe." }
+  ],
+  p3: [
+    { t: "Claude Max abschließen", d: "claude.ai öffnen → Konto anlegen oder anmelden → links unten auf deinen Namen → „Upgrade“ → Max (5×), monatlich (ab ca. 107 €). Tipp: erst mit Pro starten und nur upgraden, wenn das Limit dich bremst. Kündigen nicht vergessen, siehe unten." },
+    { t: "Claude-Desktop-App installieren", d: "claude.ai/download → App für Mac oder Windows herunterladen, installieren, mit demselben Konto anmelden. Ab jetzt arbeitest du in der App: Hier kopierst du alle Prompts hinein, und die Skills lassen sich später automatisch einrichten." }
+  ]
+};
+
 /* ---------- LaTeX (Vorlage: downloads/BA-Vorlage-LaTeX.zip) ---------- */
 const VORLAGE_ZIP = "downloads/BA-Vorlage-LaTeX.zip";
 
@@ -103,6 +119,10 @@ const VORLAGE_DATEIEN = [
 ];
 
 const LATEX_PROMPTS = [
+  { t: "LaTeX-Einrichtung mit KI (Schritt für Schritt)", a: String.raw`Du bist ein geduldiger LaTeX-Helfer für Anfänger. Ich habe noch nie mit LaTeX gearbeitet und richte jetzt meine Bachelorarbeit in Overleaf ein. Ich habe eine fertige Vorlage als ZIP (Hauptdatei main.tex, meine Daten in einstellungen.tex, Logo kommt als bilder/logo_uni, Compiler LuaLaTeX, Literatur in literatur.bib aus Zotero).
+Führe mich durch die Einrichtung, immer nur EIN Schritt pro Nachricht, in einfachen Worten, mit genau den Knöpfen, die ich in Overleaf klicken muss. Warte nach jedem Schritt, bis ich „fertig“ oder ein Problem schreibe.
+Reihenfolge: 1. Overleaf-Konto (frag mich nach meiner Hochschule und prüfe, ob es eine Hochschul-Lizenz gibt) 2. ZIP als Projekt hochladen 3. Compiler auf LuaLaTeX 4. Logo hochladen und als logo_uni benennen 5. einstellungen.tex ausfüllen (frag mich nach meinen Daten und gib mir die fertige Datei) 6. Recompile und PDF prüfen.
+Wenn ich dir eine Fehlermeldung oder einen Screenshot schicke, erklär mir, was los ist, und gib mir die Lösung.` },
   { t: "Einstellungen ausfüllen", a: String.raw`[LATEX-SETZER] übernimmt. Hier ist die Datei einstellungen.tex aus meiner LaTeX-Vorlage:
 [INHALT VON einstellungen.tex EINFÜGEN]
 
@@ -143,18 +163,15 @@ const SETUP = {
     { t: "Hochschul-KI prüfen", d: "Gibt es bei dir eine Hochschul-KI (z. B. „Chat AI“ über die Academic Cloud)? Dann die für alles mit sensiblen Inhalten nutzen." }
   ],
   p2: [
-    { t: "Claude Pro abschließen", d: "claude.ai → Konto → „Upgrade“ → Pro, monatlich. Sofort Kündigungserinnerung zum Abgabetermin in den Kalender." },
-    { t: "Projekt anlegen", d: "Links „Projekte“ → „Neues Projekt“ → Name „Bachelorarbeit“." },
-    { t: "Desktop-App installieren", d: "claude.ai/download → App für Mac oder Windows installieren → mit demselben Konto anmelden. Damit kannst du später die Skills ganz automatisch einrichten lassen." },
-    { t: "Projektanweisung einfügen", d: "Im Projekt „Anweisungen“ öffnen → den Masterprompt aus Schritt 2 einfügen (Button „Prompt kopieren“)." },
+        { t: "Projekt anlegen", d: "Links „Projekte“ → „Neues Projekt“ → Name „Bachelorarbeit“." },
+        { t: "Projektanweisung einfügen", d: "Im Projekt „Anweisungen“ öffnen → den Masterprompt aus Schritt 2 einfügen (Button „Prompt kopieren“)." },
     { t: "Stilbeispiele hochladen", d: "2–3 eigene Texte (Hausarbeiten, je 2–5 Seiten) ins Projektwissen hochladen. Datei-Name z. B. „STIL_Hausarbeit_2025.pdf“." },
     { t: "Connectoren aktivieren", d: "Einstellungen → Connectors → „Consensus“ und „Scite“ hinzufügen und anmelden. Im Chat über das Werkzeug-Symbol einschalten." },
     { t: "Research testen", d: "Neuer Chat im Projekt → Research-Schalter an → Testfrage: „Welche Studien gibt es zu Careleavern in Deutschland seit 2015?“" },
     { t: "NotebookLM dazunehmen", d: "notebooklm.google.com → Notebook „BA Literatur“. Für sehr dicke Bücher, kostet nichts extra." }
   ],
   p3: [
-    { t: "Claude Max abschließen", d: "claude.ai → Konto → „Upgrade“ → Max (5×). Kündigungserinnerung setzen. Alternativ erst Pro und später upgraden." },
-    { t: "Projekt + Anweisung", d: "Projekt „Bachelorarbeit“ anlegen, Masterprompt aus Schritt 2 als Anweisung einfügen." },
+        { t: "Projekt + Anweisung", d: "Projekt „Bachelorarbeit“ anlegen, Masterprompt aus Schritt 2 als Anweisung einfügen." },
     { t: "Stilbeispiele hochladen", d: "2–3 eigene Texte ins Projektwissen, Dateiname beginnt mit STIL_." },
     { t: "Connectoren", d: "Consensus und Scite verbinden. Consensus Pro mit 40 % Studierendenrabatt nur, wenn die Gratis-Suche nicht reicht." },
     { t: "Optional: Zotero direkt anbinden", d: "Claude Desktop installieren → Einstellungen → Entwickler → „Konfiguration bearbeiten“ → JSON unten einfügen → App komplett neu starten. Voraussetzung: uv installiert, in Zotero „Anderen Programmen erlauben, mit Zotero zu kommunizieren“ an.", code: String.raw`{
@@ -424,7 +441,7 @@ Prüfe den roten Faden: Wo fehlt ein Übergang, wo wiederholt sich etwas, wo wei
       "KI-Protokoll ins Format deiner Hochschule bringen.",
       "In Overleaf in vorlage/ki-verzeichnis.tex die Beispielzeile durch deine Zeilen ersetzen.",
       "Eigenständigkeitserklärung: Wortlaut deiner Hochschule in vorlage/erklaerung.tex einsetzen, Ort und Datum in einstellungen.tex.",
-      "Abos kündigen (Claude, Google), Kalender prüfen.",
+      "Abos gekündigt? Claude spätestens einen Monat vor dem Ende kündigen (läuft bis Monatsende weiter), Google-Studi-Abo ebenso.",
       "Abgeben. Feiern."
     ],
     prompts: [{ t: "KI-Verzeichnis", a: String.raw`[KOORDINATORIN] übernimmt, [GUTACHTERIN] prüft. Hier sind alle Zeilen aus meinem KI-Protokoll: [ZEILEN].
