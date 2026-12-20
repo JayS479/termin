@@ -72,7 +72,6 @@ function gleite(box, ziel) {
   if (erst) requestAnimationFrame(() => requestAnimationFrame(() => g.style.transition = ''));
 }
 function alleGleiter() {
-  gleite($('.nav'), $('.nav a.an'));
   gleite($('#ltabs'), $('#ltabs [aria-selected=true]'));
   const mw = $('#mwahl'); mw.classList.add('gleit'); gleite(mw, mw.querySelector('[aria-pressed=true]'));
 }
@@ -107,15 +106,8 @@ function renderKarten() {
 function renderVgl() {
   const rows = [['Preis', k => PKG[k].price + ' · ' + PKG[k].total], ['Chat / Schreiben', k => PKG[k].tools.chat], ['Bücher auslesen', k => PKG[k].tools.books], ['Recherche', k => PKG[k].tools.search], ['Schreibstil', k => PKG[k].tools.style], ['LaTeX', k => PKG[k].tools.latex], ['Literatur', k => PKG[k].tools.ref], ['Tipp', k => PKG[k].tip]];
   $('#vgl').innerHTML = `<table><thead><tr><th></th>${['p1', 'p2', 'p3'].map(k => `<th style="color:var(--${k})">${esc(PKG[k].name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l, f]) => `<tr><th>${l}</th>${['p1', 'p2', 'p3'].map(k => `<td>${esc(f(k))}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">${esc(PRICE_NOTE)}</p>`;
-  $('#preisnote').textContent = PRICE_NOTE;
 }
-function rat() {
-  const g = S.q.geld, b = S.q.buch; let r = '';
-  if (g === '0') r = 'p1'; else if (g === '20') r = 'p2'; else if (g === '100') r = (b === 'v') ? 'p3' : 'p2';
-  $$('.karte').forEach(c => c.classList.toggle('rat', !!r && c.dataset.k === r && S.pkg !== r));
-  if (!g) { $('#rat').textContent = ''; return; }
-  $('#rat').textContent = '→ Unser Rat: ' + PKG[r].name + (g === '100' && b !== 'v' ? ' (Premium+ lohnt sich erst bei sehr vielen Büchern)' : '');
-}
+function rat() { $$('.karte').forEach(c => c.classList.remove('rat')); }
 function waehle(k) {
   S.pkg = k; save(); renderKarten(); renderLatex(); renderEinr(); renderStationen(); rat(); zeichneWege(); deko();
   toast('Paket „' + PKG[k].name + '“ gewählt');
@@ -200,7 +192,7 @@ function renderEinr() {
 
 /* ---------- Stationen ---------- */
 const TOOLKEY = { master: 'chat', buecher: 'search', auslesen: 'books', stil: 'style', latexfinal: 'latex', rohtext: 'chat', gliederung1: 'chat', gliederung2: 'chat', pruefer: 'chat', expose: 'chat', regeln: 'chat', pruefen: 'ref', abgabe: 'chat' };
-function promptText(p) { const t = (S.mode === 'a' || !p.b) ? p.a : p.b; return t.includes('DATEI-REGEL') ? t : t + DATEI_REGEL; }
+function promptText(p) { if (p.roh) return p.a; const t = (S.mode === 'a' || !p.b) ? p.a : p.b; return t.includes('DATEI-REGEL') ? t : t + DATEI_REGEL; }
 function renderStationen() {
   const pk = S.pkg || 'p2';
   $('#uebersicht').innerHTML = STEPS.map((s, i) => `<a href="#st-${s.id}" class="${S.done[s.id] ? 'ok' : ''}" data-go="${s.id}" style="--c:${FARBEN[i]}"><b>${i + 1}</b><span>${esc(s.title)}<small>${esc(s.why.split('.')[0])}.</small></span></a>`).join('') +
@@ -213,8 +205,9 @@ function renderStationen() {
     <button class="st-kopf" data-auf="${s.id}" aria-expanded="${!!auf}"><span class="mnr">${ok ? '✓' : i + 1}</span><span><h3>${esc(s.title)} <span class="pfeil">▾</span></h3><p>${esc(s.why)}</p></span>${ikon(i)}</button>
     <div class="st-body">${auf ? szene(pk, i) : ''}
       <div>${tk ? `<span class="tool">🧰 Dein Tool: ${esc(PKG[pk].tools[tk])}</span>` : ''}${s.id === 'regeln' ? `<span class="tool">Modus jetzt: ${S.mode === 'a' ? 'A · Entwürfe erlaubt' : 'B · nur Recherche und Feedback'}</span>` : ''}${s.id === 'latexfinal' ? `<span class="tool">📄 Vorlage: <a href="#latex">oben bei LaTeX</a></span>` : ''}</div>
-      <div class="boxen"><div class="box"><h4>So geht's</h4><ul>${s.todo.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
-      <div class="box"><h4>Warum dieser Schritt</h4><p style="margin:0">${esc(s.why)}</p>${s.decision ? `<h4 style="margin-top:14px">Deine Entscheidung</h4><div class="mwahl" style="grid-template-columns:1fr">${['a', 'b'].map(m => `<button data-m="${m}" aria-pressed="${S.mode === m}"><strong>${m === 'a' ? 'Modus A · KI-Entwürfe erlaubt' : 'Modus B · nur Recherche und Feedback'}</strong></button>`).join('')}</div>` : ''}</div></div>
+      <div class="boxen ${s.decision ? '' : 'eins'}"><div class="box"><h4>So geht's</h4><ol class="sogehts">${s.todo.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>
+      ${s.decision ? `<div class="box"><h4>Deine Entscheidung</h4><div class="mwahl" style="grid-template-columns:1fr">${['a', 'b'].map(m => `<button data-m="${m}" aria-pressed="${S.mode === m}"><strong>${m === 'a' ? 'Modus A · KI-Entwürfe erlaubt' : 'Modus B · nur Recherche und Feedback'}</strong></button>`).join('')}</div></div>` : ''}</div>
+      ${s.prompts.length ? `<h4 class="ph4">🤖 Prompts zum Kopieren</h4>` : ''}
       ${s.prompts.map((p, j) => promptKarte(i + '-' + j, p, true)).join('')}
       <div class="fuss"><button class="btn ${ok ? 'hell' : 'gruen'}" data-done="${s.id}">${ok ? '↺ Doch nicht erledigt' : '✓ Als erledigt markieren'}</button>
         <details class="notiz" ${S.notes[s.id] ? 'open' : ''}><summary>✎ Meine Notizen</summary><textarea id="n-${s.id}" data-n="${s.id}" placeholder="Was ist dir hier wichtig, was ist offen?">${esc(S.notes[s.id] || '')}</textarea><div class="gespeichert" id="g-${s.id}"></div></details></div>
@@ -243,33 +236,10 @@ function renderSkills() {
 }
 
 /* ---------- Landschaft + Deko beim Scrollen ---------- */
-let decoObs;
-function deko() {
-  const welt = $('#welt'); $$('.deko').forEach(d => d.remove());
-  const h = document.body.scrollHeight, pk = S.pkg || 'p2', L = OBJLISTE[pk];
-  for (let y = 520, i = 0; y < h - 400; y += 440, i++) {
-    const d = document.createElement('div'); d.className = 'deko'; d.style.top = y + 'px';
-    d.style[i % 2 ? 'right' : 'left'] = 'max(8px, calc((100% - 1180px) / 2 - 130px))';
-    d.innerHTML = `<svg viewBox="-75 40 150 120">${OBJ[L[i % 13]](0)}</svg>`; welt.appendChild(d);
-  }
-  decoObs?.disconnect();
-  decoObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { rootMargin: '0px 0px -10% 0px' });
-  $$('.deko').forEach(d => decoObs.observe(d));
-  const svg = $('#wegsvg'), W = document.documentElement.clientWidth;
-  svg.setAttribute('height', h); svg.setAttribute('viewBox', `0 0 ${W} ${h}`);
-  let p = `M${W / 2} 0`;
-  for (let y = 0; y < h; y += 640) { const dx = ((y / 640) % 2 ? 1 : -1) * Math.min(300, W * .24); p += ` Q${W / 2 + dx} ${y + 320} ${W / 2} ${y + 640}`; }
-  const gras = [...Array(Math.ceil(h / 80))].map((_, i) => { const x = (i * 157) % W, y = i * 80 + 40; return `<path d="M${x} ${y} l-4 -12 M${x} ${y} l0 -14 M${x} ${y} l4 -12" stroke="#7fa063" stroke-width="2" stroke-linecap="round"/>`; }).join('');
-  svg.innerHTML = `<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7c4"/><stop offset="${Math.min(.12, 700 / h)}" stop-color="#c9d9a6"/><stop offset="${Math.min(.2, 1100 / h)}" stop-color="#a9c58e"/><stop offset="1" stop-color="#93b577"/></linearGradient></defs>
-    <rect width="${W}" height="${h}" fill="url(#wg)"/>
-    <path d="${p}" stroke="#e9dcbc" stroke-width="${Math.min(190, W * .17)}" fill="none" stroke-linecap="round" opacity=".85"/>
-    <path d="${p}" stroke="#d9c9a0" stroke-width="2" stroke-dasharray="2 16" fill="none" opacity=".6"/>${gras}`;
-}
+function deko() { if (window.BAWelt) { BAWelt.setze(S.pkg || 'p2'); BAWelt.groesse(); } }
 
 /* ---------- Navigation markieren ---------- */
-function navBeobachten() {
-  gleite($('.nav'), $('.nav a.an'));
-}
+function navBeobachten() {}
 
 /* ---------- Ereignisse ---------- */
 document.addEventListener('click', e => {
@@ -320,8 +290,13 @@ document.addEventListener('click', e => {
     } else { save(); renderStationen(); }
     return;
   }
+  const dz = e.target.closest('[data-ziel]');
+  if (dz) { const z = document.getElementById(dz.dataset.ziel); if (z) { e.preventDefault(); z.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } }
   if (t.id === 'allezu') { S.open = {}; save(); renderStationen(); return $('#uebersicht').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-  if (t.id === 'nachOben') return scrollTo({ top: 0, behavior: 'smooth' });
+  if (t.id === 'nachOben') {
+    if (t.classList.contains('weiter')) return zumStand();
+    return scrollTo({ top: 0, behavior: 'smooth' });
+  }
   if (t.id === 'export') {
     const blob = new Blob([JSON.stringify({ app: 'ba-wegweiser', version: 1, gesichert: new Date().toISOString(), stand: S }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'BA-Wegweiser-Stand-' + new Date().toISOString().slice(0, 10) + '.json';
@@ -338,7 +313,7 @@ document.addEventListener('input', e => {
   S.notes[id] = e.target.value; save();
   const g = document.getElementById('g-' + id); if (g) { g.textContent = 'Gespeichert ✓'; clearTimeout(tipp); tipp = setTimeout(() => g.textContent = '', 1500); }
 });
-$('#import').addEventListener('change', async e => {
+$('#import')?.addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
     const d = JSON.parse(await f.text()); const st = d.stand || d;
@@ -355,6 +330,37 @@ renderKarten(); renderVgl(); zeichneWege(); renderLatex(); renderLatexFix(); ren
 $$('.chips').forEach(c => { const v = S.q[c.dataset.q]; c.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }); rat();
 navBeobachten();
 if (location.hash.length > 1) setTimeout(() => { const z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView(); }, 400);
+
+/* ---------- Immer oben starten, Knopf „Zum letzten Stand“ ---------- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash.length <= 1) scrollTo(0, 0);
+const POS_KEY = 'ba-wegweiser-pos';
+function merkeStand(el) {
+  if (!el || el.closest('.kopf, header, .reiterzeile, .topbtn, dialog')) return;
+  const box = el.closest('article[id], section[id], li, .lp') || el;
+  const anker = el.closest('[id]');
+  if (!anker) return;
+  const y = box.getBoundingClientRect().top + scrollY;
+  const ay = anker.getBoundingClientRect().top + scrollY;
+  try { localStorage.setItem(POS_KEY, JSON.stringify({ id: anker.id, dy: Math.round(y - ay) })); } catch (e) {}
+}
+function zumStand() {
+  let p; try { p = JSON.parse(localStorage.getItem(POS_KEY)); } catch (e) {}
+  const a = p && document.getElementById(p.id); if (!a) return;
+  const kopf = (document.querySelector('header')?.offsetHeight || 70) + 20;
+  scrollTo({ top: Math.max(0, a.getBoundingClientRect().top + scrollY + (p.dy || 0) - kopf), behavior: 'smooth' });
+}
+document.addEventListener('click', e => { const el = e.target.closest('main button, main a, main summary, main input'); if (el && !el.matches('[data-ziel]')) merkeStand(el); }, true);
+document.addEventListener('input', e => merkeStand(e.target), true);
+function topKnopf() {
+  const b = document.getElementById('nachOben'); if (!b) return;
+  const hatStand = !!localStorage.getItem(POS_KEY);
+  const oben = scrollY < 300 && hatStand;
+  if (b.classList.contains('weiter') === oben) return;
+  b.classList.toggle('weiter', oben);
+  b.innerHTML = oben ? '<i>↓</i>Zum letzten Stand' : '<i>↑</i>Nach oben';
+}
+addEventListener('scroll', topKnopf, { passive: true }); topKnopf();
 setTimeout(deko, 100);
 new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(deko, 300); }).observe(document.body);
 /* ---------- Promptanleitung ---------- */

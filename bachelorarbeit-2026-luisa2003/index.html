@@ -9,47 +9,33 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23cc9b00'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='Georgia' fill='%23fff'%3EBA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
-<div id="welt" aria-hidden="true"><svg id="wegsvg"></svg></div>
 
 <!-- ================= Kopfzeile ================= -->
 <header class="kopf">
   <div class="wrap">
     <a class="marke" href="#start"><i></i>BA-Wegweiser</a>
-    <nav class="nav" aria-label="Seiten">
-      <a href="anleitung/">Anleitung</a><a href="./" class="an" aria-current="page">Bachelorarbeit</a>
-    </nav>
     <button class="hilfeknopf" id="phOeffnen" aria-haspopup="dialog">💬 Promptanleitung</button>
-    <span class="paketpill" id="paketpill">Noch kein Paket gewählt</span>
+    <a class="paketpill" id="paketpill" href="#pakete" title="Zu den Paketen">Noch kein Paket gewählt</a>
   </div>
 </header>
 
 <main>
+<div class="wrap reiterzeile"><nav class="schalter" aria-label="Seiten" data-an="ba">
+  <a href="./" class="an" aria-current="page">Bachelorarbeit<small>Dein Weg bis zur Abgabe</small></a>
+  <a href="anleitung/" class="">Anleitung<small>So nutzt du die Seite</small></a>
+</nav></div>
 <!-- ================= Start ================= -->
 <section class="start" id="start">
   <div class="wrap">
-    <div class="hero">
-      <div>
-        <p class="ueber">Dein Wegweiser zur Abgabe</p>
-        <h1>Bachelorarbeit mit KI. <em>Oben entscheiden, dann einfach runter.</em></h1>
-        <p class="unter">Wähle ein Paket, richte einmal alles ein, und geh dann Station für Station bis zur Abgabe. Jede Station hat fertige Prompts zum Kopieren.</p>
-      </div>
-      <svg class="pfad" viewBox="0 0 320 200" aria-hidden="true">
-        <path d="M20 180 C 90 170, 70 110, 150 110 S 230 60, 290 24" fill="none" stroke="#e4d8bb" stroke-width="16" stroke-linecap="round"/>
-        <path class="strich" d="M20 180 C 90 170, 70 110, 150 110 S 230 60, 290 24" fill="none" stroke="#cc9b00" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="20" cy="180" r="9" fill="#fff" stroke="#cc9b00" stroke-width="3"/>
-        <circle cx="290" cy="24" r="12" fill="#cc9b00"/>
-        <text x="290" y="29" text-anchor="middle" font-size="13" fill="#fff">★</text>
-      </svg>
-    </div>
-
     <div class="schritt0">
       <div class="s0-nr">0</div>
       <div class="s0-t"><p class="ueber">Ganz zuerst · 10 Minuten</p><h2>Was erlaubt deine Hochschule?</h2>
-        <p>Lade alle Regeln deiner Hochschule zur KI auf einmal in eine KI: KI-Richtlinie, Prüfungsordnung, Eigenständigkeitserklärung, Merkblatt. Du bekommst zurück, was erlaubt ist, welcher Modus passt, welches Paket sich lohnt und was du kennzeichnen musst. Kommt später eine Antwort deiner Betreuung, schickst du sie im selben Chat nach und alles wird angepasst.</p>
+        <p>Prompt kopieren, mit den Regeln deiner Hochschule in eine KI geben. Fertig.</p>
+        <details class="mehr"><summary>Was passiert dabei?</summary><p>Du lädst KI-Richtlinie, Prüfungsordnung, Eigenständigkeitserklärung und Merkblatt auf einmal hoch. Zurück kommt: was erlaubt ist, welcher Modus passt, welches Paket sich lohnt und was du kennzeichnen musst. Antwortet deine Betreuung später, schickst du das im selben Chat nach.</p></details>
         <div class="copyrow"><button class="btn" data-copy="regel">Regel-Check-Prompt kopieren</button><button class="mini" data-zeig="regel">ansehen ▾</button></div>
         <pre class="s0-pre" id="pr-regel" hidden></pre>
         <p class="note">Geht in jeder KI, auch kostenlos (ChatGPT, Claude, Gemini). Danach hier unten das empfohlene Paket wählen.</p>
@@ -57,7 +43,7 @@
     </div>
 
     <div class="drei">
-      <a href="#pakete">
+      <a href="#pakete" data-ziel="karten">
         <svg class="ik" viewBox="0 0 54 54" aria-hidden="true"><rect x="6" y="14" width="42" height="30" rx="5" fill="#fff" stroke="#8a6a00" stroke-width="2"/><path d="M6 22h42" stroke="#8a6a00" stroke-width="2"/><circle cx="16" cy="33" r="4" fill="#2f9e5b"/><circle cx="27" cy="33" r="4" fill="#f07b22"/><circle cx="38" cy="33" r="4" fill="#7b55d9"/></svg>
         <b class="n" style="color:var(--p2)">1</b><strong>Paket wählen</strong>
         <span>Kostenlos, Bestwert (ca. 21 €) oder Premium+. Ein Klick, der Rest passt sich an.</span><span class="los">Zu den Paketen ↓</span></a>
@@ -65,13 +51,13 @@
         <svg class="ik" viewBox="0 0 54 54" aria-hidden="true"><rect x="10" y="6" width="34" height="42" rx="4" fill="#fff" stroke="#8a6a00" stroke-width="2"/><path d="M17 16h20M17 23h20M17 30h14" stroke="#138a8a" stroke-width="2.5" stroke-linecap="round"/><path d="M30 38l4 4 8-9" stroke="#22b05a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
         <b class="n" style="color:var(--latex)">2</b><strong>Einrichten</strong>
         <span>LaTeX-Vorlage in Overleaf (15 Min.), danach die Tools deines Pakets. Dann öffnet sich die Schranke.</span><span class="los">Zur Einrichtung ↓</span></a>
-      <a href="#weg">
+      <a href="#weg" data-ziel="st-regeln">
         <svg class="ik" viewBox="0 0 54 54" aria-hidden="true"><path d="M8 46 C 20 40, 16 28, 28 26 S 40 14, 46 8" fill="none" stroke="#e4d8bb" stroke-width="8" stroke-linecap="round"/><path d="M8 46 C 20 40, 16 28, 28 26 S 40 14, 46 8" fill="none" stroke="#8a6a00" stroke-width="2" stroke-dasharray="4 4"/><path d="M44 4v12M44 4h8l-3 3 3 3h-8" fill="#cc9b00" stroke="#8a6a00" stroke-width="1.5"/></svg>
         <b class="n" style="color:var(--p3)">3</b><strong>Weg gehen</strong>
         <span>13 Stationen vom Exposé bis zur Abgabe. Jede mit Prompt zum Kopieren, Haken und Notizen.</span><span class="los">Zum Arbeitsweg ↓</span></a>
     </div>
 
-    <div class="hinweis"><span class="sym">⚠️</span><div><small>Spielregel Nr. 1</small>Die KI recherchiert, sortiert, erklärt und gibt Feedback. Erst prüfen, was deine Hochschule erlaubt (Station 1). Jede Quelle prüfst du selbst an der Originalseite, jede KI-Nutzung kommt ins KI-Protokoll.</div></div>
+    <div class="hinweis"><span class="sym">⚠️</span><div><small>Spielregel Nr. 1</small>Die KI recherchiert, sortiert, erklärt und gibt Feedback. Erst prüfen, was deine Hochschule erlaubt (Station 1). Jede Quelle prüfst du selbst an der Originalseite, das KI-Protokoll führt Claude für dich mit.</div></div>
     <div class="brauchst"><span title="Claude, Overleaf und NotebookLM laufen im Browser bzw. in der Cloud. Auf deinem Laptop läuft keine KI.">💻 Jeder Laptop reicht: alles läuft im Browser</span><span>📚 Bibliothekszugang</span><span>🗓️ Abgabe im Februar? Dann jetzt starten</span><span>💾 Alles wird automatisch gespeichert</span></div>
   </div>
 </section>
@@ -81,16 +67,6 @@
   <div class="wrap">
     <div class="titelkarte"><p class="ueber">Schritt 1 · Entscheidung</p><h2>Wähle dein Paket</h2><p>Ein Klick genügt. Einrichtung, Tools und Bilder passen sich automatisch an.</p></div>
     <div class="karten" id="karten"></div>
-    <div class="hilfe">
-      <h3>Unsicher? 2 Fragen</h3>
-      <div>
-        <div class="q">Wie viel darf es im Monat kosten?</div>
-        <div class="chips" data-q="geld"><button class="chip" data-v="0" aria-pressed="false">0 €</button><button class="chip" data-v="20" aria-pressed="false">bis ca. 25 €</button><button class="chip" data-v="100" aria-pressed="false">egal, Hauptsache maximal</button></div>
-        <div class="q" style="margin-top:12px">Wie viele Bücher willst du auslesen lassen?</div>
-        <div class="chips" data-q="buch"><button class="chip" data-v="w" aria-pressed="false">unter 15</button><button class="chip" data-v="v" aria-pressed="false">15 oder mehr, dicke Wälzer</button></div>
-      </div>
-      <p id="rat" aria-live="polite"></p>
-    </div>
     <details class="vgl"><summary>Alle Kosten und Tools vergleichen ▾</summary><div class="tab" id="vgl"></div></details>
   </div>
 </section>
@@ -104,7 +80,7 @@
   <div class="panel">
     <p class="ueber">Schritt 2 · Vorlage einrichten</p>
     <h2>LaTeX einrichten</h2>
-    <p class="lead">Statt Word: LaTeX setzt deine Arbeit automatisch sauber, mit Deckblatt, Verzeichnissen, Zitaten und Literaturliste. Du bekommst eine fertige Vorlage mit allen Formatierungen. Du lädst nur noch dein Hochschul-Logo hoch und trägst deine Daten ein. Empfehlung: <b>online mit Overleaf</b>, ohne Installation.</p>
+    <p class="lead">Fertige Vorlage statt Word: Deckblatt, Verzeichnisse und Zitate macht LaTeX von allein. Online mit <b>Overleaf</b>, nichts installieren.</p>
     <div class="abo" id="abo" hidden>
       <h3>Zuerst: deine KI einrichten</h3>
       <p class="note">Mach das vor LaTeX. Dann hilft dir die KI schon bei der Einrichtung: Prompt „LaTeX-Einrichtung mit KI“ weiter unten kopieren und einfügen, sie führt dich Schritt für Schritt durch.</p>
@@ -116,10 +92,10 @@
     <ol class="check" id="lsteps"></ol>
 
     <div class="zwei">
-      <div class="karteW">
-        <h4>Was steckt in der Vorlage?</h4>
+      <details class="karteW mehr">
+        <summary>Was steckt in der Vorlage? (aufklappen)</summary>
         <ul class="dateien" id="dateien"></ul>
-      </div>
+      </details>
       <div class="karteW">
         <h4>Lass dir von der KI helfen</h4>
         <p class="note" style="margin-top:0">Kopieren, in deine KI einfügen, Platzhalter in [ECKIGEN KLAMMERN] ersetzen.</p>
@@ -198,7 +174,7 @@
         <div class="prompt-k"><strong>🤖 Skills einrichten und mit NVIDIA SkillSpector prüfen</strong><span class="bt"><button class="btn" data-copy="skill">Skill-Prompt kopieren</button><button class="mini" data-zeig="skill">ansehen ▾</button></span></div>
         <pre id="pr-skill" hidden></pre>
       </div>
-      <p class="note" style="margin-top:12px">Was SkillSpector macht: Es ist ein kostenloser Sicherheits-Scanner von NVIDIA. Er sucht in einem Skill nach versteckten Anweisungen, Datenabfluss und gefährlichem Code und vergibt ein Risiko von 0 bis 100 (bis 20 sicher, bis 50 mittel, darüber nicht installieren).</p>
+      <details class="mehr" style="margin-top:12px"><summary>Was macht SkillSpector?</summary><p class="note"> Es ist ein kostenloser Sicherheits-Scanner von NVIDIA. Er sucht in einem Skill nach versteckten Anweisungen, Datenabfluss und gefährlichem Code und vergibt ein Risiko von 0 bis 100 (bis 20 sicher, bis 50 mittel, darüber nicht installieren).</p></details>
     </div>
     <div class="sk-grid" id="skgrid"></div>
     <p class="hinweis" style="margin-top:16px"><span class="sym">🚫</span><span><b>Bewusst nicht dabei:</b> sogenannte „Humanizer“- oder „De-AI“-Skills, die KI-Text vor Erkennung verstecken sollen. Wer KI-Nutzung nicht offenlegt, riskiert einen Täuschungsversuch, egal wie der Text klingt.</span></p>
@@ -206,20 +182,7 @@
 </section>
 </main>
 
-<!-- ================= Fußbereich ================= -->
-<footer class="fussb">
-  <span class="stern-gross" aria-hidden="true">★</span>
-  <div class="wrap">
-    <p class="ueber">Jeden Tag</p>
-    <h2>KI-Protokoll und dein Stand</h2>
-    <p>Lege am ersten Tag eine Tabelle an. Nach jeder KI-Sitzung kommt die Protokollzeile hinein, die dir die KI am Ende jeder Antwort liefert.</p>
-    <div class="copyrow"><button class="btn" data-copy="proto">Protokoll-Vorlage kopieren (für Excel oder Sheets)</button></div>
-    <p style="margin-top:26px">Deine Haken, Notizen und Auswahl werden automatisch in diesem Browser gespeichert. Wechselst du das Gerät, nimm deinen Stand als Datei mit.</p>
-    <div class="copyrow"><button class="btn hell" id="export">💾 Stand als Datei sichern</button><label class="btn hell dateiwahl">📂 Stand laden<input type="file" id="import" accept="application/json,.json"></label><button class="btn hell" id="reset">Alles zurücksetzen</button></div>
-    <p class="note" id="preisnote"></p>
-    <p class="note">Stand: Dezember 2026. Preise und Menüs der Anbieter ändern sich, im Zweifel auf der Anbieterseite prüfen. Dieser Wegweiser ersetzt nicht die Regeln deiner Hochschule.</p>
-  </div>
-</footer>
+<footer class="minifuss"><p class="note">Stand Dezember 2026 · Preise und Menüs ändern sich, im Zweifel beim Anbieter prüfen · Ersetzt nicht die Regeln deiner Hochschule · Dein Fortschritt wird automatisch in diesem Browser gespeichert.</p></footer>
 
 <button class="topbtn" id="nachOben"><i>↑</i>Nach oben</button>
 <div class="speicherinfo" aria-hidden="true"><i></i><span>Automatisch gespeichert</span></div>
@@ -235,7 +198,8 @@
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="inhalte.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="inhalte.js?v=10"></script>
+<script src="welt.js?v=2"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

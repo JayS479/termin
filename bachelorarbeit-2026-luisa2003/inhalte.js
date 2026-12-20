@@ -8,7 +8,7 @@ const PKG = {
     pitch: "Mehrere kostenlose Tools. Du springst je nach Schritt zwischen ihnen hin und her.",
     tools: {
       chat: "ChatGPT Free oder Claude Free",
-      books: "NotebookLM (kostenlos)",
+      books: "Gemini liest das Buch → eine saubere Datei für Claude/NotebookLM",
       search: "Elicit Basic + Google Scholar + Bibliothekskatalog",
       style: "Claude Free (Stilbeispiele direkt in den Chat)",
       latex: "Overleaf Free",
@@ -22,7 +22,7 @@ const PKG = {
     pitch: "Ein Arbeitsplatz für fast alles: Claude Pro in der Desktop-App mit Projekt, Research und Datenbank-Anbindung. Dazu NotebookLM gratis für dicke Bücher.",
     tools: {
       chat: "Claude Pro in der Desktop-App – Projekt „Bachelorarbeit“",
-      books: "NotebookLM (gratis) + Claude-Projekt",
+      books: "Gemini liest das Buch → eine Datei ins Claude-Projekt (+ NotebookLM)",
       search: "Claude Research + Consensus- und Scite-Connector + Bibliothekskatalog",
       style: "Claude-Projekt mit deinen Stilbeispielen",
       latex: "Overleaf Free",
@@ -36,7 +36,7 @@ const PKG = {
     pitch: "Wie Bestwert, aber mit 5-facher Nutzung (Claude Max). Lohnt sich nur, wenn sehr viele Bücher ausgelesen werden oder das Limit dauernd erreicht wird.",
     tools: {
       chat: "Claude Max (5×) – Projekt „Bachelorarbeit“",
-      books: "Claude-Projekt (auch große Bücher) + NotebookLM",
+      books: "Gemini liest das Buch → eine Datei ins Claude-Projekt (+ NotebookLM)",
       search: "Claude Research + Consensus + Scite (+ Consensus Pro, 40 % Studi-Rabatt)",
       style: "Claude-Projekt mit deinen Stilbeispielen",
       latex: "Overleaf Free (Bezahlplan optional, Preis auf overleaf.com prüfen)",
@@ -121,7 +121,7 @@ const VORLAGE_DATEIEN = [
   { f: "literatur.bib", d: "Deine Literatur. Pflegt der Bachelorarbeit-Helfer für dich: ISBN oder Foto an Claude geben, neue Datei in Overleaf hochladen." },
   { f: "kapitel/abkuerzungen.tex", d: "Abkürzungsverzeichnis. Es erscheint nur, was du im Text mit \\ac{…} benutzt." },
   { f: "vorlage/erklaerung.tex", d: "Eigenständigkeitserklärung. Den genauen Wortlaut deiner Hochschule hier einsetzen." },
-  { f: "vorlage/ki-verzeichnis.tex", d: "Verzeichnis der KI-Nutzung (welches Tool, wofür, an welcher Stelle, wie viel). Steht schon nach dem Anhang. Du sammelst laufend die Protokollzeilen, die jede KI-Antwort liefert. Am Ende macht der Prompt „KI-Verzeichnis“ (Station 13) daraus fertige Zeilen, die du hier einfügst. Ehrlich angeben: Hat die KI Text formuliert, steht dort „Textentwurf“." },
+  { f: "vorlage/ki-verzeichnis.tex", d: "Verzeichnis der KI-Nutzung (welches Tool, wofür, an welcher Stelle, wie viel). Steht schon nach dem Anhang. Füllt Claude für dich: Sie führt das Protokoll selbst und gibt dir bei „Protokoll“ oder nach jedem Kapitel die komplette Datei zum Ersetzen. Ehrlich angeben: Hat die KI Text formuliert, steht dort „Textentwurf“." },
   { f: "main.tex · vorlage/praeambel.tex", d: "Nicht anfassen. Ränder (links 3,5 cm, rechts 2,5 cm), Schrift (Carlito, wie Calibri), 12 pt, Zeilenabstand 1,5 und APA-Zitierstil sind hier fest eingestellt. Weicht dein Merkblatt ab, lass das die KI mit dem Prompt „Formvorgaben anpassen“ ändern." }
 ];
 
@@ -155,12 +155,12 @@ Und hier ist die Datei vorlage/praeambel.tex meiner Vorlage: [INHALT EINFÜGEN].
 /* ---------- Einrichtung der Tools (Schranke) ---------- */
 const SETUP_COMMON = [
   { t: "Bibliothekszugang testen", d: "VPN oder Shibboleth deiner Hochschule einrichten, damit E-Books der Bibliothek als PDF ladbar sind." },
-  { t: "Ordner anlegen", d: "Ein Ordner „Bachelorarbeit“ mit Unterordnern: 01 Bücher-PDF · 02 Exzerpte · 03 Texte · 04 KI-Protokoll · 05 Stilbeispiele." },
-  { t: "KI-Protokoll anlegen", d: "Tabelle (Excel oder Google Sheets) mit den Spalten der Vorlage aus Schritt 13. Ab jetzt: nach jeder KI-Sitzung eine Zeile." }
+  { t: "Ordner anlegen", d: "Ein Ordner „Bachelorarbeit“ mit Unterordnern: 01 Bücher-PDF · 02 Buch-Dateien · 03 Texte · 04 Stilbeispiele." }
 ];
 
 const SETUP = {
   p1: [
+    { t: "Gemini öffnen", d: "gemini.google.com → mit Google-Konto anmelden. Gemini liest deine Bücher (PDF) am besten aus. Hast du das Google-Studi-Abo, nutze es hier." },
     { t: "NotebookLM öffnen", d: "notebooklm.google.com → mit Google-Konto anmelden → „Neues Notebook“ → Name „BA Literatur“." },
     { t: "Chat-KI wählen", d: "Konto bei claude.ai (Free) oder chatgpt.com (Free) anlegen. Für das Stil-Anpassen ist Claude meist besser, für Ideen reicht beides." },
     { t: "Elicit-Konto", d: "elicit.com → kostenloses Basic-Konto. Gut für empirische Studien (englisch)." },
@@ -170,19 +170,34 @@ const SETUP = {
         { t: "Projekt anlegen", d: "Links „Projekte“ → „Neues Projekt“ → Name „Bachelorarbeit“." },
         { t: "Projektanweisung einfügen", d: "Im Projekt „Anweisungen“ öffnen → den Masterprompt aus Schritt 2 einfügen (Button „Prompt kopieren“)." },
     { t: "Stilbeispiele hochladen", d: "2–3 eigene Texte (Hausarbeiten, je 2–5 Seiten) ins Projektwissen hochladen. Datei-Name z. B. „STIL_Hausarbeit_2025.pdf“." },
-    { t: "Quellen ins Projekt legen", d: "Ins Projektwissen kommen: literatur.bib aus der Vorlage und jedes Buch, das du nutzen darfst (PDF oder Fotos der Seiten). Nur diese Quellen nutzt Claude für Belege. Nach jeder Änderung die neue literatur.bib dort ersetzen." },
+    { t: "Quellen ins Projekt legen", d: "Ins Projektwissen kommen: literatur.bib und vorlage/ki-verzeichnis.tex aus der Vorlage, dazu jedes Buch (am besten die BUCH_…md-Datei aus Gemini), das du nutzen darfst (PDF oder Fotos der Seiten). Nur diese Quellen nutzt Claude für Belege. Nach jeder Änderung die neue literatur.bib bzw. ki-verzeichnis.tex dort ersetzen." },
     { t: "Connectoren aktivieren", d: "Einstellungen → Connectors → „Consensus“ und „Scite“ hinzufügen und anmelden. Im Chat über das Werkzeug-Symbol einschalten." },
     { t: "Research testen", d: "Neuer Chat im Projekt → Research-Schalter an → Testfrage: „Welche Studien gibt es zu Careleavern in Deutschland seit 2015?“" },
-    { t: "NotebookLM dazunehmen", d: "notebooklm.google.com → Notebook „BA Literatur“. Für sehr dicke Bücher, kostet nichts extra." }
+    { t: "Gemini für Bücher", d: "gemini.google.com (Google-Konto, gratis oder Studi-Abo). Gemini liest PDFs und Bücher am besten aus und macht daraus eine Datei für dein Claude-Projekt." }
   ],
   p3: [
         { t: "Projekt + Anweisung", d: "Projekt „Bachelorarbeit“ anlegen, Masterprompt aus Schritt 2 als Anweisung einfügen." },
     { t: "Stilbeispiele hochladen", d: "2–3 eigene Texte ins Projektwissen, Dateiname beginnt mit STIL_." },
-    { t: "Quellen ins Projekt legen", d: "literatur.bib aus der Vorlage und alle Bücher, die du nutzen darfst (PDF oder Fotos), ins Projektwissen. Nur diese nutzt Claude für Belege." },
+    { t: "Quellen ins Projekt legen", d: "literatur.bib, vorlage/ki-verzeichnis.tex und alle Bücher, die du nutzen darfst (PDF, Fotos oder BUCH_…md aus Gemini), ins Projektwissen. Nur diese nutzt Claude für Belege." },
     { t: "Connectoren", d: "Consensus und Scite verbinden. Consensus Pro mit 40 % Studierendenrabatt nur, wenn die Gratis-Suche nicht reicht." },
-    { t: "NotebookLM dazunehmen", d: "Für Zweitmeinung und Audio-Zusammenfassungen zum Lernen." }
+    { t: "Gemini für Bücher", d: "gemini.google.com: Gemini liest dicke Bücher aus und macht daraus eine Datei fürs Claude-Projekt. NotebookLM optional für Audio-Zusammenfassungen zum Lernen." }
   ]
 };
+
+const GEMINI_BUCH = String.raw`Du bist meine Leseassistentin für meine Bachelorarbeit (Soziale Arbeit, Kinder- und Jugendhilfe). Ich habe dir ein Buch (PDF) hochgeladen. Mein Thema: [THEMA]. Meine Gliederung (falls schon da): [GLIEDERUNG ODER „noch keine“].
+
+Lies das ganze Buch und gib mir EINE saubere Datei zurück, die ich in Claude oder NotebookLM hochlade. Keine Einleitung, kein Kommentar außerhalb der Datei.
+
+Dateiname: BUCH_[Autor]_[Jahr].md
+Inhalt, genau in dieser Reihenfolge:
+1. ## Quelle – ein BibLaTeX-Eintrag als Code-Block (@book oder @incollection, Key nachnameJahr, mit Autor, Titel, Auflage, Ort, Verlag, Jahr, ISBN). Unsicheres mit [PRÜFEN].
+2. ## Überblick – 5 Sätze: worum es geht, für wen, welche Position.
+3. ## Kapitel – pro Kapitel: Titel, gedruckte Seiten von–bis, 3 Kernaussagen.
+4. ## Fundstellen – Tabelle: Thema | Kernaussage | gedruckte Seite | wörtliches Zitat (max. 2 Sätze, exakt wie im Buch). 20–40 Zeilen, sortiert nach Thema, mit Fokus auf mein Thema.
+5. ## Begriffe – wichtige Fachbegriffe mit Definition und Seite.
+6. ## Passt zu – welche Stelle meiner Gliederung das Buch stützt.
+
+Regeln: Immer die GEDRUCKTE Seitenzahl, nicht die PDF-Seite. Ist sie nicht erkennbar, schreib [SEITE PRÜFEN]. Nichts erfinden, nichts glätten: Zitate wortgleich. Ist das Buch zu lang für einmal, sag mir, welche Kapitel ich einzeln hochladen soll.`;
 
 /* ---------- Arbeitsweg (nach der Schranke) ----------
    mode: "a" = KI-Text mit Kennzeichnung erlaubt, "b" = nur Recherche/Feedback/Korrektur.
@@ -191,7 +206,7 @@ const SETUP = {
 /* Gilt für jeden Prompt: Ausgabe als saubere Datei zum Kopieren (Claude, NotebookLM, ChatGPT …) */
 const DATEI_REGEL = "\n\nDATEI-REGEL: Wenn deine Antwort etwas enthält, das in meine LaTeX-Dateien gehört (literatur.bib, kapitel/….tex, einstellungen.tex, abkuerzungen.tex, ki-verzeichnis.tex), gib es als saubere Datei zum Kopieren aus: Dateiname als Überschrift, darunter EIN Code-Block mit dem kompletten Inhalt, ohne Erklärungen oder Auslassungen („…“) im Block. Bei literatur.bib immer die komplette Datei mit allen bisherigen Einträgen, die ich dir gegeben habe, plus den neuen. Bei .tex-Dateien die komplette Datei oder den kompletten Abschnitt, den ich 1:1 ersetzen kann, und sag mir in einem Satz, welche Datei ich in Overleaf öffne und was ich ersetze. Kannst du Dateien erstellen, gib sie zusätzlich als Datei zum Herunterladen aus.";
 
-const PROTO = "\n\nBeende jede Antwort mit EINER Zeile für mein KI-Protokoll, genau in diesem Format:\nDatum | Tool und Modell | Art der Hilfe (Recherche / Gliederung / Feedback / Korrektur / Übersetzung / Textentwurf) | Stelle in meiner Arbeit (Kapitel) | Umfang: was genau von dir stammt | was ich prüfen muss\nBenenne die Art der Hilfe ehrlich und vollständig: Hast du Sätze oder Absätze formuliert, die in meine Arbeit können, ist das „Textentwurf“, nicht „Formulierungshilfe“.";
+const PROTO = "\n\nKI-PROTOKOLL (führst du selbst): Merke dir zu jeder Antwort einen Eintrag: Datum | Tool und Modell | Art der Hilfe (Recherche / Gliederung / Feedback / Korrektur / Übersetzung / Textentwurf) | Stelle in meiner Arbeit (Kapitel) | was genau von dir stammt. Zeig am Ende jeder Antwort nur eine kurze Zeile „📝 Protokoll: …“. Wenn ich „Protokoll“ schreibe oder ein Kapitel fertig ist, gib mir die komplette Datei vorlage/ki-verzeichnis.tex mit ALLEN bisherigen Einträgen als Tabellenzeilen (Nr. & Tool & Art der Hilfe & Stelle & Umfang und Weiterarbeit \\\\, & und % mit Backslash geschützt). Liegt eine ki-verzeichnis.tex im Projekt oder gebe ich sie dir, mach dort weiter und lass keinen Eintrag weg. Nutze ich andere Tools (z. B. Gemini, NotebookLM, ChatGPT), sage ich dir das kurz, und du trägst sie mit ein. Benenne die Art der Hilfe ehrlich: Hast du Sätze oder Absätze formuliert, die in meine Arbeit können, ist das „Textentwurf“, nicht „Formulierungshilfe“.";
 
 const TEAM = String.raw`Du arbeitest für mich als eingespieltes Team. Jede Antwort beginnt mit der Rolle, die gerade spricht, z. B. [KOORDINATORIN]. Es spricht immer nur die Rolle, die für meine Frage zuständig ist; wenn eine andere Rolle etwas Wichtiges ergänzen muss, meldet sie sich in einem kurzen Zusatz.
 
@@ -275,7 +290,7 @@ const STEPS = [
       "Die Koordinatorin macht dir zuerst einen Wochenplan bis zur Abgabe. Jeden Montag den Wochen-Check-in-Prompt nutzen.",
       "Eigene Chats: Koordinations-Chat (Plan & Status) · Schreib-Chat pro Kapitel · Prüfer-Chat · Lektorats-Chat. Jeder startet mit dem Team-Prompt.",
       "Unsicher, wie du etwas fragen sollst? Prompt-Coach-Prompt nutzen.",
-      "Antworten nie ungeprüft übernehmen. Die Protokollzeile am Ende jeder Antwort ins KI-Protokoll kopieren."
+      "Antworten nie ungeprüft übernehmen. Das KI-Protokoll führt Claude selbst: schreib nach jedem Kapitel „Protokoll“ und ersetze vorlage/ki-verzeichnis.tex in Overleaf."
     ],
     prompts: [
       { t: "Team-Masterprompt", a: MASTER_A, b: MASTER_B },
@@ -316,16 +331,17 @@ Nutze die Websuche (und Consensus, falls verbunden). Gib eine Tabelle aus: Autor
 Nimm nur Titel auf, die du in einer Suche tatsächlich gefunden hast. Alles andere markierst du als [UNSICHER – IM KATALOG PRÜFEN].` + PROTO }]
   },
   {
-    id: "auslesen", icon: "lupe", title: "Bücher hochladen, auslesen, clustern",
+    id: "auslesen", icon: "lupe", title: "Bücher auslesen (Gemini) & clustern",
     why: "Die KI sortiert, was in deinen Büchern steht – mit Seitenzahlen, damit du jede Stelle wiederfindest.",
     todo: [
       "PDFs: E-Books der Bibliothek herunterladen. Eigene Bücher kapitelweise mit einer Scan-App mit Texterkennung (OCR) scannen – nur für deinen eigenen Gebrauch.",
-      "Hochladen: Kostenlos → NotebookLM. Bestwert/Premium+ → Claude-Projekt; sehr dicke Bücher zusätzlich in NotebookLM.",
+      "Buch in Gemini hochladen + Prompt „Buch auslesen (Gemini)“. Du bekommst EINE Datei BUCH_Autor_Jahr.md zurück.",
+      "Diese Datei kommt ins Claude-Projekt (kostenlos: in den Chat oder in NotebookLM). Den BibLaTeX-Eintrag daraus gibst du dem Bachelorarbeit-Helfer für literatur.bib.",
       "Pro Kapitel deiner Gliederung einen eigenen Cluster-Durchlauf machen.",
       "Achtung: PDF-Seite ≠ gedruckte Seite. Immer die gedruckte Seitenzahl nutzen.",
       "Keine Interview- oder Fallakten-Daten hochladen."
     ],
-    prompts: [{ t: "Cluster mit Seitenangaben", a: String.raw`[RECHERCHE] und [FACHEXPERTIN] übernehmen. Lies die hochgeladenen Quellen zum Thema [KAPITELTHEMA].
+    prompts: [{ t: "Buch auslesen (Gemini)", a: GEMINI_BUCH, roh: true }, { t: "Cluster mit Seitenangaben", a: String.raw`[RECHERCHE] und [FACHEXPERTIN] übernehmen. Lies die hochgeladenen Quellen (auch die BUCH_…md-Dateien aus Gemini) zum Thema [KAPITELTHEMA].
 1. Bilde 4–8 thematische Cluster.
 2. Gib pro Cluster eine Tabelle aus: Kernaussage | Quelle (Autor Jahr) | gedruckte Seite | wörtliches Zitat (max. 2 Sätze).
 3. Markiere Widersprüche zwischen Quellen und Lücken, zu denen keine Quelle etwas sagt.
@@ -370,7 +386,7 @@ Den Text schreibe ich selbst.` + PROTO }]
       "Prüfliste neben das Buch legen. Jede Zeile: Seite aufschlagen, lesen, ✔ oder ✘.",
       "✘ = Satz streichen oder neu belegen.",
       "Zitate wortgleich vergleichen, Seitenzahl korrigieren lassen: Claude zeigt dir zu jeder Stelle Seite und wörtlichen Ausschnitt, du antwortest mit ✓ oder ✗.",
-      "Ergebnis ins KI-Protokoll: „X Stellen geprüft, Y korrigiert“."
+      "Sag Claude kurz: „X Stellen geprüft, Y korrigiert“. Das kommt ins KI-Protokoll."
     ],
     prompts: [{ t: "Prüfliste erstellen", a: String.raw`[GUTACHTERIN] übernimmt. Erstelle aus meinem Text [TEXT] eine Prüfliste als Tabelle: Nr. | Satz (gekürzt) | Quelle | Seite | Art (Zitat / Paraphrase / eigene Aussage) | Risiko (hoch/mittel/niedrig).
 Risiko hoch = Zahlen, wörtliche Zitate, starke Behauptungen. Sortiere nach Risiko.` + PROTO }]
@@ -439,18 +455,18 @@ Prüfe den roten Faden: Wo fehlt ein Übergang, wo wiederholt sich etwas, wo wei
     id: "abgabe", icon: "flagge", title: "KI-Verzeichnis & Abgabe",
     why: "Offenlegen schützt dich. Das Protokoll ist gleichzeitig dein Lernskript fürs Kolloquium.",
     todo: [
-      "KI-Protokoll ins Format deiner Hochschule bringen.",
-      "In Overleaf in vorlage/ki-verzeichnis.tex die Beispielzeile durch deine Zeilen ersetzen.",
+      "Im Koordinations-Chat „Protokoll“ schreiben, dann den Prompt unten nutzen: Claude prüft alles und gibt dir die fertige ki-verzeichnis.tex.",
+      "In Overleaf vorlage/ki-verzeichnis.tex komplett ersetzen.",
       "Eigenständigkeitserklärung: Wortlaut deiner Hochschule in vorlage/erklaerung.tex einsetzen, Ort und Datum in einstellungen.tex.",
       "Abos gekündigt? Claude spätestens einen Monat vor dem Ende kündigen (läuft bis Monatsende weiter), Google-Studi-Abo ebenso.",
       "Abgeben. Feiern."
     ],
-    prompts: [{ t: "KI-Verzeichnis", a: String.raw`[KOORDINATORIN] übernimmt, [GUTACHTERIN] prüft. Hier sind alle Zeilen aus meinem KI-Protokoll: [ZEILEN].
+    prompts: [{ t: "KI-Verzeichnis", a: String.raw`[KOORDINATORIN] übernimmt, [GUTACHTERIN] prüft. Nimm das KI-Protokoll, das du die ganze Zeit geführt hast (und die letzte ki-verzeichnis.tex, falls ich sie dir gebe). Zusätzlich habe ich diese Tools genutzt: [ANDERE TOOLS ODER „keine“].
 1. Fasse gleichartige Einsätze zusammen (gleiches Tool, gleiche Art der Hilfe, gleiches Kapitel), aber lass nichts weg.
 2. Erstelle das Verzeichnis der KI-Nutzung mit den Spalten: Nr. | Tool (Name, Version) | Art der Hilfe | Stelle in der Arbeit | Umfang und eigene Weiterarbeit.
 3. Die Angaben müssen der echten Nutzung entsprechen. Schwäche nichts ab: Wo die KI Sätze oder Absätze formuliert hat, steht „Textentwurf“ und das betroffene Kapitel, nicht „Formulierungshilfe“ oder „sprachliche Glättung“.
 4. Markiere mit [PRÜFEN], wo im Protokoll Angaben fehlen (z. B. Modell oder Kapitel).
-5. Gib mir das Ergebnis zusätzlich als LaTeX-Zeilen für die Datei vorlage/ki-verzeichnis.tex meiner Vorlage: Nr. & Tool & Art der Hilfe & Stelle & Umfang und Weiterarbeit \\ (eine Zeile pro Eintrag, & und % mit Backslash schützen).
+5. Gib mir das Ergebnis als komplette Datei vorlage/ki-verzeichnis.tex meiner Vorlage: Nr. & Tool & Art der Hilfe & Stelle & Umfang und Weiterarbeit \\ (eine Zeile pro Eintrag, & und % mit Backslash schützen).
 6. Verlangt meine Hochschule ein eigenes Formular ([FORMULAR ODER „keins“]), richte dich nach dem Formular.` }]
   }
 ];
