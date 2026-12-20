@@ -250,7 +250,7 @@ function deko() {
 function navBeobachten() {
   const links = $$('.nav a');
   const obs = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { links.forEach(a => a.classList.toggle('an', a.getAttribute('href') === '#' + e.target.id)); const a = $('.nav a.an'); gleite($('.nav'), a); a?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    if (e.isIntersecting) { links.forEach(a => a.classList.toggle('an', a.getAttribute('href') === '#' + e.target.id)); const a = $('.nav a.an'), nav = $('.nav'); gleite(nav, a); if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 12, behavior: 'smooth' }); }
   }), { rootMargin: '-40% 0px -55% 0px' });
   const start = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('an')); gleite($('.nav'), null); } }), { rootMargin: '-40% 0px -55% 0px' });
   start.observe(document.getElementById('start'));
