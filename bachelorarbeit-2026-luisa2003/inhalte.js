@@ -69,7 +69,7 @@ const VORLAGE_ZIP = "downloads/BA-Vorlage-LaTeX.zip";
 
 const LATEX = {
   online: {
-    label: "Online (empfohlen)", note: "Nichts installieren. Overleaf läuft im Browser, auf Mac und Windows gleich.",
+    label: "Online (empfohlen)", note: "Nichts installieren. Overleaf läuft im Browser und rechnet auf seinen eigenen Servern, auf Mac und Windows gleich. Auch ein älterer oder langsamer Laptop reicht.",
     steps: [
       "overleaf.com öffnen → „Register“ → Konto mit deiner Hochschul-Mail anlegen. Gibt es oben „Log in through your institution“ für deine Hochschule, nimm das (dann ist alles freigeschaltet). Hast du keine Hochschul-Mail oder kein Hochschul-Konto (noch nicht freigeschaltet, Login klappt nicht): einfach „Sign in with Google“ und dein privates Google-Konto nehmen. Die kostenlose Version reicht für die Vorlage.",
       "Vorlage herunterladen: auf den Knopf „Download“ klicken. Die ZIP-Datei NICHT entpacken, einfach im Download-Ordner lassen.",
@@ -81,7 +81,7 @@ const LATEX = {
     ]
   },
   mac: {
-    label: "Mac", note: "Nur nötig, wenn du ohne Internet arbeiten willst. Die Vorlage ist dieselbe.",
+    label: "Mac", note: "Nur nötig, wenn du ohne Internet arbeiten willst. Braucht ca. 6–8 GB Speicherplatz und macht ältere Laptops beim Übersetzen spürbar langsamer. Im Zweifel: Online nehmen, die Vorlage ist dieselbe.",
     steps: [
       "Programm „Terminal“ öffnen (Cmd + Leertaste → „Terminal“).",
       "Homebrew installieren: Befehl von brew.sh kopieren, einfügen, Enter, Passwort eingeben.",
@@ -93,7 +93,7 @@ const LATEX = {
     ]
   },
   win: {
-    label: "Windows", note: "Nur nötig, wenn du ohne Internet arbeiten willst. Die Vorlage ist dieselbe.",
+    label: "Windows", note: "Nur nötig, wenn du ohne Internet arbeiten willst. Braucht ca. 6–8 GB Speicherplatz und macht ältere Laptops beim Übersetzen spürbar langsamer. Im Zweifel: Online nehmen, die Vorlage ist dieselbe.",
     steps: [
       "Startmenü → „Terminal“ oder „PowerShell“ öffnen.",
       "LaTeX installieren: winget install MiKTeX.MiKTeX → danach MiKTeX Console öffnen → „Updates“ → „Update now“. Unter Einstellungen: „Fehlende Pakete installieren: Immer“.",
@@ -471,6 +471,7 @@ NICHT EINRICHTEN: https://github.com/Imbad0202/academic-research-skills (im Vora
 ABLAUF:
 1. Sag mir in maximal 3 Sätzen, was du gleich tust, und frag mich EINMAL: „Soll ich loslegen?“ Nach meinem „go“ keine weiteren Rückfragen, außer ein Skill fällt durch.
 2. Lade von jedem Skill nur den Ordner mit der SKILL.md herunter (Hauptzweig, aktueller Stand).
+Mein Laptop ist eventuell schwach: Führe Downloads und Scans wenn möglich in deiner eigenen Code-Umgebung (Cloud) aus und installiere auf meinem Rechner nichts Großes. Keine lokalen KI-Modelle.
 3. Prüfe JEDEN Skill VOR der Installation mit NVIDIA SkillSpector (https://github.com/NVIDIA/SkillSpector):
    - Installieren: uv tool install --python 3.13 skillspector   (oder: python -m pip install skillspector)
    - Prüfen: skillspector scan <skill-ordner> --no-llm --format json --output <name>.json
