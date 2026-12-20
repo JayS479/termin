@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23cc9b00'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='Georgia' fill='%23fff'%3EBA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -147,7 +147,7 @@
     <div class="titelkarte"><p class="ueber">Schritt 3 · 13 Stationen</p><h2>Dein Arbeitsweg</h2><p>Vom Exposé bis zur Abgabe. Klick auf eine Station, um sie aufzuklappen.</p></div>
     <div class="zuHinweis">🚧 Noch gesperrt: Öffne zuerst oben die Schranke bei „Einrichtung“.</div>
     <div class="gesperrt">
-      <div class="sticky"><b id="stZ">0 von 13 erledigt</b><div class="bar"><i id="stB"></i></div><button class="mini" id="allezu">▴ Alle einklappen</button></div>
+      <div class="sticky"><button class="naechste" id="naechste" title="Zur nächsten offenen Station"><b id="stZ">0 von 13 erledigt</b><span aria-hidden="true">→</span></button><div class="bar"><i id="stB"></i></div><button class="mini" id="allezu" hidden>▴ Alle einklappen</button></div>
       <div class="modus">
         <h3>Was erlaubt deine Hochschule?</h3>
         <div class="note">Prüfst du in Station 1. Bis dahin bleibt der sichere Modus B an. Alle Prompts unten passen sich an.</div>
@@ -200,6 +200,6 @@
 
 <script src="inhalte.js?v=10"></script>
 <script src="welt.js?v=3"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

@@ -458,3 +458,9 @@ details.karteW.mehr { align-self: start; }
 #land .h, #land .st, #land .so, #land .fe { display: none; }
 #land .bw { top: 0; }
 #land .bw::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(20, 24, 40, .16) 100%); }
+/* Fortschrittsleiste wie in der Zielplanung */
+.sticky { margin: 0 0 30px; background: rgba(255, 255, 255, .96); }
+.sticky .naechste { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 0; background: none; border: 0; color: var(--text); cursor: pointer; font: inherit; }
+.sticky .naechste span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #fff; font: 700 14px/1 var(--sans); transition: transform .25s; }
+.sticky .naechste:hover span { transform: translateX(3px); }
+.sticky #allezu[hidden] { display: none; }
