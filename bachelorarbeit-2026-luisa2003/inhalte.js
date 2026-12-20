@@ -12,7 +12,7 @@ const PKG = {
       search: "Elicit Basic + Google Scholar + Bibliothekskatalog",
       style: "Claude Free (Stilbeispiele direkt in den Chat)",
       latex: "Overleaf Free",
-      ref: "Zotero"
+      ref: "Claude-Skill „Bachelorarbeit-Helfer“ (auch in Claude Free)"
     },
     tip: "Falls du schon ein Google-Studi-Abo hast (Google AI Plus oder Pro für Studierende): Nutze Gemini und NotebookLM daraus statt der Gratis-Versionen. Neu abschließen geht nur noch bis 31.12.2026, 12 Monate gratis, Zahlungsmethode nötig, verlängert sich danach automatisch – Kündigung in den Kalender."
   },
@@ -26,7 +26,7 @@ const PKG = {
       search: "Claude Research + Consensus- und Scite-Connector + Bibliothekskatalog",
       style: "Claude-Projekt mit deinen Stilbeispielen",
       latex: "Overleaf Free",
-      ref: "Zotero"
+      ref: "Claude-Skill „Bachelorarbeit-Helfer“ im Projekt"
     },
     tip: "Unsere Empfehlung: Für ca. 21 € im Monat holst du hier den meisten Mehrwert. Am besten mit der Claude-Desktop-App (Mac und Windows, claude.ai/download), dann laufen auch die Skills ganz automatisch. Nach der Abgabe kündigen."
   },
@@ -40,7 +40,7 @@ const PKG = {
       search: "Claude Research + Consensus + Scite (+ Consensus Pro, 40 % Studi-Rabatt)",
       style: "Claude-Projekt mit deinen Stilbeispielen",
       latex: "Overleaf Free (Bezahlplan optional, Preis auf overleaf.com prüfen)",
-      ref: "Zotero + optional Zotero-MCP in Claude Desktop"
+      ref: "Claude-Skill „Bachelorarbeit-Helfer“ im Projekt"
     },
     tip: "Tipp: Erst mit Bestwert starten. Upgraden erst, wenn das Limit dich wirklich bremst."
   }
@@ -71,8 +71,8 @@ const LATEX = {
   online: {
     label: "Online (empfohlen)", note: "Nichts installieren. Overleaf läuft im Browser, auf Mac und Windows gleich.",
     steps: [
-      "overleaf.com öffnen → „Register“ → Konto mit deiner Hochschul-Mail anlegen. Gibt es oben „Log in through your institution“ für deine Hochschule, nimm das (dann ist alles freigeschaltet).",
-      "Hier unten auf „Vorlage herunterladen“ klicken. Die ZIP-Datei NICHT entpacken, einfach im Download-Ordner lassen.",
+      "overleaf.com öffnen → „Register“ → Konto mit deiner Hochschul-Mail anlegen. Gibt es oben „Log in through your institution“ für deine Hochschule, nimm das (dann ist alles freigeschaltet). Hast du keine Hochschul-Mail oder kein Hochschul-Konto (noch nicht freigeschaltet, Login klappt nicht): einfach „Sign in with Google“ und dein privates Google-Konto nehmen. Die kostenlose Version reicht für die Vorlage.",
+      "Vorlage herunterladen: auf den Knopf „Download“ klicken. Die ZIP-Datei NICHT entpacken, einfach im Download-Ordner lassen.",
       "In Overleaf: „New Project“ → „Upload Project“ → die ZIP-Datei auswählen. Overleaf öffnet die Vorlage.",
       "Links oben „Menu“ → bei „Compiler“ LuaLaTeX auswählen, bei „Main document“ main.tex. Fenster schließen.",
       "Links in der Dateiliste den Ordner „bilder“ anklicken → oben das Upload-Symbol → Logo deiner Hochschule hochladen. Der Dateiname muss genau logo_uni sein (z. B. logo_uni.png). Sonst: Rechtsklick auf die Datei → „Rename“.",
@@ -87,7 +87,7 @@ const LATEX = {
       "Homebrew installieren: Befehl von brew.sh kopieren, einfügen, Enter, Passwort eingeben.",
       "LaTeX installieren: brew install --cask mactex-no-gui  (ca. 5 GB, dauert etwas).",
       "Editor installieren: brew install --cask visual-studio-code → VS Code öffnen → links Erweiterungen (Quadrat-Symbol) → „LaTeX Workshop“ installieren.",
-      "Vorlage herunterladen (Knopf unten), entpacken, Ordner „Bachelorarbeit“ nennen und in VS Code öffnen (Datei → Ordner öffnen).",
+      "Vorlage herunterladen (Knopf „Download“), entpacken, Ordner „Bachelorarbeit“ nennen und in VS Code öffnen (Datei → Ordner öffnen).",
       "Logo als bilder/logo_uni.png (oder .jpg/.pdf) in den Ordner legen, einstellungen.tex ausfüllen.",
       "main.tex öffnen → speichern (Cmd + S) → das PDF wird automatisch mit LuaLaTeX gebaut (die Datei latexmkrc regelt das). Vorschau über das Lupen-Symbol oben rechts."
     ]
@@ -99,7 +99,7 @@ const LATEX = {
       "LaTeX installieren: winget install MiKTeX.MiKTeX → danach MiKTeX Console öffnen → „Updates“ → „Update now“. Unter Einstellungen: „Fehlende Pakete installieren: Immer“.",
       "Perl für den Build installieren: winget install StrawberryPerl.StrawberryPerl",
       "Editor installieren: winget install Microsoft.VisualStudioCode → VS Code → Erweiterungen → „LaTeX Workshop“ installieren → PC einmal neu starten.",
-      "Vorlage herunterladen (Knopf unten), entpacken (Rechtsklick → „Alle extrahieren“) und den Ordner in VS Code öffnen.",
+      "Vorlage herunterladen (Knopf „Download“), entpacken (Rechtsklick → „Alle extrahieren“) und den Ordner in VS Code öffnen.",
       "Logo als bilder\\logo_uni.png (oder .jpg/.pdf) in den Ordner legen, einstellungen.tex ausfüllen.",
       "main.tex öffnen → speichern (Strg + S) → das PDF wird mit LuaLaTeX gebaut. Vorschau über das Lupen-Symbol."
     ]
@@ -111,7 +111,7 @@ const VORLAGE_DATEIEN = [
   { f: "einstellungen.tex", d: "Deine Daten: Titel, Hochschule, Name, Matrikelnummer, Gutachter:innen, Datum. Nur hier tippst du deine Angaben ein." },
   { f: "bilder/logo_uni", d: "Logo deiner Hochschule. Name genau logo_uni, Endung egal (.png, .jpg oder .pdf). Fehlt es, steht auf dem Deckblatt ein grauer Platzhalter. Optional ein zweites Logo: logo_zwei." },
   { f: "kapitel/kapitel1.tex bis kapitel6.tex", d: "Hier steht dein Text, ein Kapitel pro Datei. Kapitel 1 zeigt dir alle wichtigen Befehle als Beispiel (Zitat, Abbildung, Tabelle, Fußnote)." },
-  { f: "literatur.bib", d: "Deine Literatur. Wird durch deinen Zotero-Export ersetzt (siehe Einrichtung)." },
+  { f: "literatur.bib", d: "Deine Literatur. Pflegt der Bachelorarbeit-Helfer für dich: ISBN oder Foto an Claude geben, neue Datei in Overleaf hochladen." },
   { f: "kapitel/abkuerzungen.tex", d: "Abkürzungsverzeichnis. Es erscheint nur, was du im Text mit \\ac{…} benutzt." },
   { f: "vorlage/erklaerung.tex", d: "Eigenständigkeitserklärung. Den genauen Wortlaut deiner Hochschule hier einsetzen." },
   { f: "vorlage/ki-verzeichnis.tex", d: "Verzeichnis der KI-Nutzung (welches Tool, wofür, an welcher Stelle, wie viel). Steht schon nach dem Anhang. Du sammelst laufend die Protokollzeilen, die jede KI-Antwort liefert. Am Ende macht der Prompt „KI-Verzeichnis“ (Station 13) daraus fertige Zeilen, die du hier einfügst. Ehrlich angeben: Hat die KI Text formuliert, steht dort „Textentwurf“." },
@@ -121,7 +121,7 @@ const VORLAGE_DATEIEN = [
 const LATEX_PROMPTS = [
   { t: "LaTeX-Einrichtung mit KI (Schritt für Schritt)", a: String.raw`Du bist ein geduldiger LaTeX-Helfer für Anfänger. Ich habe noch nie mit LaTeX gearbeitet und richte jetzt meine Bachelorarbeit in Overleaf ein. Ich habe eine fertige Vorlage als ZIP (Hauptdatei main.tex, meine Daten in einstellungen.tex, Logo kommt als bilder/logo_uni, Compiler LuaLaTeX, Literatur in literatur.bib aus Zotero).
 Führe mich durch die Einrichtung, immer nur EIN Schritt pro Nachricht, in einfachen Worten, mit genau den Knöpfen, die ich in Overleaf klicken muss. Warte nach jedem Schritt, bis ich „fertig“ oder ein Problem schreibe.
-Reihenfolge: 1. Overleaf-Konto (frag mich nach meiner Hochschule und prüfe, ob es eine Hochschul-Lizenz gibt) 2. ZIP als Projekt hochladen 3. Compiler auf LuaLaTeX 4. Logo hochladen und als logo_uni benennen 5. einstellungen.tex ausfüllen (frag mich nach meinen Daten und gib mir die fertige Datei) 6. Recompile und PDF prüfen.
+Reihenfolge: 1. Overleaf-Konto (frag mich nach meiner Hochschule und prüfe, ob es eine Hochschul-Lizenz gibt; habe ich keine Hochschul-Mail oder kein Hochschul-Konto, melde ich mich mit „Sign in with Google“ über mein privates Google-Konto an) 2. ZIP als Projekt hochladen 3. Compiler auf LuaLaTeX 4. Logo hochladen und als logo_uni benennen 5. einstellungen.tex ausfüllen (frag mich nach meinen Daten und gib mir die fertige Datei) 6. Recompile und PDF prüfen.
 Wenn ich dir eine Fehlermeldung oder einen Screenshot schicke, erklär mir, was los ist, und gib mir die Lösung.` },
   { t: "Einstellungen ausfüllen", a: String.raw`[LATEX-SETZER] übernimmt. Hier ist die Datei einstellungen.tex aus meiner LaTeX-Vorlage:
 [INHALT VON einstellungen.tex EINFÜGEN]
@@ -147,9 +147,7 @@ Und hier ist die Datei vorlage/praeambel.tex meiner Vorlage: [INHALT EINFÜGEN].
 
 /* ---------- Einrichtung der Tools (Schranke) ---------- */
 const SETUP_COMMON = [
-  { t: "Zotero installieren", d: "zotero.org → Zotero 8 + „Zotero Connector“ für deinen Browser herunterladen. Damit speicherst du jedes Buch mit einem Klick." },
-  { t: "Better BibTeX einrichten", d: "retorque.re/zotero-better-bibtex → .xpi herunterladen → in Zotero: Werkzeuge → Plugins → Zahnrad → „Plugin aus Datei installieren“." },
-  { t: "Literatur mit Overleaf verbinden", d: "In Zotero: Rechtsklick auf deine Sammlung → „Sammlung exportieren…“ → Format „Better BibLaTeX“ → Haken bei „Keep updated“ → als literatur.bib speichern. In Overleaf: Upload-Symbol → literatur.bib hochladen → „Overwrite“ (ersetzt die Beispiel-Datei). Nach neuen Büchern einfach wieder hochladen." },
+  { t: "Bachelorarbeit-Helfer in Claude laden", d: "Ersetzt Zotero und Co.: Du schickst Claude eine ISBN, einen Link oder ein Foto der Titelseite, und Claude schreibt den Eintrag für literatur.bib. Zu jedem Beleg zeigt er dir Seite und wörtlichen Ausschnitt zum Nachprüfen. So geht's: ZIP herunterladen (nicht entpacken) → in Claude unter Einstellungen → Fähigkeiten „Dateien erstellen und bearbeiten“ (bzw. Code-Ausführung) einschalten → links „Plugins“ (oder „Anpassen“ → „Skills“) → „Hinzufügen“ → „Hochladen“ → ZIP auswählen. Funktioniert auch im kostenlosen Claude. Vorher von uns mit NVIDIA SkillSpector geprüft: SAFE, Risiko 0/100.", zip: "downloads/bachelorarbeit-helfer.zip", zipT: "Bachelorarbeit-Helfer (ZIP)" },
   { t: "Bibliothekszugang testen", d: "VPN oder Shibboleth deiner Hochschule einrichten, damit E-Books der Bibliothek als PDF ladbar sind." },
   { t: "Ordner anlegen", d: "Ein Ordner „Bachelorarbeit“ mit Unterordnern: 01 Bücher-PDF · 02 Exzerpte · 03 Texte · 04 KI-Protokoll · 05 Stilbeispiele." },
   { t: "KI-Protokoll anlegen", d: "Tabelle (Excel oder Google Sheets) mit den Spalten der Vorlage aus Schritt 13. Ab jetzt: nach jeder KI-Sitzung eine Zeile." }
@@ -166,6 +164,7 @@ const SETUP = {
         { t: "Projekt anlegen", d: "Links „Projekte“ → „Neues Projekt“ → Name „Bachelorarbeit“." },
         { t: "Projektanweisung einfügen", d: "Im Projekt „Anweisungen“ öffnen → den Masterprompt aus Schritt 2 einfügen (Button „Prompt kopieren“)." },
     { t: "Stilbeispiele hochladen", d: "2–3 eigene Texte (Hausarbeiten, je 2–5 Seiten) ins Projektwissen hochladen. Datei-Name z. B. „STIL_Hausarbeit_2025.pdf“." },
+    { t: "Quellen ins Projekt legen", d: "Ins Projektwissen kommen: literatur.bib aus der Vorlage und jedes Buch, das du nutzen darfst (PDF oder Fotos der Seiten). Nur diese Quellen nutzt Claude für Belege. Nach jeder Änderung die neue literatur.bib dort ersetzen." },
     { t: "Connectoren aktivieren", d: "Einstellungen → Connectors → „Consensus“ und „Scite“ hinzufügen und anmelden. Im Chat über das Werkzeug-Symbol einschalten." },
     { t: "Research testen", d: "Neuer Chat im Projekt → Research-Schalter an → Testfrage: „Welche Studien gibt es zu Careleavern in Deutschland seit 2015?“" },
     { t: "NotebookLM dazunehmen", d: "notebooklm.google.com → Notebook „BA Literatur“. Für sehr dicke Bücher, kostet nichts extra." }
@@ -173,15 +172,8 @@ const SETUP = {
   p3: [
         { t: "Projekt + Anweisung", d: "Projekt „Bachelorarbeit“ anlegen, Masterprompt aus Schritt 2 als Anweisung einfügen." },
     { t: "Stilbeispiele hochladen", d: "2–3 eigene Texte ins Projektwissen, Dateiname beginnt mit STIL_." },
+    { t: "Quellen ins Projekt legen", d: "literatur.bib aus der Vorlage und alle Bücher, die du nutzen darfst (PDF oder Fotos), ins Projektwissen. Nur diese nutzt Claude für Belege." },
     { t: "Connectoren", d: "Consensus und Scite verbinden. Consensus Pro mit 40 % Studierendenrabatt nur, wenn die Gratis-Suche nicht reicht." },
-    { t: "Optional: Zotero direkt anbinden", d: "Claude Desktop installieren → Einstellungen → Entwickler → „Konfiguration bearbeiten“ → JSON unten einfügen → App komplett neu starten. Voraussetzung: uv installiert, in Zotero „Anderen Programmen erlauben, mit Zotero zu kommunizieren“ an.", code: String.raw`{
-  "mcpServers": {
-    "zotero": {
-      "command": "zotero-mcp",
-      "env": { "ZOTERO_LOCAL": "true" }
-    }
-  }
-}` },
     { t: "NotebookLM dazunehmen", d: "Für Zweitmeinung und Audio-Zusammenfassungen zum Lernen." }
   ]
 };
@@ -242,8 +234,8 @@ Lies alles vollständig und erfinde nichts. Liefere mir:
 1. AMPEL-TABELLE: erlaubt / verboten / nur mit Genehmigung. Jede Zeile mit wörtlichem Zitat und Fundstelle (Dokument, Seite oder Paragraf). Unklares markierst du mit „beim Prüfer nachfragen“.
 2. MODUS: Empfiehl mir Modus A (KI-Textentwürfe mit Kennzeichnung erlaubt) oder Modus B (nur Recherche, Feedback, Korrektur). Im Zweifel Modus B. Begründe in 2 Sätzen.
 3. PAKET: Empfiehl mir eins dieser Pakete und sag, ob ein Tool verboten oder nur eingeschränkt nutzbar ist (z. B. Datenschutz, nur Hochschul-KI erlaubt):
-   - Kostenlos: ChatGPT Free oder Claude Free, NotebookLM, Elicit, Zotero, Overleaf
-   - Bestwert (ca. 21 €/Monat): Claude Pro mit Desktop-App, Projekte, Research, Consensus/Scite, dazu NotebookLM, Zotero, Overleaf
+   - Kostenlos: Claude Free (oder ChatGPT Free), NotebookLM, Elicit, Overleaf
+   - Bestwert (ca. 21 €/Monat): Claude Pro mit Desktop-App, Projekte, Research, Consensus/Scite, dazu NotebookLM, Overleaf
    - Premium+ (ab ca. 107 €/Monat): wie Bestwert mit fünffacher Nutzung, nur für sehr viele Bücher
 4. KENNZEICHNUNG: Was muss ich laut meiner Hochschule dokumentieren (Tool, Version, Prompts, Kapitel, Umfang)? Gibt es ein eigenes Formular oder eine Pflicht-Formulierung für die Eigenständigkeitserklärung? Zitiere sie.
 5. REGEL-BLOCK: Fasse meine Regeln in maximal 10 kurzen Zeilen zusammen, überschrieben mit „MEINE HOCHSCHUL-REGELN“. Diesen Block füge ich in meinen Team-Prompt ein, damit sich jede spätere Antwort daran hält.
@@ -306,7 +298,7 @@ Danach gibst du mir KEINEN Text, sondern pro Abschnitt (1–9) eine Checkliste, 
       "Vorschläge mit dem Prompt holen.",
       "Jedes Buch im Katalog deiner Bibliothek suchen. Nicht gefunden = streichen.",
       "Zusätzlich selbst suchen: Fachportal Pädagogik (FIS Bildung), DZI SoLit, SSOAR, peDOCS, Destatis/AKJStat für Zahlen.",
-      "Alles mit dem Zotero-Connector speichern.",
+      "Jedes gefundene Buch freigeben: ISBN, DOI oder ein Foto der Titelseite an Claude schicken („nimm auf“). Der Bachelorarbeit-Helfer macht daraus den Eintrag für literatur.bib.",
       "Klassiker zum Einstieg (im Katalog prüfen): Handbuch Soziale Arbeit (Otto/Thiersch u. a.) · SGB-VIII-Kommentar (Wiesner/Wapler) · Böhnisch: Sozialpädagogik der Lebensalter · Staub-Bernasconi: Soziale Arbeit als Handlungswissenschaft."
     ],
     prompts: [{ t: "Bücher-Vorschläge", a: String.raw`[RECHERCHE] übernimmt, [FACHEXPERTIN] prüft die Auswahl. Meine Forschungsfrage: [FRAGE].
@@ -368,7 +360,7 @@ Den Text schreibe ich selbst.` + PROTO }]
     todo: [
       "Prüfliste neben das Buch legen. Jede Zeile: Seite aufschlagen, lesen, ✔ oder ✘.",
       "✘ = Satz streichen oder neu belegen.",
-      "Zitate wortgleich vergleichen, Seitenzahl in Zotero/LaTeX korrigieren.",
+      "Zitate wortgleich vergleichen, Seitenzahl korrigieren lassen: Claude zeigt dir zu jeder Stelle Seite und wörtlichen Ausschnitt, du antwortest mit ✓ oder ✗.",
       "Ergebnis ins KI-Protokoll: „X Stellen geprüft, Y korrigiert“."
     ],
     prompts: [{ t: "Prüfliste erstellen", a: String.raw`[GUTACHTERIN] übernimmt. Erstelle aus meinem Text [TEXT] eine Prüfliste als Tabelle: Nr. | Satz (gekürzt) | Quelle | Seite | Art (Zitat / Paraphrase / eigene Aussage) | Risiko (hoch/mittel/niedrig).
@@ -424,7 +416,7 @@ Prüfe den roten Faden: Wo fehlt ein Übergang, wo wiederholt sich etwas, wo wei
     why: "LaTeX macht Inhaltsverzeichnis, Zitate und Literaturverzeichnis automatisch und einheitlich.",
     todo: [
       "Jedes Kapitel kommt in seine eigene Datei: kapitel/kapitel1.tex bis kapitel6.tex. Kapitelüberschrift = \\section{…}, Unterkapitel = \\subsection{…}. Mehr Kapitel: neue Datei anlegen und in main.tex eine Zeile \\input{kapitel/…} ergänzen.",
-      "Literatur: Zotero-Export literatur.bib aktuell halten, in Overleaf neu hochladen.",
+      "Literatur: Claude gibt dir die aktuelle literatur.bib, du lädst sie in Overleaf hoch („Overwrite“) und legst sie auch ins Claude-Projekt.",
       "Recompile. Fehler unten links rot? Fehlermeldung kopieren und mit dem Prompt klären lassen.",
       "Formvorgaben (Ränder, Schrift, Zeilenabstand, Zitierstil) mit dem Merkblatt deiner Hochschule abgleichen – Prompt „Formvorgaben anpassen“ oben bei LaTeX.",
       "Am Ende: Kurzfassung an/aus (einstellungen.tex), Beispieltext aus Kapitel 1 und den Beispiel-Eintrag in literatur.bib löschen."
@@ -500,6 +492,12 @@ REGELN FÜR ALLE SKILLS DANACH:
 
 
 const SKILLS = [
+  { name: "Bachelorarbeit-Helfer (unser eigener)", ampel: "gruen", url: "downloads/bachelorarbeit-helfer.zip", zip: "downloads/bachelorarbeit-helfer.zip",
+    what: "Ersetzt Zotero: macht aus ISBN, DOI, Link oder Foto der Titelseite einen sauberen Eintrag für literatur.bib, pflegt die ganze Datei, gibt die passenden Zitierbefehle, zeigt zu jedem Beleg Seite und wörtlichen Ausschnitt zum Nachprüfen (✓/✗) und schreibt Zeilen fürs KI-Protokoll.",
+    scan: "SAFE · Risiko 0/100 · keine Funde. Nur eine Text-Datei, keine Skripte, kein Netzwerkzugriff.",
+    pro: "Kennt deine Vorlage genau (Dateien, Befehle, Logo). Nutzt nur Quellen, die du freigegeben hast. Deutsch.",
+    con: "Overleaf kann Claude nicht direkt beschreiben: Die neue literatur.bib lädst du selbst hoch (ein Klick, „Overwrite“).",
+    fit: "Alle Pakete mit Claude, auch Free. Gleich bei der Einrichtung laden." },
   { name: "lit-review (Bethww)", ampel: "gruen", url: "https://github.com/Bethww/lit-review", zip: "downloads/lit-review.zip",
     what: "Führt dich durch den Literaturteil als Argument statt als Aufzählung: erst Fragen klären, dann Quellen sammeln, dann Aufbau, dann schreiben – mit Freigabe durch dich nach jeder Phase.",
     scan: "SAFE · Risiko 13/100 · 2 Hinweise mittel, beide Fehlalarme (Wort „review“ im Text, Schreibregel als Netzwerk-Muster erkannt). Keine Skripte, kein Netzwerkzugriff. MIT-Lizenz.",
@@ -531,3 +529,30 @@ const SKILLS = [
     con: "Läuft nur in Claude Code (Terminal) mit eigenem API-Schlüssel – zusätzliche Kosten. Für Doktorarbeiten gebaut. Laut Projekt selbst sind erfundene Zitate „reduziert, nicht beseitigt“. Schneller Versionswechsel.",
     fit: "Für diese Bachelorarbeit nicht empfohlen." }
 ];
+
+
+/* ---------- Promptanleitung (Knopf oben rechts) ---------- */
+const PROMPT_HILFE = [
+  { k: "rolle", t: "Wer soll antworten?", d: "Gib der KI eine Rolle. Dann antwortet sie mit dem passenden Blick.", typ: "wahl",
+    wahl: ["BETREUERIN – Aufbau, Forschungsfrage, Argumentation", "FACHEXPERTIN – Kinder- und Jugendhilfe, SGB VIII", "RECHERCHE – Literatur finden und sortieren", "GUTACHTERIN – streng prüfen wie im Gutachten", "LEKTORIN – nur Rechtschreibung, Grammatik, Zitierformat", "LATEX-SETZER – LaTeX-Code und Fehler", "KOORDINATORIN – Zeitplan und nächster Schritt"] },
+  { k: "stelle", t: "Wo genau?", d: "Kapitel, Abschnitt, Station auf dem Arbeitsweg oder Seite.", ph: "z. B. Kapitel 2.3 „Careleaver im SGB VIII“, zweiter Absatz" },
+  { k: "worum", t: "Worum geht es?", d: "Dein Thema und deine Forschungsfrage in einem Satz.", ph: "z. B. Wie gelingt der Übergang von Careleavern in die Selbstständigkeit?" },
+  { k: "frage", t: "Was ist deine Frage oder dein Problem?", d: "So konkret wie möglich. Was verstehst du nicht, was klappt nicht?", ph: "z. B. Ich weiß nicht, ob mein Absatz die Forschungsfrage wirklich beantwortet.", gross: true },
+  { k: "material", t: "Was gibst du der KI mit?", d: "Dein Text, die Rückmeldung deiner Betreuung, eine Quelle. Hier einfügen oder als Datei anhängen.", ph: "Text hier einfügen oder schreiben: „siehe angehängte Datei“", gross: true },
+  { k: "form", t: "Wie soll die Antwort aussehen?", d: "Liste, Tabelle, 3 Vorschläge, kurz oder ausführlich?", typ: "wahl",
+    wahl: ["kurze Antwort in einfachen Worten", "Liste mit Stichpunkten", "Tabelle", "3 Möglichkeiten zur Auswahl mit Vor- und Nachteilen", "Schritt für Schritt, immer nur ein Schritt pro Nachricht", "Feedback: erst was gut ist, dann was fehlt, dann was ich ändern soll"] },
+  { k: "grenzen", t: "Was darf die KI nicht?", d: "Deine Spielregeln. Die wichtigsten trägt der Baukasten automatisch ein (passend zu deinem Modus A oder B).", ph: "eigene Regel ergänzen (optional)" }
+];
+const PROMPT_GRENZEN = {
+  a: "Halte dich an meine Hochschul-Regeln. Erfinde keine Quellen, Zitate oder Seitenzahlen. Textentwürfe sind erlaubt, kennzeichne sie aber klar als Entwurf.",
+  b: "Halte dich an meine Hochschul-Regeln. Erfinde keine Quellen, Zitate oder Seitenzahlen. Schreib KEINE fertigen Sätze für meine Arbeit, sondern gib mir nur Hinweise, Fragen und Feedback."
+};
+const PROMPT_BEISPIEL = `Du bist meine BETREUERIN – Aufbau, Forschungsfrage, Argumentation.
+Stelle in meiner Arbeit: Kapitel 2.3 „Careleaver im SGB VIII“, zweiter Absatz.
+Thema und Forschungsfrage: Wie gelingt der Übergang von Careleavern in die Selbstständigkeit?
+Meine Frage: Ich weiß nicht, ob mein Absatz die Forschungsfrage wirklich beantwortet.
+Mein Material:
+[DEIN ABSATZ]
+So soll die Antwort aussehen: Feedback: erst was gut ist, dann was fehlt, dann was ich ändern soll.
+Regeln: Halte dich an meine Hochschul-Regeln. Erfinde keine Quellen, Zitate oder Seitenzahlen. Schreib KEINE fertigen Sätze für meine Arbeit, sondern gib mir nur Hinweise, Fragen und Feedback.
+Wenn dir etwas fehlt, frag mich zuerst nach, bevor du antwortest.`;

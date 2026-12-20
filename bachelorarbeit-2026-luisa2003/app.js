@@ -137,6 +137,20 @@ function zeichneWege() {
 function promptKarte(id, p, modusAnzeige) {
   return `<div class="prompt"><div class="prompt-k"><strong>🤖 ${esc(p.t)}${modusAnzeige && p.b ? ` <span class="note">(Modus ${S.mode.toUpperCase()})</span>` : ''}</strong><span class="bt"><button class="btn" data-p="${id}">Kopieren</button><button class="mini" data-zeig="${id}">ansehen ▾</button></span></div><pre id="pr-${id}" hidden>${esc(promptText(p))}</pre></div>`;
 }
+/* Welcher KI-Prompt passt zu welchem LaTeX-Schritt (Index in LATEX_PROMPTS) */
+function kiPrompt(text) {
+  if (/logo_uni/.test(text)) return 2;
+  if (/einstellungen\.tex/.test(text)) return 1;
+  return 0;
+}
+function renderLatexStatus() {
+  const L = LATEX[S.tab]; if (!L || !$('#lp-0')) return;
+  const erledigt = j => {
+    const zu = L.steps.map((t, i) => i).filter(i => kiPrompt(L.steps[i]) === j || j === 0);
+    return zu.length > 0 && zu.every(i => S.latex[S.tab + i]);
+  };
+  LATEX_PROMPTS.forEach((p, j) => { const el = $('#lp-' + j); if (el) el.classList.toggle('ok', j < 3 && erledigt(j)); });
+}
 function renderLatex() {
   const lt = $('#ltabs');
   if (!lt.children.length) lt.innerHTML = '<span class="glider" aria-hidden="true"></span>' + Object.keys(LATEX).map(k => `<button role="tab" data-t="${k}">${esc(LATEX[k].label)}</button>`).join('');
@@ -148,14 +162,16 @@ function renderLatex() {
   if (abo) $('#aboListe').innerHTML = abo.map((s, i) => { const id = 'abo' + S.pkg + i, ok = S.latex[id]; return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="${esc(s.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></div></li>`; }).join('');
   $('#lsteps').innerHTML = L.steps.map((s, i) => {
     const id = S.tab + i, ok = S.latex[id];
-    return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="Schritt ${i + 1} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>Schritt ${i + 1}</strong><span>${esc(s)}</span></div></li>`;
+    return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="Schritt ${i + 1} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>Schritt ${i + 1}</strong><span>${esc(s)}</span><a class="kihilfe" href="#lp-${kiPrompt(s)}">🤖 Mit KI helfen lassen ↓</a></div>${s.startsWith('Vorlage herunterladen') ? `<a class="btn petrol dl" href="${VORLAGE_ZIP}" download>⬇ Download</a>` : ''}</li>`;
   }).join('');
+  renderLatexStatus();
   const fertig = L.steps.every((s, i) => S.latex[S.tab + i]); $('#knotenLatex').classList.toggle('ok', fertig);
   $('#knotenLatex .dauer').textContent = fertig ? '✓ Eingerichtet' : 'Online · ca. 15 Min.';
 }
 function renderLatexFix() {
   $('#dateien').innerHTML = VORLAGE_DATEIEN.map(x => `<li><code>${esc(x.f)}</code><span>${esc(x.d)}</span></li>`).join('');
-  $('#latexPrompts').innerHTML = LATEX_PROMPTS.map((p, j) => promptKarte('L-' + j, p)).join('');
+  $('#latexPrompts').innerHTML = LATEX_PROMPTS.map((p, j) => `<div class="lp" id="lp-${j}"><span class="lp-ok">✓ Bereits gemacht</span>${promptKarte('L-' + j, p)}</div>`).join('');
+  renderLatexStatus();
 }
 
 /* ---------- Einrichtung ---------- */
@@ -168,7 +184,7 @@ function renderEinr() {
   L.forEach(x => {
     if (x.g !== g) { if (g) h += '</ol>'; g = x.g; h += `<div class="gruppe">${esc(g)}</div><ol class="check">`; }
     const ok = S.setup[x.id];
-    h += `<li class="${ok ? 'ok' : ''}"><button class="hak" data-s="${x.id}" aria-label="${esc(x.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span>${x.code ? `<div class="copyrow"><button class="btn hell" data-code="${x.id}">JSON kopieren</button></div><pre class="code">${esc(x.code)}</pre>` : ''}</div></li>`;
+    h += `<li class="${ok ? 'ok' : ''}"><button class="hak" data-s="${x.id}" aria-label="${esc(x.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span>${x.zip ? `<div class="copyrow"><a class="btn petrol" href="${x.zip}" download>⬇ ${esc(x.zipT || 'Herunterladen')}</a></div>` : ''}${x.code ? `<div class="copyrow"><button class="btn hell" data-code="${x.id}">JSON kopieren</button></div><pre class="code">${esc(x.code)}</pre>` : ''}</div></li>`;
   });
   h += '</ol>'; if (!S.pkg) h += '<p class="note">Wähle oben ein Paket, dann erscheinen hier die passenden Schritte.</p>';
   $('#einrListe').innerHTML = h;
@@ -345,4 +361,43 @@ $$('.chips').forEach(c => { const v = S.q[c.dataset.q]; c.querySelectorAll('.chi
 navBeobachten();
 setTimeout(deko, 100);
 new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(deko, 300); }).observe(document.body);
+/* ---------- Promptanleitung ---------- */
+{
+  const dlg = $('#ph'); if (!dlg) return;
+  S.ph = S.ph || {};
+  $('#phRegeln').innerHTML = PROMPT_HILFE.map(f => `<li><strong>${esc(f.t)}</strong> ${esc(f.d)}</li>`).join('');
+  $('#phForm').innerHTML = PROMPT_HILFE.map(f => {
+    const v = esc(S.ph[f.k] || '');
+    const feld = f.typ === 'wahl'
+      ? `<select id="ph-${f.k}" data-ph="${f.k}"><option value="">– bitte wählen –</option>${f.wahl.map(w => `<option ${S.ph[f.k] === w ? 'selected' : ''}>${esc(w)}</option>`).join('')}</select>`
+      : f.gross ? `<textarea id="ph-${f.k}" data-ph="${f.k}" rows="3" placeholder="${esc(f.ph)}">${v}</textarea>`
+      : `<input id="ph-${f.k}" data-ph="${f.k}" placeholder="${esc(f.ph)}" value="${v}">`;
+    return `<label for="ph-${f.k}"><span>${esc(f.t)}</span>${feld}</label>`;
+  }).join('');
+  $('#phBsp').textContent = PROMPT_BEISPIEL;
+  const text = () => {
+    const v = k => (S.ph[k] || '').trim(), z = [];
+    if (v('rolle')) z.push(`Du bist meine ${v('rolle')}.`);
+    if (v('stelle')) z.push(`Stelle in meiner Arbeit: ${v('stelle')}.`);
+    if (v('worum')) z.push(`Thema und Forschungsfrage: ${v('worum')}`);
+    z.push(`Meine Frage: ${v('frage') || '[DEINE FRAGE]'}`);
+    if (v('material')) z.push(`Mein Material:\n${v('material')}`);
+    if (v('form')) z.push(`So soll die Antwort aussehen: ${v('form')}.`);
+    z.push(`Regeln: ${PROMPT_GRENZEN[S.mode === 'a' ? 'a' : 'b']}${v('grenzen') ? ' ' + v('grenzen') : ''}`);
+    z.push('Wenn dir etwas fehlt, frag mich zuerst nach, bevor du antwortest.');
+    return z.join('\n');
+  };
+  const zeige = () => {
+    $('#phText').textContent = text();
+    const fehlt = PROMPT_HILFE.filter(f => f.k !== 'grenzen' && f.k !== 'material' && !(S.ph[f.k] || '').trim()).length;
+    $('#phFehlt').textContent = fehlt ? `Noch ${fehlt} Frage${fehlt > 1 ? 'n' : ''} offen` : 'Alles drin ✓';
+  };
+  dlg.addEventListener('input', e => { const k = e.target.dataset.ph; if (k) { S.ph[k] = e.target.value; save(); zeige(); } });
+  $('#phOeffnen').addEventListener('click', () => { zeige(); dlg.showModal(); });
+  $('#phZu').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  $('#phKopie').addEventListener('click', () => kopiere(text()));
+  $('#phLeer').addEventListener('click', () => { S.ph = {}; save(); $$('#phForm [data-ph]').forEach(x => { x.value = ''; }); zeige(); });
+}
 })();
+
