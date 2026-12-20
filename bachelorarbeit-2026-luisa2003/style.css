@@ -332,3 +332,8 @@ textarea { width: 100%; min-height: 100px; font: inherit; font-size: 16px; borde
 @media (max-width: 520px) { .speicherinfo span { display: none; } }
 .toast { position: fixed; left: 50%; bottom: 80px; transform: translate(-50%, 40px); opacity: 0; background: #15130e; color: #fff; border-radius: 999px; padding: 12px 22px; font-weight: 700; z-index: 60; transition: .3s; pointer-events: none; }
 .toast.an { opacity: 1; transform: translate(-50%, 0); }
+
+/* Vor LaTeX: Claude-Abo */
+.abo { background: #fff8df; border: 2px solid var(--gold); border-radius: 20px; padding: 18px 20px; margin: 0 0 20px; }
+.abo h3 { font-size: 28px; }
+.abo .note { margin: 4px 0 12px; }

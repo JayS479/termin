@@ -117,7 +117,7 @@ function rat() {
   $('#rat').textContent = '→ Unser Rat: ' + PKG[r].name + (g === '100' && b !== 'v' ? ' (Premium+ lohnt sich erst bei sehr vielen Büchern)' : '');
 }
 function waehle(k) {
-  S.pkg = k; save(); renderKarten(); renderEinr(); renderStationen(); rat(); zeichneWege(); deko();
+  S.pkg = k; save(); renderKarten(); renderLatex(); renderEinr(); renderStationen(); rat(); zeichneWege(); deko();
   toast('Paket „' + PKG[k].name + '“ gewählt');
   setTimeout(() => $('#knotenLatex').scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
 }
@@ -143,6 +143,9 @@ function renderLatex() {
   lt.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === S.tab));
   gleite(lt, lt.querySelector('[aria-selected=true]'));
   const L = LATEX[S.tab]; $('#lnote').textContent = L.note;
+  const abo = ABO[S.pkg];
+  $('#abo').hidden = !abo;
+  if (abo) $('#aboListe').innerHTML = abo.map((s, i) => { const id = 'abo' + S.pkg + i, ok = S.latex[id]; return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="${esc(s.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></div></li>`; }).join('');
   $('#lsteps').innerHTML = L.steps.map((s, i) => {
     const id = S.tab + i, ok = S.latex[id];
     return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="Schritt ${i + 1} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>Schritt ${i + 1}</strong><span>${esc(s)}</span></div></li>`;
