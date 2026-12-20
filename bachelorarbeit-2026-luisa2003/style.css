@@ -367,3 +367,12 @@ ol.check li.ok .kihilfe { opacity: .6; }
 .lp.ok .lp-ok { display: inline-block; }
 .lp.ok .prompt { background: #eef8ef; border-color: #bfe0c6; }
 .lp:target .prompt { box-shadow: 0 0 0 3px var(--gold); }
+
+.anleitung { padding-block: 24px 6px; scroll-margin-top: calc(var(--kopf) + 10px); }
+.anl { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.anl li { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--rand); border-radius: 18px; padding: 14px; }
+.anl b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--text); font-size: 14px; }
+.anl strong { display: block; margin-bottom: 4px; }
+.anl span { font-size: 14px; color: var(--grau); line-height: 1.45; }
+.anl a { color: var(--latex); font-weight: 700; }
+@media (max-width: 980px) { .anl { grid-template-columns: 1fr; } }

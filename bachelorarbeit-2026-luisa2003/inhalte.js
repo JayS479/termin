@@ -51,16 +51,20 @@ const PRICE_NOTE = "Preise Stand Dezember 2026, inkl. MwSt. Bei Claude rechnet A
 /* ---------- Vor LaTeX: KI-Abo (nur Pakete mit Claude) ---------- */
 const ABO = {
   p1: [
-    { t: "Kostenloses KI-Konto anlegen", d: "claude.ai öffnen → mit Google oder E-Mail anmelden (kostenlos). Alternativ chatgpt.com. Am besten zusätzlich die Desktop-App von claude.ai/download installieren. Ab jetzt kopierst du alle Prompts dort hinein, auch gleich den für LaTeX unten." }
+    { t: "Kostenloses KI-Konto anlegen", d: "claude.ai öffnen → mit Google oder E-Mail anmelden (kostenlos). Alternativ chatgpt.com. Am besten zusätzlich die Desktop-App von claude.ai/download installieren. Ab jetzt kopierst du alle Prompts dort hinein, auch gleich den für LaTeX unten." },
+    { t: "Zusätzlich Skills installieren (empfohlen)", d: "Direkt nach der KI, noch vor LaTeX: Skills sind Zusatz-Anleitungen für Claude. Dabei ist unser Bachelorarbeit-Helfer: Er macht aus ISBN, Link oder Foto der Titelseite den Eintrag für literatur.bib und zeigt dir zu jedem Beleg Seite und wörtlichen Ausschnitt zum Nachprüfen. Ein Prompt richtet alles ein, du sagst nur „go“. Willst du keine Skills, lass das Häkchen einfach weg.", link: "#skills", linkT: "Zur Skill-Anleitung ↓" }
   ],
   p2: [
     { t: "Claude Pro abschließen", d: "claude.ai öffnen → Konto anlegen oder anmelden → links unten auf deinen Namen → „Upgrade“ → Pro, monatlich (ca. 21 €). Kündigen nicht vergessen, siehe unten." },
     { t: "Claude-Desktop-App installieren", d: "claude.ai/download → App für Mac oder Windows herunterladen, installieren, mit demselben Konto anmelden. Ab jetzt arbeitest du in der App: Hier kopierst du alle Prompts hinein, und die Skills lassen sich später automatisch einrichten." },
+    { t: "Zusätzlich Skills installieren (empfohlen)", d: "Direkt nach der KI, noch vor LaTeX: Skills sind Zusatz-Anleitungen für Claude. Dabei ist unser Bachelorarbeit-Helfer: Er macht aus ISBN, Link oder Foto der Titelseite den Eintrag für literatur.bib und zeigt dir zu jedem Beleg Seite und wörtlichen Ausschnitt zum Nachprüfen. Ein Prompt richtet alles ein, du sagst nur „go“. Willst du keine Skills, lass das Häkchen einfach weg.", link: "#skills", linkT: "Zur Skill-Anleitung ↓" },
     { t: "Kündigen nicht vergessen", d: "Sobald du weißt, dass du in einem Monat fertig bist, kündigst du gleich: in Claude links unten auf deinen Namen → „Einstellungen“ → „Abrechnung“ → „Kündigen“. Das Abo läuft trotzdem bis zum Ende des bezahlten Monats weiter, du verlierst also nichts. Trag dir dafür jetzt schon eine Erinnerung ein, ca. 5 Wochen vor der Abgabe." }
   ],
   p3: [
     { t: "Claude Max abschließen", d: "claude.ai öffnen → Konto anlegen oder anmelden → links unten auf deinen Namen → „Upgrade“ → Max (5×), monatlich (ab ca. 107 €). Tipp: erst mit Pro starten und nur upgraden, wenn das Limit dich bremst. Kündigen nicht vergessen, siehe unten." },
-    { t: "Claude-Desktop-App installieren", d: "claude.ai/download → App für Mac oder Windows herunterladen, installieren, mit demselben Konto anmelden. Ab jetzt arbeitest du in der App: Hier kopierst du alle Prompts hinein, und die Skills lassen sich später automatisch einrichten." }
+    { t: "Claude-Desktop-App installieren", d: "claude.ai/download → App für Mac oder Windows herunterladen, installieren, mit demselben Konto anmelden. Ab jetzt arbeitest du in der App: Hier kopierst du alle Prompts hinein, und die Skills lassen sich später automatisch einrichten." },
+    { t: "Zusätzlich Skills installieren (empfohlen)", d: "Direkt nach der KI, noch vor LaTeX: Skills sind Zusatz-Anleitungen für Claude. Dabei ist unser Bachelorarbeit-Helfer: Er macht aus ISBN, Link oder Foto der Titelseite den Eintrag für literatur.bib und zeigt dir zu jedem Beleg Seite und wörtlichen Ausschnitt zum Nachprüfen. Ein Prompt richtet alles ein, du sagst nur „go“. Willst du keine Skills, lass das Häkchen einfach weg.", link: "#skills", linkT: "Zur Skill-Anleitung ↓" },
+    { t: "Kündigen nicht vergessen", d: "Sobald du weißt, dass du in einem Monat fertig bist, kündigst du gleich: in Claude links unten auf deinen Namen → „Einstellungen“ → „Abrechnung“ → „Kündigen“. Das Abo läuft trotzdem bis zum Ende des bezahlten Monats weiter, du verlierst also nichts. Trag dir dafür jetzt schon eine Erinnerung ein, ca. 5 Wochen vor der Abgabe." }
   ]
 };
 
@@ -77,7 +81,8 @@ const LATEX = {
       "Links oben „Menu“ → bei „Compiler“ LuaLaTeX auswählen, bei „Main document“ main.tex. Fenster schließen.",
       "Links in der Dateiliste den Ordner „bilder“ anklicken → oben das Upload-Symbol → Logo deiner Hochschule hochladen. Der Dateiname muss genau logo_uni sein (z. B. logo_uni.png). Sonst: Rechtsklick auf die Datei → „Rename“.",
       "Datei einstellungen.tex öffnen und alles in [ECKIGEN KLAMMERN] ersetzen: Titel, Hochschule, Name, Matrikelnummer, Gutachter:innen, Datum. Oder den Prompt „Einstellungen ausfüllen“ unten nutzen.",
-      "Grüner Knopf „Recompile“ → rechts erscheint dein PDF. Prüfe: Logo oben auf dem Deckblatt? Deine Daten richtig? Fertig."
+      "Grüner Knopf „Recompile“ → rechts erscheint dein PDF. Prüfe: Logo oben auf dem Deckblatt? Deine Daten richtig? Fertig.",
+      "Formvorgaben prüfen: Hat deine Hochschule ein Merkblatt zur Gestaltung (Ränder, Schrift, Zeilenabstand, Zitierstil)? Dann lass die KI die Vorlage damit abgleichen und dir nur die nötigen Änderungen geben. Kein Merkblatt oder passt schon alles: einfach abhaken."
     ]
   },
   mac: {
@@ -89,7 +94,8 @@ const LATEX = {
       "Editor installieren: brew install --cask visual-studio-code → VS Code öffnen → links Erweiterungen (Quadrat-Symbol) → „LaTeX Workshop“ installieren.",
       "Vorlage herunterladen (Knopf „Download“), entpacken, Ordner „Bachelorarbeit“ nennen und in VS Code öffnen (Datei → Ordner öffnen).",
       "Logo als bilder/logo_uni.png (oder .jpg/.pdf) in den Ordner legen, einstellungen.tex ausfüllen.",
-      "main.tex öffnen → speichern (Cmd + S) → das PDF wird automatisch mit LuaLaTeX gebaut (die Datei latexmkrc regelt das). Vorschau über das Lupen-Symbol oben rechts."
+      "main.tex öffnen → speichern (Cmd + S) → das PDF wird automatisch mit LuaLaTeX gebaut (die Datei latexmkrc regelt das). Vorschau über das Lupen-Symbol oben rechts.",
+      "Formvorgaben prüfen: Hat deine Hochschule ein Merkblatt zur Gestaltung (Ränder, Schrift, Zeilenabstand, Zitierstil)? Dann lass die KI die Vorlage damit abgleichen und dir nur die nötigen Änderungen geben. Kein Merkblatt oder passt schon alles: einfach abhaken."
     ]
   },
   win: {
@@ -101,7 +107,8 @@ const LATEX = {
       "Editor installieren: winget install Microsoft.VisualStudioCode → VS Code → Erweiterungen → „LaTeX Workshop“ installieren → PC einmal neu starten.",
       "Vorlage herunterladen (Knopf „Download“), entpacken (Rechtsklick → „Alle extrahieren“) und den Ordner in VS Code öffnen.",
       "Logo als bilder\\logo_uni.png (oder .jpg/.pdf) in den Ordner legen, einstellungen.tex ausfüllen.",
-      "main.tex öffnen → speichern (Strg + S) → das PDF wird mit LuaLaTeX gebaut. Vorschau über das Lupen-Symbol."
+      "main.tex öffnen → speichern (Strg + S) → das PDF wird mit LuaLaTeX gebaut. Vorschau über das Lupen-Symbol.",
+      "Formvorgaben prüfen: Hat deine Hochschule ein Merkblatt zur Gestaltung (Ränder, Schrift, Zeilenabstand, Zitierstil)? Dann lass die KI die Vorlage damit abgleichen und dir nur die nötigen Änderungen geben. Kein Merkblatt oder passt schon alles: einfach abhaken."
     ]
   }
 };
@@ -147,7 +154,6 @@ Und hier ist die Datei vorlage/praeambel.tex meiner Vorlage: [INHALT EINFÜGEN].
 
 /* ---------- Einrichtung der Tools (Schranke) ---------- */
 const SETUP_COMMON = [
-  { t: "Bachelorarbeit-Helfer in Claude laden", d: "Ersetzt Zotero und Co.: Du schickst Claude eine ISBN, einen Link oder ein Foto der Titelseite, und Claude schreibt den Eintrag für literatur.bib. Zu jedem Beleg zeigt er dir Seite und wörtlichen Ausschnitt zum Nachprüfen. So geht's: ZIP herunterladen (nicht entpacken) → in Claude unter Einstellungen → Fähigkeiten „Dateien erstellen und bearbeiten“ (bzw. Code-Ausführung) einschalten → links „Plugins“ (oder „Anpassen“ → „Skills“) → „Hinzufügen“ → „Hochladen“ → ZIP auswählen. Funktioniert auch im kostenlosen Claude. Vorher von uns mit NVIDIA SkillSpector geprüft: SAFE, Risiko 0/100.", zip: "downloads/bachelorarbeit-helfer.zip", zipT: "Bachelorarbeit-Helfer (ZIP)" },
   { t: "Bibliothekszugang testen", d: "VPN oder Shibboleth deiner Hochschule einrichten, damit E-Books der Bibliothek als PDF ladbar sind." },
   { t: "Ordner anlegen", d: "Ein Ordner „Bachelorarbeit“ mit Unterordnern: 01 Bücher-PDF · 02 Exzerpte · 03 Texte · 04 KI-Protokoll · 05 Stilbeispiele." },
   { t: "KI-Protokoll anlegen", d: "Tabelle (Excel oder Google Sheets) mit den Spalten der Vorlage aus Schritt 13. Ab jetzt: nach jeder KI-Sitzung eine Zeile." }
@@ -463,17 +469,16 @@ const SKILL_STEPS = [
 
 const SKILL_PROMPT = String.raw`Ich schreibe meine Bachelorarbeit (Soziale Arbeit, Kinder- und Jugendhilfe) und möchte diese Claude-Skills nutzen. Kümmere dich bitte um alles. Ich bestätige nur einmal mit „go“.
 
-SKILLS, DIE DU EINRICHTEN SOLLST:
-1. lit-review – https://github.com/Bethww/lit-review
-2. litreview – https://github.com/borghei/Claude-Skills/tree/main/research/litreview
-3. academic-writing (Saeteros) – https://github.com/David-Saeteros/claude-skills (nur der Ordner academic-writing)
-4. academic-writing (jamditis) – https://github.com/jamditis/claude-skills-journalism/tree/master/research-toolkit/skills/academic-writing
+SKILLS, DIE DU EINRICHTEN SOLLST (nur diese drei, alle vorab geprüft und empfohlen):
+1. bachelorarbeit-helfer – https://portal.sabo-finanzen.de/bachelorarbeit-2026-luisa2003/downloads/bachelorarbeit-helfer.zip (Quellen → literatur.bib, Prüfliste mit Seite und wörtlichem Ausschnitt, KI-Protokoll). Erreichst du die Adresse nicht, sag es mir: Dann lade ich dir die ZIP-Datei selbst hier in den Chat.
+2. lit-review – https://github.com/Bethww/lit-review
+3. litreview – https://github.com/borghei/Claude-Skills/tree/main/research/litreview
 
-NICHT EINRICHTEN: https://github.com/Imbad0202/academic-research-skills (im Vorab-Scan „DO_NOT_INSTALL“, braucht außerdem Claude Code mit API-Schlüssel).
+Richte KEINE weiteren Skills ein, auch wenn du welche findest.
 
 ABLAUF:
 1. Sag mir in maximal 3 Sätzen, was du gleich tust, und frag mich EINMAL: „Soll ich loslegen?“ Nach meinem „go“ keine weiteren Rückfragen, außer ein Skill fällt durch.
-2. Lade von jedem Skill nur den Ordner mit der SKILL.md herunter (Hauptzweig, aktueller Stand).
+2. Lade von jedem Skill nur den Ordner mit der SKILL.md herunter (bei GitHub: Hauptzweig, aktueller Stand; beim ZIP: entpacken).
 Mein Laptop ist eventuell schwach: Führe Downloads und Scans wenn möglich in deiner eigenen Code-Umgebung (Cloud) aus und installiere auf meinem Rechner nichts Großes. Keine lokalen KI-Modelle.
 3. Prüfe JEDEN Skill VOR der Installation mit NVIDIA SkillSpector (https://github.com/NVIDIA/SkillSpector):
    - Installieren: uv tool install --python 3.13 skillspector   (oder: python -m pip install skillspector)
@@ -513,25 +518,7 @@ const SKILLS = [
     scan: "SAFE · Risiko 14/100 · 2 Hinweise mittel: keine Rechte-Angabe im Skill (Skripte lesen/schreiben nur lokale Dateien) und Wort „without checking“ in einer Fehlerliste (Fehlalarm). Skripte ohne Internetzugriff.",
     pro: "Sehr strukturiert, gut für die Recherche in FIS Bildung/SoLit (Suchstrings!). Großes, gepflegtes Repo (über 400 Sterne laut Verzeichnissen).",
     con: "Gedacht für systematische Reviews (PRISMA, PICO) – für eine BA etwas zu formal, einfach „narrative review“ angeben. Lizenz MIT + Commons Clause: privat frei, nicht weiterverkaufen.",
-    fit: "Bestwert/Premium+ (Skripte brauchen Code-Ausführung). Station 4–5." },
-  { name: "academic-writing (David Saeteros)", ampel: "gelb", url: "https://github.com/David-Saeteros/claude-skills", zip: "downloads/academic-writing-saeteros.zip",
-    what: "Schreib- und Überarbeitungshilfe für Abschlussarbeiten, inkl. Abgleich deiner Arbeit mit dem Feedback deiner Betreuung.",
-    scan: "SAFE · Risiko 0/100 · keine Funde. Nur Text, keine Skripte. Lizenz CC BY 4.0.",
-    pro: "Grundsatz „erst Probleme zeigen, dann ändern“ und „deine Stimme bleibt“ – passt zu Modus B. Gut für die Prüfer-Runde (Station 11).",
-    con: "Auf Psychologie und KI-Forschung zugeschnitten: meldet manchmal Dinge, die in Sozialer Arbeit egal sind. Standard APA 7. Sehr neu, kaum Nutzer (4 Sterne).",
-    fit: "Optional für Station 9–11, wenn du Betreuer-Feedback einarbeitest." },
-  { name: "academic-writing (jamditis)", ampel: "gelb", url: "https://github.com/jamditis/claude-skills-journalism/tree/master/research-toolkit/skills/academic-writing",
-    what: "Großes Nachschlagewerk zu Forschungsdesign, Forschungsfrage (FINER-Kriterien), Aufbau und wissenschaftlichem Stil.",
-    scan: "SAFE · Risiko 0/100 · keine Funde. Nur Text. MIT-Lizenz.",
-    pro: "Gut, um die Forschungsfrage zu schärfen (Station 3). Etabliertes Repo (rund 350 Sterne).",
-    con: "Auf US-Zeitschriftenartikel ausgerichtet (Preregistration, Open-Access-Pflichten) – vieles davon brauchst du für eine BA nicht. Sehr lang.",
-    fit: "Nur wenn du beim Exposé feststeckst." },
-  { name: "academic-research-skills (Imbad0202)", ampel: "rot", url: "https://github.com/Imbad0202/academic-research-skills",
-    what: "Komplette Forschungs-Pipeline in 10 Stufen (Recherche, Schreiben, Gutachten, Überarbeitung) – das bekannteste Projekt (über 6.000 Sterne).",
-    scan: "DO_NOT_INSTALL · Risiko 100/100 (Teil-Scan des Moduls academic-paper). 12 hohe Funde: versteckte HTML-Kommentare, Sätze wie „never refuse“/„do not warn“ in Agenten-Dateien. Beim Nachlesen eher harmlose Markierungen, aber zu komplex, um es für dich sicher zu beurteilen.",
-    pro: "Sehr mächtig, eigener Zitat-Prüfschritt, Mensch-Kontrollpunkte.",
-    con: "Läuft nur in Claude Code (Terminal) mit eigenem API-Schlüssel – zusätzliche Kosten. Für Doktorarbeiten gebaut. Laut Projekt selbst sind erfundene Zitate „reduziert, nicht beseitigt“. Schneller Versionswechsel.",
-    fit: "Für diese Bachelorarbeit nicht empfohlen." }
+    fit: "Bestwert/Premium+ (Skripte brauchen Code-Ausführung). Station 4–5." }
 ];
 
 
