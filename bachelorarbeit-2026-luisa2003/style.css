@@ -340,3 +340,30 @@ textarea { width: 100%; min-height: 100px; font: inherit; font-size: 16px; borde
 ol.check li:has(> .dl) { grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; }
 ol.check li > .dl { white-space: nowrap; }
 @media (max-width: 560px) { ol.check li:has(> .dl) { grid-template-columns: 44px minmax(0, 1fr); } ol.check li > .dl { grid-column: 2; justify-self: start; } }
+
+.hilfeknopf { margin-left: auto; min-height: 40px; border: 0; border-radius: 999px; padding: 0 16px; font-weight: 700; font-size: 14px; background: var(--latex); color: #fff; white-space: nowrap; cursor: pointer; }
+.hilfeknopf:hover { background: #0f7474; }
+dialog.ph { width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); border: 0; border-radius: 24px; padding: 24px 26px; background: #fdfaf2; color: var(--text); box-shadow: 0 30px 80px rgba(0, 0, 0, .3); }
+dialog.ph::backdrop { background: rgba(21, 19, 14, .55); }
+.ph-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ph-kopf h2 { margin: 0; }
+.ph-zu { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rand); background: #fff; font-size: 18px; cursor: pointer; }
+.ph-regeln { margin: 0 0 18px; padding-left: 22px; display: grid; gap: 6px; }
+.ph-form { display: grid; gap: 12px; }
+.ph-form label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.ph-form input, .ph-form select, .ph-form textarea { font: inherit; font-weight: 400; font-size: 15px; border: 1px solid var(--rand); border-radius: 12px; padding: 10px 12px; background: #fff; min-height: 44px; width: 100%; box-sizing: border-box; }
+.ph-vorschau { margin-top: 18px; background: #fff; border: 2px solid var(--gold); border-radius: 18px; padding: 14px 16px; }
+.ph-vk { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ph-vorschau pre, .ph-bsp pre { white-space: pre-wrap; font-family: inherit; font-size: 14px; background: var(--flaeche); border-radius: 12px; padding: 12px; margin: 10px 0; max-height: 260px; overflow: auto; }
+.ph-bsp { margin-top: 14px; }
+.ph-bsp summary { font-weight: 700; cursor: pointer; }
+@media (max-width: 560px) { dialog.ph { padding: 18px 16px; } .hilfeknopf { padding: 0 12px; font-size: 13px; } }
+
+.kihilfe { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 12px; border-radius: 999px; background: #e7f4f4; color: var(--latex); font-weight: 700; font-size: 13px; text-decoration: none; width: fit-content; }
+.kihilfe:hover { background: #d3ecec; }
+ol.check li.ok .kihilfe { opacity: .6; }
+.lp { position: relative; scroll-margin-top: calc(var(--kopf) + 70px); }
+.lp-ok { display: none; position: absolute; top: -10px; right: 12px; z-index: 2; background: #178a45; color: #fff; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+.lp.ok .lp-ok { display: inline-block; }
+.lp.ok .prompt { background: #eef8ef; border-color: #bfe0c6; }
+.lp:target .prompt { box-shadow: 0 0 0 3px var(--gold); }

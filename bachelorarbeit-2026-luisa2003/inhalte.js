@@ -529,3 +529,30 @@ const SKILLS = [
     con: "Läuft nur in Claude Code (Terminal) mit eigenem API-Schlüssel – zusätzliche Kosten. Für Doktorarbeiten gebaut. Laut Projekt selbst sind erfundene Zitate „reduziert, nicht beseitigt“. Schneller Versionswechsel.",
     fit: "Für diese Bachelorarbeit nicht empfohlen." }
 ];
+
+
+/* ---------- Promptanleitung (Knopf oben rechts) ---------- */
+const PROMPT_HILFE = [
+  { k: "rolle", t: "Wer soll antworten?", d: "Gib der KI eine Rolle. Dann antwortet sie mit dem passenden Blick.", typ: "wahl",
+    wahl: ["BETREUERIN – Aufbau, Forschungsfrage, Argumentation", "FACHEXPERTIN – Kinder- und Jugendhilfe, SGB VIII", "RECHERCHE – Literatur finden und sortieren", "GUTACHTERIN – streng prüfen wie im Gutachten", "LEKTORIN – nur Rechtschreibung, Grammatik, Zitierformat", "LATEX-SETZER – LaTeX-Code und Fehler", "KOORDINATORIN – Zeitplan und nächster Schritt"] },
+  { k: "stelle", t: "Wo genau?", d: "Kapitel, Abschnitt, Station auf dem Arbeitsweg oder Seite.", ph: "z. B. Kapitel 2.3 „Careleaver im SGB VIII“, zweiter Absatz" },
+  { k: "worum", t: "Worum geht es?", d: "Dein Thema und deine Forschungsfrage in einem Satz.", ph: "z. B. Wie gelingt der Übergang von Careleavern in die Selbstständigkeit?" },
+  { k: "frage", t: "Was ist deine Frage oder dein Problem?", d: "So konkret wie möglich. Was verstehst du nicht, was klappt nicht?", ph: "z. B. Ich weiß nicht, ob mein Absatz die Forschungsfrage wirklich beantwortet.", gross: true },
+  { k: "material", t: "Was gibst du der KI mit?", d: "Dein Text, die Rückmeldung deiner Betreuung, eine Quelle. Hier einfügen oder als Datei anhängen.", ph: "Text hier einfügen oder schreiben: „siehe angehängte Datei“", gross: true },
+  { k: "form", t: "Wie soll die Antwort aussehen?", d: "Liste, Tabelle, 3 Vorschläge, kurz oder ausführlich?", typ: "wahl",
+    wahl: ["kurze Antwort in einfachen Worten", "Liste mit Stichpunkten", "Tabelle", "3 Möglichkeiten zur Auswahl mit Vor- und Nachteilen", "Schritt für Schritt, immer nur ein Schritt pro Nachricht", "Feedback: erst was gut ist, dann was fehlt, dann was ich ändern soll"] },
+  { k: "grenzen", t: "Was darf die KI nicht?", d: "Deine Spielregeln. Die wichtigsten trägt der Baukasten automatisch ein (passend zu deinem Modus A oder B).", ph: "eigene Regel ergänzen (optional)" }
+];
+const PROMPT_GRENZEN = {
+  a: "Halte dich an meine Hochschul-Regeln. Erfinde keine Quellen, Zitate oder Seitenzahlen. Textentwürfe sind erlaubt, kennzeichne sie aber klar als Entwurf.",
+  b: "Halte dich an meine Hochschul-Regeln. Erfinde keine Quellen, Zitate oder Seitenzahlen. Schreib KEINE fertigen Sätze für meine Arbeit, sondern gib mir nur Hinweise, Fragen und Feedback."
+};
+const PROMPT_BEISPIEL = `Du bist meine BETREUERIN – Aufbau, Forschungsfrage, Argumentation.
+Stelle in meiner Arbeit: Kapitel 2.3 „Careleaver im SGB VIII“, zweiter Absatz.
+Thema und Forschungsfrage: Wie gelingt der Übergang von Careleavern in die Selbstständigkeit?
+Meine Frage: Ich weiß nicht, ob mein Absatz die Forschungsfrage wirklich beantwortet.
+Mein Material:
+[DEIN ABSATZ]
+So soll die Antwort aussehen: Feedback: erst was gut ist, dann was fehlt, dann was ich ändern soll.
+Regeln: Halte dich an meine Hochschul-Regeln. Erfinde keine Quellen, Zitate oder Seitenzahlen. Schreib KEINE fertigen Sätze für meine Arbeit, sondern gib mir nur Hinweise, Fragen und Feedback.
+Wenn dir etwas fehlt, frag mich zuerst nach, bevor du antwortest.`;
