@@ -148,7 +148,7 @@ function renderLatex() {
   if (abo) $('#aboListe').innerHTML = abo.map((s, i) => { const id = 'abo' + S.pkg + i, ok = S.latex[id]; return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="${esc(s.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></div></li>`; }).join('');
   $('#lsteps').innerHTML = L.steps.map((s, i) => {
     const id = S.tab + i, ok = S.latex[id];
-    return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="Schritt ${i + 1} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>Schritt ${i + 1}</strong><span>${esc(s)}</span></div></li>`;
+    return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="Schritt ${i + 1} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>Schritt ${i + 1}</strong><span>${esc(s)}</span></div>${s.startsWith('Vorlage herunterladen') ? `<a class="btn petrol dl" href="${VORLAGE_ZIP}" download>⬇ Download</a>` : ''}</li>`;
   }).join('');
   const fertig = L.steps.every((s, i) => S.latex[S.tab + i]); $('#knotenLatex').classList.toggle('ok', fertig);
   $('#knotenLatex .dauer').textContent = fertig ? '✓ Eingerichtet' : 'Online · ca. 15 Min.';
@@ -168,7 +168,7 @@ function renderEinr() {
   L.forEach(x => {
     if (x.g !== g) { if (g) h += '</ol>'; g = x.g; h += `<div class="gruppe">${esc(g)}</div><ol class="check">`; }
     const ok = S.setup[x.id];
-    h += `<li class="${ok ? 'ok' : ''}"><button class="hak" data-s="${x.id}" aria-label="${esc(x.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span>${x.code ? `<div class="copyrow"><button class="btn hell" data-code="${x.id}">JSON kopieren</button></div><pre class="code">${esc(x.code)}</pre>` : ''}</div></li>`;
+    h += `<li class="${ok ? 'ok' : ''}"><button class="hak" data-s="${x.id}" aria-label="${esc(x.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span>${x.zip ? `<div class="copyrow"><a class="btn petrol" href="${x.zip}" download>⬇ ${esc(x.zipT || 'Herunterladen')}</a></div>` : ''}${x.code ? `<div class="copyrow"><button class="btn hell" data-code="${x.id}">JSON kopieren</button></div><pre class="code">${esc(x.code)}</pre>` : ''}</div></li>`;
   });
   h += '</ol>'; if (!S.pkg) h += '<p class="note">Wähle oben ein Paket, dann erscheinen hier die passenden Schritte.</p>';
   $('#einrListe').innerHTML = h;

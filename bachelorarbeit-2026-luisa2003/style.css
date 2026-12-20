@@ -337,3 +337,6 @@ textarea { width: 100%; min-height: 100px; font: inherit; font-size: 16px; borde
 .abo { background: #fff8df; border: 2px solid var(--gold); border-radius: 20px; padding: 18px 20px; margin: 0 0 20px; }
 .abo h3 { font-size: 28px; }
 .abo .note { margin: 4px 0 12px; }
+ol.check li:has(> .dl) { grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; }
+ol.check li > .dl { white-space: nowrap; }
+@media (max-width: 560px) { ol.check li:has(> .dl) { grid-template-columns: 44px minmax(0, 1fr); } ol.check li > .dl { grid-column: 2; justify-self: start; } }
