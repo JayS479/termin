@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BA-Wegweiser · Bachelorarbeit mit KI</title>
+<meta name="description" content="Interaktiver Wegweiser für eine Bachelorarbeit in Sozialer Arbeit mit KI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23cc9b00'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='Georgia' fill='%23fff'%3EBA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<div id="welt" aria-hidden="true"><svg id="wegsvg"></svg></div>
+
+<!-- ================= Kopfzeile ================= -->
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="#start"><i></i>BA-Wegweiser</a>
+    <nav class="nav" aria-label="Bereiche">
+      <a href="#pakete">Pakete</a><a href="#latex">LaTeX</a><a href="#einrichtung">Einrichtung</a><a href="#weg">Arbeitsweg</a><a href="#skills">Skills</a>
+    </nav>
+    <span class="paketpill" id="paketpill">Noch kein Paket gewählt</span>
+  </div>
+</header>
+
+<main>
+<!-- ================= Start ================= -->
+<section class="start" id="start">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="ueber">Dein Wegweiser zur Abgabe</p>
+        <h1>Bachelorarbeit mit KI. <em>Oben entscheiden, dann einfach runter.</em></h1>
+        <p class="unter">Wähle ein Paket, richte einmal alles ein, und geh dann Station für Station bis zur Abgabe. Jede Station hat fertige Prompts zum Kopieren.</p>
+      </div>
+      <svg class="pfad" viewBox="0 0 320 200" aria-hidden="true">
+        <path d="M20 180 C 90 170, 70 110, 150 110 S 230 60, 290 24" fill="none" stroke="#e4d8bb" stroke-width="16" stroke-linecap="round"/>
+        <path class="strich" d="M20 180 C 90 170, 70 110, 150 110 S 230 60, 290 24" fill="none" stroke="#cc9b00" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="20" cy="180" r="9" fill="#fff" stroke="#cc9b00" stroke-width="3"/>
+        <circle cx="290" cy="24" r="12" fill="#cc9b00"/>
+        <text x="290" y="29" text-anchor="middle" font-size="13" fill="#fff">★</text>
+      </svg>
+    </div>
+
+    <div class="schritt0">
+      <div class="s0-nr">0</div>
+      <div class="s0-t"><p class="ueber">Ganz zuerst · 10 Minuten</p><h2>Was erlaubt deine Hochschule?</h2>
+        <p>Lade alle Regeln deiner Hochschule zur KI auf einmal in eine KI: KI-Richtlinie, Prüfungsordnung, Eigenständigkeitserklärung, Merkblatt. Du bekommst zurück, was erlaubt ist, welcher Modus passt, welches Paket sich lohnt und was du kennzeichnen musst. Kommt später eine Antwort deiner Betreuung, schickst du sie im selben Chat nach und alles wird angepasst.</p>
+        <div class="copyrow"><button class="btn" data-copy="regel">Regel-Check-Prompt kopieren</button><button class="mini" data-zeig="regel">ansehen ▾</button></div>
+        <pre class="s0-pre" id="pr-regel" hidden></pre>
+        <p class="note">Geht in jeder KI, auch kostenlos (ChatGPT, Claude, Gemini). Danach hier unten das empfohlene Paket wählen.</p>
+      </div>
+    </div>
+
+    <div class="drei">
+      <a href="#pakete">
+        <svg class="ik" viewBox="0 0 54 54" aria-hidden="true"><rect x="6" y="14" width="42" height="30" rx="5" fill="#fff" stroke="#8a6a00" stroke-width="2"/><path d="M6 22h42" stroke="#8a6a00" stroke-width="2"/><circle cx="16" cy="33" r="4" fill="#2f9e5b"/><circle cx="27" cy="33" r="4" fill="#f07b22"/><circle cx="38" cy="33" r="4" fill="#7b55d9"/></svg>
+        <b class="n" style="color:var(--p2)">1</b><strong>Paket wählen</strong>
+        <span>Kostenlos, Bestwert (ca. 21 €) oder Premium+. Ein Klick, der Rest passt sich an.</span><span class="los">Zu den Paketen ↓</span></a>
+      <a href="#latex">
+        <svg class="ik" viewBox="0 0 54 54" aria-hidden="true"><rect x="10" y="6" width="34" height="42" rx="4" fill="#fff" stroke="#8a6a00" stroke-width="2"/><path d="M17 16h20M17 23h20M17 30h14" stroke="#138a8a" stroke-width="2.5" stroke-linecap="round"/><path d="M30 38l4 4 8-9" stroke="#22b05a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <b class="n" style="color:var(--latex)">2</b><strong>Einrichten</strong>
+        <span>LaTeX-Vorlage in Overleaf (15 Min.), danach die Tools deines Pakets. Dann öffnet sich die Schranke.</span><span class="los">Zur Einrichtung ↓</span></a>
+      <a href="#weg">
+        <svg class="ik" viewBox="0 0 54 54" aria-hidden="true"><path d="M8 46 C 20 40, 16 28, 28 26 S 40 14, 46 8" fill="none" stroke="#e4d8bb" stroke-width="8" stroke-linecap="round"/><path d="M8 46 C 20 40, 16 28, 28 26 S 40 14, 46 8" fill="none" stroke="#8a6a00" stroke-width="2" stroke-dasharray="4 4"/><path d="M44 4v12M44 4h8l-3 3 3 3h-8" fill="#cc9b00" stroke="#8a6a00" stroke-width="1.5"/></svg>
+        <b class="n" style="color:var(--p3)">3</b><strong>Weg gehen</strong>
+        <span>13 Stationen vom Exposé bis zur Abgabe. Jede mit Prompt zum Kopieren, Haken und Notizen.</span><span class="los">Zum Arbeitsweg ↓</span></a>
+    </div>
+
+    <div class="hinweis"><span class="sym">⚠️</span><div><small>Spielregel Nr. 1</small>Die KI recherchiert, sortiert, erklärt und gibt Feedback. Erst prüfen, was deine Hochschule erlaubt (Station 1). Jede Quelle prüfst du selbst an der Originalseite, jede KI-Nutzung kommt ins KI-Protokoll.</div></div>
+    <div class="brauchst"><span>💻 Laptop</span><span>📚 Bibliothekszugang</span><span>🗓️ Abgabe im Februar? Dann jetzt starten</span><span>💾 Alles wird automatisch gespeichert</span></div>
+  </div>
+</section>
+
+<!-- ================= Pakete ================= -->
+<section class="pakete" id="pakete">
+  <div class="wrap">
+    <div class="titelkarte"><p class="ueber">Schritt 1 · Entscheidung</p><h2>Wähle dein Paket</h2><p>Ein Klick genügt. Einrichtung, Tools und Bilder passen sich automatisch an.</p></div>
+    <div class="karten" id="karten"></div>
+    <div class="hilfe">
+      <h3>Unsicher? 2 Fragen</h3>
+      <div>
+        <div class="q">Wie viel darf es im Monat kosten?</div>
+        <div class="chips" data-q="geld"><button class="chip" data-v="0" aria-pressed="false">0 €</button><button class="chip" data-v="20" aria-pressed="false">bis ca. 25 €</button><button class="chip" data-v="100" aria-pressed="false">egal, Hauptsache maximal</button></div>
+        <div class="q" style="margin-top:12px">Wie viele Bücher willst du auslesen lassen?</div>
+        <div class="chips" data-q="buch"><button class="chip" data-v="w" aria-pressed="false">unter 15</button><button class="chip" data-v="v" aria-pressed="false">15 oder mehr, dicke Wälzer</button></div>
+      </div>
+      <p id="rat" aria-live="polite"></p>
+    </div>
+    <details class="vgl"><summary>Alle Kosten und Tools vergleichen ▾</summary><div class="tab" id="vgl"></div></details>
+  </div>
+</section>
+
+<!-- ================= Wege zur LaTeX-Station ================= -->
+<div class="wege" aria-hidden="true"><svg id="wege3" viewBox="0 0 1000 210" preserveAspectRatio="none"></svg></div>
+<a class="knoten" href="#latex" id="knotenLatex"><span class="kreis">L<sup style="font-size:10px">A</sup>T<sub style="font-size:12px">E</sub>X</span><span><small>Alle drei Wege führen hierher</small><strong>LaTeX einrichten</strong><span class="dauer">Online · ca. 15 Min.</span></span></a>
+
+<!-- ================= LaTeX ================= -->
+<section class="wrap" id="latex">
+  <div class="panel">
+    <p class="ueber">Schritt 2 · Vorlage einrichten</p>
+    <h2>LaTeX einrichten</h2>
+    <p class="lead">Statt Word: LaTeX setzt deine Arbeit automatisch sauber, mit Deckblatt, Verzeichnissen, Zitaten und Literaturliste. Du bekommst eine fertige Vorlage mit allen Formatierungen. Du lädst nur noch dein Hochschul-Logo hoch und trägst deine Daten ein. Empfehlung: <b>online mit Overleaf</b>, ohne Installation.</p>
+    <div class="copyrow" style="margin-top:0"><a class="btn petrol" id="zipLink" href="downloads/BA-Vorlage-LaTeX.zip" download>⬇ Vorlage herunterladen (ZIP)</a><span class="note">Die ZIP-Datei direkt in Overleaf hochladen, nicht entpacken.</span></div>
+    <div class="tabs" role="tablist" id="ltabs" style="margin-top:18px"></div>
+    <p class="note" id="lnote"></p>
+    <ol class="check" id="lsteps"></ol>
+
+    <div class="zwei">
+      <div class="karteW">
+        <h4>Was steckt in der Vorlage?</h4>
+        <ul class="dateien" id="dateien"></ul>
+      </div>
+      <div class="karteW">
+        <h4>Lass dir von der KI helfen</h4>
+        <p class="note" style="margin-top:0">Kopieren, in deine KI einfügen, Platzhalter in [ECKIGEN KLAMMERN] ersetzen.</p>
+        <div id="latexPrompts"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Grenzkontrolle ================= -->
+<div class="zurSchranke" aria-hidden="true"></div>
+<section class="wrap grenze" id="einrichtung">
+  <svg class="szene" id="szene" viewBox="0 0 1100 470" role="img" aria-label="Grenzkontrolle mit Ampel und Schranke: Einrichtung der Tools">
+    <defs>
+      <linearGradient id="nacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1d3c"/><stop offset=".55" stop-color="#3b3f78"/><stop offset="1" stop-color="#e9a96b"/></linearGradient>
+      <linearGradient id="strasse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c99f"/><stop offset="1" stop-color="#f1e4c3"/></linearGradient>
+    </defs>
+    <rect width="1100" height="310" fill="url(#nacht)"/>
+    <g fill="#fff"><circle class="stern" cx="90" cy="50" r="2"/><circle class="stern" cx="210" cy="110" r="1.5" style="animation-delay:.6s"/><circle class="stern" cx="330" cy="40" r="2" style="animation-delay:1.2s"/><circle class="stern" cx="470" cy="90" r="1.4"/><circle class="stern" cx="640" cy="30" r="2" style="animation-delay:.9s"/><circle class="stern" cx="760" cy="120" r="1.5" style="animation-delay:1.8s"/><circle class="stern" cx="1010" cy="70" r="2" style="animation-delay:.3s"/><circle class="stern" cx="1060" cy="150" r="1.3"/></g>
+    <path d="M880 70 a34 34 0 1 0 30 52 a28 28 0 1 1 -30 -52z" fill="#fff3c4"/>
+    <path d="M0 260 Q140 200 300 245 T620 225 T1100 240 V310 H0Z" fill="#4a4f86"/>
+    <path d="M0 290 Q220 250 460 280 T1100 272 V310 H0Z" fill="#5d6aa0"/>
+    <rect y="304" width="1100" height="166" fill="#6f8f5c"/>
+    <path d="M478 304 L622 304 L770 470 L330 470Z" fill="url(#strasse)"/>
+    <path d="M550 314 V334 M550 354 V380 M550 400 V430 M550 450 V470" stroke="#cc9b00" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(70 230)"><rect x="-4" y="0" width="8" height="110" fill="#6b4f2a"/><path d="M4 8 h70 l12 11 -12 11 h-70z" fill="#7fc3f0" stroke="#3b2a18" stroke-width="2"/><path d="M-4 40 h-50 l-10 10 10 10 h50z" fill="#ffd25e" stroke="#3b2a18" stroke-width="2"/><path d="M4 70 h56 l10 10 -10 10 h-56z" fill="#f28b82" stroke="#3b2a18" stroke-width="2"/></g>
+    <g transform="translate(240 270)"><rect x="0" y="40" width="130" height="126" rx="6" fill="#fffaf0" stroke="#3b2a18" stroke-width="4"/><path d="M-14 46 L65 -2 L144 46Z" fill="#5b8fd6" stroke="#3b2a18" stroke-width="4"/><rect x="10" y="24" width="110" height="26" rx="6" fill="#ffd25e" stroke="#3b2a18" stroke-width="3"/><text x="65" y="43" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="11.5" fill="#3b2a18">EINRICHTUNG</text><rect x="16" y="70" width="44" height="38" fill="#ffe9a8" stroke="#3b2a18" stroke-width="3"/><path d="M38 70v38M16 89h44" stroke="#3b2a18" stroke-width="2"/><rect x="80" y="90" width="32" height="76" fill="#a8603a" stroke="#3b2a18" stroke-width="3"/></g>
+    <rect x="528" y="306" width="24" height="126" rx="6" fill="#6b7280" stroke="#2b2f38" stroke-width="3"/>
+    <g class="arm"><rect x="540" y="392" width="300" height="22" rx="11" fill="#fff" stroke="#2b2f38" stroke-width="3"/><g fill="#e2493b"><rect x="575" y="395" width="34" height="16"/><rect x="645" y="395" width="34" height="16"/><rect x="715" y="395" width="34" height="16"/><rect x="785" y="395" width="34" height="16"/></g><circle cx="540" cy="403" r="12" fill="#2b2f38"/></g>
+    <g transform="translate(570 226)"><rect x="22" y="96" width="8" height="70" fill="#2b2f38"/><rect width="52" height="100" rx="12" fill="#2b2f38"/><circle class="lr" cx="26" cy="30" r="15" fill="#ff4d3d"/><circle class="lg" cx="26" cy="70" r="15" fill="#1f4a2e"/></g>
+    <g transform="translate(900 290)"><rect x="-4" y="40" width="8" height="100" fill="#6b4f2a"/><rect x="-86" y="0" width="172" height="54" rx="10" fill="#2a3566" stroke="#cc9b00" stroke-width="2"/><text y="23" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="14" fill="#ffd864">TOOLS EINRICHTEN</text><text y="42" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" fill="#fff">ca. 30–60 Min.</text></g>
+    <g transform="translate(1000 410)"><path d="M-36 40 L0 -10 L36 40Z" fill="#f2b33d" stroke="#3b2a18" stroke-width="3"/><path d="M0 -10 L-9 40 H9Z" fill="#c9861a"/><circle cx="58" cy="34" r="9" fill="#ff7a2f"/><path d="M58 18 q9 9 0 20 q-9 -11 0 -20" fill="#ffd23f"/></g>
+  </svg>
+  <div class="panel">
+    <div class="ueberkarte">
+      <p class="ueber">Grenzkontrolle · für alle Pakete</p>
+      <h2 id="einrT">Halt! Erst einrichten</h2>
+      <p id="einrL">Hake ab, was erledigt ist. Wenn alles steht, öffnest du die Schranke und dein Arbeitsweg beginnt.</p>
+    </div>
+    <div class="fort"><span id="einrZ">0 / 0</span><div class="bar"><i id="einrB"></i></div></div>
+    <div id="einrListe"></div>
+    <div class="oeffnen"><button class="btn gruen fortschritt" id="schranke">Schranke öffnen →</button><span class="note" id="schrHinweis"></span></div>
+  </div>
+</section>
+
+<!-- ================= Arbeitsweg ================= -->
+<section class="weg zu" id="weg">
+  <div class="wrap">
+    <div class="titelkarte"><p class="ueber">Schritt 3 · 13 Stationen</p><h2>Dein Arbeitsweg</h2><p>Vom Exposé bis zur Abgabe. Klick auf eine Station, um sie aufzuklappen.</p></div>
+    <div class="zuHinweis">🚧 Noch gesperrt: Öffne zuerst oben die Schranke bei „Einrichtung“.</div>
+    <div class="gesperrt">
+      <div class="sticky"><b id="stZ">0 von 13 erledigt</b><div class="bar"><i id="stB"></i></div><button class="mini" id="allezu">▴ Alle einklappen</button></div>
+      <div class="modus">
+        <h3>Was erlaubt deine Hochschule?</h3>
+        <div class="note">Prüfst du in Station 1. Bis dahin bleibt der sichere Modus B an. Alle Prompts unten passen sich an.</div>
+        <div class="mwahl" id="mwahl">
+          <button data-m="a" aria-pressed="false"><strong>Modus A · KI-Entwürfe erlaubt</strong><span>Mit Kennzeichnung. Die KI schreibt Rohfassungen mit Seitenangaben, du prüfst und bringst sie in deinen Stil.</span></button>
+          <button data-m="b" aria-pressed="true"><strong>Modus B · nur Recherche und Feedback</strong><span>Die KI liefert Stichpunkte, Fundstellen und Feedback. Den Text schreibst du selbst.</span></button>
+        </div>
+      </div>
+      <nav class="uebersicht" id="uebersicht" aria-label="Alle Stationen"></nav>
+      <div class="stationen" id="stationen"></div>
+      <div class="zielband"><b>★</b><p>Ziel erreicht: Arbeit abgegeben, jede Quelle geprüft, KI-Nutzung offengelegt. Und du kennst deinen Stoff fürs Kolloquium.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Skills ================= -->
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="titelkarte"><p class="ueber">Optional · für Claude</p><h2>Skills für Claude</h2><p>Kostenlose Zusatz-Anleitungen für Claude. Ein Prompt richtet alles ein und prüft vorher jeden Skill auf Sicherheit.</p></div>
+    <div class="panel" style="margin-top:0">
+      <h3 style="font-size:28px">So geht's in 2 Minuten</h3>
+      <ol class="check" id="skillSteps" style="margin-top:12px"></ol>
+      <div class="prompt skprompt">
+        <div class="prompt-k"><strong>🤖 Skills einrichten und mit NVIDIA SkillSpector prüfen</strong><span class="bt"><button class="btn" data-copy="skill">Skill-Prompt kopieren</button><button class="mini" data-zeig="skill">ansehen ▾</button></span></div>
+        <pre id="pr-skill" hidden></pre>
+      </div>
+      <p class="note" style="margin-top:12px">Was SkillSpector macht: Es ist ein kostenloser Sicherheits-Scanner von NVIDIA. Er sucht in einem Skill nach versteckten Anweisungen, Datenabfluss und gefährlichem Code und vergibt ein Risiko von 0 bis 100 (bis 20 sicher, bis 50 mittel, darüber nicht installieren).</p>
+    </div>
+    <div class="sk-grid" id="skgrid"></div>
+    <p class="hinweis" style="margin-top:16px"><span class="sym">🚫</span><span><b>Bewusst nicht dabei:</b> sogenannte „Humanizer“- oder „De-AI“-Skills, die KI-Text vor Erkennung verstecken sollen. Wer KI-Nutzung nicht offenlegt, riskiert einen Täuschungsversuch, egal wie der Text klingt.</span></p>
+  </div>
+</section>
+</main>
+
+<!-- ================= Fußbereich ================= -->
+<footer class="fussb">
+  <span class="stern-gross" aria-hidden="true">★</span>
+  <div class="wrap">
+    <p class="ueber">Jeden Tag</p>
+    <h2>KI-Protokoll und dein Stand</h2>
+    <p>Lege am ersten Tag eine Tabelle an. Nach jeder KI-Sitzung kommt die Protokollzeile hinein, die dir die KI am Ende jeder Antwort liefert.</p>
+    <div class="copyrow"><button class="btn" data-copy="proto">Protokoll-Vorlage kopieren (für Excel oder Sheets)</button></div>
+    <p style="margin-top:26px">Deine Haken, Notizen und Auswahl werden automatisch in diesem Browser gespeichert. Wechselst du das Gerät, nimm deinen Stand als Datei mit.</p>
+    <div class="copyrow"><button class="btn hell" id="export">💾 Stand als Datei sichern</button><label class="btn hell dateiwahl">📂 Stand laden<input type="file" id="import" accept="application/json,.json"></label><button class="btn hell" id="reset">Alles zurücksetzen</button></div>
+    <p class="note" id="preisnote"></p>
+    <p class="note">Stand: Dezember 2026. Preise und Menüs der Anbieter ändern sich, im Zweifel auf der Anbieterseite prüfen. Dieser Wegweiser ersetzt nicht die Regeln deiner Hochschule.</p>
+  </div>
+</footer>
+
+<button class="topbtn" id="nachOben"><i>↑</i>Nach oben</button>
+<div class="speicherinfo" aria-hidden="true"><i></i><span>Automatisch gespeichert</span></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="inhalte.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
