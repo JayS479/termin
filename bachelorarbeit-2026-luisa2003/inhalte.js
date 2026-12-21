@@ -173,14 +173,16 @@ const SETUP = {
     { t: "Quellen ins Projekt legen", d: "Ins Projektwissen kommen: literatur.bib und vorlage/ki-verzeichnis.tex aus der Vorlage, dazu jedes Buch (am besten die BUCH_…md-Datei aus Gemini), das du nutzen darfst (PDF oder Fotos der Seiten). Nur diese Quellen nutzt Claude für Belege. Nach jeder Änderung die neue literatur.bib bzw. ki-verzeichnis.tex dort ersetzen." },
     { t: "Connectoren aktivieren", d: "Einstellungen → Connectors → „Consensus“ und „Scite“ hinzufügen und anmelden. Im Chat über das Werkzeug-Symbol einschalten." },
     { t: "Research testen", d: "Neuer Chat im Projekt → Research-Schalter an → Testfrage: „Welche Studien gibt es zu Careleavern in Deutschland seit 2015?“" },
-    { t: "Gemini für Bücher", d: "gemini.google.com (Google-Konto, gratis oder Studi-Abo). Gemini liest PDFs und Bücher am besten aus und macht daraus eine Datei für dein Claude-Projekt." }
+    { t: "Gemini für Bücher", d: "gemini.google.com (Google-Konto, gratis oder Studi-Abo). Gemini liest PDFs und Bücher am besten aus und macht daraus eine Datei für dein Claude-Projekt." },
+    { t: "NotebookLM für deine Quellen", d: "notebooklm.google.com → Notebook „BA Literatur“ → dieselben Bücher bzw. BUCH_…md-Dateien hochladen (gratis). So teilst du die Arbeit auf: NotebookLM = alles rund um die Quellen (Fragen wie „Wo sagt Thiersch etwas zu Lebensweltorientierung?“, Fundstellen und Zitate nachprüfen, Literatur verstehen, Audio-Zusammenfassung zum Lernen). Claude = alles rund ums Schreiben (Gliederung, Texte in deinem Stil, LaTeX, KI-Protokoll). Was NotebookLM findet, gibst du Claude mit Seite weiter." }
   ],
   p3: [
         { t: "Projekt + Anweisung", d: "In Claude links „Projekte“ → „+ Neues Projekt“ → Name „Bachelorarbeit“. Im Projekt rechts „Anweisungen“ anklicken → hier unten „Team-Masterprompt kopieren“ → einfügen, Platzhalter ausfüllen, speichern.", kopie: "master" },
     { t: "Stilbeispiele hochladen", d: "2–3 eigene Texte ins Projektwissen, Dateiname beginnt mit STIL_." },
     { t: "Quellen ins Projekt legen", d: "literatur.bib, vorlage/ki-verzeichnis.tex und alle Bücher, die du nutzen darfst (PDF, Fotos oder BUCH_…md aus Gemini), ins Projektwissen. Nur diese nutzt Claude für Belege." },
     { t: "Connectoren", d: "Consensus und Scite verbinden. Consensus Pro mit 40 % Studierendenrabatt nur, wenn die Gratis-Suche nicht reicht." },
-    { t: "Gemini für Bücher", d: "gemini.google.com: Gemini liest dicke Bücher aus und macht daraus eine Datei fürs Claude-Projekt. NotebookLM optional für Audio-Zusammenfassungen zum Lernen." }
+    { t: "Gemini für Bücher", d: "gemini.google.com: Gemini liest dicke Bücher aus und macht daraus eine Datei fürs Claude-Projekt." },
+    { t: "NotebookLM für deine Quellen", d: "notebooklm.google.com → Notebook „BA Literatur“, dieselben Quellen hochladen (gratis). NotebookLM = Quellen: Fragen an die Bücher, Fundstellen und Zitate prüfen, Audio zum Lernen. Claude = Schreiben: Gliederung, Texte in deinem Stil, LaTeX, KI-Protokoll." }
   ]
 };
 
@@ -336,7 +338,8 @@ Nimm nur Titel auf, die du in einer Suche tatsächlich gefunden hast. Alles ande
     todo: [
       "PDFs: E-Books der Bibliothek herunterladen. Eigene Bücher kapitelweise mit einer Scan-App mit Texterkennung (OCR) scannen – nur für deinen eigenen Gebrauch.",
       "Buch in Gemini hochladen + Prompt „Buch auslesen (Gemini)“. Du bekommst EINE Datei BUCH_Autor_Jahr.md zurück.",
-      "Diese Datei kommt ins Claude-Projekt (kostenlos: in den Chat oder in NotebookLM). Den BibLaTeX-Eintrag daraus gibst du dem Bachelorarbeit-Helfer für literatur.bib.",
+      "Diese Datei kommt ins Claude-Projekt UND in NotebookLM (kostenlos: in den Chat und in NotebookLM). Den BibLaTeX-Eintrag daraus gibst du dem Bachelorarbeit-Helfer für literatur.bib.",
+      "Fragen zu deinen Büchern („Wer sagt was zu …?“) stellst du NotebookLM, es zeigt die Fundstelle. Geschrieben wird mit Claude.",
       "Pro Kapitel deiner Gliederung einen eigenen Cluster-Durchlauf machen.",
       "Achtung: PDF-Seite ≠ gedruckte Seite. Immer die gedruckte Seitenzahl nutzen.",
       "Keine Interview- oder Fallakten-Daten hochladen."
@@ -383,7 +386,7 @@ Den Text schreibe ich selbst.` + PROTO }]
     id: "pruefen", icon: "haken", title: "An der Quelle prüfen",
     why: "Der wichtigste Schritt gegen erfundene oder verdrehte Aussagen. Hier wirst du Expertin für deinen Stoff.",
     todo: [
-      "Prüfliste neben das Buch legen. Jede Zeile: Seite aufschlagen, lesen, ✔ oder ✘.",
+      "Prüfliste neben das Buch legen. Jede Zeile: Seite aufschlagen, lesen, ✔ oder ✘. Stelle schnell finden: in NotebookLM nach dem Satz fragen, es springt zur Fundstelle im Original.",
       "✘ = Satz streichen oder neu belegen.",
       "Zitate wortgleich vergleichen, Seitenzahl korrigieren lassen: Claude zeigt dir zu jeder Stelle Seite und wörtlichen Ausschnitt, du antwortest mit ✓ oder ✗.",
       "Sag Claude kurz: „X Stellen geprüft, Y korrigiert“. Das kommt ins KI-Protokoll."
