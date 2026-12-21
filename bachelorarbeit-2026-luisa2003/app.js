@@ -226,6 +226,7 @@ function renderStationen() {
   }).join('');
   const n = STEPS.filter(s => S.done[s.id]).length;
   $('#allezu').hidden = !STEPS.some(x => S.open[x.id]);
+  if (typeof KLAPP !== 'undefined') allesZuKnopf();
   $('#stZ').textContent = n + ' von ' + STEPS.length + ' erledigt'; $('#stB').style.width = n / STEPS.length * 100 + '%';
   $$('#mwahl button').forEach(b => b.setAttribute('aria-pressed', S.mode === b.dataset.m));
   const mw = $('#mwahl'); mw.classList.add('gleit'); gleite(mw, mw.querySelector('[aria-pressed=true]'));
@@ -361,8 +362,20 @@ function klappSync() {
     sec.classList.add('klapp'); sec.classList.toggle('zu-geklappt', zu); kopf.hidden = !zu;
   });
   document.documentElement.classList.toggle('ba-pakete-zu', !S.klapp.pakete);
+  allesZuKnopf();
   document.documentElement.classList.toggle('ba-einr-zu', !S.klapp.einrichtung);
   if (window.BAWelt) BAWelt.groesse();
+}
+function allesZuKnopf() {
+  const b = document.getElementById('allesZu'); if (!b) return;
+  b.hidden = !(KLAPP.some(k => S.klapp && S.klapp[k.id]) || STEPS.some(x => S.open[x.id]) || document.querySelector('main details[open]'));
+}
+function allesZu() {
+  S.klapp = {}; S.open = {}; save();
+  $$('main details[open]').forEach(d => d.open = false);
+  $$('main pre[id^="pr-"]').forEach(p => p.hidden = true); $$('[data-zeig]').forEach(b => b.textContent = 'ansehen ▾');
+  renderStationen(); klappSync();
+  scrollTo({ top: 0, behavior: 'smooth' }); toast('Alles eingeklappt');
 }
 function aufFuer(el) {
   const sec = el && el.closest && el.closest(KLAPP.map(k => '#' + k.id).join(','));
@@ -376,6 +389,7 @@ document.addEventListener('click', e => {
     $('#infoS').innerHTML = I.s.map(x => `<li>${esc(x)}</li>`).join('');
     $('#infoTipp').hidden = !I.tipp; $('#infoTipp').textContent = I.tipp ? '💡 Wenn\'s hakt: ' + I.tipp : '';
     $('#infoDlg').showModal(); return; }
+  if (e.target.closest('#allesZu')) { allesZu(); return; }
   const kk = e.target.closest('.klappkopf');
   if (kk) { S.klapp = S.klapp || {}; S.klapp[kk.dataset.klapp] = true; save(); const sec = document.getElementById(kk.dataset.klapp); klappSync(); requestAnimationFrame(() => { const kopf = ($('header.kopf') || {}).offsetHeight || 0; scrollTo({ top: Math.max(0, sec.getBoundingClientRect().top + scrollY - kopf - 16), behavior: 'smooth' }); }); return; }
   const a = e.target.closest('a[href^="#"], [data-ziel], [data-go]');
@@ -384,6 +398,7 @@ document.addEventListener('click', e => {
   const z = id && document.getElementById(id); if (z) aufFuer(z);
 }, true);
 klappSync();
+document.addEventListener('toggle', allesZuKnopf, true);
 $('#infoZu').addEventListener('click', () => $('#infoDlg').close());
 $('#infoOk').addEventListener('click', () => $('#infoDlg').close());
 $('#infoDlg').addEventListener('click', e => { if (e.target.id === 'infoDlg') $('#infoDlg').close(); });

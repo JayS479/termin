@@ -490,3 +490,5 @@ dialog.infodlg { max-width: 640px; }
 .info-schritte { margin: 14px 0 0; }
 .info-schritte li { --c: var(--gold); }
 .info-tipp { margin-top: 14px; background: #fff7dc; border-radius: 14px; padding: 10px 14px; }
+.topbtn.allesZu { bottom: 72px; }
+.topbtn.allesZu[hidden] { display: none; }
