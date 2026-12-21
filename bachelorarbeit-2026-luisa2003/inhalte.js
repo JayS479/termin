@@ -167,8 +167,8 @@ const SETUP = {
     { t: "Hochschul-KI prüfen", d: "Gibt es bei dir eine Hochschul-KI (z. B. „Chat AI“ über die Academic Cloud)? Dann die für alles mit sensiblen Inhalten nutzen." }
   ],
   p2: [
-        { t: "Projekt anlegen", d: "Links „Projekte“ → „Neues Projekt“ → Name „Bachelorarbeit“." },
-        { t: "Projektanweisung einfügen", d: "Im Projekt „Anweisungen“ öffnen → den Masterprompt aus Schritt 2 einfügen (Button „Prompt kopieren“)." },
+        { t: "Projekt anlegen", d: "In der Claude-App (oder auf claude.ai) links in der Seitenleiste auf „Projekte“ klicken (Englisch: „Projects“) → „+ Neues Projekt“ → Name „Bachelorarbeit“ → erstellen. Ein Projekt ist ein Ordner für deine Chats, in dem Claude immer dieselben Anweisungen und Dateien kennt." },
+        { t: "Projektanweisung einfügen", d: "Du bist jetzt im Projekt „Bachelorarbeit“. Rechts siehst du den Bereich „Anweisungen“ (Englisch: „Instructions“) → anklicken → hier unten „Team-Masterprompt kopieren“ drücken → dort einfügen, Platzhalter in [ECKIGEN KLAMMERN] ausfüllen → speichern. Ab jetzt startet jeder Chat in diesem Projekt mit deinem KI-Team.", kopie: "master" },
     { t: "Stilbeispiele hochladen", d: "2–3 eigene Texte (Hausarbeiten, je 2–5 Seiten) ins Projektwissen hochladen. Datei-Name z. B. „STIL_Hausarbeit_2025.pdf“." },
     { t: "Quellen ins Projekt legen", d: "Ins Projektwissen kommen: literatur.bib und vorlage/ki-verzeichnis.tex aus der Vorlage, dazu jedes Buch (am besten die BUCH_…md-Datei aus Gemini), das du nutzen darfst (PDF oder Fotos der Seiten). Nur diese Quellen nutzt Claude für Belege. Nach jeder Änderung die neue literatur.bib bzw. ki-verzeichnis.tex dort ersetzen." },
     { t: "Connectoren aktivieren", d: "Einstellungen → Connectors → „Consensus“ und „Scite“ hinzufügen und anmelden. Im Chat über das Werkzeug-Symbol einschalten." },
@@ -176,7 +176,7 @@ const SETUP = {
     { t: "Gemini für Bücher", d: "gemini.google.com (Google-Konto, gratis oder Studi-Abo). Gemini liest PDFs und Bücher am besten aus und macht daraus eine Datei für dein Claude-Projekt." }
   ],
   p3: [
-        { t: "Projekt + Anweisung", d: "Projekt „Bachelorarbeit“ anlegen, Masterprompt aus Schritt 2 als Anweisung einfügen." },
+        { t: "Projekt + Anweisung", d: "In Claude links „Projekte“ → „+ Neues Projekt“ → Name „Bachelorarbeit“. Im Projekt rechts „Anweisungen“ anklicken → hier unten „Team-Masterprompt kopieren“ → einfügen, Platzhalter ausfüllen, speichern.", kopie: "master" },
     { t: "Stilbeispiele hochladen", d: "2–3 eigene Texte ins Projektwissen, Dateiname beginnt mit STIL_." },
     { t: "Quellen ins Projekt legen", d: "literatur.bib, vorlage/ki-verzeichnis.tex und alle Bücher, die du nutzen darfst (PDF, Fotos oder BUCH_…md aus Gemini), ins Projektwissen. Nur diese nutzt Claude für Belege." },
     { t: "Connectoren", d: "Consensus und Scite verbinden. Consensus Pro mit 40 % Studierendenrabatt nur, wenn die Gratis-Suche nicht reicht." },
