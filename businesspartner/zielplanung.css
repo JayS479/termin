@@ -849,3 +849,18 @@ body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { text-al
 .zp-grenze-los.fertig .btp-kreis { display: none; }
 @keyframes btp-dreh { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .zp-grenze-los.laedt .btp-balken { transition: none; } .btp-kreis { animation: none; } }
+
+/* Jay 21.12.: Erst die Anleitung lesen. Beim Öffnen ist nur die Anleitungsbox sichtbar (html.zp-start, nur live, nicht im Backup 1.0).
+   Klick auf einen Schritt der Anleitung entfernt die Klasse (zielplanung.js zpAufklappen) und alles erscheint wie gewohnt. */
+html.zp-start .zp-wege-oben, html.zp-start .zp-strasse, html.zp-start .zp-ein-prompt,
+html.zp-start #zielplanung, html.zp-start body[data-bp="zielplanung"] .abschluss,
+html.zp-start body[data-bp="zielplanung"] .sprung { display: none !important; }
+.zp-anl-tipp { display: none; }
+html.zp-start .zp-anl-tipp { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; font-weight: 700; font-size: 15px; color: var(--gold-text, #9a7300); }
+html.zp-start .zp-anl-tipp span { display: inline-block; animation: zp-tipp 1.6s ease-in-out infinite; }
+@keyframes zp-tipp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+html.zp-start .zp-anleitung li button { animation: zp-anl-puls 2.4s ease-in-out infinite; }
+html.zp-start .zp-anleitung li:nth-child(2) button { animation-delay: .3s; }
+html.zp-start .zp-anleitung li:nth-child(3) button { animation-delay: .6s; }
+@keyframes zp-anl-puls { 0%, 100% { box-shadow: 0 0 0 0 rgba(227, 185, 60, 0); } 50% { box-shadow: 0 0 0 3px rgba(227, 185, 60, .45); } }
+@media (prefers-reduced-motion: reduce) { html.zp-start .zp-anl-tipp span, html.zp-start .zp-anleitung li button { animation: none; } }
