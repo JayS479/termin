@@ -363,7 +363,8 @@
       }
     }
     var deko = land.querySelector('.deko'), wiese = land.querySelector('.wiese'), kachel = land.querySelector('.kachel');
-    streuen(deko, ['schloss', 'ballon', 'haus', 'kamera', 'muehle', 'kirschbaum', 'gitarre', 'insel', 'baum', 'kompass', 'regenbogen', 'koffer', 'polarlicht', 'schatz', 'buch', 'portal', 'fernglas', 'leuchtturm'], 36);
+    // Seiten-Modus (Jay 21.12.): jede Seite ein Stück weiter → mehr Zeichnungen, damit der Weg nie leer wird
+    streuen(deko, ['schloss', 'ballon', 'haus', 'kamera', 'muehle', 'kirschbaum', 'gitarre', 'insel', 'baum', 'kompass', 'regenbogen', 'koffer', 'polarlicht', 'schatz', 'buch', 'portal', 'fernglas', 'leuchtturm'].concat(document.documentElement.classList.contains('zp-assistent') ? ['gipfel', 'lagerfeuer', 'wegweiser', 'segelboot', 'kalender', 'sonnenaufgang', 'laufschuh', 'kaffee'] : []), document.documentElement.classList.contains('zp-assistent') ? 90 : 36);
     var W = {};
     [['shortcut', ['segelboot', 'palme', 'fisch', 'surfbrett', 'insel', 'leuchtturm', 'ballon', 'fisch', 'palme', 'kamera']], ['alltag', ['wecker', 'kaffee', 'laufschuh', 'checkliste', 'sonnenaufgang', 'hantel', 'buch', 'kompass']], ['realitaet', ['wegweiser', 'lagerfeuer', 'fernglas', 'gipfel', 'kompass', 'steine', 'polarlicht', 'buch', 'portal', 'schatz']]].forEach(function (w) {
       var el = land.querySelector('.zp-welt[data-welt="' + w[0] + '"]');

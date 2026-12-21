@@ -949,3 +949,10 @@ html.zp-assistent #zp-lebensplanung .zp-uebersicht.zp-st-an { display: grid !imp
   html.zp-assistent [data-fortschritt] { gap: 10px; }
 }
 html.zp-assistent[data-zp-station="lp"] .zp-zur-uebersicht, html.zp-assistent[data-zp-station="lp-uebersicht"] .zp-zur-uebersicht { display: none; }
+/* Jay 21.12.: unten rechts „Weiter“, darunter „← zurück“ nur als Schrift */
+html.zp-assistent .zp-seitennav { flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 12px; }
+html.zp-assistent .zp-sn-weiter { margin-left: 0; }
+html.zp-assistent .zp-sn-zurueck { background: none; border: 0; padding: 4px 2px; backdrop-filter: none; -webkit-backdrop-filter: none; font: 600 14.5px/1.2 var(--sans); color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .5); }
+html.zp-assistent .zp-sn-zurueck:hover, html.zp-assistent .zp-sn-zurueck:focus-visible { background: none; text-decoration-color: #fff; }
+html.zp-assistent .zp-sn-zurueck:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 560px) { html.zp-assistent .zp-sn-zurueck { width: auto; order: 0; } html.zp-assistent .zp-sn-weiter { width: 100%; } }

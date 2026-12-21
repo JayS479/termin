@@ -63,7 +63,7 @@
   var hier = leiste && leiste.querySelector('.zp-hier');
 
   // ---------- Zurück / Weiter unter jeder Seite ----------
-  function navHtml() { return '<nav class="zp-seitennav" aria-label="Seiten der Zielplanung"><button type="button" class="zp-sn-zurueck" data-zp-sn="zurueck"><span aria-hidden="true">←</span> <span class="t">Zurück</span></button><button type="button" class="knopf zp-sn-weiter" data-zp-sn="weiter"><span class="t">Weiter</span> <span class="pfeil">↓</span></button></nav>'; }
+  function navHtml() { return '<nav class="zp-seitennav" aria-label="Seiten der Zielplanung"><button type="button" class="knopf zp-sn-weiter" data-zp-sn="weiter"><span class="t">Weiter</span> <span class="pfeil">↓</span></button><button type="button" class="zp-sn-zurueck" data-zp-sn="zurueck"><span aria-hidden="true">←</span> <span class="t">zurück</span></button></nav>'; }
   wurzel.insertAdjacentHTML('beforeend', navHtml());
   if (oben) oben.insertAdjacentHTML('beforeend', navHtml());
   var navs = [].slice.call(document.querySelectorAll('.zp-seitennav'));
@@ -93,7 +93,7 @@
       n.hidden = !an;
       var zb = n.querySelector('[data-zp-sn="zurueck"]'), wb = n.querySelector('[data-zp-sn="weiter"]');
       zb.hidden = !z.zurueck; zb.setAttribute('data-ziel-st', z.zurueck || '');
-      zb.querySelector('.t').textContent = z.zurueck === 'lp-uebersicht' ? 'Übersicht' : z.zurueck === 'start' ? 'Anleitung' : z.zurueck === 'wege' ? 'Weg wählen' : 'Zurück';
+      zb.querySelector('.t').textContent = z.zurueck === 'lp-uebersicht' ? 'zurück zur Übersicht' : z.zurueck === 'start' ? 'zurück zur Anleitung' : z.zurueck === 'wege' ? 'zurück zur Wegwahl' : 'zurück';
       wb.hidden = !z.weiter; wb.setAttribute('data-ziel-st', z.weiter || '');
       wb.querySelector('.t').textContent = z.wt || 'Weiter';
     });
@@ -131,8 +131,10 @@
 
   // ---------- Weg im Hintergrund: jede Station liegt ein Stück weiter unten auf dem Weg ----------
   var anim = null;
-  function strecke() { return window.innerHeight * .85; }
+  // Jay 21.12.: pro Seite genau eine neue Zeichnung am Wegesrand (Abstand der Zeichnungen 105 vh, Wiese läuft mit 0,62)
+  function strecke() { return window.innerHeight * 1.05 / .62; }
   function basis(st) { return nr(st) * strecke(); }
+  var basisJetzt = 0;
   var land = function () { window.sfZielLand && window.sfZielLand(); };
   // Sofort springen (die Seite hat scroll-behavior: smooth, das würde den Seitenwechsel sichtbar nachrollen)
   function hin(y) { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
@@ -145,11 +147,12 @@
     if (!sanft || ruhig || cur === null) {
       darstellen(st);
       hin(ziel ? 0 : anfang(st));
+      basisJetzt = basis(st) - window.scrollY;
       if (ziel) zeigeZiel(ziel);
       land(); return;
     }
     if (laeuft) { laeuft.abbruch = true; html.classList.remove('zp-raus', 'zp-rein', 'zp-vor', 'zp-zurueck'); }
-    var vor = nr(st) >= nr(cur), yA = window.zpSeiten.y(), yZ = basis(st) + (vor ? 0 : 0), t0 = performance.now(), DAUER = 1150, TAUSCH = 380, getauscht = false;
+    var vor = nr(st) >= nr(cur), yA = window.zpSeiten.y(), yZ = Math.max(0, yA + (vor ? 1 : -1) * strecke()), t0 = performance.now(), DAUER = 1300, TAUSCH = 380, getauscht = false;
     var job = laeuft = { abbruch: false };
     html.classList.add('zp-raus', vor ? 'zp-vor' : 'zp-zurueck');
     var weich = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -162,7 +165,7 @@
         html.classList.remove('zp-raus');   // erst ohne Verschiebung messen, dann neu einblenden
         var y0 = anfang(st);
         hin(y0);
-        yZ = y0 + basis(st);
+        basisJetzt = yZ - y0;   // Weg geht von hier aus weiter, egal wie weit man auf der alten Seite gescrollt hatte
         html.classList.add('zp-rein');
         setTimeout(function () { if (!job.abbruch) html.classList.remove('zp-rein', 'zp-vor', 'zp-zurueck'); }, 700);
         if (ziel) zeigeZiel(ziel);
@@ -172,7 +175,7 @@
       if (t < 1) requestAnimationFrame(schritt);
       else {
         // Der Browser springt bei Zurück/Vor selbst zum Element mit dieser Adresse → Seitenanfang noch einmal setzen
-        if (!ziel && Math.abs(window.scrollY - anfang(st)) > 4) hin(anfang(st));
+        if (!ziel && Math.abs(window.scrollY - anfang(st)) > 4) { var yv = window.scrollY + basisJetzt; hin(anfang(st)); basisJetzt = yv - window.scrollY; }
         anim = null; laeuft = null; land();
       }
     })(t0);
@@ -206,7 +209,7 @@
   }
 
   window.zpSeiten = {
-    y: function () { return anim !== null ? anim : window.scrollY + basis(cur || 'start'); },
+    y: function () { return anim !== null ? anim : window.scrollY + basisJetzt; },
     station: function () { return cur; },
     geh: geh,
     oeffnen: function (name, scrollen) {
@@ -236,6 +239,16 @@
     var n = e.target.closest('[data-zp-sn]');
     if (n) { var st = n.getAttribute('data-ziel-st'); if (st) geh(st); return; }
     if (e.target.closest('[data-zp-zur-uebersicht]')) { geh('lp-uebersicht'); return; }
+  });
+  // „Als erledigt markieren“ (Jay 21.12.): kurz den Haken zeigen, dann automatisch zur nächsten Seite
+  document.addEventListener('click', function (e) {
+    var h = e.target.closest('[data-erledigt]');
+    if (!h) return;
+    var id = h.getAttribute('data-erledigt');
+    if (!/^(a\d+|s1)$/.test(id) || h.getAttribute('aria-pressed') !== 'true') return;
+    var von = cur, z = ziele(cur);
+    if (!z.weiter) return;
+    setTimeout(function () { if (cur === von) geh(z.weiter); }, 650);
   });
   // Paket 1 / Shortcut / Realitätscheck-Straße stehen im Kopf; „Erst ansehen“ des Prompts
   document.addEventListener('click', function (e) {
