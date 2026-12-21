@@ -906,8 +906,8 @@ html.zp-assistent[data-zp-station="start"] .zp-anleitung li button { animation: 
 html.zp-assistent[data-zp-station="start"] .zp-anleitung li:nth-child(2) button { animation-delay: .3s; }
 html.zp-assistent[data-zp-station="start"] .zp-anleitung li:nth-child(3) button { animation-delay: .6s; }
 /* Schritte: immer offen, kein Zuklappen, kein „Alle einklappen“ */
-html.zp-assistent .zp-schritt .zp-auf { pointer-events: none; cursor: default; }
-html.zp-assistent .zp-schritt .zp-auf-pf, html.zp-assistent [data-alle-zu] { display: none !important; }
+html.zp-assistent:not([data-zp-station="lp-alle"]) .zp-schritt .zp-auf { pointer-events: none; cursor: default; }
+html.zp-assistent:not([data-zp-station="lp-alle"]) .zp-schritt .zp-auf-pf, html.zp-assistent:not([data-zp-station="lp-alle"]) [data-alle-zu] { display: none !important; }
 html.zp-assistent .zp-schritte { margin-top: 18px !important; }
 /* Jede Seite füllt mindestens den Bildschirm, damit „Weiter“ unten sitzt und die Landschaft frei bleibt */
 html.zp-assistent body[data-bp="zielplanung"] #zielplanung { min-height: 60vh; }
@@ -1044,3 +1044,17 @@ html.zp-assistent body[data-bp="zielplanung"] .zp-inhalt { display: block; }
 .zp-inhalt-liste [data-inhalt].hier b { background: #e3b93c; color: #15130e; }
 @media (max-width: 560px) { .zp-inhalt-liste { left: 8px; right: 8px; width: auto; bottom: 72px; max-height: 72vh; } .zp-inhalt-knopf { padding: 12px 16px; font-size: 14px; } }
 /* Der alte „Nach oben“-Knopf bleibt oben links; unten links sitzt jetzt „Inhalt“ */
+
+/* Umschalter Detailansicht / Gesamtansicht (Jay 21.12.) */
+.zp-ansicht-wahl { display: flex; gap: 6px; padding: 6px; margin: 0 0 18px; border-radius: 999px; background: rgba(253, 250, 242, .94); border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 10px 28px rgba(0, 0, 0, .14); width: fit-content; max-width: 100%; }
+.zp-ansicht-wahl button { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 22px; border-radius: 999px; cursor: pointer; text-align: center; transition: background .25s, color .25s; }
+.zp-ansicht-wahl button b { font: 700 15px/1.1 var(--sans); }
+.zp-ansicht-wahl button small { font: 500 12px/1.2 var(--sans); color: var(--grau); }
+.zp-ansicht-wahl button:hover { background: #fff3cf; }
+.zp-ansicht-wahl button[aria-pressed="true"] { background: #15130e; color: #f3eee0; }
+.zp-ansicht-wahl button[aria-pressed="true"] small { color: #d9cfae; }
+.zp-ansicht-wahl button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+html:not(.zp-assistent) .zp-ansicht-wahl { display: none !important; }
+@media (max-width: 560px) { .zp-ansicht-wahl { width: 100%; } .zp-ansicht-wahl button { flex: 1; padding: 10px 8px; } }
+/* Handy: „1-Stunde-Call anfragen“ liegt unten über die ganze Breite → Inhalt darüber */
+@media (max-width: 620px) { .zp-inhalt-knopf { bottom: 80px; } .zp-inhalt-liste { bottom: 132px; max-height: 62vh; } }

@@ -17,9 +17,12 @@
   var REIHE = ['start', 'wege', 'lp', 'lp-uebersicht'];
   schritte.forEach(function (_, i) { REIHE.push('a' + (i + 1)); });
   REIHE.push('lp-ende', 'realitaet', 'r1', 'r2', 'r3', 'r4', 'business');
-  var NEBEN = { shortcut: 4, prompt: 2 };
+  var NEBEN = { shortcut: 4, prompt: 2, 'lp-alle': 4 };
+  // Ansicht ab der Übersicht der 13 Schritte (Jay 21.12.): 'detail' = ein Schritt pro Seite, 'gesamt' = alles auf einer Seite
+  var ansicht = 'detail';
+  try { if (localStorage.getItem('sf_zp_ansicht') === 'gesamt') ansicht = 'gesamt'; } catch (e) { /* egal */ }
   function nr(st) { var i = REIHE.indexOf(st); return i >= 0 ? i : (NEBEN[st] || 0); }
-  var ADRESSE = { start: 'zielplanung', wege: 'zp-wege', lp: 'lebensplanung', 'lp-uebersicht': 'zp-uebersicht', 'lp-ende': 'zp-zwischen', shortcut: 'shortcut', realitaet: 'zp-realitaet', business: 'zp-business', prompt: 'zp-textfassung' };
+  var ADRESSE = { start: 'zielplanung', wege: 'zp-wege', lp: 'lebensplanung', 'lp-uebersicht': 'zp-uebersicht', 'lp-ende': 'zp-zwischen', 'lp-alle': 'zp-gesamt', shortcut: 'shortcut', realitaet: 'zp-realitaet', business: 'zp-business', prompt: 'zp-textfassung' };
   function adresse(st) { return ADRESSE[st] || 'zp-' + st; }
   var schrittTitel = function (i) { var h = schritte[i] && schritte[i].querySelector('.zp-auf'); return h ? h.firstChild.textContent.trim() : 'Schritt ' + (i + 1); };
 
@@ -31,21 +34,22 @@
   setze(oben && oben.querySelector('.zp-wege-oben'), 'wege');
   setze(oben && oben.querySelector('.zp-strasse'), 'wege');
   var lpK = document.getElementById('zp-lebensplanung');
-  setze(lpK, 'lp lp-uebersicht lp-ende ' + ALLE_A);
-  setze(lpK.querySelector('.kopfzeile'), 'lp lp-uebersicht');
-  setze(lp.querySelector('[data-fortschritt]'), 'lp lp-uebersicht ' + ALLE_A);
+  setze(lpK, 'lp lp-uebersicht lp-alle lp-ende ' + ALLE_A);
+  setze(lpK.querySelector('.kopfzeile'), 'lp lp-uebersicht lp-alle');
+  setze(lp.querySelector('[data-fortschritt]'), 'lp lp-uebersicht lp-alle ' + ALLE_A);
   setze(lp.querySelector('.zp-hinweise'), 'lp');
   setze(lp.querySelector('.zp-gelesen'), 'lp');
-  setze(lp.querySelector('.zp-uebersicht'), 'lp-uebersicht');
+  setze(lp.querySelector('.zp-uebersicht'), 'lp-uebersicht lp-alle');
+  lp.querySelector('.zp-uebersicht').insertAdjacentHTML('beforebegin', '<div class="zp-ansicht-wahl" data-st="lp-uebersicht lp-alle" role="group" aria-label="Ansicht wählen"><button type="button" data-zp-ansicht="detail"><b>Detailansicht</b><small>ein Schritt pro Seite</small></button><button type="button" data-zp-ansicht="gesamt"><b>Gesamtansicht</b><small>alle Schritte auf einer Seite</small></button></div>');
   setze(lp.querySelector('.zp-start-feld'), 'lp-uebersicht');
-  setze(lp.querySelector('.zp-schritte'), ALLE_A);
+  setze(lp.querySelector('.zp-schritte'), ALLE_A + ' lp-alle');
   schritte.forEach(function (a, i) {
-    setze(a, 'a' + (i + 1));
+    setze(a, 'a' + (i + 1) + ' lp-alle');
     var v = a.previousElementSibling;
-    if (v && v.classList.contains('zp-roots')) setze(v, 'a' + (i + 1));
+    if (v && v.classList.contains('zp-roots')) setze(v, 'a' + (i + 1) + ' lp-alle');
   });
-  setze(lp.querySelector('.zp-zwischen'), 'lp-ende');
-  setze(lp.querySelector('.zp-fragen'), 'lp-ende');
+  setze(lp.querySelector('.zp-zwischen'), 'lp-ende lp-alle');
+  setze(lp.querySelector('.zp-fragen'), 'lp-ende lp-alle');
   setze(document.getElementById('zp-shortcut'), 'shortcut');
   // Realitätscheck (Jay 21.12.): erst die Grenze, dann je Bereich eine Seite, immer tiefer in die Erde
   var RC = 'r1 r2 r3 r4', rcK = document.getElementById('zp-realitaet-kapitel'), rcSek = document.getElementById('zp-realitaet');
@@ -85,6 +89,7 @@
     if (st === 'wege') z.zurueck = 'start';
     else if (st === 'lp' || st === 'shortcut' || st === 'prompt') z.zurueck = 'wege';
     else if (st === 'lp-uebersicht') z.zurueck = 'lp';
+    else if (st === 'lp-alle') { z.zurueck = 'lp'; z.weiter = 'realitaet'; z.wt = 'Weiter zum Realitätscheck'; }
     else if (m) {
       var i = +m[1];
       z.zurueck = i > 1 ? 'a' + (i - 1) : 'lp-uebersicht';
@@ -115,7 +120,8 @@
       wb.querySelector('.t').textContent = z.wt || 'Weiter';
     });
     var m = /^a(\d+)$/.exec(st);
-    if (hier) hier.textContent = m ? 'Schritt ' + m[1] + ' von ' + N : st === 'lp-uebersicht' ? 'Wähle einen Schritt' : 'Erst lesen';
+    if (hier) hier.textContent = m ? 'Schritt ' + m[1] + ' von ' + N : st === 'lp-uebersicht' ? 'Wähle einen Schritt' : st === 'lp-alle' ? 'Gesamtansicht' : 'Erst lesen';
+    document.querySelectorAll('[data-zp-ansicht]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-zp-ansicht') === (st === 'lp-alle' ? 'gesamt' : 'detail')); });
   }
 
   // ---------- Station anzeigen ----------
@@ -126,6 +132,7 @@
       el.classList.toggle('zp-st-an', an);
       if (el.classList.contains('zp-kapitel')) el.hidden = !an;
     });
+    if (st === 'lp-alle' && cur !== 'lp-alle') schritte.forEach(function (a) { a.classList.add('zu'); var b = a.querySelector('.zp-auf'); b && b.setAttribute('aria-expanded', 'false'); });
     var m = /^a(\d+)$/.exec(st);
     if (m) {
       var a = schritte[+m[1] - 1];
@@ -212,7 +219,8 @@
   }
   function zeigeZiel(id) {
     var el = document.getElementById(id); if (!el) return;
-    var kopf = (document.getElementById('kopf') || {}).offsetHeight || 0, fs = /^a\d+$/.test(cur) ? lp.querySelector('[data-fortschritt]') : null;
+    if (el.classList.contains('zp-schritt') && el.classList.contains('zu')) { el.classList.remove('zu'); var ab = el.querySelector('.zp-auf'); ab && ab.setAttribute('aria-expanded', 'true'); window.sfZielZuletzt = el.id; }
+    var kopf = (document.getElementById('kopf') || {}).offsetHeight || 0, fs = /^a\d+$|^lp-alle$/.test(cur) ? lp.querySelector('[data-fortschritt]') : null;
     setTimeout(function () { window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - kopf - (fs ? fs.offsetHeight : 0) - 24), behavior: ruhig ? 'auto' : 'smooth' }); }, 60);
   }
 
@@ -221,7 +229,7 @@
     h = (h || '').replace(/^#/, '');
     if (h === '' || h === 'zielplanung') return 'start';
     for (var k in ADRESSE) if (ADRESSE[k] === h) return k;
-    var m = /^zp-a(\d+)$/.exec(h); if (m) return 'a' + m[1];
+    var m = /^zp-a(\d+)$/.exec(h); if (m) return ansicht === 'gesamt' ? 'lp-alle' : 'a' + m[1];
     var mr = /^zp-r([1-4])$/.exec(h); if (mr) return 'r' + mr[1];
     if (!/^zp-/.test(h)) return null;
     var el = document.getElementById(h), t = el && el.closest('[data-st]');
@@ -231,7 +239,15 @@
     return liste[0];
   }
   // Neue Station: Adresse setzen (ein Eintrag im Verlauf, damit der Zurück-Pfeil geht), dann Übergang
+  function umleiten(st, ziel) {
+    if (ansicht !== 'gesamt') return [st, ziel];
+    if (/^a\d+$/.test(st)) return ['lp-alle', ziel || 'zp-' + st];
+    if (st === 'lp-uebersicht') return ['lp-alle', ziel];
+    if (st === 'lp-ende') return ['lp-alle', 'zp-zwischen'];
+    return [st, ziel];
+  }
   function geh(st, ziel) {
+    var u = umleiten(st, ziel); st = u[0]; ziel = u[1];
     var neu = '#' + (ziel || adresse(st));
     if (st === cur) { if (ziel) { history.replaceState(null, '', neu); zeigeZiel(ziel); } else window.scrollTo({ top: anfang(st), behavior: ruhig ? 'auto' : 'smooth' }); return; }
     history.pushState({ zp: st }, '', neu);
@@ -250,6 +266,7 @@
     },
     springe: function (id) {
       var st = ausAdresse(id);
+      if (st && ansicht === 'gesamt' && (/^a\d+$/.test(st) || st === 'lp-ende' || st === 'lp-uebersicht')) st = 'lp-alle';
       if (!st || st === cur) return false;   // gleiche Seite: normal hinscrollen
       geh(st, id);
       return true;
@@ -315,7 +332,7 @@
     var m = /^a(\d+)$/.exec(st), r = /^r(\d)$/.exec(st);
     if (m) return 'Lebensplanung · Schritt ' + m[1] + ': ' + schrittTitel(+m[1] - 1);
     if (r) return 'Realitätscheck · ' + TIEFE[+r[1] - 1][0];
-    return { lp: 'Lebensplanung · Hinweis', 'lp-uebersicht': 'Lebensplanung · Übersicht', 'lp-ende': 'Zwischenziel', shortcut: 'Lebensplanung Shortcut', realitaet: 'Realitätscheck · Grenze', prompt: 'KI-Leitfaden' }[st] || '';
+    return { lp: 'Lebensplanung · Hinweis', 'lp-uebersicht': 'Lebensplanung · Übersicht', 'lp-alle': 'Lebensplanung · Gesamtansicht', 'lp-ende': 'Zwischenziel', shortcut: 'Lebensplanung Shortcut', realitaet: 'Realitätscheck · Grenze', prompt: 'KI-Leitfaden' }[st] || '';
   }
   function letzterKnopf() {
     var k = document.querySelector('[data-zp-letzter]'); if (!k) return;
@@ -335,7 +352,7 @@
     '<nav class="zp-inhalt-liste" id="zp-inhalt-liste" aria-label="Inhalt der Zielplanung" hidden>' +
       '<div class="kopf"><b>Inhalt</b><button type="button" data-inhalt-zu aria-label="Schließen">✕</button></div>' +
       '<div class="gruppe">' + zeile('start', '', 'Anleitung', 'gross') + zeile('wege', '', 'Weg wählen: Paket 1 oder 2', 'gross') + '</div>' +
-      '<div class="gruppe"><small>Paket 1 · Lebensplanung</small>' + zeile('lp', '', 'Hinweis, Zeit & Tipp') + zeile('lp-uebersicht', '', 'Übersicht der 13 Schritte') + '<div class="raster">' + lpListe + '</div>' + zeile('lp-ende', '★', 'Zwischenziel') + '</div>' +
+      '<div class="gruppe"><small>Paket 1 · Lebensplanung</small>' + zeile('lp', '', 'Hinweis, Zeit & Tipp') + zeile('lp-uebersicht', '', 'Übersicht der 13 Schritte') + zeile('lp-alle', '', 'Gesamtansicht: alles auf einer Seite') + '<div class="raster">' + lpListe + '</div>' + zeile('lp-ende', '★', 'Zwischenziel') + '</div>' +
       '<div class="gruppe"><small>Paket 2</small>' + zeile('shortcut', '⚡', 'Lebensplanung Shortcut') + '</div>' +
       '<div class="gruppe"><small>Realitätscheck</small>' + zeile('realitaet', '', 'Grenzkontrolle') + '<div class="raster vier">' + TIEFE.map(function (t, i) { return zeile('r' + (i + 1), i + 1, t[0], 'klein'); }).join('') + '</div></div>' +
     '</nav>';
@@ -366,6 +383,13 @@
     var n = e.target.closest('[data-zp-sn]');
     if (n) { var st = n.getAttribute('data-ziel-st'); if (st) geh(st); return; }
     if (e.target.closest('[data-zp-zur-uebersicht]')) { geh('lp-uebersicht'); return; }
+    var aw = e.target.closest('[data-zp-ansicht]');
+    if (aw) {
+      ansicht = aw.getAttribute('data-zp-ansicht');
+      try { localStorage.setItem('sf_zp_ansicht', ansicht); } catch (x) { /* egal */ }
+      geh(ansicht === 'gesamt' ? 'lp-alle' : 'lp-uebersicht');
+      return;
+    }
     var lk = e.target.closest('[data-zp-letzter]');
     if (lk) { geh(lk.getAttribute('data-ziel-st')); return; }
   });
@@ -375,6 +399,11 @@
     if (!h) return;
     var id = h.getAttribute('data-erledigt');
     if (!/^(a\d+|s1|r\d)$/.test(id) || h.getAttribute('aria-pressed') !== 'true') return;
+    if (cur === 'lp-alle') {
+      var nn = /^a(\d+)$/.exec(id);
+      if (nn && +nn[1] < N) setTimeout(function () { window.sfZielSprung && window.sfZielSprung('zp-a' + (+nn[1] + 1)); }, 650);
+      return;
+    }
     var von = cur, z = ziele(cur);
     if (!z.weiter) return;
     setTimeout(function () { if (cur === von) geh(z.weiter); }, 650);
