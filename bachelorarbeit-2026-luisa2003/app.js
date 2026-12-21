@@ -144,6 +144,7 @@ function renderLatexStatus() {
   };
   LATEX_PROMPTS.forEach((p, j) => { const el = $('#lp-' + j); if (el) el.classList.toggle('ok', erledigt(j)); });
 }
+function infoKnopf(key, titel) { return (typeof INFOS !== 'undefined' && INFOS[key]) ? `<button class="infoknopf" data-info="${esc(key)}" data-titel="${esc(titel || '')}" aria-haspopup="dialog">ⓘ Genau erklärt</button>` : ''; }
 function renderLatex() {
   const lt = $('#ltabs');
   if (!lt.children.length) lt.innerHTML = '<span class="glider" aria-hidden="true"></span>' + Object.keys(LATEX).map(k => `<button role="tab" data-t="${k}">${esc(LATEX[k].label)}</button>`).join('');
@@ -152,10 +153,10 @@ function renderLatex() {
   const L = LATEX[S.tab]; $('#lnote').textContent = L.note;
   const abo = ABO[S.pkg];
   $('#abo').hidden = !abo;
-  if (abo) $('#aboListe').innerHTML = abo.map((s, i) => { const id = 'abo' + S.pkg + i, ok = S.latex[id]; return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="${esc(s.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span>${s.link ? `<a class="kihilfe" href="${s.link}">${esc(s.linkT)}</a>` : ''}</div></li>`; }).join('');
+  if (abo) $('#aboListe').innerHTML = abo.map((s, i) => { const id = 'abo' + S.pkg + i, ok = S.latex[id]; return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="${esc(s.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span>${infoKnopf(s.t, s.t)}${s.link ? `<a class="kihilfe" href="${s.link}">${esc(s.linkT)}</a>` : ''}</div></li>`; }).join('');
   $('#lsteps').innerHTML = L.steps.map((s, i) => {
     const id = S.tab + i, ok = S.latex[id];
-    return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="Schritt ${i + 1} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>Schritt ${i + 1}</strong><span>${esc(s)}</span><a class="kihilfe" href="#lp-${kiPrompt(s)}">🤖 Mit KI helfen lassen ↓</a></div>${s.startsWith('Vorlage herunterladen') ? `<a class="btn petrol dl" href="${VORLAGE_ZIP}" download>⬇ Download</a>` : ''}</li>`;
+    return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="Schritt ${i + 1} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>Schritt ${i + 1}</strong><span>${esc(s)}</span>${infoKnopf('latex-' + S.tab + '-' + i, 'Schritt ' + (i + 1))}<a class="kihilfe" href="#lp-${kiPrompt(s)}">🤖 Mit KI helfen lassen ↓</a></div>${s.startsWith('Vorlage herunterladen') ? `<a class="btn petrol dl" href="${VORLAGE_ZIP}" download>⬇ Download</a>` : ''}</li>`;
   }).join('');
   renderLatexStatus();
   const fertig = L.steps.every((s, i) => S.latex[S.tab + i]); $('#knotenLatex').classList.toggle('ok', fertig);
@@ -177,7 +178,7 @@ function renderEinr() {
   L.forEach(x => {
     if (x.g !== g) { if (g) h += '</ol>'; g = x.g; h += `<div class="gruppe">${esc(g)}</div><ol class="check">`; }
     const ok = S.setup[x.id];
-    h += `<li class="${ok ? 'ok' : ''}"><button class="hak" data-s="${x.id}" aria-label="${esc(x.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span>${x.zip ? `<div class="copyrow"><a class="btn petrol" href="${x.zip}" download>⬇ ${esc(x.zipT || 'Herunterladen')}</a></div>` : ''}${x.kopie ? `<div class="copyrow"><button class="btn" data-copy="${x.kopie}">🤖 Team-Masterprompt kopieren</button></div>` : ''}${x.code ? `<div class="copyrow"><button class="btn hell" data-code="${x.id}">JSON kopieren</button></div><pre class="code">${esc(x.code)}</pre>` : ''}</div></li>`;
+    h += `<li class="${ok ? 'ok' : ''}"><button class="hak" data-s="${x.id}" aria-label="${esc(x.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(x.t)}</strong><span>${esc(x.d)}</span>${infoKnopf(x.t, x.t)}${x.zip ? `<div class="copyrow"><a class="btn petrol" href="${x.zip}" download>⬇ ${esc(x.zipT || 'Herunterladen')}</a></div>` : ''}${x.kopie ? `<div class="copyrow"><button class="btn" data-copy="${x.kopie}">🤖 Team-Masterprompt kopieren</button></div>` : ''}${x.code ? `<div class="copyrow"><button class="btn hell" data-code="${x.id}">JSON kopieren</button></div><pre class="code">${esc(x.code)}</pre>` : ''}</div></li>`;
   });
   h += '</ol>'; if (!S.pkg) h += '<p class="note">Wähle oben ein Paket, dann erscheinen hier die passenden Schritte.</p>';
   $('#einrListe').innerHTML = h;
@@ -213,6 +214,7 @@ function renderStationen() {
     <div class="st-karte">
     <button class="st-kopf" data-auf="${s.id}" aria-expanded="${!!auf}"><span class="mnr">${ok ? '✓' : i + 1}</span><span><h3>${esc(s.title)} <span class="pfeil">▾</span></h3><p>${esc(s.why)}</p></span>${ikon(i)}</button>
     <div class="st-body">${auf ? szene(pk, i) : ''}
+      ${infoKnopf('st-' + s.id, s.title).replace('infoknopf', 'infoknopf gross').replace('ⓘ Genau erklärt', 'ⓘ Genau so geht\'s, Schritt für Schritt')}
       <div>${tk ? `<span class="tool">🧰 Dein Tool: ${esc(PKG[pk].tools[tk])}</span>` : ''}${s.id === 'regeln' ? `<span class="tool">Modus jetzt: ${S.mode === 'a' ? 'A · Entwürfe erlaubt' : 'B · nur Recherche und Feedback'}</span>` : ''}${s.id === 'latexfinal' ? `<span class="tool">📄 Vorlage: <a href="#latex">oben bei LaTeX</a></span>` : ''}</div>
       <div class="boxen ${s.decision ? '' : 'eins'}"><div class="box"><h4>So geht's</h4><ol class="sogehts">${s.todo.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>
       ${s.decision ? `<div class="box"><h4>Deine Entscheidung</h4><div class="mwahl" style="grid-template-columns:1fr">${['a', 'b'].map(m => `<button data-m="${m}" aria-pressed="${S.mode === m}"><strong>${m === 'a' ? 'Modus A · KI-Entwürfe erlaubt' : 'Modus B · nur Recherche und Feedback'}</strong></button>`).join('')}</div></div>` : ''}</div>
@@ -368,6 +370,12 @@ function aufFuer(el) {
 }
 document.addEventListener('click', e => {
   if (e.target.closest('.marke')) { e.preventDefault(); history.replaceState(null, '', location.pathname); scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const ik = e.target.closest('[data-info]');
+  if (ik) { const I = INFOS[ik.dataset.info]; if (!I) return; e.stopPropagation();
+    $('#infoT').textContent = I.t || ik.dataset.titel || 'So geht\'s';
+    $('#infoS').innerHTML = I.s.map(x => `<li>${esc(x)}</li>`).join('');
+    $('#infoTipp').hidden = !I.tipp; $('#infoTipp').textContent = I.tipp ? '💡 Wenn\'s hakt: ' + I.tipp : '';
+    $('#infoDlg').showModal(); return; }
   const kk = e.target.closest('.klappkopf');
   if (kk) { S.klapp = S.klapp || {}; S.klapp[kk.dataset.klapp] = true; save(); const sec = document.getElementById(kk.dataset.klapp); klappSync(); requestAnimationFrame(() => { const kopf = ($('header.kopf') || {}).offsetHeight || 0; scrollTo({ top: Math.max(0, sec.getBoundingClientRect().top + scrollY - kopf - 16), behavior: 'smooth' }); }); return; }
   const a = e.target.closest('a[href^="#"], [data-ziel], [data-go]');
@@ -376,6 +384,9 @@ document.addEventListener('click', e => {
   const z = id && document.getElementById(id); if (z) aufFuer(z);
 }, true);
 klappSync();
+$('#infoZu').addEventListener('click', () => $('#infoDlg').close());
+$('#infoOk').addEventListener('click', () => $('#infoDlg').close());
+$('#infoDlg').addEventListener('click', e => { if (e.target.id === 'infoDlg') $('#infoDlg').close(); });
 
 renderKarten(); renderVgl(); zeichneWege(); renderLatex(); renderLatexFix(); renderEinr(); renderStationen(); renderSkills();
 $$('.chips').forEach(c => { const v = S.q[c.dataset.q]; c.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }); rat();
