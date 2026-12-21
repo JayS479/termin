@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="zp-start">
+<html lang="de" class="zp-assistent">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/schriften/schriften.css">
 <link rel="stylesheet" href="/stil.css">
 <link rel="stylesheet" href="/businesspartner/exposes.css?v=2">
-<link rel="stylesheet" href="/businesspartner/zielplanung.css?v=202612211630">
+<link rel="stylesheet" href="/businesspartner/zielplanung.css?v=202612211730">
 <script src="/konfig.js"></script>
 <style>
   /* ---------- Umschalter ---------- */
@@ -1488,9 +1488,10 @@ Starte jetzt wie oben unter „So startest du“ beschrieben.</div>
 </section>
 </main>
 
-<script src="/businesspartner/zielplanung-daten.js?v=202612211630"></script>
-<script src="/businesspartner/zielplanung.js?v=202612211630"></script>
-<script src="/businesspartner/zielplanung-business.js?v=202612211630"></script>
+<script src="/businesspartner/zielplanung-daten.js?v=202612211730"></script>
+<script src="/businesspartner/zielplanung.js?v=202612211730"></script>
+<script src="/businesspartner/zielplanung-business.js?v=202612211730"></script>
+<script src="/businesspartner/zielplanung-seiten.js?v=202612211730"></script>
 
 <div class="call-schwebend"><a class="knopf dunkel" data-call href="/buchen/">1-Stunde-Call anfragen</a></div>
 <footer id="fuss"></footer>
@@ -1559,6 +1560,11 @@ Starte jetzt wie oben unter „So startest du“ beschrieben.</div>
   function ausHash(e) {
     var h = location.hash.replace('#', '');
     if (h === 'fuehrung' || h === 'führung') h = 'partnerentwicklung';
+    // Zielplanung als Seiten (Jay 21.12.): jede Station hat eine eigene Adresse, Zurück-Pfeil = vorige Seite
+    if (window.zpSeiten && (h === '' || h === 'zielplanung' || /^zp-|^lebensplanung$|^shortcut$/.test(h))) {
+      var hh = location.hash; zeige('zielplanung'); if (hh && location.hash !== hh) history.replaceState(null, '', hh);
+      window.zpSeiten.ausHash(h, !!e); return;
+    }
     var still = !e && wiederher;   // erster Aufruf beim Laden mit gespeichertem Stand: nur aufbauen, nicht scrollen
     if (/^zp-/.test(h)) {
       zeige('zielplanung');
