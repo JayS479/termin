@@ -109,7 +109,7 @@ function renderVgl() {
 }
 function rat() { $$('.karte').forEach(c => c.classList.remove('rat')); }
 function waehle(k) {
-  S.pkg = k; save(); renderKarten(); renderLatex(); renderEinr(); renderStationen(); rat(); zeichneWege(); deko();
+  S.pkg = k; S.klapp = Object.assign(S.klapp || {}, { latex: true }); save(); klappSync(); renderKarten(); renderLatex(); renderEinr(); renderStationen(); rat(); zeichneWege(); deko();
   toast('Paket „' + PKG[k].name + '“ gewählt');
   setTimeout(() => $('#knotenLatex').scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
 }
@@ -276,7 +276,7 @@ document.addEventListener('click', e => {
       t.innerHTML = `${p < .5 ? 'Ampel schaltet auf Grün …' : 'Schranke geht auf …'} <span class="proz">${Math.round(e * 100)} %</span>`;
       if (p < 1) return requestAnimationFrame(schritt);
       t.classList.remove('laedt'); t.removeAttribute('aria-busy'); t.style.removeProperty('--p'); t.classList.add('fertig');
-      S.gate = true; save(); renderEinr(); toast('🟢 Freie Fahrt – dein Arbeitsweg ist offen!');
+      S.gate = true; S.klapp = Object.assign(S.klapp || {}, { weg: true }); save(); klappSync(); renderEinr(); toast('🟢 Freie Fahrt – dein Arbeitsweg ist offen!');
       if (!STEPS.some(s => S.open[s.id])) { S.open.regeln = true; renderStationen(); }
       setTimeout(() => $('#weg').scrollIntoView({ behavior: 'smooth' }), 700);
     };
@@ -338,10 +338,49 @@ $('#import')?.addEventListener('change', async e => {
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { deko(); alleGleiter(); }, 250); });
 document.fonts?.ready.then(alleGleiter);
 
+/* ---------- Zugeklappte Abschnitte (wie Zielplanung, Jay 21.12.) ----------
+   Anfangs sieht man nur Schritt 0 und die drei Karten. Jeder Abschnitt öffnet sich erst per Klick
+   und bleibt offen (wird gespeichert). Links, Sprünge und „Zum letzten Stand“ klappen automatisch auf. */
+const KLAPP = [
+  { id: 'pakete', nr: '1', t: 'Paket wählen', d: () => S.pkg ? 'Gewählt: ' + PKG[S.pkg].name : 'Kostenlos, Bestwert oder Premium+' },
+  { id: 'latex', nr: '2', t: 'LaTeX einrichten', d: () => 'Deine KI und die Vorlage in Overleaf · ca. 15 Min.' },
+  { id: 'einrichtung', nr: '2b', t: 'Tools einrichten', d: () => S.gate ? 'Schranke offen ✓' : 'Grenzkontrolle: einmal alles bereitlegen' },
+  { id: 'weg', nr: '3', t: 'Dein Arbeitsweg', d: () => '13 Stationen bis zur Abgabe' },
+  { id: 'skills', nr: '★', t: 'Skills für Claude', d: () => 'Bonus: geprüfte Zusatz-Anleitungen' }
+];
+function klappSync() {
+  if (!S.klapp) S.klapp = {};
+  KLAPP.forEach(k => {
+    const sec = document.getElementById(k.id); if (!sec) return;
+    let kopf = sec.querySelector(':scope > .klappkopf');
+    if (!kopf) { kopf = document.createElement('button'); kopf.className = 'klappkopf'; kopf.dataset.klapp = k.id; sec.prepend(kopf); }
+    kopf.innerHTML = `<span class="kk-nr">${k.nr}</span><span class="kk-t"><strong>${esc(k.t)}</strong><small>${esc(k.d())}</small></span><span class="kk-auf">Aufklappen ▾</span>`;
+    const zu = !S.klapp[k.id];
+    sec.classList.add('klapp'); sec.classList.toggle('zu-geklappt', zu); kopf.hidden = !zu;
+  });
+  document.documentElement.classList.toggle('ba-pakete-zu', !S.klapp.pakete);
+  document.documentElement.classList.toggle('ba-einr-zu', !S.klapp.einrichtung);
+  if (window.BAWelt) BAWelt.groesse();
+}
+function aufFuer(el) {
+  const sec = el && el.closest && el.closest(KLAPP.map(k => '#' + k.id).join(','));
+  if (sec && !(S.klapp || {})[sec.id]) { S.klapp = S.klapp || {}; S.klapp[sec.id] = true; save(); klappSync(); }
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('.marke')) { e.preventDefault(); history.replaceState(null, '', location.pathname); scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const kk = e.target.closest('.klappkopf');
+  if (kk) { S.klapp = S.klapp || {}; S.klapp[kk.dataset.klapp] = true; save(); const sec = document.getElementById(kk.dataset.klapp); klappSync(); requestAnimationFrame(() => { const kopf = ($('header.kopf') || {}).offsetHeight || 0; scrollTo({ top: Math.max(0, sec.getBoundingClientRect().top + scrollY - kopf - 16), behavior: 'smooth' }); }); return; }
+  const a = e.target.closest('a[href^="#"], [data-ziel], [data-go]');
+  if (!a) return;
+  const id = a.dataset.ziel || (a.dataset.go ? 'st-' + a.dataset.go : (a.getAttribute('href') || '').slice(1));
+  const z = id && document.getElementById(id); if (z) aufFuer(z);
+}, true);
+klappSync();
+
 renderKarten(); renderVgl(); zeichneWege(); renderLatex(); renderLatexFix(); renderEinr(); renderStationen(); renderSkills();
 $$('.chips').forEach(c => { const v = S.q[c.dataset.q]; c.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }); rat();
 navBeobachten();
-if (location.hash.length > 1) setTimeout(() => { const z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView(); }, 400);
+if (location.hash.length > 1) { aufFuer(document.getElementById(location.hash.slice(1))); setTimeout(() => { const z = document.getElementById(location.hash.slice(1)); if (z) z.scrollIntoView(); }, 400); }
 
 /* ---------- Immer oben starten, Knopf „Zum letzten Stand“ ---------- */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -358,7 +397,7 @@ function merkeStand(el) {
 }
 function zumStand() {
   let p; try { p = JSON.parse(localStorage.getItem(POS_KEY)); } catch (e) {}
-  const a = p && document.getElementById(p.id); if (!a) return;
+  const a = p && document.getElementById(p.id); if (!a) return; aufFuer(a);
   const kopf = (document.querySelector('header')?.offsetHeight || 70) + 20;
   scrollTo({ top: Math.max(0, a.getBoundingClientRect().top + scrollY + (p.dy || 0) - kopf), behavior: 'smooth' });
 }
