@@ -112,6 +112,7 @@
   // ---------- Stufen der Lebensplanung (Jay 21.12.): 0 = nur Hinweise, 1 = Übersicht + Start, 2 = Schritte ----------
   var lpStufe = window.ZP_AUSFUEHRLICH ? 2 : 0;
   function stufeSetzen(n) {
+    if (window.zpSeiten) { lpStufe = 2; return; }   // Seiten-Modus (Jay 21.12.): jede Station ist eine eigene Seite
     lpStufe = Math.max(lpStufe, n);
     lp.classList.remove('zp-stufe-0', 'zp-stufe-1', 'zp-stufe-2'); lp.classList.add('zp-stufe-' + lpStufe);
     document.documentElement.classList.toggle('zp-lp-vor', lpStufe < 2);
@@ -233,6 +234,7 @@
   }
   window.sfZielAufklappen = zpAufklappen;
   function oeffnen(name, scrollen) {
+    if (window.zpSeiten && window.zpSeiten.oeffnen(name, scrollen)) return;
     zpAufklappen();
     var ziel = null;
     wurzel.querySelectorAll('.zp-kapitel').forEach(function (k) {
@@ -309,6 +311,7 @@
   }
   function springe(id) {
     var el = document.getElementById(id); if (!el) return;
+    if (window.zpSeiten && window.zpSeiten.springe(id)) return;
     zpAufklappen();
     // Sprung in die Schritte (oder bei offener Lebensplanung weiter nach unten, z. B. Kachel Realitätscheck) = Paket 1 gestartet
     if (!el.closest('.zp-hinweise, [data-fortschritt]') && (lp.contains(el) || (!document.getElementById('zp-lebensplanung').hidden && el.closest('#zp-realitaet-kapitel, .zp-ki')))) stufeSetzen(2);
@@ -423,7 +426,7 @@
     function bewegen() {
       wartet = false;
       if (document.body.getAttribute('data-bp') !== 'zielplanung') return;
-      var vh = window.innerHeight, y = still ? 0 : window.scrollY + wegExtra(vh);
+      var vh = window.innerHeight, y = still ? 0 : window.zpSeiten ? window.zpSeiten.y() : window.scrollY + wegExtra(vh);
       ebenen.forEach(function (e) { e[0].style.transform = 'translate3d(0,' + (-y * e[1]).toFixed(1) + 'px,0)'; });
       // Wiese: Anfangsstück (mit Horizont) + endlos wiederholte Kachel darunter, beide im selben Tempo
       var oben = .64 * vh - y * WIESE, startH = 5.2 * vh, kachelOben = oben + startH;
@@ -440,6 +443,7 @@
       // Nach der Grenzkontrolle: ein neuer Tag beginnt, ab morgen tägliches Doing
       var ar = rc && !rcSek.classList.contains('zu') ? rcSek.querySelector('.kopfzeile').getBoundingClientRect() : null;
       if (ar && ar.top < vh * .6) neu = 'alltag';
+      if (window.zpSeiten && window.zpSeiten.station() === 'business') neu = 'alltag';   // Seiten-Modus: Business = neuer Tag
       if (neu !== jetzt) { jetzt = neu; land.setAttribute('data-welt', neu); }
       if (scK && !scK.hidden && Math.abs(p - letzteP) > .002) { letzteP = p; abend(p); }
       ['shortcut', 'realitaet', 'alltag'].forEach(function (n) {
@@ -499,6 +503,7 @@
     var sp = e.target.closest('[data-zp-sprung]');
     if (sp) { springe(sp.getAttribute('data-zp-sprung')); return; }
     // Anleitung Schritt 1 (Jay 19.12.): runter, bis Paket 1 (und am Laptop Paket 2) oben am Bildschirmrand steht, Realitätscheck darunter
+    if (e.target.closest('[data-zp-wege]') && window.zpSeiten) { window.zpSeiten.geh('wege'); return; }
     if (e.target.closest('[data-zp-wege]')) {
       zpAufklappen();
       var wg = document.getElementById('zp-wege');
@@ -564,6 +569,7 @@
       springe('zp-a' + nr);
       return;
     }
+    if (e.target.closest('[data-zp-gelesen]') && window.zpSeiten) { window.zpSeiten.geh('lp-uebersicht'); return; }
     if (e.target.closest('[data-zp-gelesen]')) {
       stufeSetzen(1);
       var ziel1 = lp.querySelector(window.matchMedia('(max-width: 760px)').matches ? '.zp-start-feld' : '.zp-uebersicht');

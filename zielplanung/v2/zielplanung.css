@@ -1,0 +1,898 @@
+/* Zielplanung (Businesspartner → Zielplanung): Leitfaden „Lebensplanung“ + „Shortcut“ im Portal-Design */
+
+/* ---------- Held: Weg zeichnet sich selbst ---------- */
+.zp-held { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.zp-held .weg-svg { width: 100%; height: auto; overflow: visible; }
+.zp-held .weg-svg .spur { fill: none; stroke: var(--rand); stroke-width: 20; stroke-linecap: round; }
+.zp-held .weg-svg .linie { fill: none; stroke: var(--gold); stroke-width: 3; stroke-dasharray: 9 9; stroke-linecap: round; }
+.zp-held .weg-svg .maske { fill: none; stroke: #fff; stroke-width: 26; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; }
+.zp-held.sichtbar .weg-svg .maske { animation: zp-zeichnen 2.6s .3s cubic-bezier(.5, 0, .2, 1) forwards; }
+.zp-held .weg-svg .ziel { fill: var(--gold); transform-origin: 180px 30px; transform: scale(0); }
+.zp-held.sichtbar .weg-svg .ziel { animation: zp-plopp .6s 2.6s cubic-bezier(.3, 1.6, .5, 1) forwards, zp-glimmen 2.4s 3.4s ease-in-out infinite; }
+.zp-held .weg-svg .stern { fill: var(--gold-hell); opacity: 0; }
+.zp-held.sichtbar .weg-svg .stern { animation: zp-funkeln 3s ease-in-out infinite; animation-delay: var(--v, 0s); }
+@keyframes zp-zeichnen { to { stroke-dashoffset: 0; } }
+@keyframes zp-plopp { to { transform: scale(1); } }
+@keyframes zp-glimmen { 50% { filter: drop-shadow(0 0 10px rgba(204, 155, 0, .8)); } }
+@keyframes zp-funkeln { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@media (max-width: 760px) { .zp-held { grid-template-columns: 1fr; } .zp-held .weg-svg { display: none; } }
+
+/* ---------- Zwei Wege (große Bildkarten) ---------- */
+.zp-wege { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; }
+@media (max-width: 760px) { .zp-wege { grid-template-columns: 1fr; } }
+.zp-weg { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(300px, 34vw, 420px); padding: clamp(22px, 3vw, 34px); border-radius: 22px; overflow: hidden; color: #fff; text-align: left; border: 0; cursor: pointer; font: inherit; box-shadow: var(--schatten); isolation: isolate; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.zp-weg:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(70, 52, 0, .22); }
+.zp-weg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: zp-kenburns 22s ease-in-out infinite alternate; }
+.zp-weg::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 9, 6, 0) 25%, rgba(10, 9, 6, .82) 100%); }
+.zp-weg .marke-klein { position: absolute; top: 20px; left: 22px; font: 700 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; background: rgba(255, 255, 255, .16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .3); padding: 8px 12px; border-radius: 999px; }
+.zp-weg h3 { font-size: clamp(34px, 4vw, 48px); color: #fff; }
+.zp-weg p { color: #ece5d2; margin: 8px 0 16px; max-width: 460px; }
+.zp-weg .los { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; background: var(--gold); color: var(--text); font-weight: 700; border-radius: 999px; padding: 12px 20px; transition: background .2s; }
+.zp-weg .los span { transition: transform .3s; }
+.zp-weg:hover .los span { transform: translateX(4px); }
+.zp-weg[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--gold), var(--schatten); }
+.zp-weg[aria-expanded="true"] .los { background: #fff; }
+.zp-weg[aria-expanded="true"] .los span { transform: rotate(90deg); }
+@keyframes zp-kenburns { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-2%, -2%); } }
+
+/* ---------- Kapitel ---------- */
+.zp-kapitel[hidden] { display: none; }
+.zp-kapitel { animation: wechsel .7s cubic-bezier(.2, .8, .2, 1); }
+.zp-fortschritt { position: sticky; top: calc(var(--kopf) + 10px); z-index: 30; display: flex; align-items: center; gap: 16px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--rand); border-radius: 999px; padding: 8px 10px 8px 18px; box-shadow: var(--schatten); margin: 0 0 34px; }
+.zp-fortschritt b { font: 600 15px/1.2 var(--sans); white-space: nowrap; }
+.zp-fortschritt .balken { flex: 1; height: 8px; border-radius: 999px; background: var(--flaeche); overflow: hidden; }
+.zp-fortschritt .balken i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--gold-hell)); transition: width .8s cubic-bezier(.2, .8, .2, 1); }
+.zp-fortschritt button { border: 0; background: none; color: var(--grau); font: 600 13px/1 var(--sans); cursor: pointer; padding: 10px; border-radius: 999px; }
+.zp-fortschritt button:hover { background: var(--flaeche); }
+@media (max-width: 760px) { .zp-fortschritt { top: calc(var(--kopf) + 52px); } .kopf-weg .zp-fortschritt { top: 56px; } .zp-fortschritt b { font-size: 13.5px; } }
+
+.zp-hinweise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+@media (max-width: 900px) { .zp-hinweise { grid-template-columns: 1fr; } }
+.zp-hinweise > div { background: var(--weiss); border: 1px solid var(--rand); border-radius: var(--radius); padding: 20px 22px; }
+.zp-hinweise > div:first-child { background: var(--flaeche); border-color: var(--gold-hell); }
+.zp-hinweise .sym { font-size: 26px; line-height: 1; display: block; margin-bottom: 8px; }
+.zp-hinweise h4 { margin: 0 0 6px; font: 700 13px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
+.zp-hinweise p { margin: 0; color: var(--grau); font-size: 15px; }
+
+/* Übersicht der Schritte */
+.zp-uebersicht { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 20px; }
+@media (max-width: 480px) { .zp-uebersicht { grid-template-columns: 1fr 1fr; } }
+.zp-uebersicht a { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; color: var(--text); background: var(--weiss); border: 1px solid var(--rand); border-radius: 14px; padding: 14px; min-height: 84px; position: relative; transition: border-color .2s, transform .2s, background .3s; }
+.zp-uebersicht a:hover { border-color: var(--gold); transform: translateY(-2px); }
+.zp-uebersicht a b { font: 500 30px/1 var(--serif); color: var(--gold-dunkel); flex: none; min-width: 1.4ch; }
+.zp-uebersicht a span { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+.zp-uebersicht a small { display: block; color: var(--grau); font-size: 12.5px; line-height: 1.35; margin-top: 3px; font-weight: 500; }
+.zp-uebersicht a.fertig { background: var(--flaeche); border-color: var(--gold-hell); }
+.zp-uebersicht a.fertig::after { content: '✓'; position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #fff; font: 700 12px/22px var(--sans); text-align: center; }
+.zp-uebersicht a.x { background: #15130e; color: #f3eee0; border-color: #15130e; }
+.zp-uebersicht a.x b { color: var(--gold-hell); }
+.zp-uebersicht a.x small { color: #c9c1ad; }
+.zp-uebersicht .rt { display: inline-block; font-size: 11px; font-weight: 700; color: #2f6b3e; background: #ddefe2; border-radius: 10px; padding: 0 7px; margin-top: 5px; }
+
+/* ---------- Schritte mit Zeitleiste, die sich beim Scrollen füllt ---------- */
+.zp-schritte { position: relative; padding-left: 78px; }
+.zp-schritte::before, .zp-schritte .fuellung { content: ''; position: absolute; left: 27px; top: 30px; bottom: 30px; width: 2px; background: var(--rand); }
+.zp-schritte .fuellung { background: linear-gradient(180deg, var(--gold), var(--gold-hell)); bottom: auto; height: 0; transition: height .15s linear; }
+@media (max-width: 620px) { .zp-schritte { padding-left: 0; } .zp-schritte::before, .zp-schritte .fuellung { display: none; } }
+.zp-schritt { position: relative; padding: 0 0 clamp(54px, 7vw, 80px); scroll-margin-top: calc(var(--kopf) + 90px); }
+.zp-schritt .nr { position: absolute; left: -78px; top: 0; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--weiss); border: 2px solid var(--rand); font: 600 24px/1 var(--serif); transition: background .5s, border-color .5s, transform .5s, color .5s; z-index: 1; }
+.zp-schritt.sichtbar .nr { background: var(--gold); border-color: var(--gold); transform: scale(1.06); }
+.zp-schritt.erledigt .nr { background: #15130e; border-color: #15130e; color: var(--gold-hell); }
+.zp-schritt.erledigt .nr::after { content: '✓'; position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%; background: #2f8a55; color: #fff; font: 700 12px/22px var(--sans); text-align: center; }
+@media (max-width: 620px) { .zp-schritt .nr { position: static; width: 46px; height: 46px; font-size: 20px; margin-bottom: 12px; } }
+.zp-schritt > h3 { font-size: clamp(30px, 3.6vw, 42px); }
+.zp-schritt > .unter { color: var(--grau); margin: 6px 0 20px; font-size: 17px; }
+
+.zp-kern { background: #15130e; color: #f3eee0; border-radius: var(--radius); padding: clamp(20px, 3vw, 30px); margin-bottom: 16px; position: relative; overflow: hidden; }
+.zp-kern::before { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(204, 155, 0, .22), rgba(204, 155, 0, 0) 70%); }
+.zp-kern h4 { margin: 0 0 12px; font: 700 12px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hell); }
+.zp-kern ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; position: relative; }
+.zp-kern li { font: 500 clamp(18px, 1.9vw, 21px)/1.45 var(--serif); padding-left: 24px; position: relative; }
+.zp-kern li::before { content: ''; position: absolute; left: 2px; top: .6em; width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); }
+
+.zp-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 16px; }
+.zp-karte { background: var(--weiss); border: 1px solid var(--rand); border-radius: var(--radius); padding: 20px 22px; }
+.zp-karte h4 { margin: 0 0 10px; font: 700 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
+.zp-karte ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; color: var(--grau); font-size: 15.5px; }
+.zp-karte p { margin: 0; color: var(--grau); }
+.zp-karte.ok { background: linear-gradient(160deg, var(--flaeche), #fff); border-color: var(--gold-hell); }
+.zp-karte.ok p { color: var(--text); font-weight: 600; }
+.zp-notiz { color: var(--grau); font-size: 14px; font-style: italic; margin: 12px 0 0; }
+
+.zp-zeit { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0 8px; position: relative; }
+.zp-zeit::before { content: ''; position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; background: var(--gold-hell); z-index: 0; }
+.zp-zeit span { position: relative; z-index: 1; background: #15130e; color: var(--gold-hell); border-radius: 999px; padding: 9px 6px; text-align: center; font-size: 13.5px; font-weight: 700; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; transition-delay: calc(var(--i) * .12s); }
+.zp-schritt.sichtbar .zp-zeit span { opacity: 1; transform: none; }
+@media (max-width: 480px) { .zp-zeit { grid-template-columns: repeat(3, 1fr); } .zp-zeit::before { display: none; } }
+.zp-hilfe { color: var(--grau); font-size: 14px; margin: 0 0 10px; }
+
+details.zp-lf { background: var(--weiss); border: 1px solid var(--rand); border-radius: 12px; margin-top: 8px; transition: border-color .2s; }
+details.zp-lf[open] { border-color: var(--gold-hell); }
+details.zp-lf summary { cursor: pointer; padding: 14px 18px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+details.zp-lf summary::-webkit-details-marker { display: none; }
+details.zp-lf summary::after { content: '+'; font: 400 24px/1 var(--sans); color: var(--gold-dunkel); transition: transform .3s; }
+details.zp-lf[open] summary::after { transform: rotate(45deg); }
+details.zp-lf ul { margin: 0; padding: 0 18px 16px 36px; display: grid; gap: 6px; color: var(--grau); }
+
+/* Bilderreihe (Bucketlist) und Szene (Visualisierung) */
+.zp-bilder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 16px; }
+.zp-bilder figure { margin: 0; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
+.zp-bilder img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.zp-bilder figure:hover img { transform: scale(1.1); }
+@media (max-width: 620px) { .zp-bilder { grid-template-columns: repeat(2, 1fr); } }
+.zp-szene { position: relative; border-radius: 20px; overflow: hidden; margin: 0 0 16px; min-height: 260px; display: grid; align-items: end; }
+.zp-szene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: zp-kenburns 26s ease-in-out infinite alternate; }
+.zp-szene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55)); }
+.zp-szene blockquote { position: relative; z-index: 1; margin: 0; padding: 26px 30px; color: #fff; font: italic 500 clamp(24px, 3vw, 36px)/1.25 var(--serif); }
+
+/* Sinne + GEZ als Symbolreihe */
+.zp-symbole { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+.zp-symbole span { display: inline-flex; align-items: center; gap: 8px; background: var(--weiss); border: 1px solid var(--rand); border-radius: 999px; padding: 8px 16px 8px 10px; font-weight: 700; font-size: 14.5px; }
+.zp-symbole span i { font-style: normal; font-size: 22px; display: inline-block; animation: zp-wippen 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .35s); }
+@keyframes zp-wippen { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px) rotate(-6deg); } }
+
+/* Pakete mit Bild */
+.zp-pakete { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+.zp-paket { background: var(--weiss); border: 1px solid var(--rand); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; }
+.zp-paket:hover { transform: translateY(-4px); box-shadow: var(--schatten); }
+.zp-paket figure { margin: 0; aspect-ratio: 16 / 9; overflow: hidden; }
+.zp-paket figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.zp-paket:hover figure img { transform: scale(1.08); }
+.zp-paket > div { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.zp-paket small { color: var(--gold-text); font-weight: 700; font-size: 12.5px; }
+.zp-paket h5 { margin: 0; font: 500 24px/1.1 var(--serif); }
+.zp-paket p { margin: 0; font-size: 14px; color: var(--grau); }
+.zp-paket dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--rand); font-size: 13.5px; }
+.zp-paket dt { color: var(--grau); }
+.zp-paket dd { margin: 0; font-weight: 700; }
+.zp-pakete-titel { margin: 26px 0 0; font: 500 28px/1.1 var(--serif); }
+
+/* KI-Auftrag */
+.zp-auftrag { margin-top: 16px; background: linear-gradient(160deg, #1d1a12, #15130e); color: #f3eee0; border-radius: var(--radius); padding: 20px 22px; border: 1px solid #3a3424; }
+.zp-auftrag .kopfz { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.zp-auftrag h4 { margin: 0; font: 700 12px/1.3 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hell); display: flex; align-items: center; gap: 8px; }
+.zp-auftrag h4::before { content: '✦'; font-size: 14px; color: var(--gold); animation: zp-funkeln 2.4s ease-in-out infinite; opacity: 1; }
+.zp-auftrag p { margin: 0; font-size: 15px; line-height: 1.6; color: #e4dcc6; white-space: pre-wrap; }
+.zp-kopieren { border: 1px solid var(--gold); background: transparent; color: var(--gold-hell); font: 700 13.5px/1 var(--sans); padding: 10px 14px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; white-space: nowrap; }
+.zp-kopieren:hover, .zp-kopieren.ok { background: var(--gold); color: var(--text); }
+
+/* Erledigt + Notizen */
+.zp-tun { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; margin-top: 18px; }
+.zp-haken { display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid var(--gold); background: var(--weiss); color: var(--text); font: 700 15px/1 var(--sans); padding: 13px 20px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s, transform .2s; }
+.zp-haken::before { content: ''; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--gold); transition: background .25s, box-shadow .25s; }
+.zp-haken:hover { transform: translateY(-1px); }
+.zp-haken[aria-pressed="true"] { background: #15130e; color: var(--gold-hell); border-color: #15130e; }
+.zp-haken[aria-pressed="true"]::before { background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161616' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat; border-color: var(--gold); }
+.zp-haken.puls::before { animation: zp-ring .7s; }
+@keyframes zp-ring { 0% { box-shadow: 0 0 0 0 rgba(204, 155, 0, .7); } 100% { box-shadow: 0 0 0 14px rgba(204, 155, 0, 0); } }
+details.zp-notizen { flex: 1 1 280px; }
+details.zp-notizen summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font: 700 15px/1 var(--sans); padding: 13px 18px; border-radius: 999px; color: var(--gold-text); }
+details.zp-notizen summary::-webkit-details-marker { display: none; }
+details.zp-notizen summary:hover { background: var(--flaeche); }
+details.zp-notizen textarea { display: block; width: 100%; min-height: 110px; margin-top: 8px; font: 16px/1.5 var(--sans); color: var(--text); background: var(--weiss); border: 1px solid var(--rand); border-radius: 12px; padding: 12px 14px; resize: vertical; }
+details.zp-notizen textarea:focus { outline: 2px solid var(--gold-hell); border-color: var(--gold); }
+details.zp-notizen small { display: block; color: var(--grau); font-size: 12.5px; margin-top: 4px; }
+
+/* Roots + Zwischenziel */
+.zp-roots { display: flex; gap: 16px; align-items: center; background: linear-gradient(120deg, #2f6b3e, #3f8452); color: #f2f1ec; border-radius: 18px; padding: 22px 26px; margin: 0 0 clamp(44px, 6vw, 64px); position: relative; overflow: hidden; }
+.zp-roots span { font-size: 40px; line-height: 1; animation: zp-wippen 4s ease-in-out infinite; --i: 0; }
+.zp-roots b { display: block; font: 500 clamp(20px, 2.4vw, 26px)/1.25 var(--serif); }
+.zp-roots small { display: block; color: #cdebd9; font-size: 14px; margin-top: 4px; }
+.zp-zwischen { position: relative; overflow: hidden; display: flex; gap: 20px; align-items: center; background: linear-gradient(120deg, var(--gold-dunkel), var(--gold) 50%, #e0b52a); color: var(--text); border-radius: 22px; padding: clamp(24px, 3.4vw, 36px); margin: 10px 0 0; }
+.zp-zwischen::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); transform: translateX(-100%); animation: zp-glanz 4.5s 1s ease-in-out infinite; }
+.zp-zwischen b { font: 500 60px/1 var(--serif); flex: none; }
+.zp-zwischen p { margin: 0; font: 500 clamp(20px, 2.4vw, 27px)/1.3 var(--serif); position: relative; z-index: 1; }
+@keyframes zp-glanz { 0% { transform: translateX(-100%); } 40%, 100% { transform: translateX(100%); } }
+
+/* Realitätscheck (dunkel, vier Bereiche parallel) */
+.zp-bereiche { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.zp-bereiche .reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.zp-bereiche .reihe.rest { margin-top: 2px; }
+@media (max-width: 420px) { .zp-bereiche .reihe { grid-template-columns: 1fr; } }
+/* Pakete: außen ganzheitlich (Nachtblau wie der Sternenhimmel-Reiter), innen kompakt (Gold-Orange) */
+.zp-rpaket { position: relative; border-radius: 22px; }
+.zp-rpaket .etikett { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.zp-rpaket .etikett b { font: 700 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; }
+.zp-rpaket .etikett span { font-size: 13px; font-weight: 600; }
+.zp-rpaket.ganz { border: 2px solid #2b2f63; background: linear-gradient(180deg, rgba(43, 47, 99, .06), rgba(43, 47, 99, .02)); padding: 16px; margin-bottom: 26px; box-shadow: 0 0 0 5px rgba(43, 47, 99, .06); }
+.zp-rpaket.ganz > .etikett b { background: radial-gradient(1px 1px at 20% 30%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 70% 60%, #ffe9a8 60%, transparent 70%), linear-gradient(135deg, #1b1d3c, #3b3f78); color: #fff; box-shadow: inset 0 0 0 1px #e3b93c; }
+.zp-rpaket.ganz > .etikett span { color: #2b2f63; }
+.zp-rpaket.kompakt { border: 2px solid #f0a45d; background: rgba(255, 214, 165, .2); padding: 12px; }
+.zp-rpaket.kompakt > .etikett b { background: #f4b06a; color: #3f2604; }
+.zp-rpaket.kompakt > .etikett span { color: #a95f08; }
+.zp-bereiche button { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px; background: var(--weiss); color: var(--text); border: 1.5px solid var(--gold-hell); border-radius: 16px; padding: 18px; cursor: pointer; min-height: 130px; transition: border-color .25s, background .25s, transform .25s; }
+.zp-bereiche button:hover { border-color: var(--gold); transform: translateY(-2px); }
+.zp-bereiche button[aria-pressed="true"] { background: var(--gold); color: var(--text); border-color: var(--gold); }
+.zp-bereiche .em { font-size: 34px; line-height: 1; }
+.zp-bereiche b { font: 500 22px/1.15 var(--serif); }
+.zp-bereiche small { font-size: 13.5px; opacity: .8; }
+.zp-detail { animation: wechsel .6s cubic-bezier(.2, .8, .2, 1); }
+.zp-detail > h3 { color: #f3eee0; font-size: clamp(28px, 3.4vw, 38px); }
+.zp-detail > .unter { color: #c9c1ad; margin: 6px 0 18px; }
+.dunkel .zp-kern { background: #1f1c14; border: 1px solid #3a3424; }
+.dunkel .zp-karte { background: #1f1c14; border-color: #3a3424; }
+.dunkel .zp-karte ul { color: #d9d1bc; }
+.dunkel .zp-karte h4 { color: var(--gold-hell); }
+.zp-parallel { color: #a9a291; font-size: 14px; margin: 18px 0 0; }
+
+/* Shortcut */
+.zp-warnung { display: flex; gap: 16px; align-items: flex-start; background: var(--flaeche); border: 2px solid var(--gold); border-radius: 18px; padding: 20px 24px; margin-bottom: 30px; }
+.zp-warnung span { font-size: 30px; line-height: 1; }
+.zp-warnung p { margin: 0; font: 500 clamp(18px, 2vw, 22px)/1.4 var(--serif); }
+.zp-blitz { display: inline-block; animation: zp-blitz 2.8s ease-in-out infinite; }
+@keyframes zp-blitz { 0%, 86%, 100% { transform: none; filter: none; } 90% { transform: scale(1.25) rotate(-8deg); filter: drop-shadow(0 0 8px rgba(204, 155, 0, .9)); } }
+.zp-weiter { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Sprung-Knopf im Text (z. B. „Lebensplanung Punkt 8“) */
+.zp-sprung { display: inline-block; background: var(--gold); color: var(--text); font: 700 14px/1.2 var(--sans); text-decoration: none; padding: 5px 12px; border-radius: 999px; margin-left: 2px; vertical-align: 1px; transition: background .2s, transform .2s; }
+.zp-sprung:hover { background: #d9a800; transform: translateY(-1px); }
+.zp-schritt.blitz > h3 { animation: zp-blitzen 1.8s ease; }
+@keyframes zp-blitzen { 0%, 100% { color: inherit; } 25%, 60% { color: var(--gold-dunkel); } }
+
+/* Call-Kasten am Ende der Kapitel */
+.zp-call { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between; background: var(--weiss); border: 1px solid var(--gold-hell); border-radius: 20px; padding: clamp(20px, 3vw, 30px); margin-top: 26px; box-shadow: var(--schatten); }
+.zp-call h4 { margin: 0 0 4px; font: 500 clamp(22px, 2.4vw, 28px)/1.2 var(--serif); }
+.zp-call p { margin: 0; color: var(--grau); max-width: 560px; }
+@media (max-width: 620px) { .zp-call .knopf { width: 100%; justify-content: center; } }
+
+/* Kontakt unten: eigener Text für die Zielplanung */
+.nur-ziel { display: none; }
+body[data-bp="zielplanung"] .nur-ziel { display: block; }
+body[data-bp="zielplanung"] .ohne-ziel { display: none; }
+
+/* Realitätscheck hell (Jay 18.12.): warmer Sandton statt Schwarz, Karten mit Goldrahmen – anders als das Weiß/Creme darüber */
+.zp-sand { background: linear-gradient(180deg, #f3e8cc, #f7efdc 40%, #f3e8cc); border-top: 1px solid var(--gold-hell); border-bottom: 1px solid var(--gold-hell); }
+.zp-sand .lead { color: var(--grau); }
+.zp-sand .zp-bereiche small { color: var(--grau); opacity: 1; }
+.zp-sand .zp-bereiche button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold-dunkel); box-shadow: 0 10px 26px rgba(204, 155, 0, .28); }
+.zp-sand .zp-bereiche button[aria-pressed="true"] small { color: var(--text); }
+.zp-sand .zp-detail > h3 { color: var(--text); }
+.zp-sand .zp-detail > .unter { color: var(--grau); }
+.zp-sand .zp-kern { background: #fffdf7; color: var(--text); border: 1.5px solid var(--gold-hell); border-left: 5px solid var(--gold); }
+.zp-sand .zp-kern h4 { color: var(--gold-text); }
+.zp-sand .zp-karte { background: #fffdf7; border: 1.5px solid var(--gold-hell); }
+.zp-sand .zp-karte ul { color: var(--grau); }
+.zp-sand .zp-parallel { color: var(--grau); }
+
+/* 6-Monats-Strategie: Foto-Kästchen mit gezeichneten Platzhaltern */
+.zp-fotos-titel { margin: 22px 0 10px; font-family: var(--sans); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text, var(--gold)); }
+.zp-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.zp-foto { margin: 0; background: #fffdf7; border: 1.5px solid var(--gold-hell); border-radius: 16px; padding: 10px; transition: transform .25s ease, box-shadow .25s ease; }
+.zp-foto:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(120, 90, 10, .14); }
+.zp-foto .rahmen { position: relative; border: 2px dashed var(--gold); border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 13; }
+.zp-foto svg { display: block; width: 100%; height: 100%; }
+.zp-foto .plus { position: absolute; right: 8px; bottom: 8px; background: rgba(255, 253, 247, .92); border: 1px solid var(--gold-hell); border-radius: 999px; padding: 3px 10px; font-size: .72rem; font-weight: 700; color: var(--text); }
+.zp-foto figcaption { padding: 10px 4px 2px; }
+.zp-foto figcaption b { display: block; font-family: var(--serif); font-size: 1.25rem; }
+.zp-foto figcaption small { color: var(--grau); line-height: 1.35; display: block; }
+@media (max-width: 640px) { .zp-fotos { grid-template-columns: 1fr; } .zp-foto .rahmen { aspect-ratio: 16 / 10; } }
+
+/* Wege-Karten oben im Kopf */
+.zp-wege-oben { margin-top: 0; }
+.zp-wege-oben .zp-weg { min-height: clamp(260px, 30vw, 380px); }
+
+/* Überblick: drei Felder mit Zeichnung, springen direkt ins Kapitel */
+.zp-held h2 em { font-style: italic; color: var(--gold-text, var(--gold)); }
+.zp-fakten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(26px, 4vw, 44px); }
+@media (max-width: 860px) { .zp-fakten { grid-template-columns: 1fr; } }
+.zp-fakt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; font: inherit; color: var(--text); cursor: pointer; background: #fff; border: 1.5px solid var(--rand); border-radius: 22px; padding: 22px 24px 24px; box-shadow: var(--schatten); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s; }
+.zp-fakt:hover, .zp-fakt:focus-visible { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 22px 50px rgba(70, 52, 0, .16); }
+.zp-fakt .zp-ikon { width: 112px; height: 94px; margin-bottom: 6px; overflow: visible; }
+.zp-fakt .zahl { font-family: var(--serif); font-size: clamp(34px, 3.4vw, 44px); font-weight: 600; line-height: 1; color: var(--gold-text, var(--gold)); }
+.zp-fakt b { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; }
+.zp-fakt small { color: var(--grau); font-size: .95rem; line-height: 1.45; flex: 1; }
+.zp-fakt .los { margin-top: 10px; display: inline-flex; gap: 10px; align-items: center; background: var(--gold); border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: .92rem; }
+.zp-fakt .los span { transition: transform .3s; }
+.zp-fakt:hover .los span { transform: translateX(4px); }
+.zp-ikon * { stroke: #6b5210; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+/* Buch */
+.zp-ikon.buch .seite { fill: #fff8e6; } .zp-ikon.buch .blatt { fill: #fffdf7; transform-origin: 60px 50px; }
+.zp-ikon.buch .zeilen { stroke: #d8b65a; stroke-width: 2; } .zp-ikon.buch .band { fill: #cc9b00; stroke: #8a6a12; }
+.zp-fakt:hover .zp-ikon.buch .blatt { animation: zp-blaettern 1s ease-in-out; }
+@keyframes zp-blaettern { 0% { transform: none; } 50% { transform: scaleX(-1); } 100% { transform: none; } }
+/* Kalender */
+.zp-ikon.kalender .blatt { fill: #fffdf7; } .zp-ikon.kalender .kkopf { fill: #cc9b00; } .zp-ikon.kalender .tage rect { fill: #f6ebcc; stroke: #d8b65a; stroke-width: 1.6; }
+.zp-ikon.kalender .haken { stroke: #2f7d4a; stroke-width: 3.2; stroke-dasharray: 24; stroke-dashoffset: 24; }
+.zp-fakt.sichtbar .zp-ikon.kalender .haken { animation: zp-haken .7s .9s ease-out forwards; }
+.zp-fakt:hover .zp-ikon.kalender .haken { animation: zp-haken .6s ease-out forwards; }
+@keyframes zp-haken { to { stroke-dashoffset: 0; } }
+/* Roboter */
+.zp-ikon.roboter .rkopf, .zp-ikon.roboter .koerper { fill: #f6ebcc; } .zp-ikon.roboter .auge { fill: #6b5210; stroke: none; } .zp-ikon.roboter .lampe { fill: #cc9b00; }
+.zp-ikon.roboter .funke { fill: #cc9b00; stroke: none; animation: zp-funkeln 2.4s ease-in-out infinite; }
+.zp-ikon.roboter .lampe { animation: zp-glimmen 2.4s ease-in-out infinite; }
+.zp-ikon.roboter .auge { transform-box: fill-box; transform-origin: center; animation: zp-blinzeln 4s infinite; }
+.zp-fakt:hover .zp-ikon.roboter .arm { transform-origin: 80px 70px; animation: zp-winken .8s ease-in-out 2; }
+@keyframes zp-blinzeln { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(.1); } }
+@keyframes zp-winken { 50% { transform: rotate(-14deg); } }
+@media (prefers-reduced-motion: reduce) { .zp-ikon * { animation: none !important; } .zp-ikon.kalender .haken { stroke-dashoffset: 0; } }
+
+/* Straße: beide Wege fahren auf den Realitätscheck ab */
+.zp-strasse { display: block; width: 100%; background: none; border: 0; padding: 0; font: inherit; color: var(--text); cursor: pointer; text-align: center; margin-top: -4px; }
+.zp-strasse .bahn { display: block; width: 100%; height: clamp(70px, 9vw, 110px); overflow: visible; }
+.zp-strasse .belag { fill: none; stroke: #e4d8bb; stroke-width: 30; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.zp-strasse .mitte { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 10 10; vector-effect: non-scaling-stroke; animation: zp-fahren 1.6s linear infinite; }
+@keyframes zp-fahren { to { stroke-dashoffset: -20; } }
+.zp-strasse .ziel { display: inline-flex; align-items: center; gap: 14px; background: #fff; border: 2px solid var(--gold); border-radius: 999px; padding: 8px 22px 8px 10px; box-shadow: var(--schatten); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; text-align: left; }
+.zp-strasse .ziel .zp-ikon { width: 56px; height: 47px; }
+.zp-strasse .ziel small { display: block; color: var(--grau); font-size: .78rem; }
+.zp-strasse .ziel b { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+.zp-strasse .ziel .pfeil { font-weight: 700; transition: transform .3s; }
+.zp-strasse:hover .ziel, .zp-strasse:focus-visible .ziel { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(70, 52, 0, .2); }
+.zp-strasse:hover .pfeil { transform: translateX(4px); }
+.zp-strasse:hover .zp-ikon.kalender .haken { animation: zp-haken .6s ease-out forwards; }
+.zp-strasse .zp-ikon.kalender .haken { stroke-dashoffset: 0; }
+@media (max-width: 760px) { .zp-strasse .bahn { height: 46px; } .zp-strasse .bahn path { d: path("M500 0 L500 120"); } }
+@media (prefers-reduced-motion: reduce) { .zp-strasse .mitte { animation: none; } }
+
+.zp-weg .dauer { position: absolute; right: 20px; bottom: 20px; font: 600 13px/1 var(--sans); color: #fff; background: rgba(255, 255, 255, .16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .3); padding: 8px 14px; border-radius: 999px; }
+.zp-weg .dauer b { font-size: 17px; margin-left: 2px; }
+.zp-weg .dauer b.unendlich { font-size: 30px; line-height: 0; vertical-align: -5px; }
+.zp-strasse .ziel .dauer { color: #a95f08; font-weight: 700; margin-top: 2px; font-size: 13px; }
+.zp-strasse .ziel .dauer b { font-size: 17px; }
+.zp-rpaket.kompakt > .etikett span b { font-size: 17px; }
+
+/* ---------- Traum-Design zieht sich über die ganze Zielplanung (Jay 18.12.) ---------- */
+body[data-bp="zielplanung"] .held { border-bottom: 0; }
+body[data-bp="zielplanung"] #zielplanung { background: transparent; }
+/* Durchgehende Landschaft mit Parallax (Jay 18.12.): fest hinter Kopf + Überblick, Ebenen bewegen sich unterschiedlich schnell (zielplanung.js) */
+.zp-land { display: none; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #8fb39f; }
+body[data-bp="zielplanung"] .zp-land { display: block; }
+.zp-land > * { position: absolute; left: 0; width: 100%; will-change: transform; }
+.zp-land .himmel { top: 0; height: 100%; background: linear-gradient(180deg, #fdf6e6 0%, #fbe7c4 34%, #f7dcb0 52%, #eef0d2 72%); }
+.zp-land .sonne { left: auto; right: 16%; top: 30vh; width: clamp(70px, 9vw, 130px); aspect-ratio: 1; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 60px 30px rgba(255, 227, 160, .75), 0 0 220px 120px rgba(255, 216, 160, .45); }
+.zp-land .berge { top: 33vh; height: 26vh; object-fit: cover; object-position: center bottom; }
+.zp-land .huegel { top: 47vh; height: 22vh; object-fit: cover; object-position: center bottom; }
+.zp-land .wiese { top: 64vh; height: 520vh; }
+.zp-land .kachel { top: 100%; height: 100%; background: url(/bilder/ziele/land-wiese-kachel.svg) 0 0 / 100% 520vh repeat-y; }
+/* Traumwelt-Deko am Wegesrand (Koordinaten der Wiese: 0 = Horizont) */
+.zp-land .deko { top: 0; height: 0; }
+.zp-land .deko img { position: absolute; top: calc(95vh + var(--n) * 105vh); width: clamp(110px, 13vw, 220px); height: auto; filter: drop-shadow(0 10px 14px rgba(40, 60, 30, .18)); }
+.zp-land .deko img.links { left: clamp(6px, 3vw, 60px); }
+.zp-land .deko img.rechts { right: clamp(6px, 3vw, 60px); }
+.zp-land .deko img.deko-ballon { animation: zp-schweben 7s ease-in-out infinite; }
+.zp-land .deko img.deko-insel { animation: zp-schweben 9s ease-in-out infinite reverse; }
+@keyframes zp-schweben { 50% { translate: 0 -18px; } }
+@media (prefers-reduced-motion: reduce) { .zp-land .deko img { animation: none !important; } }
+/* Lebensplanung + Shortcut liegen auch auf der Landschaft: Inhalte auf heller Milchglas-Fläche */
+body[data-bp="zielplanung"] #zielplanung .zp-kapitel > .abschnitt.creme { background: transparent; }
+body[data-bp="zielplanung"] #zielplanung .zp-kapitel .kopfzeile, body[data-bp="zielplanung"] .zp-glas, body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt, body[data-bp="zielplanung"] #zielplanung .zp-weiter { background: rgba(253, 250, 242, .9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .75); border-radius: 24px; padding: clamp(18px, 2.6vw, 30px); box-shadow: 0 16px 36px rgba(50, 70, 40, .12); }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt { margin-bottom: clamp(70px, 9vw, 120px); }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt .nr { left: -78px; top: 18px; }
+body[data-bp="zielplanung"] #zielplanung .zp-glas { margin-bottom: 18px; }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte::before { background: rgba(255, 255, 255, .7); }
+.zp-land .kuehl { top: 0; height: 100%; background: linear-gradient(180deg, rgba(150, 175, 215, .1), rgba(90, 125, 175, .38)); opacity: 0; }
+body[data-bp="zielplanung"] .held { background: linear-gradient(180deg, rgba(253, 248, 236, .88) 0%, rgba(253, 248, 236, .55) 30%, rgba(253, 248, 236, 0) 55%); }
+body[data-bp="zielplanung"] .held .ss { display: none; }
+/* Überblick liegt auf der Wiese: Text auf heller Milchglas-Fläche, unten weich in Creme */
+body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child { background: transparent; padding-bottom: clamp(110px, 14vw, 170px); }
+body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(180deg, rgba(253, 250, 242, 0), #fdfaf2); pointer-events: none; }
+body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child .zp-held { background: rgba(253, 250, 242, .84); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 24px; padding: clamp(20px, 3vw, 34px); box-shadow: 0 18px 40px rgba(60, 70, 40, .12); }
+body[data-bp="zielplanung"] .zp-fakt { background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* Akzent unten: Sternenhimmel wie der Reiter */
+body[data-bp="zielplanung"] .abschluss { color: #f3eee0; overflow: hidden; background:
+  radial-gradient(1.5px 1.5px at 12% 22%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 22% 68%, #ffe9a8 60%, transparent 70%),
+  radial-gradient(1.8px 1.8px at 36% 30%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 48% 80%, #fff 60%, transparent 70%),
+  radial-gradient(1.4px 1.4px at 60% 18%, #ffe9a8 60%, transparent 70%), radial-gradient(1px 1px at 70% 55%, #fff 60%, transparent 70%),
+  radial-gradient(2px 2px at 82% 28%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 90% 72%, #fff 60%, transparent 70%),
+  radial-gradient(1.2px 1.2px at 6% 86%, #fff 60%, transparent 70%), radial-gradient(1.3px 1.3px at 96% 12%, #ffe9a8 60%, transparent 70%),
+  radial-gradient(700px 360px at 80% 110%, rgba(227, 185, 60, .28), transparent 70%),
+  radial-gradient(120% 160% at 50% 130%, #3b3f78 0%, #1b1d3c 55%, #0f1026 100%); }
+body[data-bp="zielplanung"] .abschluss::before { content: ''; position: absolute; left: -10%; right: -10%; top: 0; height: 90px; background: linear-gradient(180deg, #fdfaf2, rgba(253, 250, 242, 0)); opacity: .0; }
+body[data-bp="zielplanung"] .abschluss h2 { color: #fff; }
+body[data-bp="zielplanung"] .abschluss .augenbraue { color: #f3dc9a; }
+body[data-bp="zielplanung"] .abschluss .lead, body[data-bp="zielplanung"] .abschluss .lead b { color: #e8e1cc !important; }
+body[data-bp="zielplanung"] .abschluss .ziel-mail { color: #f5d46e; }
+body[data-bp="zielplanung"] .abschluss .nur-ziel { position: relative; padding-left: 0; }
+body[data-bp="zielplanung"] .abschluss .nur-ziel::after { content: '★'; position: absolute; right: 4%; top: -6px; font-size: 54px; color: #e3b93c; text-shadow: 0 0 24px rgba(227, 185, 60, .8); animation: zp-glimmen 3s ease-in-out infinite; }
+
+/* Realitätscheck: Weiter/Zurück unten */
+.zp-weiterleiste { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 26px; padding-top: 20px; border-top: 1px dashed var(--gold-hell); }
+.zp-gehe { display: inline-flex; align-items: center; gap: 14px; font: inherit; text-align: left; cursor: pointer; border-radius: 18px; padding: 14px 20px; border: 2px solid var(--gold-hell); background: #fffdf7; color: var(--text); transition: transform .25s, box-shadow .25s; }
+.zp-gehe:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(70, 52, 0, .14); }
+.zp-gehe small { display: block; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--grau); }
+.zp-gehe span:not(.pf) { font: 600 19px/1.2 var(--serif); }
+.zp-gehe .pf { font: 700 24px/1 var(--sans); }
+.zp-gehe.vor { margin-left: auto; }
+.zp-gehe.vor.kompakt { background: linear-gradient(135deg, #fbd0a0, #f4b06a); border-color: #f0a45d; color: #3f2604; }
+.zp-gehe.vor.kompakt small { color: #74470f; }
+.zp-gehe.vor.ganz { color: #fff; border-color: #e3b93c; background: radial-gradient(1px 1px at 20% 30%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 70% 70%, #ffe9a8 60%, transparent 70%), linear-gradient(135deg, #1b1d3c, #3b3f78); box-shadow: 0 0 18px rgba(59, 63, 120, .35); }
+.zp-gehe.vor.ganz small { color: #f3dc9a; }
+@media (max-width: 560px) { .zp-gehe { width: 100%; } .zp-gehe.vor { justify-content: space-between; } }
+
+/* Shortcut als klar abgegrenzter Auftrag: Kiste mit Etikett, Schritte nummeriert (Jay 18.12.) */
+.zp-auftragskiste { position: relative; border: 2.5px solid var(--gold); border-radius: 26px; padding: clamp(22px, 3vw, 38px); background: #fffdf7; box-shadow: 0 0 0 7px rgba(204, 155, 0, .1), var(--schatten); margin-top: 8px; }
+.zp-auftragskiste > .etikett { position: absolute; top: -17px; left: 24px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.zp-auftragskiste > .etikett b { background: var(--gold); color: var(--text); font: 800 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: 9px 14px; border-radius: 999px; }
+.zp-auftragskiste > .etikett span { background: #fffdf7; border: 1px solid var(--gold-hell); color: var(--gold-text, var(--gold)); font: 700 12.5px/1 var(--sans); padding: 8px 12px; border-radius: 999px; }
+.zp-auftragskiste .zp-kern ul { counter-reset: zpk; }
+.zp-auftragskiste .zp-kern li { counter-increment: zpk; padding-left: 46px; min-height: 34px; }
+.zp-auftragskiste .zp-kern li::before { content: counter(zpk); transform: none; left: 0; top: .05em; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--text); font: 800 15px/32px var(--sans); text-align: center; }
+
+/* ===================== Traumwelten (Jay 18.12.) ===================== */
+/* Shortcut = Küstenweg in den Sonnenuntergang, Realitätscheck = Blaue Stunde. Weich überblendet. */
+.zp-land .zp-welt { top: 0; height: 100%; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s 1s; will-change: opacity; }
+.zp-land[data-welt="shortcut"] .zp-welt[data-welt="shortcut"], .zp-land[data-welt="realitaet"] .zp-welt[data-welt="realitaet"] { opacity: 1; visibility: visible; transition: opacity 1s ease, visibility 0s; }
+.zp-welt > * { position: absolute; left: 0; width: 100%; }
+.zp-welt .wh { top: 0; height: 32vh; }
+.zp-welt .ws { left: auto; right: 5%; width: clamp(70px, 9vw, 130px); aspect-ratio: 1; border-radius: 50%; }
+.zp-welt .wf { top: calc(32vh - 9vh); height: 9vh; }
+.zp-welt .wb { top: 32vh; bottom: 0; height: auto; }
+.zp-welt .wg { top: 32vh; bottom: 0; height: auto; }
+.zp-welt .wd { top: 32vh; height: 0; }
+.zp-welt .wd img { position: absolute; top: calc(30vh + var(--n) * 62vh); width: clamp(100px, 12vw, 200px); height: auto; filter: drop-shadow(0 10px 14px rgba(20, 30, 60, .25)); }
+.zp-welt .wd img.links { left: clamp(4px, 3vw, 60px); }
+.zp-welt .wd img.rechts { right: clamp(4px, 3vw, 60px); }
+.zp-welt .wd img.deko-segelboot { animation: zp-schaukeln 6s ease-in-out infinite; }
+.zp-welt .wd img.deko-ballon { animation: zp-schweben 7s ease-in-out infinite; }
+@keyframes zp-schaukeln { 50% { rotate: 3deg; translate: 0 -6px; } }
+/* Küste */
+.zp-welt[data-welt="shortcut"] .wb { background: url(/bilder/ziele/land-kueste-kachel.svg) 0 0 / 100% 520vh repeat-y; }
+.zp-welt[data-welt="shortcut"] .ws { top: 5vh; z-index: 0; }
+.zp-welt[data-welt="shortcut"] .wf, .zp-welt[data-welt="shortcut"] .wb, .zp-welt[data-welt="shortcut"] .wg, .zp-welt[data-welt="shortcut"] .wd { z-index: 1; }
+.zp-welt[data-welt="shortcut"] .wg { mix-blend-mode: multiply; }
+/* Blaue Stunde */
+.zp-welt[data-welt="realitaet"] .wh { background: linear-gradient(180deg, #141a3d 0%, #34397a 55%, #d98c7a 100%); }
+.zp-welt[data-welt="realitaet"] .wst { top: 0; height: 30vh; }
+.zp-welt[data-welt="realitaet"] .wst i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: zp-funkeln 3.2s var(--d) ease-in-out infinite; }
+@keyframes zp-funkeln { 50% { opacity: .25; } }
+.zp-welt[data-welt="realitaet"] .ws { top: 6vh; right: 22%; width: clamp(46px, 5vw, 74px); background: transparent; box-shadow: inset -14px -4px 0 0 #fff4cf; filter: drop-shadow(0 0 18px rgba(255, 240, 190, .7)); }
+.zp-welt[data-welt="realitaet"] .wb { background: url(/bilder/ziele/land-wiese-kachel.svg) 0 0 / 100% 520vh repeat-y; filter: brightness(.78) saturate(.85); }
+.zp-welt[data-welt="realitaet"] .wg { background: linear-gradient(180deg, rgba(217, 140, 122, .35), rgba(40, 50, 110, .38) 35%, rgba(30, 36, 90, .45)); }
+.zp-welt[data-welt="realitaet"] .wd img.deko-lagerfeuer { filter: drop-shadow(0 0 22px rgba(255, 170, 60, .85)); animation: zp-flackern 2.4s ease-in-out infinite; }
+@keyframes zp-flackern { 50% { filter: drop-shadow(0 0 34px rgba(255, 150, 50, 1)); } }
+@media (prefers-reduced-motion: reduce) { .zp-welt * { animation: none !important; } }
+@media (max-width: 620px) { .zp-welt .wd img { width: 84px; opacity: .9; } .zp-land .deko img { width: 92px; } }
+
+/* Realitätscheck liegt jetzt auch in der Landschaft: Milchglas statt Sand */
+body[data-bp="zielplanung"] #zp-realitaet.zp-sand { background: transparent; border: 0; }
+body[data-bp="zielplanung"] #zp-realitaet .kopfzeile, body[data-bp="zielplanung"] #zp-realitaet-inhalt { background: rgba(253, 250, 242, .93); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 24px; padding: clamp(18px, 2.6vw, 30px); box-shadow: 0 16px 40px rgba(20, 26, 70, .25); }
+body[data-bp="zielplanung"] #zp-realitaet .kopfzeile { margin-bottom: 18px; }
+body[data-bp="zielplanung"] #zp-realitaet .kopfzeile h2 { background: linear-gradient(90deg, #2b2f63, #f0a45d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- Bunte Schritt-Karten: jede mit eigener Farbe + Zeichnung ---------- */
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.farbig { border-top: 7px solid var(--f); background: linear-gradient(180deg, var(--fh) 0, rgba(253, 250, 242, .93) 170px); }
+.zp-schritt.farbig .nr { border-color: var(--f); color: var(--fd); }
+.zp-schritt.farbig.sichtbar .nr { background: var(--f); border-color: var(--f); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); box-shadow: 0 0 0 6px color-mix(in srgb, var(--f) 22%, transparent); }
+.zp-schritt.farbig.erledigt .nr { background: #15130e; border-color: #15130e; color: var(--gold-hell); }
+.zp-schritt.farbig > .unter { color: var(--fd); font-weight: 600; }
+.zp-schritt.farbig > h3 { padding-right: clamp(80px, 12vw, 140px); }
+.zp-schritt .zp-bildikon { position: absolute; right: clamp(10px, 2vw, 26px); top: -54px; width: clamp(86px, 10vw, 136px); height: auto; filter: drop-shadow(0 12px 14px rgba(40, 40, 30, .2)); animation: zp-schweben 8s ease-in-out infinite; pointer-events: none; }
+.zp-schritt.farbig .zp-kern { background: linear-gradient(135deg, #15130e 60%, color-mix(in srgb, var(--f) 35%, #15130e)); }
+.zp-schritt.farbig .zp-kern::before { background: radial-gradient(circle, color-mix(in srgb, var(--f) 45%, transparent), transparent 70%); }
+.zp-schritt.farbig .zp-kern h4 { color: color-mix(in srgb, var(--f) 55%, #fff); }
+.zp-schritt.farbig .zp-kern li::before { background: var(--f); }
+.zp-schritt.farbig .zp-karte { border-color: color-mix(in srgb, var(--f) 30%, #fff); }
+.zp-schritt.farbig .zp-karte h4 { color: var(--fd); }
+.zp-schritt.farbig .zp-karte.ok { background: var(--fh); border: 1.5px solid var(--f); }
+.zp-uebersicht a.farbig { border-left: 5px solid var(--f); }
+.zp-uebersicht a.farbig b { color: var(--fd); }
+.zp-uebersicht a.farbig:hover { border-color: var(--f); background: var(--fh); }
+.zp-zwischen .zp-bildikon { flex: none; width: clamp(70px, 8vw, 110px); order: 3; margin-left: auto; position: relative; z-index: 1; }
+@media (max-width: 620px) {
+  .zp-schritt .zp-bildikon { top: -40px; width: 78px; }
+  .zp-schritt.farbig > h3 { padding-right: 0; }
+}
+
+/* ---------- Fortschritt antippen = zum ersten offenen Schritt ---------- */
+.zp-fortschritt .zp-naechster { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 0; color: var(--text); background: none; }
+.zp-fortschritt .zp-naechster span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--text); font: 700 14px/1 var(--sans); transition: transform .25s; }
+.zp-fortschritt .zp-naechster:hover { background: none; }
+.zp-fortschritt .zp-naechster:hover span { transform: translateX(3px); }
+
+/* „Dein Auftrag“-Etikett im Fluss, damit nichts übereinander liegt */
+.zp-auftragskiste > .etikett { position: relative; top: auto; left: auto; margin: calc(-1 * clamp(22px, 3vw, 38px) - 17px) 0 18px; }
+
+/* Leitfragen & Beispiele: am Laptop immer offen, am Handy auf Knopfdruck */
+.zp-mehrknopf { display: none; }
+
+/* ---------- Handy (Jay 18.12.): weniger lesen, sauber übereinander ---------- */
+@media (max-width: 620px) {
+  .zp-weg .marke-klein { position: static; align-self: flex-start; margin-bottom: 14px; }
+  .zp-weg h3 { font-size: 32px; }
+  #zp-lebensplanung .zp-uebersicht { display: none; }
+  .zp-mehrknopf { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 6px; font: 700 14px/1 var(--sans); color: var(--fd, var(--gold-text)); background: var(--fh, #fff); border: 1.5px solid var(--f, var(--gold-hell)); border-radius: 999px; padding: 11px 16px; cursor: pointer; }
+  .zp-mehrknopf[aria-expanded="true"] span { display: inline-block; transform: rotate(180deg); }
+  .zp-schritt:not(.mehr-offen) > .zp-raster.leitfragen { display: none; }
+  .zp-schritt > .zp-hilfe, .zp-schritt:not(.mehr-offen) > .zp-notiz { display: none; }
+  .zp-auftragskiste .zp-raster > .zp-karte:not(.ok) { display: none; }
+  .zp-fortschritt { padding-left: 12px; }
+}
+
+/* ===================== Leicht lesbar (Jay 18.12.: „ADHS-freundlich“, Tiefe bleibt) ===================== */
+#zielplanung { --f: #cc9b00; --fd: #7d5f00; --fh: #fff7df; }
+/* Hinweis breit oben, Zeit + Tipp darunter */
+.zp-hinweise { grid-template-columns: 1fr 1fr; }
+.zp-hinweise > .breit { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; background: linear-gradient(120deg, #fff4d6, #fffaf0); border: 2px solid var(--gold); }
+.zp-hinweise > .breit .sym { margin: 0; font-size: 34px; }
+.zp-hinweise > .breit h4 { margin-bottom: 2px; }
+.zp-hinweise > .breit p { color: var(--text); font-size: 16.5px; font-weight: 500; }
+@media (max-width: 620px) { .zp-hinweise { grid-template-columns: 1fr; gap: 12px; margin-bottom: 26px; } .zp-hinweise > .breit { align-items: flex-start; } }
+/* „Was zu tun ist“: hell, eingerahmt, in der Farbe des Schritts, klare Schrift */
+#zielplanung .zp-kern, .zp-schritt.farbig .zp-kern { background: linear-gradient(180deg, #fff, var(--fh)); color: var(--text); border: 2.5px solid var(--f); border-radius: 20px; box-shadow: 0 10px 26px color-mix(in srgb, var(--f) 18%, transparent); padding: clamp(18px, 2.6vw, 28px); }
+#zielplanung .zp-kern::before { display: none; }
+#zielplanung .zp-kern h4, .zp-schritt.farbig .zp-kern h4 { display: inline-block; background: var(--f); color: #fff; padding: 8px 14px; border-radius: 999px; letter-spacing: .14em; margin-bottom: 14px; text-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
+#zielplanung .zp-kern li { font: 500 clamp(16.5px, 1.6vw, 18.5px)/1.55 var(--sans); padding-left: 30px; }
+#zielplanung .zp-kern li::before { content: '✓'; transform: none; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 50%; background: var(--f); color: #fff; font: 800 12px/20px var(--sans); text-align: center; }
+#zielplanung .zp-auftragskiste .zp-kern li { padding-left: 46px; }
+#zielplanung .zp-auftragskiste .zp-kern li::before { content: counter(zpk); top: .05em; width: 32px; height: 32px; font: 800 15px/32px var(--sans); background: var(--gold); color: var(--text); }
+.zp-sand .zp-kern { border-left-width: 2.5px !important; }
+/* Bilder unter „Was zu tun ist“ */
+.zp-schritt > .zp-bilder, .zp-schritt > .zp-szene, .zp-schritt > .zp-symbole { margin-top: 16px; }
+/* Beispiele + „Fertig, wenn“ nebeneinander, Leitfragen darunter */
+.zp-raster.zwei { grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) { .zp-raster.zwei { grid-template-columns: 1fr; } }
+.zp-raster.leitfragen .zp-karte ul { columns: 2 260px; column-gap: 28px; display: block; }
+.zp-raster.leitfragen .zp-karte li { break-inside: avoid; margin-bottom: 7px; }
+.zp-karte ul { font-size: 16px; line-height: 1.5; }
+.zp-pakete-titel span { font: 600 15px/1 var(--sans); color: var(--grau); }
+/* Realitätscheck kurz in drei Chips statt Absatz */
+.zp-kurz { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
+.zp-kurz span { background: #fff; border: 1px solid var(--gold-hell); border-radius: 999px; padding: 7px 14px; font-size: 14.5px; }
+.zp-kurz span:first-child { border-color: #f0a45d; } .zp-kurz span:first-child b { color: #a95f08; }
+.zp-kurz span:nth-child(2) { border-color: #2b2f63; } .zp-kurz span:nth-child(2) b { color: #2b2f63; }
+/* Zahlen klar lesbar (keine Mediävalziffern: „1“ sah aus wie „I“) */
+.zp-schritt .nr, .zp-uebersicht a b { font-family: var(--sans); font-weight: 800; font-variant-numeric: lining-nums; }
+.zp-uebersicht a b { font-size: 24px; }
+@media (max-width: 620px) { .zp-hinweise > .breit { flex-wrap: wrap; gap: 6px 12px; } .zp-hinweise > .breit p { flex-basis: 100%; } }
+
+/* ---------- Grenzkontrolle vor dem Realitätscheck ---------- */
+.zp-grenze { text-align: center; margin-bottom: 22px; }
+.zp-grenze-bild { display: block; width: min(100%, 760px); height: auto; margin: 0 auto -6px; overflow: visible; }
+.zp-grenze-bild .arm { transform-origin: 301px 171px; transition: transform 1s cubic-bezier(.5, -.3, .3, 1.3); }
+.zp-grenze-bild .ampel { transition: fill .4s; }
+#zp-realitaet.offen .zp-grenze-bild .arm { transform: rotate(-100deg); }
+#zp-realitaet.offen .zp-grenze-bild .rot { fill: #5a2f2f; }
+#zp-realitaet.offen .zp-grenze-bild .gruen { fill: #3fd06e; filter: drop-shadow(0 0 8px #3fd06e); }
+.zp-grenze-text { background: rgba(253, 250, 242, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 24px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 16px 40px rgba(20, 26, 70, .25); max-width: 760px; margin: 0 auto; }
+.zp-grenze-text h2 { margin: 4px 0 8px; }
+.zp-grenze-text .lead { margin: 0 auto 18px; max-width: 520px; }
+.zp-grenze-text .lead b { color: #9a5a12; }
+.zp-grenze-los { background: linear-gradient(135deg, #fbd0a0, #f4b06a) !important; color: #3f2604 !important; border: 0; white-space: normal; text-align: center; justify-content: center; }
+.zp-grenze-ok { display: none; margin: 0; font-weight: 700; color: #2f7d4a; }
+#zp-realitaet.zu #zp-realitaet-inhalt, #zp-realitaet.zu .kopfzeile, #zp-realitaet.zu .zp-business-los, #zp-realitaet:not(.zu) .zp-grenze-los { display: none; }
+#zp-realitaet:not(.zu) .zp-grenze-ok { display: block; }
+#zp-realitaet:not(.zu) .zp-grenze-text .lead { display: none; }
+@media (prefers-reduced-motion: reduce) { .zp-grenze-bild .arm { transition: none; } }
+
+/* Kapitel liegen jetzt alle auf der Landschaft: keine cremefarbene Blende mehr unter dem Überblick */
+body[data-bp="zielplanung"] #zielplanung > .abschnitt:first-child::after { display: none; }
+
+/* ---------- Welt nach der Grenze: Sonnenaufgang, ein neuer Tag beginnt (tägliches Doing) ---------- */
+.zp-land[data-welt="alltag"] .zp-welt[data-welt="alltag"] { opacity: 1; visibility: visible; transition: opacity 1.2s ease, visibility 0s; }
+.zp-welt[data-welt="alltag"] .wh { background: linear-gradient(180deg, #8fb8e8 0%, #ffd1b0 55%, #ffe7a8 100%); }
+.zp-welt[data-welt="alltag"] .ws { top: 15vh; background: #fff1b8; box-shadow: 0 0 60px 30px rgba(255, 214, 120, .7), 0 0 200px 100px rgba(255, 190, 120, .35); animation: zp-aufgehen 3s ease-out both; }
+@keyframes zp-aufgehen { from { transform: translateY(12vh); } }
+.zp-welt[data-welt="alltag"] .wb { background: url(/bilder/ziele/land-wiese-kachel.svg) 0 0 / 100% 520vh repeat-y; filter: saturate(1.15) brightness(1.05); }
+.zp-welt[data-welt="alltag"] .wg { background: linear-gradient(180deg, rgba(255, 214, 150, .35), rgba(255, 236, 200, .12) 40%, rgba(255, 255, 255, 0)); }
+.zp-morgen { display: inline-flex; gap: 10px; align-items: center; margin: 4px 0 12px; padding: 10px 16px; border-radius: 16px; background: linear-gradient(120deg, #fff1c9, #ffe0c4); border: 1.5px solid #f4b06a; font-size: 16px; }
+.zp-morgen span { font-size: 22px; }
+body[data-bp="zielplanung"] #zp-realitaet .kopfzeile h2 { background: linear-gradient(90deg, #c0601e, #e0a030); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.zp-fragen .ziel-mail { word-break: break-all; text-transform: none; }
+@media (max-width: 620px) { .zp-fragen { flex-direction: column; align-items: flex-start; } .zp-fragen .ziel-mail { font-size: 14px; } }
+
+/* ---------- Realitätscheck: jeder Bereich mit eigener kleiner Welt ---------- */
+.zp-bereiche .em img { width: 54px; height: 54px; display: block; }
+.zp-rszene { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 4vw, 48px); border-radius: 20px; padding: 18px 16px 8px; margin: 4px 0 18px; border: 2px solid var(--f); box-shadow: inset 0 -26px 0 rgba(140, 190, 110, .35); overflow: hidden; }
+.zp-rszene img { width: clamp(70px, 12vw, 130px); height: auto; animation: zp-schweben 7s ease-in-out infinite; }
+.zp-rszene img.z1 { width: clamp(90px, 15vw, 160px); animation-delay: -2s; }
+.zp-rszene img.z2 { animation-delay: -4s; } .zp-rszene img.z3 { animation-delay: -5s; }
+@media (max-width: 620px) { .zp-rszene img.z3 { display: none; } }
+.zp-detail.farbig > h3 { color: var(--fd); }
+.zp-detail.farbig > .unter { color: var(--fd); font-weight: 600; }
+.zp-detail.farbig .zp-karte { border-color: color-mix(in srgb, var(--f) 35%, #fff); }
+.zp-detail.farbig .zp-karte h4 { color: var(--fd); }
+.zp-sand .zp-detail.farbig .zp-kern { border: 2.5px solid var(--f) !important; }
+@media (prefers-reduced-motion: reduce) { .zp-rszene img { animation: none; } }
+
+/* ---------- „Nach oben“ links oben ---------- */
+.zp-nachoben { position: fixed; left: clamp(10px, 2vw, 28px); top: calc(var(--kopf, 68px) + 18px); z-index: 60; display: inline-flex; align-items: center; gap: 8px; font: 700 14px/1 var(--sans); color: var(--text); background: rgba(255, 253, 247, .95); border: 2px solid var(--gold); border-radius: 999px; padding: 10px 16px 10px 10px; box-shadow: 0 10px 26px rgba(40, 40, 20, .18); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity .3s, transform .3s; }
+.zp-nachoben span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--text); font-size: 16px; }
+.zp-nachoben.an { opacity: 1; pointer-events: auto; transform: none; }
+.zp-nachoben:hover { transform: translateY(-2px); }
+@media (max-width: 1320px) { .zp-nachoben { top: auto; bottom: 22px; } }
+@media (max-width: 760px) { .zp-nachoben { bottom: 86px; left: auto; right: 12px; padding: 6px; font-size: 0; gap: 0; } .zp-nachoben span { width: 34px; height: 34px; font-size: 18px; } }
+
+/* Ausführliche Version 1.0 (Backup): nichts einklappen, alles zeigen */
+body.zp-voll .zp-mehrknopf { display: none !important; }
+body.zp-voll #zp-lebensplanung .zp-uebersicht, body.zp-voll .zp-schritt > .zp-raster.leitfragen { display: grid !important; }
+body.zp-voll .zp-auftragskiste .zp-raster > .zp-karte, body.zp-voll .zp-schritt > .zp-hilfe, body.zp-voll .zp-schritt > .zp-notiz { display: block !important; }
+
+/* ---------- Kurze Anleitung vor den zwei Wegen (Jay 18.12.) ---------- */
+.zp-anleitung { background: rgba(253, 250, 242, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .8); border-radius: 22px; padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.6vw, 30px); box-shadow: 0 14px 32px rgba(50, 70, 40, .1); margin: 0 0 22px; }
+.zp-anleitung h2 { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.25; margin: 0 0 16px; }
+.zp-anleitung h2 .augenbraue { display: block; margin-bottom: 6px; }
+.zp-anleitung ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: zpa; }
+@media (max-width: 900px) { .zp-anleitung ol { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .zp-anleitung ol { grid-template-columns: 1fr; } }
+.zp-anleitung li { counter-increment: zpa; position: relative; background: #fff; border: 1px solid var(--rand); border-radius: 16px; padding: 14px 14px 14px 52px; font-size: 14.5px; line-height: 1.45; color: var(--grau); }
+.zp-anleitung li::before { content: counter(zpa); position: absolute; left: 14px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #161616; font: 800 14px/28px var(--sans); text-align: center; }
+.zp-anleitung li b { display: block; color: var(--text); font-size: 15.5px; margin-bottom: 3px; }
+.zp-anleitung li em { font-style: normal; font-weight: 700; color: var(--text); }
+.zp-anleitung li:has(button) { padding: 0; }
+.zp-anleitung li button { all: unset; box-sizing: border-box; display: block; width: 100%; height: 100%; padding: 14px 14px 14px 52px; border-radius: 16px; cursor: pointer; transition: background .2s; }
+.zp-anleitung li button:hover, .zp-anleitung li button:focus-visible { background: #fff7de; }
+.zp-anleitung li button:focus-visible { outline: 2px solid var(--gold); }
+.zp-anleitung li button b::after { content: ' →'; color: var(--gold-text); }
+.zp-anleitung-du { margin: 14px 0 0; font-size: 14px; color: var(--grau); }
+
+/* ---------- Auf mein Business anwenden ---------- */
+.zp-business-los { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #fffdf7, #fff3d1); border: 2px solid var(--gold); border-radius: 22px; padding: clamp(16px, 2.4vw, 24px) clamp(18px, 2.6vw, 28px); box-shadow: 0 14px 30px rgba(204, 155, 0, .16); }
+.zp-business-los b { display: block; font: 700 clamp(18px, 1.8vw, 22px)/1.25 var(--serif, Georgia, serif); color: var(--text); }
+.zp-business-los small { color: var(--grau); font-size: 14px; }
+body[data-bp="zielplanung"] #zp-business .kopfzeile { margin-bottom: 18px; }
+.zpb-block { background: rgba(253, 250, 242, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .8); border-top: 5px solid var(--f); border-radius: 22px; padding: clamp(18px, 2.6vw, 28px); margin-bottom: 18px; box-shadow: 0 14px 30px rgba(50, 70, 40, .1); }
+.zpb-kopf { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.zpb-kopf .nr { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--f); color: #fff; font: 800 17px/36px var(--sans); text-align: center; }
+.zpb-kopf h3 { margin: 0 0 4px; font-size: clamp(20px, 2vw, 26px); }
+.zpb-kopf p { margin: 0; color: var(--grau); font-size: 15px; }
+.zpb-felder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.zpb-felder.drei { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .zpb-felder.drei { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .zpb-felder, .zpb-felder.drei { grid-template-columns: 1fr; } }
+.zpb-feld { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid color-mix(in srgb, var(--f) 30%, #fff); border-radius: 14px; padding: 12px 14px; }
+.zpb-feld .t { font-weight: 700; font-size: 15px; color: var(--text); }
+.zpb-feld .ein { display: flex; align-items: center; gap: 8px; }
+.zpb-feld input { width: 100%; min-width: 0; font: 700 22px/1.2 var(--sans); color: var(--text); border: 1.5px solid var(--rand); border-radius: 10px; padding: 8px 10px; background: #fffdf7; }
+.zpb-feld input:focus { outline: none; border-color: var(--f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 22%, transparent); }
+.zpb-feld i { font-style: normal; color: var(--grau); font-size: 14px; white-space: nowrap; }
+.zpb-feld small { color: var(--grau); font-size: 13px; line-height: 1.4; }
+.zpb-mehr { margin-top: 10px; }
+.zpb-mehr summary { cursor: pointer; color: var(--fd); font-weight: 600; font-size: 14px; padding: 6px 0; }
+.zpb-mehr .zpb-felder { margin-top: 8px; }
+.zpb-ergebnis { margin-top: 16px; }
+.zpb-kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .zpb-kacheln { grid-template-columns: 1fr; } }
+.zpb-kachel { background: var(--fh); border-radius: 16px; padding: 14px 16px; }
+.zpb-kachel b { display: block; font: 800 clamp(22px, 2.4vw, 30px)/1.15 var(--sans); color: var(--text); }
+.zpb-kachel small { display: block; margin-top: 4px; color: var(--grau); font-size: 13.5px; line-height: 1.4; }
+.zpb-kachel.haupt { background: var(--f); }
+.zpb-kachel.haupt b, .zpb-kachel.haupt small { color: #fff; }
+.zpb-kachel.gut { box-shadow: inset 0 0 0 2px #3c8c5a; }
+.zpb-kachel.knapp { box-shadow: inset 0 0 0 2px #c0661f; }
+.zpb-urteil { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; font-size: 15px; line-height: 1.45; }
+.zpb-urteil > span:first-child { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 14px/24px var(--sans); text-align: center; }
+.zpb-urteil.gut { background: #e8f5ec; color: #1f4d30; } .zpb-urteil.gut > span:first-child { background: #3c8c5a; }
+.zpb-urteil.knapp { background: #fdeee0; color: #6b3510; } .zpb-urteil.knapp > span:first-child { background: #c0661f; }
+.zpb-satz { margin: 0 0 12px; font-size: 16px; }
+.zpb-schalter { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; font-size: 14.5px; color: var(--text); cursor: pointer; }
+.zpb-schalter input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--fd); }
+.zpb-diagramm { margin: 16px 0 0; background: #fff; border-radius: 16px; padding: 14px 16px 10px; border: 1px solid color-mix(in srgb, var(--f) 22%, #fff); }
+.zpb-diagramm figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+.zpb-diagramm figcaption span { font-weight: 500; color: var(--grau); font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.zpb-diagramm figcaption i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.zpb-diagramm i.g { background: color-mix(in srgb, var(--f) 30%, #fff); }
+.zpb-diagramm i.a { background: var(--f); }
+.zpb-saeulen { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid var(--rand); }
+.zpb-saeule { flex: 1; position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: default; border-radius: 4px 4px 0 0; }
+.zpb-saeule:hover, .zpb-saeule:focus-visible { background: color-mix(in srgb, var(--f) 8%, transparent); outline: none; }
+.zpb-saeule i { position: absolute; bottom: 0; left: 12%; right: 12%; border-radius: 4px 4px 0 0; }
+.zpb-saeule em { position: absolute; bottom: -20px; font-style: normal; font-size: 11.5px; color: var(--grau); }
+.zpb-achse { margin-top: 22px; text-align: right; font-size: 12px; color: var(--grau); }
+.zpb-tabelle { margin-top: 10px; font-size: 14px; }
+.zpb-tabelle summary { cursor: pointer; color: var(--fd); font-weight: 600; padding: 6px 0; }
+.zpb-tabelle table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.zpb-tabelle th, .zpb-tabelle td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--rand); }
+.zpb-tabelle th:first-child, .zpb-tabelle td:first-child { text-align: left; }
+.zpb-hinweis { margin: 14px 0 0; font-size: 13.5px; color: var(--grau); line-height: 1.5; }
+.zpb-speicher { font-size: 13.5px; color: #4b4636; background: rgba(253, 250, 242, .85); border-radius: 12px; padding: 10px 14px; display: inline-block; }
+.zpb-speicher button { border: 0; background: none; color: var(--gold-text); font: 600 13.5px/1 var(--sans); text-decoration: underline; cursor: pointer; padding: 4px; }
+
+/* ---------- Textfassung (statisch im HTML, für KI, Suche und Druck) ---------- */
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.zp-textfassung { margin: 26px 0 0; background: rgba(253, 250, 242, .9); border: 1px solid rgba(255, 255, 255, .8); border-radius: 16px; padding: 4px 18px; font-size: 15px; }
+.zp-textfassung summary { cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--gold-text); }
+.zp-textfassung-inhalt { padding: 0 0 18px; max-width: 860px; line-height: 1.55; }
+.zp-textfassung-inhalt h3 { margin: 22px 0 8px; font-size: 22px; }
+.zp-textfassung-inhalt h4 { margin: 18px 0 6px; font: 700 16px/1.35 var(--sans); }
+.zp-textfassung-inhalt p, .zp-textfassung-inhalt ul { margin: 4px 0 8px; }
+.zpb-feld select { width: 100%; min-width: 0; font: 600 15px/1.3 var(--sans); color: var(--text); border: 1.5px solid var(--rand); border-radius: 10px; padding: 10px; background: #fffdf7; }
+.zpb-feld select:focus { outline: none; border-color: var(--f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 22%, transparent); }
+.zpb-zwischen { margin: 16px 0 8px; font: 700 13px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--fd); }
+.zpb-saeulen.eng { gap: 1px; height: 170px; }
+.zpb-saeulen.eng .zpb-saeule i { left: 0; right: 0; border-radius: 2px 2px 0 0; }
+.zpb-saeulen.eng .zpb-saeule em { bottom: -20px; }
+.zpb-kacheln.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .zpb-kacheln.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.zpb-rechenweg { margin: 10px 0 0; font-size: 13.5px; color: var(--grau); }
+.zpb-felder.dreier { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .zpb-felder.dreier { grid-template-columns: 1fr; } }
+
+/* Business wie der Realitätscheck (Jay 18.12.): Glas-Karte, Bereiche zum Antippen, je Bereich Farbe + Zeichnungen */
+body[data-bp="zielplanung"] #zp-business.zp-sand { background: transparent; border: 0; }
+body[data-bp="zielplanung"] #zp-business .kopfzeile, body[data-bp="zielplanung"] #zp-business-inhalt { background: rgba(253, 250, 242, .93); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .7); border-radius: 24px; padding: clamp(18px, 2.6vw, 30px); box-shadow: 0 16px 36px rgba(50, 70, 40, .12); }
+body[data-bp="zielplanung"] #zp-business .kopfzeile h2 { background: linear-gradient(90deg, #126e62, #6a3199); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.zp-bereiche .reihe.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .zp-bereiche .reihe.drei { grid-template-columns: 1fr; } }
+.zpb-wahl { margin-bottom: 22px; }
+#zp-business .zpb-block { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; border-radius: 0; padding: 0; margin: 0; box-shadow: none; }
+#zp-business .zpb-block[hidden] { display: none; }
+#zp-business .zpb-speicher { margin-top: 18px; background: none; padding: 0; }
+
+/* KI-Leitfaden zum Kopieren (Textfassung) */
+.zp-ki { margin: 26px 0 0; background: linear-gradient(135deg, rgba(255, 253, 247, .95), rgba(255, 243, 209, .92)); border: 2px solid var(--gold); border-radius: 22px; padding: clamp(18px, 2.6vw, 28px); box-shadow: 0 14px 30px rgba(204, 155, 0, .14); }
+.zp-ki h3 { margin: 4px 0 12px; font-size: clamp(22px, 2.4vw, 28px); }
+.zp-ki-schritte { margin: 0 0 18px; padding-left: 22px; display: grid; gap: 6px; line-height: 1.5; max-width: 760px; }
+.zp-ki-kopieren { font-size: 16px; }
+.zp-ki-kopieren.ok { background: #2f7d4f; border-color: #2f7d4f; color: #fff; }
+.zp-ki-status { display: inline-block; margin-left: 10px; font-weight: 600; color: #2f7d4f; }
+.zp-ki .zp-textfassung { margin-top: 18px; background: rgba(255, 255, 255, .75); }
+#zp-ki-text { white-space: pre-wrap; font-size: 14px; max-height: 60vh; overflow: auto; }
+@media (max-width: 620px) { .zp-ki-kopieren { width: 100%; justify-content: center; } .zp-ki-status { display: block; margin: 10px 0 0; } }
+
+/* Hinweis in der Anleitung: Paket 1 als ein einziger Prompt (dezent, gehört zur Anleitung) */
+.zp-ein-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(204, 155, 0, .45); }
+.zp-ein-prompt-ikon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 15px; }
+.zp-ein-prompt p { flex: 1 1 360px; margin: 0; line-height: 1.45; }
+.zp-ein-prompt-knoepfe { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.zp-ein-prompt-knopf { font: 600 14px/1 var(--sans, inherit); padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--gold); background: #fff; color: var(--text); cursor: pointer; transition: background .2s, color .2s; }
+.zp-ein-prompt-knopf:hover { background: var(--gold); color: #fff; }
+.zp-ein-prompt-knopf.ok { background: #2f7d4f; border-color: #2f7d4f; color: #fff; }
+.zp-ein-prompt-knoepfe a { font-size: 14px; font-weight: 600; color: var(--gold-text); }
+.zp-ein-prompt .zp-ki-status { margin: 0; font-size: 14px; }
+.zp-ein-prompt .zp-ki-status:empty { display: none; }
+@media (max-width: 620px) { .zp-ein-prompt-ikon { display: none; } }
+
+/* Realitätscheck: Kompakt/Ganzheitlich als Knöpfe (Jay 18.12.), KI-Box weg, sobald der Realitätscheck offen ist */
+.zp-kurz button { font: inherit; font-size: 14.5px; color: var(--text); background: #fff; border: 1.5px solid var(--gold-hell); border-radius: 999px; padding: 7px 14px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s, transform .2s; }
+.zp-kurz button[data-rmodus="kompakt"] { border-color: #f0a45d; } .zp-kurz button[data-rmodus="kompakt"] b { color: #a95f08; }
+.zp-kurz button[data-rmodus="ganz"] { border-color: #2b2f63; } .zp-kurz button[data-rmodus="ganz"] b { color: #2b2f63; }
+.zp-kurz button[data-rmodus="kompakt"][aria-pressed="true"] { background: #f6c99a; box-shadow: 0 6px 16px rgba(169, 95, 8, .2); }
+.zp-kurz button[data-rmodus="ganz"][aria-pressed="true"] { background: #2b2f63; color: #fff; box-shadow: 0 6px 16px rgba(43, 47, 99, .25); }
+.zp-kurz button[data-rmodus="ganz"][aria-pressed="true"] b { color: #fff; }
+.zp-kurz button:hover { transform: translateY(-1px); }
+.zp-kurz button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.zp-kurz > span:last-child { background: none; border: 0; padding: 7px 4px; color: var(--grau); }
+html.zp-rc-offen #zp-textfassung { display: none; }
+.zp-nur-kompakt { margin-bottom: 26px; }
+
+/* Lebensplanung: Schritte zugeklappt (Jay 18.12.), Kopf mit Nummer, Titel und Zeichnung, Klick klappt auf */
+.zp-auf { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; }
+.zp-auf:focus-visible { outline: 2px solid var(--f, var(--gold)); outline-offset: 4px; border-radius: 6px; }
+.zp-auf-pf { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--fh, #fff7de); border: 1.5px solid var(--f, var(--gold-hell)); color: var(--fd, var(--gold-text)); font: 700 16px/1 var(--sans); transition: transform .3s; }
+.zp-schritt:not(.zu) .zp-auf-pf { transform: rotate(180deg); }
+.zp-schritt.zu > .zp-schritt-inhalt { display: none; }
+.zp-schritt.zu { cursor: pointer; }
+.zp-schritt.zu > h3 { font-size: clamp(24px, 2.6vw, 32px); }
+.zp-schritt.zu > .unter { margin-bottom: 0; font-size: 15.5px; }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { margin-bottom: clamp(26px, 3vw, 38px); padding-top: clamp(16px, 2vw, 22px); padding-bottom: clamp(16px, 2vw, 22px); background: linear-gradient(90deg, var(--fh) 0, rgba(253, 250, 242, .93) 60%); transition: transform .25s, box-shadow .25s; }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(50, 70, 40, .16); }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu .nr { top: 10px; }
+.zp-schritt.zu .zp-bildikon { top: 50%; transform: translateY(-50%); width: clamp(56px, 6vw, 76px); animation: none; }
+@media (max-width: 620px) { .zp-schritt.zu .zp-bildikon { top: 14px; transform: none; width: 52px; } .zp-schritt.zu .nr { margin-bottom: 8px; } }
+/* Zugeklappt so kurz wie möglich (Jay 18.12.): eine Zeile Titel + Unterzeile, kleine Zeichnung */
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { margin-bottom: 12px; padding: 12px 96px 12px 20px; border-top-width: 4px; }
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu .nr { top: 6px; width: 44px; height: 44px; font-size: 19px; left: -72px; }
+.zp-schritt.zu > h3 { font-size: clamp(20px, 2vw, 24px); display: inline; margin: 0; }
+.zp-schritt.zu > .unter { display: inline; margin: 0 0 0 10px; font-size: 14px; }
+.zp-schritt.zu .zp-auf-pf { width: 26px; height: 26px; font-size: 12px; }
+.zp-schritt.zu .zp-bildikon { width: 50px; right: 18px; }
+@media (max-width: 620px) {
+  body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { padding: 10px 70px 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+  body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu .nr { width: 34px; height: 34px; font-size: 16px; margin: 0; }
+  .zp-schritt.zu > .unter { display: block; flex-basis: 100%; margin: 0; font-size: 13px; }
+  .zp-schritt.zu .zp-bildikon { top: 50%; transform: translateY(-50%); width: 44px; }
+}
+body[data-bp="zielplanung"] #zielplanung .zp-schritte > .zp-schritt.zu { text-align: left; }
+
+/* Hochrechnung: Ziele mit Datum, graue Zielzahl im Kästchen, Preis-Frage (Jay 18.12.) */
+.zpb-ziele { display: grid; gap: 8px; margin-bottom: 14px; }
+.zpb-ziel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: #fff; border: 1px solid color-mix(in srgb, var(--f) 30%, #fff); border-radius: 14px; padding: 10px 14px; }
+.zpb-ziel .nr { font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--fd, var(--gold-text)); min-width: 52px; }
+.zpb-ziel label { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--grau); }
+.zpb-ziel input { font: 700 17px/1.2 var(--sans); color: var(--text); border: 1.5px solid var(--rand); border-radius: 10px; padding: 7px 10px; background: #fffdf7; }
+.zpb-ziel input[type="number"] { width: 110px; }
+.zpb-ziel input:focus { outline: none; border-color: var(--f); box-shadow: 0 0 0 3px color-mix(in srgb, var(--f) 22%, transparent); }
+.zpb-ziel .weg { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--rand); background: #fff; color: var(--grau); font-size: 18px; cursor: pointer; }
+.zpb-ziel-neu { justify-self: start; font: 600 14px/1 var(--sans); color: var(--fd, var(--gold-text)); background: none; border: 1.5px dashed color-mix(in srgb, var(--f) 50%, #fff); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.zpb-feld .ein { position: relative; }
+.zpb-zielzahl { position: absolute; right: 58px; top: 50%; transform: translateY(-50%); font: 600 14px/1 var(--sans); font-style: normal; color: #9a9a9a; pointer-events: none; }
+.zpb-zielstand { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.zpb-zielstand li { display: flex; gap: 10px; align-items: baseline; font-size: 15px; }
+.zpb-zielstand li > span { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font: 700 12px/1 var(--sans); }
+.zpb-zielstand li.gut > span { background: #2f7d4f; } .zpb-zielstand li.knapp > span { background: #c9781a; }
+.zpb-preis { background: linear-gradient(135deg, var(--fh, #fff7de), #fff); border: 2px solid var(--f, var(--gold)); border-radius: 18px; padding: clamp(14px, 2vw, 22px); margin-bottom: 22px; }
+.zpb-preis p { margin: 0 0 10px; line-height: 1.5; }
+.zpb-preis h4 { font: 600 clamp(20px, 2vw, 24px)/1.25 var(--serif); margin: 8px 0 12px; }
+.zpb-preis-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+
+/* Weg gleitet weich weiter, wenn ein Schritt auf- oder zugeklappt wird (Jay 18.12.) */
+.zp-land.gleiten .berge, .zp-land.gleiten .huegel, .zp-land.gleiten .sonne, .zp-land.gleiten .wiese, .zp-land.gleiten .deko { transition: transform 1s cubic-bezier(.25, .8, .25, 1); }
+.zp-land.gleiten .kachel { transition: top 1s cubic-bezier(.25, .8, .25, 1), background-position 1s cubic-bezier(.25, .8, .25, 1); }
+@media (prefers-reduced-motion: reduce) { .zp-land.gleiten * { transition: none !important; } }
+
+/* Weg gleitet etwas langsamer (Jay 18.12.) */
+.zp-land.gleiten .berge, .zp-land.gleiten .huegel, .zp-land.gleiten .sonne, .zp-land.gleiten .wiese, .zp-land.gleiten .deko { transition-duration: 1.4s; }
+.zp-land.gleiten .kachel { transition-duration: 1.4s; }
+
+/* „Alle einklappen“ in der Fortschrittsleiste (Jay 18.12.) */
+.zp-fortschritt .zp-alle-zu { flex: none; color: var(--text); background: #fff7de; border: 1.5px solid var(--gold-hell); padding: 9px 14px; white-space: nowrap; }
+.zp-fortschritt .zp-alle-zu:hover { background: var(--gold); border-color: var(--gold); }
+.zp-fortschritt .zp-alle-zu[hidden] { display: none; }
+@media (max-width: 620px) { .zp-fortschritt .zp-alle-zu { padding: 8px 10px; font-size: 12px; } }
+/* Anleitung: großes, auffälliges „Anleitung“ (Jay 19.12.) */
+.zp-anleitung h2 .zp-anl-gross { display: block; font-size: clamp(38px, 5vw, 60px); line-height: 1; letter-spacing: -.01em; margin-bottom: 8px; color: var(--gold-text, #9a7300); background: linear-gradient(90deg, #b8860b, #e0a82e 55%, #c98a1a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.zp-anleitung h2 .zp-anl-unter { display: block; }
+.zp-wege.blitz .zp-weg { animation: zpWegeBlitz 1.6s ease; }
+@keyframes zpWegeBlitz { 0%, 100% { outline: 0 solid rgba(224, 168, 46, 0); outline-offset: 0; } 30% { outline: 4px solid rgba(224, 168, 46, .7); outline-offset: 3px; } }
+.zp-anleitung li button { display: flex; flex-direction: column; justify-content: flex-start; }
+/* Business-Rechner: Realitätscheck heute vs. Lebens-Exposé (Jay 19.12.) */
+.zpb-realitaet { margin: 14px 0 0; padding: 16px 18px; border-radius: 16px; background: #fff; border: 2px solid #e0a82e; }
+.zpb-realitaet.ok { border-color: #2fb3a3; }
+.zpb-realitaet > b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text, #8a6400); margin-bottom: 8px; }
+.zpb-realitaet.ok > b { color: #126e62; }
+.zpb-rc-zeile { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed var(--rand, #e5e0d0); }
+.zpb-rc-zeile span { color: var(--grau); font-size: 14px; }
+.zpb-rc-zeile strong { font-size: 20px; }
+.zpb-rc-zeile em { font-style: normal; color: var(--grau); font-size: 14px; min-width: 90px; text-align: right; }
+.zpb-realitaet p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; }
+/* Mit Team: B1 bei 2/4/10 P1 (Jay 19.12.) */
+.zpb-team { margin: 12px 0 0; padding: 14px 18px; border-radius: 16px; background: #f4ecfb; border: 1px solid #dcc8f0; }
+.zpb-team > b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6a3199; margin-bottom: 4px; }
+.zpb-team-satz { display: block; font-size: 14px; color: var(--grau); line-height: 1.45; }
+.zpb-team ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.zpb-team li { background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.zpb-team li span { font-size: 13px; color: var(--grau); }
+.zpb-team li strong { font-size: 22px; }
+@media (max-width: 560px) { .zpb-team ul { grid-template-columns: 1fr; } .zpb-team li { flex-direction: row; justify-content: space-between; align-items: baseline; } }
+/* Button to Progress (Realitätscheck-Grenze, Jay 20.12.) */
+.zp-grenze-los { position: relative; overflow: hidden; isolation: isolate; transition: transform .2s, box-shadow .3s; }
+.zp-grenze-los .btp-balken { position: absolute; inset: 0; z-index: -1; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, #f6b36b, #e8913b); }
+.zp-grenze-los .btp-text { display: none; }
+.zp-grenze-los.laedt { pointer-events: none; }
+.zp-grenze-los.laedt > :not(.btp-balken):not(.btp-text), .zp-grenze-los.laedt > .btp-roh { display: none; }
+.zp-grenze-los.laedt .btp-text { display: inline-flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.zp-grenze-los.laedt .btp-balken { transition: transform 1.6s cubic-bezier(.4, .1, .3, 1); transform: scaleX(1); }
+.zp-grenze-los.fertig { box-shadow: 0 0 0 4px rgba(47, 179, 163, .35); }
+.zp-grenze-los.fertig .btp-balken { background: linear-gradient(90deg, #4cc3b2, #2fb3a3); transition: background .3s; }
+.zp-grenze-los.fertig { color: #fff !important; }
+.btp-kreis { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid rgba(63, 38, 4, .25); border-top-color: #3f2604; animation: btp-dreh .7s linear infinite; }
+.zp-grenze-los.fertig .btp-kreis { display: none; }
+@keyframes btp-dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .zp-grenze-los.laedt .btp-balken { transition: none; } .btp-kreis { animation: none; } }
+
+/* Jay 21.12.: Erst die Anleitung lesen. Beim Öffnen ist nur die Anleitungsbox sichtbar (html.zp-start, nur live, nicht im Backup 1.0).
+   Klick auf einen Schritt der Anleitung entfernt die Klasse (zielplanung.js zpAufklappen) und alles erscheint wie gewohnt. */
+html.zp-start .zp-wege-oben, html.zp-start .zp-strasse, html.zp-start .zp-ein-prompt,
+html.zp-start #zielplanung, html.zp-start body[data-bp="zielplanung"] .abschluss,
+html.zp-start body[data-bp="zielplanung"] .sprung { display: none !important; }
+.zp-anl-tipp { display: none; }
+html.zp-start .zp-anl-tipp { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; font-weight: 700; font-size: 15px; color: var(--gold-text, #9a7300); }
+html.zp-start .zp-anl-tipp span { display: inline-block; animation: zp-tipp 1.6s ease-in-out infinite; }
+@keyframes zp-tipp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+html.zp-start .zp-anleitung li button { animation: zp-anl-puls 2.4s ease-in-out infinite; }
+html.zp-start .zp-anleitung li:nth-child(2) button { animation-delay: .3s; }
+html.zp-start .zp-anleitung li:nth-child(3) button { animation-delay: .6s; }
+@keyframes zp-anl-puls { 0%, 100% { box-shadow: 0 0 0 0 rgba(227, 185, 60, 0); } 50% { box-shadow: 0 0 0 3px rgba(227, 185, 60, .45); } }
+@media (prefers-reduced-motion: reduce) { html.zp-start .zp-anl-tipp span, html.zp-start .zp-anleitung li button { animation: none; } }
+
+/* Jay 21.12.: Paket 1 häppchenweise. Stufe 0 = nur Fortschritt + Hinweis/Zeit/Tipp + „Gelesen“,
+   Stufe 1 = zusätzlich Übersicht 1–13 + „Start“, Stufe 2 = Schritte (wie bisher). Backup v1 ist immer Stufe 2. */
+.zp-stufe-knopf { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 8px auto 40px; text-align: center; }
+.zp-stufe-knopf .knopf { min-width: 220px; justify-content: center; font-size: 17px; padding: 16px 34px; box-shadow: 0 10px 30px rgba(204, 155, 0, .28); }
+.zp-stufe-knopf small { color: var(--grau); font-size: 14px; }
+.zp-start-feld { margin-top: 28px; padding: 26px 20px; background: rgba(253, 250, 242, .9); border: 2px dashed var(--gold-hell, #e8cf7a); border-radius: 22px; max-width: 560px; }
+.zp-start-feld .knopf { animation: zp-anl-puls 2.4s ease-in-out infinite; }
+#zp-lebensplanung-inhalt.zp-stufe-0 .zp-uebersicht, #zp-lebensplanung-inhalt.zp-stufe-0 .zp-start-feld,
+#zp-lebensplanung-inhalt.zp-stufe-0 .zp-schritte, #zp-lebensplanung-inhalt.zp-stufe-0 .zp-zwischen, #zp-lebensplanung-inhalt.zp-stufe-0 .zp-fragen,
+#zp-lebensplanung-inhalt.zp-stufe-1 .zp-gelesen, #zp-lebensplanung-inhalt.zp-stufe-1 .zp-schritte,
+#zp-lebensplanung-inhalt.zp-stufe-1 .zp-zwischen, #zp-lebensplanung-inhalt.zp-stufe-1 .zp-fragen,
+#zp-lebensplanung-inhalt.zp-stufe-2 .zp-gelesen, #zp-lebensplanung-inhalt.zp-stufe-2 .zp-start-feld,
+#zp-lebensplanung-inhalt.zp-stufe-0 [data-alle-zu], #zp-lebensplanung-inhalt.zp-stufe-1 [data-alle-zu] { display: none !important; }
+#zp-lebensplanung-inhalt.zp-stufe-0 .zp-hinweise { margin-bottom: 28px; }
+/* Solange Paket 1 noch nicht gestartet ist: nichts darunter (Realitätscheck, KI-Box) */
+html.zp-lp-vor #zp-lebensplanung:not([hidden]) ~ #zp-realitaet-kapitel,
+html.zp-lp-vor #zp-lebensplanung:not([hidden]) ~ .weite { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .zp-start-feld .knopf { animation: none; } }
+
+/* Paket-1-Karte mit zweitem Knopf (Jay 21.12.) */
+.zp-weg-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.zp-weg-knoepfe .los { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--text); font-weight: 700; border-radius: 999px; padding: 12px 20px; cursor: pointer; transition: background .2s; }
+.zp-weg-knoepfe .los:focus-visible, .zp-weg-prompt:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.zp-weg-prompt { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; background: #fff; color: var(--text); font-weight: 700; border-radius: 999px; padding: 12px 20px; cursor: pointer; transition: background .2s, transform .2s; }
+.zp-weg-prompt:hover { background: #fff7de; }
+.zp-weg-prompt.ok { background: #e6f4e8; color: #2f6b3e; }
+.zp-weg-knoepfe .zp-ki-status { flex-basis: 100%; color: #fff; font-size: 13.5px; font-weight: 600; min-height: 0; }
+.zp-weg-knoepfe .zp-ki-status:empty { display: none; }
+/* Nach „Start“ (Stufe 2) sind Hinweis, Zeit und Tipp weg (Jay 21.12.) */
+#zp-lebensplanung-inhalt.zp-stufe-2 .zp-hinweise { display: none !important; }
+body.zp-voll #zp-lebensplanung-inhalt .zp-hinweise { display: grid !important; }

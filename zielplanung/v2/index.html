@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="de" class="zp-start">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zielplanung als Scrollseite · Version 2 · Sabo Finanzen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Für Businesspartner: Beratung für die Kunden Ihrer Berater, Partnerentwicklung (Führung, Einarbeitung & Mentoring) und Zielplanung (Lebensplanung, Shortcut) von Justin Sabo.">
+<link rel="icon" type="image/png" href="/bilder/favicon.png">
+<link rel="stylesheet" href="/schriften/schriften.css">
+<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/businesspartner/exposes.css?v=2">
+<link rel="stylesheet" href="/zielplanung/v2/zielplanung.css?v=202612211630">
+<script src="/konfig.js"></script>
+<style>
+  /* ---------- Umschalter ---------- */
+  .held { position: relative; overflow: hidden; padding: clamp(46px, 7vw, 80px) 0 clamp(60px, 8vw, 96px); background: radial-gradient(1100px 520px at 90% -10%, #f6e7b4 0%, rgba(246, 231, 180, 0) 62%), var(--creme); border-bottom: 1px solid var(--rand); }
+  .held .ss { position: absolute; right: -50px; bottom: -60px; width: min(40vw, 380px); opacity: .05; pointer-events: none; transform: rotate(-8deg); }
+  .schalter { position: relative; display: inline-grid; grid-template-columns: repeat(4, 1fr); background: var(--weiss); border: 1px solid var(--rand); border-radius: 999px; padding: 5px; box-shadow: var(--schatten); margin-bottom: clamp(34px, 5vw, 52px); max-width: 100%; }
+  .schalter button { position: relative; z-index: 1; border: 0; background: none; cursor: pointer; padding: 12px clamp(14px, 3vw, 28px); border-radius: 999px; font: 700 15px/1.2 var(--sans); color: var(--grau); transition: color .35s; text-align: center; }
+  .schalter button small { display: block; font-weight: 500; font-size: 11.5px; margin-top: 3px; opacity: .8; }
+  .schalter button[aria-selected="true"] { color: var(--weiss); }
+  .schalter .pille { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 999px; background: var(--text); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+  /* Reihenfolge (Jay 18.12.): Zielplanung zuerst, dann Beratung, Partnerentwicklung, Automatisierung */
+  .schalter[data-an="beratung"] .pille { transform: translateX(100%); }
+  .schalter[data-an="partnerentwicklung"] .pille { transform: translateX(200%); }
+  .schalter[data-an="automatisierung"] .pille { transform: translateX(300%); }
+  /* Zielplanung leuchtet: Sternenhimmel mit goldenem Rahmen */
+  .schalter #tab-zielplanung { color: #fff; background: radial-gradient(1.2px 1.2px at 14% 30%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 32% 72%, #ffe9a8 60%, transparent 70%), radial-gradient(1.4px 1.4px at 58% 22%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 76% 64%, #fff 60%, transparent 70%), radial-gradient(1.2px 1.2px at 90% 34%, #ffe9a8 60%, transparent 70%), radial-gradient(1px 1px at 46% 50%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 8% 70%, #fff 60%, transparent 70%), radial-gradient(1.3px 1.3px at 24% 14%, #ffe9a8 60%, transparent 70%), radial-gradient(1px 1px at 66% 84%, #fff 60%, transparent 70%), radial-gradient(1.2px 1.2px at 84% 80%, #fff 60%, transparent 70%), radial-gradient(1px 1px at 96% 60%, #fff 60%, transparent 70%), radial-gradient(120% 140% at 50% 120%, #3b3f78 0%, #1b1d3c 55%, #0f1026 100%); box-shadow: inset 0 0 0 1.5px #e3b93c, 0 0 18px rgba(227, 185, 60, .45); animation: sf-sternlicht 3.2s ease-in-out infinite; }
+  .schalter #tab-zielplanung small { color: #f3dc9a; opacity: 1; }
+  .schalter[data-an="zielplanung"] .pille { box-shadow: 0 0 22px rgba(227, 185, 60, .55); }
+  @keyframes sf-sternlicht { 50% { box-shadow: inset 0 0 0 1.5px #f5d46e, 0 0 28px rgba(227, 185, 60, .7); } }
+  @media (prefers-reduced-motion: reduce) { .schalter #tab-zielplanung { animation: none; } }
+  /* Zielplanung: Traum-Hintergrund im Kopf (grüner Weg zum Ziel), oben hell für gute Lesbarkeit */
+  /* Zielplanung: Kopf liegt auf der durchgehenden Landschaft (zielplanung.css .zp-land) */
+  /* Live ohne Automatisierung (inhalte/abschnitte.js): Umschalter mit 3 Tabs (Beratung, Partnerentwicklung, Zielplanung), Raster eine Spalte schmaler */
+  .sf-ohne-automatisierung .schalter { grid-template-columns: repeat(3, 1fr); }
+  .sf-ohne-automatisierung .schalter .pille { width: calc((100% - 10px) / 3); }
+  .sf-ohne-automatisierung .raster[data-live-r3] { grid-template-columns: repeat(3, 1fr); }
+  .sf-ohne-automatisierung .raster[data-live-r2] { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 900px) { .sf-ohne-automatisierung .raster[data-live-r3] { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .sf-ohne-automatisierung .raster[data-live-r3], .sf-ohne-automatisierung .raster[data-live-r2] { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .schalter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; } .sf-ohne-automatisierung .schalter { grid-template-columns: repeat(3, minmax(0, 1fr)); } .schalter button { font-size: 13px; padding: 10px 4px; min-height: 48px; hyphens: manual; } html:not(.sf-ohne-automatisierung) .schalter button { font-size: 12px; padding: 10px 2px; } .schalter button small { display: none; } }
+
+  .ansicht { display: none; }
+  .ansicht.an { display: block; animation: wechsel .7s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes wechsel { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  .held h1 { max-width: 900px; }
+  .held h1 em { font-style: italic; color: var(--gold); }
+  .held .lead { margin: 24px 0 32px; }
+  .held .knoepfe { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Auf einen Blick */
+  .blick { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--weiss); border: 1px solid var(--rand); border-radius: 20px; box-shadow: var(--schatten); margin-top: clamp(44px, 6vw, 64px); overflow: hidden; }
+  .blick > div { padding: 26px 26px 24px; border-right: 1px solid var(--rand); position: relative; }
+  .blick > div:last-child { border-right: 0; }
+  .blick h3 { font-size: 23px; margin-bottom: 8px; }
+  .blick p { color: var(--grau); font-size: 15px; margin: 0; }
+  .blick .unten { background: linear-gradient(180deg, var(--flaeche), #fff8e4); margin: 22px -26px -24px; padding: 18px 26px 22px; border-top: 1px solid var(--rand); }
+  .blick .zahl { margin: 0 0 4px; font-size: clamp(34px, 3.6vw, 44px); }
+  @media (max-width: 760px) { .blick { grid-template-columns: 1fr; } .blick > div { border-right: 0; border-bottom: 1px solid var(--rand); } .blick > div:last-child { border-bottom: 0; } }
+
+  /* Ablauf / Zeitstrahl */
+  .ablauf { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .ablauf::before { content: ''; position: absolute; left: 24px; right: 24px; top: 24px; height: 2px; background: var(--rand); }
+  .ablauf::after { content: ''; position: absolute; left: 24px; right: 24px; top: 24px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.4, 0, .2, 1); }
+  .ablauf.sichtbar::after { transform: scaleX(1); }
+  .schritt { position: relative; z-index: 1; }
+  .schritt .nr { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--weiss); border: 2px solid var(--rand); font: 600 22px/1 var(--serif); margin-bottom: 18px; transition: background .4s, border-color .4s, color .4s, transform .4s; transition-delay: var(--v, 0s); }
+  .ablauf.sichtbar .schritt .nr { background: var(--gold); border-color: var(--gold); color: var(--text); transform: scale(1.06); }
+  .schritt h3 { font-size: 24px; margin-bottom: 6px; }
+  .schritt p { color: var(--grau); font-size: 15px; }
+  .schritt .marke-opt { display: inline-block; font: 700 10px/1 var(--sans); letter-spacing: .16em; background: var(--flaeche); color: var(--gold-text); padding: 5px 8px; border-radius: 6px; margin-left: 6px; vertical-align: 4px; }
+  .abschnitt.creme .schritt .nr { background: var(--creme); }
+  @media (max-width: 820px) {
+    .ablauf { grid-template-columns: 1fr; gap: 26px; }
+    .ablauf::before, .ablauf::after { left: 24px; right: auto; top: 24px; bottom: 24px; width: 2px; height: auto; }
+    .ablauf::after { transform: scaleY(0); transform-origin: top; }
+    .ablauf.sichtbar::after { transform: scaleY(1); }
+    .schritt { display: grid; grid-template-columns: 50px 1fr; gap: 0 18px; }
+    .schritt .nr { grid-row: span 2; margin: 0; }
+  }
+
+  /* Erinnerungskette */
+  .kette { position: relative; display: flex; justify-content: space-between; margin: 34px 0 40px; padding: 0 4px; }
+  .kette::before { content: ''; position: absolute; left: 14px; right: 14px; top: 13px; height: 2px; background: rgba(239, 217, 143, .25); }
+  .kette .lauf { position: absolute; left: 14px; top: 13px; height: 2px; width: calc(100% - 28px); background: var(--gold); transform: scaleX(0); transform-origin: left; }
+  .kette.sichtbar .lauf { animation: kettenlauf 4.2s cubic-bezier(.4, 0, .2, 1) forwards; }
+  @keyframes kettenlauf { to { transform: scaleX(1); } }
+  .glied { position: relative; z-index: 1; text-align: center; width: 0; display: flex; flex-direction: column; align-items: center; }
+  .glied i { width: 28px; height: 28px; border-radius: 50%; background: #2a261c; border: 2px solid rgba(239, 217, 143, .35); display: grid; place-items: center; transition: background .4s, border-color .4s, box-shadow .4s; transition-delay: var(--v); }
+  .glied i::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(239, 217, 143, .4); transition: background .4s; transition-delay: var(--v); }
+  .kette.sichtbar .glied i { background: var(--gold); border-color: var(--gold-hell); box-shadow: 0 0 0 6px rgba(204, 155, 0, .18); }
+  .kette.sichtbar .glied i::after { background: #15130e; }
+  .glied span { margin-top: 12px; font-size: 13px; white-space: nowrap; color: #e9e1c8; font-weight: 600; }
+  .glied.termin i { width: 34px; height: 34px; margin-top: -3px; }
+  @media (max-width: 560px) { .glied span { font-size: 11px; writing-mode: vertical-rl; transform: rotate(180deg); margin-top: 10px; } }
+  .dunkel .liste li { color: #e4dcc7; }
+  .dunkel .karte { background: #1f1c14; border-color: #3a3424; box-shadow: none; }
+  .dunkel .karte h3 { color: #f8f1dc; }
+  .dunkel .karte p { color: #c9c1ad; }
+
+  /* Preise */
+  .preis { text-align: left; transition: transform .35s, box-shadow .35s; }
+  .preis:hover { transform: translateY(-5px); box-shadow: 0 22px 48px rgba(70, 52, 0, .14); }
+  .preis .zahl { font-size: clamp(44px, 5vw, 60px); }
+  .preis.hervor { background: #15130e; border-color: #15130e; }
+  .preis.hervor .augenbraue { color: var(--gold-hell); }
+  .preis.hervor .zahl { color: var(--gold-hell); }
+  .preis.hervor p { color: #c9c1ad; }
+  .hinweis { margin-top: 22px; background: var(--weiss); border: 1px dashed var(--gold); border-radius: 14px; padding: 18px 22px; display: flex; gap: 18px 34px; flex-wrap: wrap; align-items: center; }
+  .hinweis b { font-family: var(--serif); font-size: 21px; font-weight: 600; }
+  .hinweis span { color: var(--grau); font-size: 15px; }
+
+  /* Pakete (Straße) */
+  .strasse { position: relative; height: 92px; margin: 10px 0 30px; }
+  .strasse .bahn { position: absolute; left: 0; right: 0; top: 40px; height: 14px; border-radius: 10px; background: #2b2ree; background: #2b2a25; overflow: hidden; }
+  .strasse .bahn::after { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: repeating-linear-gradient(90deg, #efd98f 0 18px, transparent 18px 34px); animation: fahrt 1.2s linear infinite; }
+  @keyframes fahrt { to { background-position: 34px 0; } }
+  .strasse .leitplanke { position: absolute; left: 0; right: 0; height: 3px; background: var(--gold); opacity: 0; transition: opacity .6s; }
+  .strasse .leitplanke.o { top: 30px; } .strasse .leitplanke.u { top: 64px; }
+  .strasse[data-stufe="4"] .leitplanke, .strasse[data-stufe="5"] .leitplanke, .strasse[data-stufe="6"] .leitplanke { opacity: 1; }
+  .strasse .halt { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font: 700 11px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--grau); transition: color .3s; }
+  .strasse .halt.an { color: var(--gold-text); }
+  .strasse .auto { position: absolute; top: 31px; left: 0; width: 46px; height: 32px; transform: translateX(-50%); transition: left 1.1s cubic-bezier(.6, 0, .25, 1); }
+  .strasse .auto svg { width: 46px; height: 32px; display: block; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25)); }
+  .strasse .lupe { position: absolute; top: 66px; transform: translateX(-50%); opacity: 0; transition: opacity .5s .6s; font-size: 22px; }
+  .strasse[data-stufe="3"] .lupe { opacity: 1; animation: blick 2.4s ease-in-out 1.2s infinite; }
+  @keyframes blick { 50% { transform: translateX(-50%) rotate(-14deg); } }
+  .pakete .paket { cursor: pointer; transition: transform .35s, box-shadow .35s, border-color .35s; }
+  .pakete .paket:hover { transform: translateY(-4px); }
+  .pakete .paket.an { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(204, 155, 0, .22), 0 22px 46px rgba(70, 52, 0, .14); }
+  .paket .kopfzeile-p { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .paket .nr { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--flaeche); font: 600 22px/1 var(--serif); color: var(--gold-dunkel); transition: background .3s, color .3s; }
+  .paket.an .nr { background: var(--gold); color: var(--text); }
+  .paket .klein { font: 700 10.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 4px; }
+  .paket h3 { margin: 0; font-size: 26px; }
+  .paket .ziel { color: var(--text); font-size: 15px; }
+  .paket .titelchen { font: 700 10.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--grau); margin: 18px 0 10px; }
+  .paket .liste { gap: 8px; font-size: 14.5px; }
+  .paket .ergebnis { margin-top: 18px; padding: 14px 16px; background: var(--flaeche); border-radius: 12px; font-size: 14.5px; }
+  .paket .ergebnis b { display: block; font: 700 10.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 6px; }
+
+  /* Leistungstabelle */
+  .filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .filter button { border: 1px solid var(--rand); background: var(--weiss); border-radius: 999px; padding: 9px 16px; font: 600 14px/1 var(--sans); cursor: pointer; color: var(--text); transition: background .25s, border-color .25s, color .25s; }
+  .filter button.an { background: var(--text); border-color: var(--text); color: var(--weiss); }
+  .tabelle-rahmen { background: var(--weiss); border: 1px solid var(--rand); border-radius: 18px; box-shadow: var(--schatten); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+  th, td { padding: 11px 16px; border-bottom: 1px solid #f1ecdf; text-align: left; transition: background .3s, opacity .3s; }
+  th { font: 700 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); background: var(--creme); position: sticky; top: 0; }
+  th.p, td.p { text-align: center; width: 92px; }
+  tr.gruppe td { font: 600 19px/1.2 var(--serif); background: #faf7ef; padding-top: 14px; }
+  tr:last-child td { border-bottom: 0; }
+  .raute { display: inline-block; width: 13px; height: 13px; background: var(--gold); transform: rotate(45deg) scale(0); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .raute.leer { background: none; border: 1.5px solid var(--gold); }
+  .tabelle-rahmen.sichtbar .raute { transform: rotate(45deg) scale(1); }
+  .plus { color: var(--gold-dunkel); font-weight: 700; font-size: 17px; }
+  table[data-filter="1"] .p2, table[data-filter="1"] .p3,
+  table[data-filter="2"] .p1, table[data-filter="2"] .p3,
+  table[data-filter="3"] .p1, table[data-filter="3"] .p2 { opacity: .18; }
+  table[data-filter="1"] td.p1, table[data-filter="2"] td.p2, table[data-filter="3"] td.p3 { background: #fdf8e8; }
+  table tr.aus td:not(.p) { opacity: .35; }
+  @media (max-width: 620px) {
+    table { min-width: 0; font-size: 13.5px; }
+    th, td { padding: 9px 8px; }
+    th.p, td.p { width: 52px; font-size: 9.5px; letter-spacing: .06em; }
+    th:first-child, td:first-child { padding-left: 14px; }
+    .strasse .halt { font-size: 8px; letter-spacing: .02em; width: 16%; white-space: normal; }
+  }
+  .legende { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 14px; font-size: 13.5px; color: var(--grau); align-items: center; }
+  .legende span { display: inline-flex; align-items: center; gap: 8px; }
+  .legende .raute { transform: rotate(45deg) scale(1); width: 11px; height: 11px; }
+
+  /* Bausteine */
+  .bausteine { display: flex; flex-wrap: wrap; gap: 10px; }
+  .bausteine span { background: var(--weiss); border: 1px solid var(--rand); padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14.5px; transition: transform .3s, border-color .3s, background .3s; }
+  .bausteine span:hover { transform: translateY(-3px) rotate(-1deg); border-color: var(--gold); background: var(--flaeche); }
+
+  /* Warum ich */
+  .warum { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(30px, 5vw, 70px); align-items: center; }
+  @media (max-width: 860px) { .warum { grid-template-columns: 1fr; } }
+  .ring { position: relative; width: 210px; height: 210px; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 12; }
+  .ring .bg { stroke: #2d291e; }
+  .ring .vg { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 565.5; stroke-dashoffset: 565.5; transition: stroke-dashoffset 2s cubic-bezier(.3, 0, .2, 1) .2s; }
+  .ring.sichtbar .vg { stroke-dashoffset: 75.4; }
+  .ring .mitte { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .ring .mitte b { font: 500 64px/1 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-hell); display: block; }
+  .ring .mitte b em { font-style: normal; font-size: 24px; color: #e9e1c8; }
+  .ring .mitte small { color: #c9c1ad; font-size: 13px; }
+  .person { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; margin-bottom: 26px; }
+  .person h3 { font-size: 34px; color: #f8f1dc; }
+  .person p { color: #c9c1ad; margin: 4px 0 0; }
+  .zitat { font: italic 500 clamp(22px, 2.4vw, 28px)/1.35 var(--serif); color: #f3eee0; border-left: 3px solid var(--gold); padding-left: 20px; margin: 0 0 28px; }
+  .lebenslauf { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .lebenslauf li { padding-left: 22px; position: relative; color: #c9c1ad; font-size: 15px; }
+  .lebenslauf li b { color: #f3eee0; display: block; font-weight: 600; }
+  .lebenslauf li::before { content: ''; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border: 1.5px solid var(--gold); transform: rotate(45deg); }
+
+  /* Abschluss */
+  .abschluss { text-align: center; }
+  .abschluss .lead { margin: 18px auto 30px; }
+  .kontakt { display: flex; gap: 12px 26px; justify-content: center; flex-wrap: wrap; margin-top: 26px; color: var(--grau); }
+  .kontakt a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold-hell); }
+  .wechsel-link { border: 0; background: none; padding: 0; font: inherit; color: var(--gold-text); text-decoration: underline; cursor: pointer; }
+
+  /* ---------- Automatisierung ---------- */
+  .dunkel .wechsel-link { color: var(--gold-hell); }
+  .teaser { border-color: var(--gold) !important; }
+  .teaser .wechsel-link { font-weight: 700; text-decoration: none; margin-top: 6px; }
+  .tageslauf { position: relative; display: grid; gap: 0; padding-left: 8px; }
+  .tageslauf::before, .tageslauf::after { content: ''; position: absolute; left: 126px; top: 10px; bottom: 10px; width: 2px; background: var(--rand); }
+  .tageslauf::after { background: var(--gold); transform: scaleY(0); transform-origin: top; transition: transform 2.6s cubic-bezier(.4, 0, .2, 1); }
+  .tageslauf.sichtbar::after { transform: scaleY(1); }
+  .ereignis { display: grid; grid-template-columns: 100px 1fr; gap: 0 38px; padding: 16px 0; position: relative; opacity: .35; transition: opacity .6s; transition-delay: var(--v); }
+  .tageslauf.sichtbar .ereignis { opacity: 1; }
+  .ereignis::before { content: ''; position: absolute; left: 111px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--weiss); border: 2px solid var(--rand); z-index: 1; transition: background .4s, border-color .4s, box-shadow .4s; transition-delay: var(--v); }
+  .tageslauf.sichtbar .ereignis::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 6px rgba(204, 155, 0, .16); }
+  .ereignis time { font: 600 22px/1.2 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-dunkel); text-align: right; padding-top: 2px; }
+  .ereignis h3 { font-size: 23px; margin-bottom: 4px; }
+  .ereignis p { color: var(--grau); margin: 0; max-width: 640px; }
+  .abstand-pc { margin-top: 56px; }
+  @media (max-width: 620px) {
+    .tageslauf::before, .tageslauf::after { left: 7px; }
+    .ereignis { grid-template-columns: 1fr; padding-left: 30px; }
+    .ereignis::before { left: 1px; top: 20px; }
+    .ereignis time { text-align: left; font-size: 18px; }
+  }
+  .posteingang-raster { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(30px, 5vw, 64px); align-items: center; }
+  @media (max-width: 860px) { .posteingang-raster { grid-template-columns: 1fr; } }
+  .posteingang { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+  @media (max-width: 480px) { .posteingang { grid-template-columns: 1fr; } }
+  .eingang { background: #1f1c14; border: 1px solid #3a3424; border-radius: 16px; overflow: hidden; }
+  .eingang-kopf { padding: 12px 16px; font: 700 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hell); border-bottom: 1px solid #3a3424; }
+  .strom { position: relative; height: 230px; overflow: hidden; }
+  .post { position: absolute; left: 12px; right: 12px; top: 12px; background: #2a261c; border: 1px solid #3f3826; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; color: #eee6cf; display: flex; justify-content: space-between; align-items: center; gap: 10px; animation: postlauf 3.4s cubic-bezier(.4, 0, .2, 1) forwards; }
+  .post small { display: block; color: #a9a291; font-size: 12px; }
+  .post > div { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .post em { font-style: normal; font: 700 10.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; background: var(--gold); color: var(--text); padding: 5px 8px; border-radius: 6px; white-space: nowrap; opacity: 0; transform: scale(.6); animation: etikett .4s .9s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+  @keyframes postlauf { 0% { transform: translateY(-70px); opacity: 0; } 15% { transform: none; opacity: 1; } 70% { transform: translateY(0); opacity: 1; } 100% { transform: translateX(110%); opacity: 0; } }
+  @keyframes etikett { to { opacity: 1; transform: none; } }
+  .post.unten { animation-name: postlauf2; }
+  @keyframes postlauf2 { 0% { transform: translateY(-70px); opacity: 0; } 15% { transform: translateY(74px); opacity: 1; } 70% { transform: translateY(74px); opacity: 1; } 100% { transform: translate(110%, 74px); opacity: 0; } }
+  .ordner { display: grid; gap: 8px; align-content: center; }
+  .ordner div { display: flex; justify-content: space-between; align-items: center; background: #1f1c14; border: 1px solid #3a3424; border-radius: 12px; padding: 11px 14px; color: #e9e1c8; font-weight: 600; font-size: 14px; transition: border-color .3s, background .3s, transform .3s; }
+  .ordner div.ping { border-color: var(--gold); background: #2d2716; transform: translateX(-4px); }
+  .ordner b { font: 600 20px/1 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-hell); min-width: 24px; text-align: right; }
+  .demo { display: grid; grid-template-columns: auto 1fr auto; gap: 18px 26px; align-items: center; margin-bottom: 22px; border-color: var(--gold); background: linear-gradient(120deg, #fff, var(--flaeche)); }
+  .demo .live { font: 700 10.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; background: var(--text); color: var(--weiss); padding: 8px 12px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center; }
+  .demo .live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; animation: puls 2s infinite; }
+  .demo h3 { margin-bottom: 4px; }
+  .demo p { margin: 0; }
+  .demo-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .demo-links .knopf { padding: 11px 16px; font-size: 14px; box-shadow: inset 0 0 0 1.5px var(--gold); }
+  @media (max-width: 860px) { .demo { grid-template-columns: 1fr; } .demo .live { justify-self: start; } }
+  .baustein { cursor: pointer; display: block; transition: transform .3s, box-shadow .3s, border-color .3s; }
+  .baustein:hover { transform: translateY(-4px); }
+  .baustein input { position: absolute; opacity: 0; pointer-events: none; }
+  .baustein .haken { position: absolute; top: 22px; right: 22px; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--rand); background: var(--weiss); transition: background .25s, border-color .25s, transform .3s; }
+  .baustein .haken::after { content: ''; position: absolute; left: 8px; top: 3px; width: 7px; height: 13px; border: solid var(--text); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .baustein:has(input:checked) { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(204, 155, 0, .22), var(--schatten); }
+  .baustein:has(input:checked) .haken { background: var(--gold); border-color: var(--gold); transform: rotate(-6deg); }
+  .baustein:has(input:checked) .haken::after { transform: rotate(45deg) scale(1); }
+  .baustein input:focus-visible ~ .haken { outline: 3px solid var(--gold-hell); outline-offset: 2px; }
+  .baustein h3 { padding-right: 36px; margin-bottom: 14px; }
+  .baustein .liste { gap: 8px; font-size: 14.5px; }
+  .baustein-satz { font-weight: 600; margin: -6px 0 12px; }
+  .status { display: inline-flex; align-items: center; gap: 7px; font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #1f7d45; margin-bottom: 12px; }
+  .status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #1f9d55; }
+  .auswahl { margin-top: 24px; display: flex; gap: 14px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--weiss); border: 1px dashed var(--gold); border-radius: 16px; padding: 18px 22px; }
+  .auswahl-text { color: var(--grau); }
+  .auswahl-text b { color: var(--text); }
+  .phase { display: inline-block; font: 700 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; margin-bottom: 14px; }
+  .phase.arbeit { background: var(--gold); color: var(--text); }
+  .phase.plan { background: var(--flaeche); color: var(--gold-text); border: 1px solid var(--gold-hell); }
+  @media (prefers-reduced-motion: reduce) { .post { animation: none; } .post em { opacity: 1; transform: none; } }
+
+  .spart { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--gold-text); background: var(--flaeche); border-radius: 999px; padding: 5px 10px; margin: -4px 0 14px; }
+  .spart::before { content: '⏱'; }
+  .rechner { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 4vw, 48px); background: #1f1c14; border: 1px solid #3a3424; border-radius: 22px; padding: clamp(20px, 4vw, 40px); }
+  @media (max-width: 900px) { .rechner { grid-template-columns: 1fr; } }
+  .regler { display: grid; gap: 10px; margin-bottom: 22px; color: #e9e1c8; font-weight: 600; font-size: 14.5px; }
+  .regler span { display: flex; justify-content: space-between; align-items: baseline; }
+  .regler b { font: 600 26px/1 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-hell); }
+  .regler input { width: 100%; accent-color: var(--gold); height: 22px; }
+  .r-wahl { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+  .r-wahl label { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: #e9e1c8; border: 1px solid #3f3826; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  .r-wahl label:has(input:checked) { border-color: var(--gold); background: #2d2716; }
+  .r-wahl input { accent-color: var(--gold); }
+  .r-hinweis { font-size: 12.5px; color: #a9a291; margin: 0; }
+  .ergebnisse { display: grid; gap: 16px; align-content: start; }
+  .r-gross { background: linear-gradient(135deg, #2d2716, #1f1c14); border: 1px solid var(--gold); border-radius: 18px; padding: 22px; }
+  .r-gross span, .r-reihe span { display: block; font-size: 13px; color: #c9c1ad; font-weight: 600; }
+  .r-gross b { display: block; font: 600 clamp(44px, 5vw, 60px)/1.1 var(--serif); font-variant-numeric: lining-nums; color: var(--gold-hell); margin: 6px 0 2px; }
+  .r-gross small, .r-reihe small { color: #c9c1ad; font-size: 13.5px; }
+  .r-reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .r-reihe > div { background: #15130e; border: 1px solid #3a3424; border-radius: 16px; padding: 18px; }
+  .r-reihe b { display: block; font: 600 30px/1.1 var(--serif); font-variant-numeric: lining-nums; color: #f8f1dc; margin: 6px 0 2px; }
+  .r-balken { display: grid; gap: 8px; }
+  .r-balken div { display: grid; grid-template-columns: 150px 1fr 60px; gap: 10px; align-items: center; font-size: 13px; color: #e9e1c8; }
+  .r-balken i { display: block; height: 8px; border-radius: 6px; background: var(--gold); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+  .r-balken em { font-style: normal; text-align: right; color: #c9c1ad; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .r-reihe { grid-template-columns: 1fr; } .r-balken div { grid-template-columns: 110px 1fr 52px; } }
+
+  /* ---------- Handy: kompakter, Karten als Karussell ---------- */
+  @media (max-width: 620px) {
+    .abschnitt { padding: 52px 0; }
+    .kopfzeile { margin-bottom: 24px; }
+    .held { padding: 26px 0 44px; }
+    .held .lead { margin: 16px 0 22px; font-size: 16px; }
+    .held .knoepfe .knopf { flex: 1 1 auto; justify-content: center; }
+    .blick.karussell { background: none; border: 0; border-radius: 0; box-shadow: none; margin-top: 30px; }
+    .blick.karussell > div { background: var(--weiss); border: 1px solid var(--rand) !important; border-radius: 18px; box-shadow: var(--schatten); overflow: hidden; display: flex; flex-direction: column; }
+    .blick.karussell > div > p { flex: 1; }
+    .karussell .karte { padding: 22px; }
+    .karussell .preis:hover, .pakete .paket:hover, .baustein:hover { transform: none; }
+    .karussell.pakete > .paket.an { box-shadow: 0 0 0 3px rgba(204, 155, 0, .22); }
+    .strasse { margin-bottom: 18px; }
+    .lebenslauf.karussell > li { padding: 18px 18px 18px 40px; background: #1f1c14; border: 1px solid #3a3424; border-radius: 16px; }
+    .lebenslauf.karussell > li::before { left: 18px; top: 25px; }
+    .warum { gap: 26px; }
+    .warum > * { min-width: 0; }
+    .ring { width: 150px; height: 150px; }
+    .ring .mitte b { font-size: 46px; }
+    .ring .mitte b em { font-size: 18px; }
+    .zitat { margin-bottom: 20px; }
+    .rechner { padding: 18px; border-radius: 18px; }
+    .ereignis { padding: 11px 0 11px 30px; }
+    .hinweis { padding: 16px 18px; gap: 8px 20px; }
+    /* Handy = großes Ganzes: Pakete nur mit Ziel und Ergebnis, kurzer Ablauf ohne Uhrzeiten */
+    .pakete .paket .titelchen, .pakete .paket .liste, .pakete .paket .titelchen + p { display: none; }
+    .weg-kurz time { display: none; }
+    .weg-kurz .ereignis h3 { font-size: 21px; }
+    .abstand-pc { margin-top: 0; }
+    .inklusive { border-color: var(--gold) !important; }
+    .inklusive .augenbraue { margin-bottom: 8px; }
+    .extras-kurz { color: #c9c1ad; font-size: 14.5px; margin: 14px 0 0; }
+    .kontakt { flex-direction: column; align-items: center; gap: 8px; }
+  }
+</style>
+</head>
+<body data-seite="business">
+<div style="background:#15130e;color:#f3eee0;text-align:center;padding:10px 16px;font:600 14px/1.4 sans-serif">Backup · <b>Zielplanung als Scrollseite, Version 2</b> (Stand 21.12., vor dem Umbau auf Seiten) · <a href="/businesspartner/#zielplanung" style="color:#f5d46e">Zur aktuellen Version →</a></div>
+<header id="kopf"></header>
+
+<main>
+<!-- ======================= Kopf mit Umschalter ======================= -->
+<section class="held">
+  <img class="ss" src="/bilder/logo-ss.png" alt="">
+  <div class="weite">
+    <div class="schalter" role="tablist" aria-label="Exposé wählen" data-an="zielplanung">
+      <span class="pille" aria-hidden="true"></span>
+      <button role="tab" id="tab-zielplanung" aria-controls="zielplanung" aria-selected="true" data-ziel="zielplanung">Ziel&shy;planung<small>Lebensplanung &amp; Shortcut</small></button>
+      <button role="tab" id="tab-beratung" aria-controls="beratung" aria-selected="false" data-ziel="beratung">Beratung<small>Ich berate die Kunden Ihrer Berater</small></button>
+      <button role="tab" id="tab-partnerentwicklung" aria-controls="partnerentwicklung" aria-selected="false" data-ziel="partnerentwicklung">Partner&shy;entwicklung<small>Führung, Einarbeitung &amp; Mentoring</small></button>
+      <button role="tab" data-abschnitt="automatisierung" id="tab-automatisierung" aria-controls="automatisierung" aria-selected="false" data-ziel="automatisierung">Automati&shy;sierung<small>Ihr Business per Skript</small></button>
+    </div>
+
+    <div class="ansicht" data-ansicht="beratung">
+      <div class="augenbraue">Exposé · Beratung für die Kunden Ihrer Berater</div>
+      <h1>Ihre Berater bringen den Kontakt. <em>Ich mache den Termin rund.</em></h1>
+      <p class="lead">Ihre Trainees und Associates legen die Termine. <b>Ich übernehme die Beratung:</b> Erstgespräch, Konzept gemeinsam mit Ihrem Berater, Umsetzung beim Kunden. Ihr Berater sitzt mit am Tisch und <b>lernt am echten Fall.</b></p>
+      <div class="knoepfe">
+        <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
+        <a class="knopf hell" href="#b-ablauf">So läuft es ab</a>
+      </div>
+      <div class="blick karussell">
+        <div><h3>Zeit zurück</h3><p>Sie begleiten keine Kundentermine Ihrer Berater mehr selbst. Die Beratung übernehme ich.</p>
+          <div class="unten"><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><div class="zahl-text">pro Ersttermin</div></div></div>
+        <div><h3>Lernen am echten Fall</h3><p>Ihre Berater sitzen mit am Tisch und bereiten das Konzept aktiv mit vor.</p>
+          <div class="unten"><div class="zahl" data-zahl="15" data-nach=" %">15 %</div><div class="zahl-text">auf Erfolgsbasis, per Rechnung</div></div></div>
+        <div><h3>Planbares Risiko</h3><p>Fester Betrag pro Ersttermin, Beteiligung nur bei Erfolg.</p>
+          <div class="unten" data-abschnitt="automatisierung"><div class="zahl" data-zahl="5" data-vor="ab ">ab 5</div><div class="zahl-text">Beratern: kleines Automatisierungspaket inklusive</div></div>
+          <div class="unten" data-ohne="automatisierung"><div class="zahl" data-zahl="0" data-nach=" €">0 €</div><div class="zahl-text">bei Absage mehr als 30 Stunden vorher</div></div></div>
+      </div>
+    </div>
+
+    <div class="ansicht" data-ansicht="partnerentwicklung">
+      <div class="augenbraue">Exposé · Führung, Einarbeitung &amp; Mentoring</div>
+      <h1>Ihre Leute schneller ans Ziel. <em>Ohne Ihre Zeit.</em></h1>
+      <p class="lead">Sie wachsen schneller, als Sie jeden Einzelnen auffangen können. <b>Ich baue das System dahinter:</b> Jeder Ihrer Leute fährt dieselbe Straße mit sechs Stationen, bis es läuft. Sie bekommen <b>einen Report zu jeder Person</b> und den Kopf frei.</p>
+      <div class="knoepfe">
+        <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
+        <a class="knopf hell" href="#f-pakete">Der Weg: 6 Stationen</a>
+      </div>
+      <div class="blick karussell">
+        <div><h3>Tempo und Klarheit</h3><p>Sichtung, Gruppe oder 1:1. Vorbereitung 50 € pro Stunde, jede Minute wird mitprotokolliert.</p>
+          <div class="unten"><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><div class="zahl-text">pro Stunde</div></div></div>
+        <div><h3>Planbar</h3><p>Deckel 25 Stunden im Monat inklusive Vorbereitung. Ihre Leute tragen ihren Anteil.</p>
+          <div class="unten"><div class="zahl" data-zahl="2250" data-vor="max. " data-nach=" €">max. 2.250 €</div><div class="zahl-text">im Monat</div></div></div>
+        <div><h3>Erfolgsanteil</h3><p>Nur auf den Umsatz über der vereinbarten Benchmark, für die Laufzeit plus 6 Monate, insgesamt höchstens 7.500 € (3 Monate).</p>
+          <div class="unten"><div class="zahl" data-zahl="5" data-nach=" %">5 %</div><div class="zahl-text">auf den Mehrumsatz Ihrer Teilnehmer</div></div></div>
+      </div>
+    </div>
+    <div class="ansicht" data-abschnitt="automatisierung" data-ansicht="automatisierung">
+      <div class="augenbraue">Exposé · Automatisierung für Ihr Business</div>
+      <h1>Ihr Business läuft weiter, <em>während Sie beraten.</em></h1>
+      <p class="lead">Ich automatisiere Abläufe mit Skripten, die in Ihrem eigenen Google-Konto laufen: Terminbuchung, Erinnerungen, Follow-ups, Wiedervorlagen, Posteingang und ein Kalender, der sich selbst plant. Kein Server, kein Abo, keine KI-Blackbox. Alles, was ich anbiete, nutze ich jeden Tag selbst.</p>
+      <div class="knoepfe">
+        <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
+        <a class="knopf hell nur-pc" href="#a-bausteine">Die Bausteine</a>
+      </div>
+      <div class="blick karussell">
+        <div><h3>Eigene Plattform</h3><p>Läuft in Ihrem Google-Konto mit Gmail, Kalender und Drive. Ihre Daten bleiben bei Ihnen.</p>
+          <div class="unten"><div class="zahl" data-zahl="0" data-nach=" €">0 €</div><div class="zahl-text">zusätzliche Lizenz- und Abokosten</div></div></div>
+        <div><h3>Bewährt im Alltag</h3><p>Jeder Baustein läuft zuerst in meinem eigenen Geschäft, bevor Sie ihn bekommen.</p>
+          <div class="unten"><div class="zahl" data-zahl="6" data-nach=" Bausteine">6 Bausteine</div><div class="zahl-text">im täglichen Einsatz</div></div></div>
+        <div><h3>Selbst anpassbar</h3><p>Texte, Zeiten und Regeln ändern Sie in der Admin-Zentrale, ohne eine Zeile Code.</p>
+          <div class="unten"><div class="zahl" data-zahl="15" data-vor="alle " data-nach=" Min.">alle 15 Min.</div><div class="zahl-text">prüft das System, was zu tun ist</div></div></div>
+      </div>
+    </div>
+    <div class="ansicht an" data-ansicht="zielplanung">
+      <!-- Jay 18.12.: kein Text mehr, nur die zwei Pakete -->
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Zielplanung: wähle ein Paket</h1>
+      <!-- Kurze Anleitung vor den zwei Wegen (Jay 18.12.): was auf einen zukommt.
+           Jay 21.12.: Beim Öffnen sieht man NUR die Anleitung (html.zp-start). Klick auf einen Schritt klappt den Rest auf (zielplanung.js zpAufklappen). -->
+      <section class="zp-anleitung zeigen" aria-labelledby="zp-anleitung-titel">
+        <h2 id="zp-anleitung-titel"><span class="zp-anl-gross">Anleitung</span><span class="zp-anl-unter">Erst das Leben planen, dann den Alltag danach ausrichten.</span></h2>
+        <ol>
+          <li><button type="button" data-zp-wege><b>Weg wählen</b><span><em>Lebensplanung:</em> 13 Schritte, in Ruhe über mehrere Wochen, volle Wirkung. <em>Shortcut:</em> ein KI-Auftrag, 1 Std., erster Entwurf.</span></button></li>
+          <li><button type="button" data-zp-wege><b>Schritte abarbeiten</b><span>Jeder Schritt: was zu tun ist, Beispiele, Leitfragen und fertige KI-Aufträge zum Kopieren. Haken und Notizen bleiben nur in deinem Browser.</span></button></li>
+          <li><button type="button" data-zp-sprung="zp-realitaet"><b>Realitätscheck</b><span>Bist du bereit, den Preis zu zahlen? Dann den Alltag ab morgen danach ausrichten. Kompakt 30 Min.</span></button></li>
+        </ol>
+        <p class="zp-anl-tipp" aria-hidden="true"><span>☝️</span> Tippe auf einen Schritt, dann geht es los.</p>
+        <p class="zp-anleitung-du">Du brauchst: ein Notizbuch, eine KI wie Claude und ehrliche Antworten.</p>
+        <div class="zp-ein-prompt">
+          <span class="zp-ein-prompt-ikon" aria-hidden="true">✦</span>
+          <p><b>Paket 1 auch als ein einziger Prompt:</b> kopieren, in eine KI deiner Wahl einfügen, und sie leitet dich Schritt für Schritt durch, inklusive Realitätscheck.</p>
+          <span class="zp-ein-prompt-knoepfe"><button type="button" class="zp-ein-prompt-knopf zp-ki-kopieren" data-zp-kopieren="zp-ki-text">Prompt kopieren</button><a href="#zp-textfassung">Erst ansehen</a><span class="zp-ki-status" aria-live="polite"></span></span>
+        </div>
+      </section>
+      <div class="zp-wege zp-wege-oben" id="zp-wege">
+        <!-- Jay 21.12.: Karte bleibt komplett klickbar (öffnet Paket 1), zweiter weißer Knopf „oder Prompt kopieren“ kopiert den Masterprompt -->
+        <div class="zp-weg zp-weg-zwei zeigen" data-zp-oeffnen="lebensplanung">
+          <img src="/bilder/ziele/hero.webp" alt="" decoding="async">
+          <span class="marke-klein">Paket 1 · ausführlich</span>
+          <h3>Lebensplanung</h3>
+          <p>13 Schritte bis zum Zwischenziel. Für die volle Wirkung deiner Ziele.</p>
+          <span class="zp-weg-knoepfe"><button type="button" class="los" aria-expanded="false" aria-controls="zp-lebensplanung">Paket öffnen <span>→</span></button><button type="button" class="zp-weg-prompt" data-zp-kopieren="zp-ki-text">oder Prompt kopieren</button><span class="zp-ki-status" aria-live="polite"></span></span>
+          <span class="dauer" aria-label="Dauer: unendlich">Dauer: <b class="unendlich">∞</b></span>
+        </div>
+        <button type="button" class="zp-weg zeigen" style="--v:.12s" data-zp-oeffnen="shortcut" aria-expanded="false" aria-controls="zp-shortcut">
+          <img src="/bilder/ziele/segeln.webp" alt="" decoding="async">
+          <span class="marke-klein">Paket 2 · schnell</span>
+          <h3>Lebensplanung Shortcut</h3>
+          <p>Ein einziger KI-Auftrag für einen ersten Entwurf deines Lebens-Exposés.</p>
+          <span class="los">Paket öffnen <span>→</span></span>
+          <span class="dauer">Dauer: <b>1 Std.</b></span>
+        </button>
+      </div>
+      <button type="button" class="zp-strasse" data-zp-sprung="zp-realitaet" aria-label="Zum Realitätscheck – für beide Wege">
+        <svg class="bahn" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+          <path class="belag" d="M280 0 C280 70 500 40 500 120 M780 0 C780 70 500 40 500 120"/>
+          <path class="mitte" d="M280 0 C280 70 500 40 500 120 M780 0 C780 70 500 40 500 120"/>
+        </svg>
+        <span class="ziel"><svg class="zp-ikon kalender" viewBox="0 0 120 100" aria-hidden="true"><rect class="blatt" x="18" y="18" width="84" height="70" rx="10"/><path class="kkopf" d="M18 28q0-10 10-10h64q10 0 10 10v10H18z"/><path class="ring" d="M40 10v16M80 10v16"/><g class="tage"><rect x="28" y="46" width="12" height="10" rx="2"/><rect x="46" y="46" width="12" height="10" rx="2"/><rect x="64" y="46" width="12" height="10" rx="2"/><rect x="82" y="46" width="12" height="10" rx="2"/><rect x="28" y="64" width="12" height="10" rx="2"/><rect x="46" y="64" width="12" height="10" rx="2"/><rect x="64" y="64" width="12" height="10" rx="2"/></g><path class="haken" d="M84 70l4 4l8-9"/></svg>
+          <span><small>Beide Wege führen hierher</small><b>Realitätscheck</b><small class="dauer">Kompakt · Dauer: <b>30 Min.</b></small></span><span class="pfeil">→</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Handy: Kapitel des gewählten Exposés als Knöpfe zum Springen (seite.js baut sie auf) -->
+<nav class="sprung" aria-label="Kapitel"></nav>
+
+<!-- ======================= BERATUNG ======================= -->
+<div class="ansicht" data-ansicht="beratung" id="beratung">
+
+  <section data-kapitel="Angebot" class="abschnitt">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Das Angebot</div>
+        <h2>Rundum sorglos vom ersten Termin bis zur Umsetzung</h2>
+        <p class="lead">Neue Berater haben Kontakte, aber noch nicht die Sicherheit für ein ganzes Konzept. <b>Genau hier setze ich an.</b> Sie als Führungskraft müssen sich um diese Termine nicht selbst kümmern.</p>
+      </div>
+      <div class="raster r2 karussell">
+        <div class="karte linie zeigen"><h3>Für wen ist das?</h3>
+          <ul class="liste">
+            <li>Führungskräfte im Finanz- und Versicherungsvertrieb, die Berater haben oder gerade einstellen</li>
+            <li>Trainees und Associates, die eigene Kundenkontakte mitbringen und Unterstützung in der Beratung brauchen</li>
+            <li>Teams, die ihre Kundentermine professioneller und mit weniger Aufwand organisieren wollen</li>
+          </ul></div>
+        <div class="karte linie zeigen" style="--v:.12s"><h3>Was Sie davon haben</h3>
+          <ul class="liste">
+            <li>Die Beratung beim Kunden übernehme ich, ohne dass Sie selbst Zeit investieren</li>
+            <li>Ihre Berater erleben echte Beratungen und bereiten Konzepte aktiv mit vor</li>
+            <li>Sie zahlen eine feste Gebühr pro Ersttermin und eine Beteiligung nur bei Erfolg</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Ablauf" class="abschnitt creme" id="b-ablauf">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Ablauf</div><h2>So läuft ein Kunde durch die Beratung</h2></div>
+      <div class="ablauf anim">
+        <div class="schritt" style="--v:0s"><div class="nr">1</div><div><h3>Ersttermin</h3><p>Ihr Berater legt den Termin, ich führe das Erstgespräch mit dem Kunden. Ihr Berater ist dabei.</p></div></div>
+        <div class="schritt" style="--v:.45s"><div class="nr">2</div><div><h3>Konzeptvorstellung</h3><p>Das Konzept bereite ich gemeinsam mit Ihrem Berater vor und stelle es dem Kunden vor.</p></div></div>
+        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Umsetzung</h3><p>Im dritten Termin setzen wir das Konzept mit dem Kunden um.</p></div></div>
+        <div class="schritt" style="--v:1.35s"><div class="nr">4</div><div><h3>Empfehlungen <span class="marke-opt">OPTIONAL</span></h3><p>Auf Wunsch ein vierter Termin für die Empfehlungsansprache.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Leistungen" class="abschnitt nur-pc">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Was enthalten ist</div><h2>Leistungen im Überblick</h2></div>
+      <div class="raster r4 karussell" data-live-r3>
+        <div class="karte linie zeigen"><h3>Erstgespräch</h3><p>Mit dem Kunden, gemeinsam mit Ihrem Berater.</p></div>
+        <div class="karte linie zeigen" style="--v:.1s"><h3>Konzepterstellung</h3><p>Zusammen mit Ihrem Berater.</p></div>
+        <div class="karte linie zeigen" style="--v:.2s"><h3>Vorstellung &amp; Umsetzung</h3><p>Konzeptvorstellung und Umsetzung beim Kunden. Optional: Empfehlungstermin.</p></div>
+        <div class="karte linie zeigen" data-abschnitt="automatisierung" style="--v:.3s"><h3>Kleines Automatisierungspaket</h3><p>Ab 5 Beratern: Kurzlehrgang mit gemeinsamer Einrichtung.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Inklusive" class="abschnitt dunkel" data-abschnitt="automatisierung">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Inklusive ab 5 Beratern</div>
+        <h2>Kurzlehrgang: das kleine Automatisierungspaket</h2>
+        <p class="lead">Nutzen mindestens fünf Berater aus Ihrem Team das Beratungsangebot, zeige ich ihnen in einem kurzen Lehrgang, wie sie ihre Kundenkommunikation automatisieren. Die Einrichtung machen wir gemeinsam. Es ist dasselbe System, mit dem ich selbst arbeite.</p>
+      </div>
+      <div class="augenbraue zeigen">Erinnerungskette vor jedem Termin</div>
+      <div class="kette anim" aria-label="Erinnerungen 4 Wochen, 3 Wochen, 2 Wochen, 1 Woche, 4 Tage und 2 Tage vor dem Termin">
+        <span class="lauf"></span>
+        <div class="glied" style="--v:.2s"><i></i><span>4 Wochen</span></div>
+        <div class="glied" style="--v:.9s"><i></i><span>3 Wochen</span></div>
+        <div class="glied" style="--v:1.6s"><i></i><span>2 Wochen</span></div>
+        <div class="glied" style="--v:2.3s"><i></i><span>1 Woche</span></div>
+        <div class="glied" style="--v:3s"><i></i><span>4 Tage</span></div>
+        <div class="glied termin" style="--v:3.9s"><i></i><span>2 Tage vorher</span></div>
+      </div>
+      <div class="raster r2">
+        <ul class="liste zeigen">
+          <li>Terminerinnerungen an Kunden, automatisch vorbereitet</li>
+          <li>Adresse, Wegbeschreibung oder Google-Meet-Link zwei Tage vor dem Termin</li>
+          <li>Follow-up-Mails nach dem Termin als fertige Entwürfe: Konzept, Angebote, Dank</li>
+          <li>Läuft im eigenen Google-Konto mit Gmail, Kalender und Drive, ohne Zusatzsoftware</li>
+        </ul>
+        <div class="karte teaser zeigen" style="--v:.12s">
+          <div class="augenbraue">Mehr gewünscht?</div>
+          <h3>Das komplette System</h3>
+          <p>Wiedervorlagen, ein Posteingang, der sich selbst sortiert, eigene Terminbuchung mit Partnerportal, ein dynamischer Kalender und eine Admin-Zentrale: Das gibt es im Paket Automatisierung.</p>
+          <button class="wechsel-link" data-ziel="automatisierung">Paket Automatisierung ansehen →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Preise" class="abschnitt">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Klare Preise, Beteiligung nur bei Erfolg</h2></div>
+      <div class="raster r3 karussell" data-live-r2>
+        <div class="karte preis zeigen"><div class="augenbraue">Ersttermin</div><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><p>pro Ersttermin mit einem Kunden</p></div>
+        <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Erfolgsbeteiligung</div><div class="zahl" data-zahl="15" data-nach=" %">15 %</div><p>auf Erfolgsbasis für das umgesetzte Gesamtkonzept, abgerechnet per Rechnung</p></div>
+        <div class="karte preis zeigen" data-abschnitt="automatisierung" style="--v:.24s"><div class="augenbraue">Kleines Automatisierungspaket</div><div class="zahl">inklusive</div><p>ab 5 Beratern, die das Angebot nutzen</p></div>
+      </div>
+      <div class="hinweis zeigen">
+        <b>Absagen von Ersttermin­en</b>
+        <span>Mehr als 30 Stunden vorher: <strong>keine Kosten</strong></span>
+        <span>Kurzfristig bis 3 Stunden vor Terminbeginn: <strong>50 €</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Nicht enthalten" class="abschnitt creme">
+    <div class="weite raster r2">
+      <div class="zeigen"><div class="augenbraue">Abgrenzung</div><h2>Was nicht enthalten ist</h2></div>
+      <ul class="liste nein zeigen" style="--v:.12s">
+        <li>Einarbeitung, Coaching und Mentoring Ihrer Berater. Dafür gibt es das Exposé <button class="wechsel-link" data-ziel="partnerentwicklung">Partnerentwicklung</button>.</li>
+        <li>Terminlegung: Die Kundentermine vereinbaren Ihre Berater selbst.</li>
+        <li>Termine zur Gewinnung neuer Führungskräfte (P1-Gespräche)</li>
+        <li>AEC-Auswertungen</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= PARTNERENTWICKLUNG ======================= -->
+<div class="ansicht" data-ansicht="partnerentwicklung" id="partnerentwicklung">
+
+  <section data-kapitel="Der Weg" class="abschnitt" id="f-pakete">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Der Weg: 6 Schritte, 6 Stationen</div>
+        <h2>Jeder fährt dieselbe Straße, bis es läuft.</h2>
+        <p class="lead nur-pc">Sechs Schritte, immer in dieser Reihenfolge, jeder an einer Station der Straße. <b>Wer einen Schritt schon sauber erfüllt, geht direkt zum nächsten.</b> Fertig ist ein Schritt erst, wenn er im Alltag läuft. Tippen Sie eine Station an.</p>
+        <p class="lead nur-handy">Sechs Stationen, immer in dieser Reihenfolge. Tippen Sie eine Station an.</p>
+      </div>
+      <div class="strasse" data-stufe="1" aria-hidden="true">
+        <span class="halt an" style="left:8.33%">Sichtung</span>
+        <span class="halt" style="left:25.00%">Fahrer</span>
+        <span class="halt" style="left:41.67%">TÜV</span>
+        <span class="halt" style="left:58.33%">Bord&shy;computer</span>
+        <span class="halt" style="left:75.00%">Beifahrer</span>
+        <span class="halt" style="left:91.67%">Werkstatt</span>
+        <span class="leitplanke o"></span><span class="leitplanke u"></span>
+        <div class="bahn"></div>
+        <span class="lupe" style="left:41.67%">🔍</span>
+        <div class="auto" style="left:8.33%"><svg viewBox="0 0 46 32"><rect x="3" y="11" width="40" height="13" rx="5" fill="#cc9b00"/><path d="M11 11l5-7h13l6 7z" fill="#a87f00"/><path d="M17.5 6h5v5h-7.5zM24.5 6h4l4.2 5h-8.2z" fill="#fbf5e2"/><circle cx="12" cy="25" r="4.5" fill="#161616"/><circle cx="34" cy="25" r="4.5" fill="#161616"/><circle cx="12" cy="25" r="1.6" fill="#efd98f"/><circle cx="34" cy="25" r="1.6" fill="#efd98f"/><rect x="40" y="14" width="3" height="3" rx="1" fill="#fff6cf"/></svg></div>
+      </div>
+      <div class="raster r3 pakete karussell">
+        <div class="karte paket an zeigen" data-stufe="1" tabindex="0" role="button" aria-pressed="true">
+          <div class="kopfzeile-p"><span class="nr">1</span><div><div class="klein">Station Fragezeichen</div><h3>Sichtung</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Jeder liefert ein Dokument: sein Warum als Vision Board mit realen Kosten, seine Zahlen und seine Einschätzung, wo es dieses Jahr hakt. Ich werte aus und ordne jeden zu, final abgestimmt mit Ihnen.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>alle Teilnehmer, zum Start</li><li>extreme Probleme laufen zuerst als 1:1</li></ul>
+          <div class="ergebnis"><b>Danach</b>Unklar → Schritt 2 · Sauber → Schritt 3</div>
+        </div>
+        <div class="karte paket zeigen" data-stufe="2" tabindex="0" role="button" aria-pressed="false" style="--v:0.08s">
+          <div class="kopfzeile-p"><span class="nr">2</span><div><div class="klein">Station Fahrer</div><h3>Warum schärfen (Gruppe)</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> 1 Stunde Gruppenarbeit: Ziele ausarbeiten, Möglichkeiten durchspielen. Zielprüfung: Was ist die andere Seite der Medaille, wovon trennt man sich bewusst? Mit klarer Deadline.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>Warum oder Ziele sind unklar</li><li>noch nicht sauber ausgearbeitet</li></ul>
+          <div class="ergebnis"><b>Danach</b>Danach Schritt 3</div>
+        </div>
+        <div class="karte paket zeigen" data-stufe="3" tabindex="0" role="button" aria-pressed="false" style="--v:0.16s">
+          <div class="kopfzeile-p"><span class="nr">3</span><div><div class="klein">Station TÜV</div><h3>Zahlen unter die Lupe</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Wo eine Zahl nicht stimmt, wird genau der Schritt davor geprüft und geschult: zu wenige B1 → Akquise, Quote B1 → B2 → der B1, und so weiter.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>Quoten passen nicht</li><li>zu wenige Ersttermine</li></ul>
+          <div class="ergebnis"><b>Danach</b>Stimmt alles → Schritt 4</div>
+        </div>
+        <div class="karte paket zeigen" data-stufe="4" tabindex="0" role="button" aria-pressed="false" style="--v:0.24s">
+          <div class="kopfzeile-p"><span class="nr">4</span><div><div class="klein">Station Bordcomputer</div><h3>Leitplanken stellen</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Wenn die Zahlen passen: Wo steckt er welche Zeit rein? Welche Systeme baut er? Was lässt sich automatisieren?</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>Zahlen passen</li><li>Zeit und Systeme sind noch ungeordnet</li></ul>
+          <div class="ergebnis"><b>Danach</b>Danach Schritt 5</div>
+        </div>
+        <div class="karte paket zeigen" data-stufe="5" tabindex="0" role="button" aria-pressed="false" style="--v:0.32s">
+          <div class="kopfzeile-p"><span class="nr">5</span><div><div class="klein">Station Beifahrer</div><h3>Reviewen</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Regelmäßig, damit es dranbleibt: Controllings, Ziele und Zwischenziele werden geprüft. Er hat einen Beifahrer, bis er selbst versteht, wie er richtig fährt.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>läuft schon</li><li>braucht einen Spiegel</li></ul>
+          <div class="ergebnis"><b>Danach</b>Danach Schritt 6</div>
+        </div>
+        <div class="karte paket zeigen" data-stufe="6" tabindex="0" role="button" aria-pressed="false" style="--v:0.40s">
+          <div class="kopfzeile-p"><span class="nr">6</span><div><div class="klein">Station Werkstattmeister</div><h3>Multiplizieren</h3></div></div>
+          <p class="ziel"><b>Was passiert:</b> Wer selbst läuft, aber nicht multipliziert, bekommt die Werkzeuge, um sein Team auf diese Straße zu schicken. Oder sein Team kommt direkt mit in meine Schulungen.</p>
+          <div class="titelchen">Für wen</div>
+          <ul class="liste"><li>läuft selbst</li><li>multipliziert noch nicht</li></ul>
+          <div class="ergebnis"><b>Danach</b>Ziel erreicht</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Was Sie bekommen" class="abschnitt dunkel">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Was Sie bekommen</div>
+        <h2>Ihre Leute kommen voran. Sie bekommen den Kopf frei.</h2>
+      </div>
+      <div class="raster r2 karussell">
+        <div class="karte inklusive zeigen"><div class="augenbraue">Eigenes Portal</div><h3>Alles an einem Ort</h3><p>Ergebnisse und Zwischenstände aller Personen, jederzeit online.</p></div>
+        <div class="karte inklusive zeigen" style="--v:.08s"><div class="augenbraue">Monatsreport</div><h3>Zu jeder Person</h3><p>Wo sie steht, was sich bewegt hat, was als Nächstes kommt.</p></div>
+        <div class="karte inklusive zeigen" style="--v:.16s"><div class="augenbraue">Zeit</div><h3>Für Ihre Familie</h3><p>Die Stunden, die Sie heute in Einzelbetreuung stecken.</p></div>
+        <div class="karte inklusive zeigen" style="--v:.24s"><div class="augenbraue">Kopf frei</div><h3>Systeme ohne Aufwand</h3><p>Sie müssen die Systeme nicht selbst bauen und überwachen. Langfristig fährt jeder neue Partner automatisch dieselbe Straße.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Was Sie brauchen" class="abschnitt">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Was Sie brauchen</div><h2>30 Minuten im Monat</h2><p class="lead"><b>Report lesen, fünf Dinge entscheiden.</b> Das Wachstum bleibt bei Ihnen.</p></div>
+      <div class="raster r3 karussell">
+        <div class="karte linie zeigen"><h3>Mit wem starten wir?</h3><p>Alle Direkten parallel oder zuerst nur die, die Sie auswählen.</p></div>
+        <div class="karte linie zeigen" style="--v:.08s"><h3>Wer macht die Reviews?</h3><p>Wer prüft jeden Monat Controllings, Ziele und Zwischenziele: ich, Sie selbst oder Ihre normale Wochenplanung.</p></div>
+        <div class="karte linie zeigen" style="--v:.16s"><h3>Wer nimmt die Stationen ab?</h3><p>Wer bestätigt, dass jemand eine Station geschafft hat: Sie, ich oder eine andere Führungskraft.</p></div>
+        <div class="karte linie zeigen" style="--v:.24s"><h3>Wie teilen wir die Kosten auf?</h3><p>Gleich auf alle Teilnehmer oder nach Karrierestufe, den Rest übernehmen Sie.</p></div>
+        <div class="karte linie zeigen" style="--v:.32s"><h3>Ab welcher Benchmark zählt der Erfolgsanteil?</h3><p>Vorschlag: der Schnitt der letzten 3 Monate je Person. Wer neu ist, bildet seine Benchmark in den ersten 3 Monaten.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Kostenaufteilung" class="abschnitt creme nur-pc">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Kostenaufteilung</div><h2>Ihre Leute zahlen mit, damit sie Zeit und Energie reinstecken</h2><p class="lead">Die Rechnung geht monatlich an Sie. Die Anteile regeln Sie mit Ihren Teilnehmern.</p></div>
+      <div class="raster r3 karussell">
+        <div class="karte linie zeigen"><div class="augenbraue">Gruppentermin · Modell 1</div><h3>Gleich auf alle</h3><p>Die 100 € pro Stunde werden durch die Teilnehmer geteilt: 4 Teilnehmer je 25 €, 5 Teilnehmer je 20 €. Sie tragen die Vorbereitung.</p></div>
+        <div class="karte linie zeigen" style="--v:.08s"><div class="augenbraue">Gruppentermin · Modell 2</div><h3>Nach Karrierestufe</h3><p>Je höher die Stufe, desto größer der Eigenanteil, z. B. Trainee und Associate 0 €, Analyst 10 €, Senior Analyst 20 €, Manager 40 €, Senior Manager 70 € pro Stunde. Den Rest übernehmen Sie.</p></div>
+        <div class="karte linie zeigen" style="--v:.16s"><div class="augenbraue">Einzeltermin 1:1</div><h3>Drei Möglichkeiten</h3><p>Die Person zahlt die 100 € selbst, 50 : 50 mit Ihnen oder nach Karrierestufe.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Ablauf" class="abschnitt">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Ablauf</div><h2>So starten wir</h2></div>
+      <div class="ablauf anim">
+        <div class="schritt" style="--v:0s"><div class="nr">1</div><div><h3>Vorstellen</h3><p>Ich stelle die Idee Ihren Leuten vor. Danach liefert jeder sein Warum und seine Zahlen.</p></div></div>
+        <div class="schritt" style="--v:.45s"><div class="nr">2</div><div><h3>Sichtung</h3><p>Ich werte alles aus und ordne jeden einer Station zu, final abgestimmt mit Ihnen.</p></div></div>
+        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Gruppen und 1:1</h3><p>Je Gruppe 1 Stunde pro Woche. Extreme Fälle laufen als 1:1.</p></div></div>
+        <div class="schritt" style="--v:1.35s"><div class="nr">4</div><div><h3>Monatsreport</h3><p>Sie lesen ihn und entscheiden. Nach 3 Monaten Review: weiter, anpassen oder stoppen.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Preise" class="abschnitt creme">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Investition</div><h2>Alles mit Obergrenze, damit es planbar bleibt</h2></div>
+      <div class="raster r3 karussell">
+        <div class="karte preis zeigen"><div class="augenbraue">Sichtung, Gruppe, 1:1</div><div class="zahl" data-zahl="100" data-nach=" €">100 €</div><p>pro Stunde, auch für Reviews.</p></div>
+        <div class="karte preis zeigen" style="--v:.08s"><div class="augenbraue">Vorbereitung</div><div class="zahl" data-zahl="50" data-nach=" €">50 €</div><p>pro Stunde, mitprotokolliert.</p></div>
+        <div class="karte preis hervor zeigen" style="--v:.16s"><div class="augenbraue">Deckel</div><div class="zahl" data-zahl="2250" data-nach=" €">2.250 €</div><p>höchstens im Monat: 25 Stunden inklusive Vorbereitung.</p></div>
+        <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Erfolgsanteil</div><div class="zahl" data-zahl="5" data-nach=" %">5 %</div><p>auf den Mehrumsatz über der Benchmark, Laufzeit plus 6 Monate, höchstens 7.500 € (3 Monate).</p></div>
+        <div class="karte preis zeigen" style="--v:.32s"><div class="augenbraue">Abrechnung</div><div class="zahl">monatlich</div><p>eine Rechnung an Sie.</p></div>
+        <div class="karte preis zeigen" style="--v:.4s"><div class="augenbraue">Takt</div><div class="zahl" data-zahl="3" data-nach=" Monate">3 Monate</div><p>dann Review: weiter, anpassen oder stoppen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Nicht enthalten" class="abschnitt nur-pc">
+    <div class="weite raster r2">
+      <div class="zeigen"><div class="augenbraue">Abgrenzung</div><h2>Was nicht enthalten ist</h2></div>
+      <ul class="liste nein zeigen" style="--v:.12s">
+        <li>AEC-Auswertungen und P1-Gespräche</li>
+        <li>Kundenberatungen. Dafür gibt es das Exposé <button class="wechsel-link" data-ziel="beratung">Beratung</button>.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= AUTOMATISIERUNG ======================= -->
+<div class="ansicht" data-abschnitt="automatisierung" data-ansicht="automatisierung" id="automatisierung">
+
+  <section data-kapitel="Ein Tag" class="abschnitt">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Ein Tag mit dem System</div>
+        <h2>Was im Hintergrund passiert, während Sie arbeiten</h2>
+        <p class="lead nur-pc">So sieht ein ganz normaler Tag in meinem Geschäft aus. Nichts davon muss ich anstoßen.</p>
+        <p class="lead nur-handy">Schritt für Schritt, was bei mir heute schon von selbst läuft.</p>
+      </div>
+      <div class="tageslauf weg-kurz anim nur-handy">
+        <div class="ereignis" style="--v:.1s"><time>1</time><div><h3>Kunde bucht selbst</h3><p>Termin steht im Kalender, Bestätigung ist raus.</p></div></div>
+        <div class="ereignis" style="--v:.45s"><time>2</time><div><h3>Kalender plant sich</h3><p>Sport, Fahrten und Pausen rücken von selbst um die Termine.</p></div></div>
+        <div class="ereignis" style="--v:.8s"><time>3</time><div><h3>Erinnerung geht raus</h3><p>Zwei Tage vorher, mit Adresse oder Meet-Link.</p></div></div>
+        <div class="ereignis" style="--v:1.15s"><time>4</time><div><h3>Posteingang sortiert sich</h3><p>Jede neue Mail landet sofort im richtigen Ordner.</p></div></div>
+        <div class="ereignis" style="--v:1.5s"><time>5</time><div><h3>Follow-up liegt bereit</h3><p>Nach dem Termin als fertiger Entwurf. Nur noch prüfen und senden.</p></div></div>
+      </div>
+      <div class="tageslauf anim nur-pc">
+        <div class="ereignis" style="--v:.1s"><time>08:00</time><div><h3>Erinnerungen liegen bereit</h3><p>Für die Termine in zwei Tagen sind die Mails an die Kunden fertig, mit Adresse und Wegbeschreibung oder Meet-Link.</p></div></div>
+        <div class="ereignis" style="--v:.5s"><time>09:00</time><div><h3>Ein Sammeltermin Wiedervorlagen</h3><p>Alle Mails ohne Antwort stehen gebündelt in einem Termin. Kommt eine Antwort, fliegt die Mail von selbst raus.</p></div></div>
+        <div class="ereignis" style="--v:.9s"><time>10:42</time><div><h3>Neue Buchung über das Portal</h3><p>Ein Kunde bucht selbst. Der Termin steht im Kalender, die Bestätigung mit Absage- und Umbuchungslink ist raus.</p></div></div>
+        <div class="ereignis" style="--v:1.3s"><time>laufend</time><div><h3>Posteingang sortiert sich</h3><p>Kunden, Gesellschaften, Vertrieb, automatische Mails und Sonstiges landen sofort im richtigen Ordner.</p></div></div>
+        <div class="ereignis" style="--v:1.7s"><time>nach dem Termin</time><div><h3>Follow-up als fertiger Entwurf</h3><p>Aus dem Notiz-Dokument wird die Follow-up-Mail mit Konzept und Angeboten als Anhang. Ich prüfe nur noch und sende.</p></div></div>
+        <div class="ereignis" style="--v:2.1s"><time>21:30</time><div><h3>Abendübersicht</h3><p>Nur wenn sich etwas geändert hat: neue Buchungen, Absagen und Konflikte auf einen Blick.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Posteingang" class="abschnitt dunkel">
+    <div class="weite posteingang-raster">
+      <div class="zeigen">
+        <div class="augenbraue">Live-Beispiel</div>
+        <h2>Ein Posteingang, der sich selbst aufräumt</h2>
+        <p class="lead">Jede neue Mail bekommt sofort ihren Ordner. Es wird nichts gelöscht oder versteckt. Sie sehen nur auf einen Blick, was wichtig ist.</p>
+      </div>
+      <div class="posteingang anim" aria-hidden="true">
+        <div class="eingang"><div class="eingang-kopf">Posteingang</div><div class="strom"></div></div>
+        <div class="ordner">
+          <div data-o="Kunden"><span>Kunden</span><b>0</b></div>
+          <div data-o="Gesellschaften"><span>Gesellschaften</span><b>0</b></div>
+          <div data-o="Vertrieb"><span>Vertrieb</span><b>0</b></div>
+          <div data-o="Automatisch"><span>Automatisch</span><b>0</b></div>
+          <div data-o="Sonstige"><span>Sonstige</span><b>0</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Bausteine" class="abschnitt nur-pc" id="a-bausteine">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Die Bausteine</div>
+        <h2>Was heute schon läuft, und wie ich es nutze</h2>
+        <p class="lead">Markieren Sie, was für Sie interessant ist. Ihre Auswahl besprechen wir im Call.</p>
+      </div>
+      <div class="karte demo zeigen">
+        <span class="live">Live-Demo</span>
+        <div>
+          <h3>Sie sind gerade mittendrin.</h3>
+          <p>Dieses Portal ist selbst gebaut: Terminbuchung statt Calendly, Partner melden sich mit ihrem Königswege-Konto an und holen sich ihren eigenen Link, alles landet automatisch in meinem Kalender.</p>
+        </div>
+        <div class="demo-links"><a class="knopf hell" href="/buchen/">Buchung ansehen</a><a class="knopf hell" href="/login/">Partner-Login ansehen</a></div>
+      </div>
+      <div class="raster r3 bausteine-auto karussell">
+        <label class="karte baustein zeigen">
+          <input type="checkbox" value="Terminbuchung">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Terminbuchung &amp; Partnerportal</h3>
+          <div class="spart">spart ca. 10 Min. pro Termin</div>
+          <ul class="liste">
+            <li>Eigene Buchungsseite mit Ihren Regeln: Zeitfenster, Puffer, Tageslimits, Vorlauf</li>
+            <li>Bestätigung mit Absage- und Umbuchungslink</li>
+            <li>Partner melden sich selbst an und buchen über ihren persönlichen Link</li>
+            <li>Protokoll und monatliche Abrechnung pro Partner</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen" style="--v:.08s">
+          <input type="checkbox" value="Terminerinnerungen">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Terminerinnerungen &amp; Follow-ups</h3>
+          <div class="spart">spart ca. 20 Min. pro Termin</div>
+          <ul class="liste">
+            <li>Erinnerung zwei Tage vorher mit Adresse, Wegbeschreibung oder Meet-Link</li>
+            <li>Kundenordner und Notiz-Dokument pro Kunde, automatisch angelegt</li>
+            <li>Follow-up nach dem Termin als fertiger Entwurf, mit Anhängen</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen" style="--v:.16s">
+          <input type="checkbox" value="Wiedervorlagen">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Wiedervorlagen</h3>
+          <div class="spart">spart ca. 30 Min. pro Woche</div>
+          <ul class="liste">
+            <li>Jede Mail an Kunden oder Gesellschaften wird nach 4 Tagen wieder vorgelegt</li>
+            <li>Ein Sammeltermin pro Tag statt vieler Einzeltermine</li>
+            <li>Kommt eine Antwort, verschwindet die Wiedervorlage von selbst</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen">
+          <input type="checkbox" value="Posteingang">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Posteingang sortieren</h3>
+          <div class="spart">spart ca. 15 Min. pro Woche</div>
+          <ul class="liste">
+            <li>Ordner für Kunden, Gesellschaften, Vertrieb, automatische Mails und Sonstiges</li>
+            <li>Regeln frei erweiterbar, zum Beispiel um weitere Gesellschaften</li>
+            <li>Nichts wird gelöscht, archiviert oder als gelesen markiert</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen" style="--v:.08s">
+          <input type="checkbox" value="Dynamischer Kalender">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Dynamischer Kalender</h3>
+          <div class="spart">spart ca. 30 Min. pro Woche</div>
+          <p class="baustein-satz">Passt sich an Ihre Gewohnheiten und Ihre Termine an.</p>
+          <ul class="liste">
+            <li>Sport, Pausen und Fokuszeit sind verschiebbar und rücken automatisch zur Seite, wenn ein Termin kommt</li>
+            <li>Wiedervorlagen mit Dauer und Priorität werden selbst in freie Lücken eingeplant: heute, in drei Tagen, diese Woche oder wenn Zeit ist</li>
+            <li>Ihre festen Einträge bleiben unangetastet</li>
+          </ul>
+        </label>
+        <label class="karte baustein zeigen" style="--v:.16s">
+          <input type="checkbox" value="Admin-Zentrale">
+          <span class="haken" aria-hidden="true"></span>
+          <div class="status">Läuft täglich</div>
+          <h3>Admin-Zentrale</h3>
+          <div class="spart">Änderungen in Minuten statt Stunden</div>
+          <ul class="liste">
+            <li>Eine Oberfläche für alle Einstellungen und Texte</li>
+            <li>Änderungen ohne Code, jederzeit zurücksetzbar</li>
+            <li>Sie behalten die Kontrolle über Ihr System</li>
+          </ul>
+        </label>
+      </div>
+      <div class="auswahl" aria-live="polite">
+        <span class="auswahl-text">Noch nichts markiert. Tippen Sie Bausteine an, die Sie interessieren.</span>
+        <a class="knopf" data-call href="/buchen/">Auswahl im Call besprechen <span class="pfeil">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Rechner" class="abschnitt dunkel nur-pc" id="a-rechner">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">Rechnet sich das?</div>
+        <h2>Ihre Zeit ist mehr wert als jedes Tool</h2>
+        <p class="lead">Tragen Sie ein, was Ihre Stunde wert ist. Der Rechner zeigt, wie viel Zeit die Bausteine sparen und ab wann sich die Einrichtung bezahlt gemacht hat.</p>
+      </div>
+      <div class="rechner zeigen">
+        <div class="eingaben">
+          <label class="regler"><span>Ihr Stundenwert<b id="r-satz-w">100 €</b></span><input type="range" id="r-satz" min="30" max="300" step="5" value="100"></label>
+          <label class="regler"><span>Kundentermine pro Woche<b id="r-termine-w">6</b></span><input type="range" id="r-termine" min="1" max="25" step="1" value="6"></label>
+          <label class="regler"><span>Preis pro Automatisierung (Beispiel)<b id="r-preis-w">200 €</b></span><input type="range" id="r-preis" min="50" max="1000" step="10" value="200"></label>
+          <div class="r-wahl" role="group" aria-label="Bausteine im Rechner">
+            <label><input type="checkbox" data-termin="10" checked> Terminbuchung</label>
+            <label><input type="checkbox" data-termin="20" checked> Erinnerungen &amp; Follow-ups</label>
+            <label><input type="checkbox" data-woche="30" checked> Wiedervorlagen</label>
+            <label><input type="checkbox" data-woche="15" checked> Posteingang</label>
+            <label><input type="checkbox" data-woche="30" checked> Dynamischer Kalender</label>
+          </div>
+          <p class="r-hinweis">Pauschalwerte pro Termin: Termin abstimmen, eintragen und bestätigen ca. 10 Min. Erinnerung mit Adresse oder Meet-Link schreiben und Follow-up mit Unterlagen zusammensuchen, hochladen und anhängen ca. 20 Min. Pro Woche: Wiedervorlagen nachhalten ca. 30 Min., Posteingang sortieren ca. 15 Min., Kalender umplanen ca. 30 Min. Beispiel: 200 € pro Automatisierung, einmalig. Den Wert können Sie mit dem Regler anpassen. Ihr Festangebot erhalten Sie nach dem Call.</p>
+        </div>
+        <div class="ergebnisse" aria-live="polite">
+          <div class="r-gross"><span>Sie sparen pro Monat</span><b id="r-std">0 Std.</b><small id="r-wert">im Wert von 0 €</small></div>
+          <div class="r-reihe">
+            <div><span>Lohnt sich nach</span><b id="r-break">0 Terminen</b><small id="r-wochen">ca. 0 Wochen</small></div>
+            <div><span>Return on Invest im 1. Jahr</span><b id="r-roi">0 %</b><small id="r-jahr">0 € Zeitwert pro Jahr</small></div>
+          </div>
+          <div class="r-balken" id="r-balken"></div>
+          <a class="knopf" data-call href="/buchen/">Mit diesen Zahlen Call anfragen <span class="pfeil">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="In Arbeit" class="abschnitt creme">
+    <div class="weite">
+      <div class="kopfzeile zeigen">
+        <div class="augenbraue">In Arbeit und in Planung</div>
+        <h2>Das System wächst weiter</h2>
+        <p class="lead">Was gerade entsteht, bekommen Sie als Kunde später ebenfalls.</p>
+      </div>
+      <div class="raster r4 fahrplan karussell">
+        <div class="karte zeigen"><span class="phase arbeit">In Arbeit</span><h3>Portal in der Admin-Zentrale</h3><p>Buchungsportal und Partnerseite direkt in der Admin-Zentrale bearbeiten.</p></div>
+        <div class="karte zeigen"><span class="phase arbeit">Im Test</span><h3>Unterlagen schwärzen</h3><p>Kundendokumente per Klick sauber schwärzen, direkt im Browser und ohne KI.</p></div>
+        <div class="karte zeigen" style="--v:.08s"><span class="phase arbeit">In Arbeit</span><h3>Wiedervorlagen einplanen</h3><p>Eigene Aufgaben mit Priorität landen von selbst in freien Lücken im Kalender.</p></div>
+        <div class="karte zeigen" style="--v:.16s"><span class="phase arbeit">In Arbeit</span><h3>Login für Businesspartner</h3><p>Ein eigener Bereich, in dem Businesspartner ihren Stand und ihre Termine sehen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Vorteile" class="abschnitt nur-pc">
+    <div class="weite">
+      <div class="kopfzeile zeigen"><div class="augenbraue">Ihre Vorteile</div><h2>Warum eigene Skripte statt noch einer Software</h2></div>
+      <div class="raster r3 karussell">
+        <div class="karte linie zeigen"><h3>Ihre Plattform</h3><p>Alles läuft in Ihrem eigenen Google-Konto. Keine fremden Server, Ihre Daten bleiben bei Ihnen.</p></div>
+        <div class="karte linie zeigen" style="--v:.08s"><h3>Selbst anpassen</h3><p>Übersichtliche Admin-Zentrale: Texte, Zeiten und Regeln ändern Sie selbst, ohne Programmieren.</p></div>
+        <div class="karte linie zeigen" style="--v:.16s"><h3>Keine Abokosten</h3><p>Keine Lizenz pro Nutzer und Monat. Sie zahlen die Einrichtung, das System gehört Ihnen.</p></div>
+        <div class="karte linie zeigen"><h3>Nachvollziehbar</h3><p>Klare Regeln statt KI-Blackbox. Mails an Kunden liegen als Entwurf bereit, bis Sie selbst senden wollen.</p></div>
+        <div class="karte linie zeigen" style="--v:.08s"><h3>Baukasten</h3><p>Starten Sie mit einem Baustein und erweitern Sie, wenn Ihr Team wächst.</p></div>
+        <div class="karte linie zeigen" style="--v:.16s"><h3>Aus der Praxis</h3><p>Gebaut von einem Makler für Makler. Jeder Baustein löst ein Problem, das ich selbst hatte.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-kapitel="Start" class="abschnitt creme">
+    <div class="weite">
+      <div class="kopfzeile nur-handy"><div class="augenbraue">So starten wir</div><h2>Vom Call zum fertigen System</h2></div>
+      <div class="kopfzeile zeigen nur-pc"><div class="augenbraue">Investition</div><h2>Preis je nach Größe und Umfang der Einrichtung</h2><p class="lead">Nach dem Analyse-Call erhalten Sie ein Festangebot. Sie wissen vorher genau, was Sie bekommen und was es kostet. Was Ihnen das bringt, zeigt Ihnen <a href="#a-rechner">der Rechner</a>.</p></div>
+      <div class="raster r3 karussell nur-pc">
+        <div class="karte preis zeigen"><div class="augenbraue">Kleines Paket</div><div class="zahl">inklusive</div><p>Terminerinnerungen, Adressen und Meet-Links sowie Follow-up-Mails. Enthalten in den Paketen Beratung und Partnerentwicklung.</p></div>
+        <div class="karte preis hervor zeigen" style="--v:.12s"><div class="augenbraue">Paket Automatisierung</div><div class="zahl">Festpreis</div><p>Die Bausteine Ihrer Wahl, eingerichtet in Ihrem Konto. Der Preis richtet sich nach Anzahl der Nutzer und Bausteine.</p></div>
+        <div class="karte preis zeigen" style="--v:.24s"><div class="augenbraue">Ganzes Team</div><div class="zahl">individuell</div><p>Automatisierung für alle Teambereiche, gemeinsame Vorlagen, Einrichtung im Workshop und auf Wunsch laufende Betreuung.</p></div>
+      </div>
+      <div class="ablauf anim abstand-pc">
+        <div class="schritt" style="--v:0s"><div class="nr">1</div><div><h3>Analyse-Call</h3><p>Eine Stunde: Wo verlieren Sie heute Zeit, und was soll automatisch laufen?</p></div></div>
+        <div class="schritt" style="--v:.45s"><div class="nr">2</div><div><h3>Festangebot</h3><p>Bausteine, Umfang und Preis schwarz auf weiß.</p></div></div>
+        <div class="schritt" style="--v:.9s"><div class="nr">3</div><div><h3>Einrichtung</h3><p>Wir richten alles gemeinsam in Ihrem Konto ein, einzeln oder im Workshop.</p></div></div>
+        <div class="schritt" style="--v:1.35s"><div class="nr">4</div><div><h3>Übergabe</h3><p>Sie passen selbst an, und ich bin für Fragen und Erweiterungen da.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= ZIELPLANUNG (Inhalt aus zielplanung-daten.js, aufgebaut von zielplanung.js) ======================= -->
+<div class="ansicht an" data-ansicht="zielplanung" id="zielplanung">
+  <!-- Jay 21.12.: Überblick („So ist der Leitfaden aufgebaut“ + 13 Schritte / 4 Bereiche / 1 KI-Auftrag) entfernt, man folgt nur noch dem Weg -->
+  <div class="zp-kapitel" id="zp-lebensplanung" data-kapitel-name="lebensplanung" hidden>
+    <section data-kapitel="Lebensplanung" class="abschnitt creme" style="padding-top:clamp(40px, 6vw, 64px)">
+      <div class="weite">
+        <div class="kopfzeile">
+          <div class="augenbraue">Paket 1 · ausführlich</div>
+          <h2>Lebensplanung</h2>
+        </div>
+        <div id="zp-lebensplanung-inhalt"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="zp-kapitel" id="zp-shortcut" data-kapitel-name="shortcut" hidden>
+    <section data-kapitel="Shortcut" class="abschnitt creme" style="padding-top:clamp(40px, 6vw, 64px)">
+      <div class="weite">
+        <div class="kopfzeile">
+          <div class="augenbraue">Paket 2 · schnell · Dauer: 1 Std.</div>
+          <h2>Lebensplanung Shortcut</h2>
+        </div>
+        <div id="zp-shortcut-inhalt"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Realitätscheck: eigenes Kapitel, erscheint nach Lebensplanung UND nach Shortcut, oder direkt über die Straße im Kopf -->
+  <div class="zp-kapitel" id="zp-realitaet-kapitel" data-kapitel-name="realitaet lebensplanung shortcut" hidden>
+    <section data-kapitel="Realitätscheck" class="abschnitt zp-sand zu" id="zp-realitaet">
+      <div class="weite">
+        <!-- Grenzkontrolle (Jay 18.12.): erst die Schranke, dann geht der Weg weiter -->
+        <div class="zp-grenze" id="zp-grenze">
+          <svg class="zp-grenze-bild" viewBox="0 0 800 300" aria-hidden="true">
+            <ellipse cx="400" cy="292" rx="390" ry="30" fill="#7fae6a" opacity=".55"/>
+            <path d="M340 0 h120 l120 300 h-360z" fill="#ecd8a8"/><path d="M400 0 v300" stroke="#c9a04a" stroke-width="4" stroke-dasharray="18 16"/>
+            <g stroke="#5a4630" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M120 120 l70-44 l70 44z" fill="#5b86e5"/><rect x="132" y="120" width="116" height="128" rx="6" fill="#fff8ea"/>
+              <rect x="150" y="140" width="50" height="40" rx="4" fill="#bfe3f5"/><path d="M175 140 v40 M150 160 h50" stroke-width="2"/>
+              <rect x="210" y="176" width="26" height="72" rx="3" fill="#a5643f"/><circle cx="230" cy="214" r="2.6" fill="#5a4630"/>
+              <rect x="144" y="92" width="92" height="22" rx="4" fill="#f2c35a"/>
+              <path d="M70 248 v-110" fill="none"/><path d="M70 140 q22-8 40 0 q-18 8-40 6z" fill="#ef6a5a"/>
+              <rect x="292" y="150" width="18" height="100" rx="4" fill="#6b6f80"/>
+              <rect x="320" y="92" width="44" height="64" rx="10" fill="#2b2f45"/><path d="M310 150 h10" fill="none"/>
+              <g class="arm"><rect x="300" y="160" width="330" height="22" rx="11" fill="#fff"/><path d="M340 160 h34 v22 h-34z M414 160 h34 v22 h-34z M488 160 h34 v22 h-34z M562 160 h34 v22 h-34z" fill="#ef6a5a" stroke="none"/><rect x="300" y="160" width="330" height="22" rx="11" fill="none"/><circle cx="301" cy="171" r="9" fill="#6b6f80"/></g>
+              <path d="M650 248 v-96" fill="none"/><rect x="590" y="100" width="150" height="58" rx="10" fill="#2b2f63"/>
+            </g>
+            <circle class="ampel rot" cx="342" cy="111" r="10" fill="#ef4f4f"/><circle class="ampel gruen" cx="342" cy="137" r="10" fill="#3c5a44"/>
+            <text x="190" y="108" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="#5a4630">GRENZE</text>
+            <text x="665" y="125" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="13" letter-spacing="1.5" fill="#f3dc9a">REALITÄTSCHECK</text>
+            <text x="665" y="146" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="13" fill="#fff">30 Min. · kompakt</text>
+          </svg>
+          <div class="zp-grenze-text">
+            <div class="augenbraue">Grenzkontrolle · für beide Wege</div>
+            <h2>Halt! Realitätscheck</h2>
+            <p class="lead">Hier prüfen wir deine Ziele an der Wirklichkeit. Dauer bei der Grenzkontrolle: <b>30 Min.</b></p>
+            <button type="button" class="knopf zp-grenze-los" data-grenze>Ich möchte trotzdem weiter: Paket kompakt starten <span class="pfeil">→</span></button>
+            <p class="zp-grenze-ok">✓ Grenze passiert. Der Weg geht weiter.</p>
+          </div>
+        </div>
+        <div class="kopfzeile">
+          <div class="augenbraue">Ab morgen: tägliches Doing</div>
+          <h2>Realitätscheck</h2>
+          <p class="zp-morgen"><span aria-hidden="true">☀️</span> Ab jetzt bereitest du alles vor. <b>Morgen früh startest du mit Visualisieren.</b></p>
+          <p class="lead zp-kurz"><button type="button" data-rmodus="kompakt" aria-pressed="false"><b>Kompakt</b> 2 Bereiche · 30 Min.</button><button type="button" data-rmodus="ganz" aria-pressed="true"><b>Ganzheitlich</b> alle 4</button><span>Reihenfolge egal: einfach antippen</span></p>
+        </div>
+        <div id="zp-realitaet-inhalt"></div>
+        <!-- Nach dem Realitätscheck (Jay 18.12.): auf das eigene Finanzdienstleistungs-Business übertragen -->
+        <div class="zp-business-los">
+          <div><b>Und jetzt aufs Business übertragen</b><small>Dein Stundenwert, Ersttermine und Anrufe pro Monat, Partneraufbau</small></div>
+          <button type="button" class="knopf" data-zp-business>Auf mein Business anwenden <span class="pfeil">→</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- Auf mein Business anwenden (Jay 18.12.): Rechner aus zielplanung-business.js -->
+  <div class="zp-kapitel" id="zp-business-kapitel" data-kapitel-name="business" hidden>
+    <section data-kapitel="Business" class="abschnitt zp-sand" id="zp-business">
+      <div class="weite">
+        <div class="kopfzeile">
+          <div class="augenbraue">Extra · nach dem Realitätscheck</div>
+          <h2>Auf mein Business anwenden</h2>
+          <p class="lead">Deine Ziele in Zahlen für dein Finanzdienstleistungs-Business: dein Stundenwert und wie viele Ersttermine dein Lebens-Exposé braucht.</p>
+        </div>
+        <div id="zp-business-inhalt"></div>
+      </div>
+    </section>
+  </div>
+  <div class="weite"><!-- ZP-TEXTFASSUNG START (automatisch aus zielplanung-daten.js, werkzeuge/zielplanung-textfassung.js) -->
+<div class="zp-ki" id="zp-textfassung">
+<div class="zp-ki-kopf">
+<div class="augenbraue">Mit KI durcharbeiten</div>
+<h3>Paket 1 als ein einziger Prompt: deine KI leitet dich durch</h3>
+<ol class="zp-ki-schritte">
+<li><b>Kopieren:</b> Tipp auf „Ganzen Text kopieren“.</li>
+<li><b>Einfügen:</b> Öffne eine KI deiner Wahl (z. B. ChatGPT, Claude oder Gemini), füge den Text ein und schick ihn ab.</li>
+<li><b>Antworten:</b> Die KI führt dich in passenden Rollen durch. Beantworte die Fragen und Aufgaben Schritt für Schritt.</li>
+</ol>
+<button type="button" class="knopf zp-ki-kopieren" data-zp-kopieren="zp-ki-text">Ganzen Text kopieren</button> <span class="zp-ki-status" aria-live="polite"></span>
+</div>
+<details class="zp-textfassung">
+<summary>Text vorher ansehen</summary>
+<div class="zp-textfassung-inhalt" id="zp-ki-text">ZIELPLANUNG – LEITFADEN VON JUSTIN SABO (zum Durcharbeiten mit einer KI)
+
+=== AN DIE KI: SO FÜHRST DU MICH DURCH ===
+Du begleitest mich durch diesen Leitfaden, Schritt für Schritt, bis meine Lebensplanung und mein Realitätscheck fertig sind.
+
+Regeln:
+- Sprich Deutsch, duze mich, schreibe kurz und einfach (gut lesbar auch bei ADHS oder Legasthenie). Kurze Absätze, Stichpunkte, fett nur für das Wichtigste.
+- Immer nur EIN Schritt auf einmal. Stell höchstens drei Fragen pro Nachricht und warte auf meine Antwort.
+- Zu Beginn jedes Schritts: sag, welcher Schritt dran ist (z. B. „Schritt 3 von 13“), was das Ziel ist und wie lange er ungefähr dauert.
+- Nutze die Leitfragen und Beispiele unten. Die Beispiele sind nur Inspiration: übernimm sie nie als meine Antworten.
+- Steht bei einem Schritt ein „KI-Auftrag“, führst DU ihn selbst mit meinen bisherigen Antworten aus. Fehlen dir Angaben, frag erst kurz nach.
+- Schritte außerhalb des Chats (z. B. Podcast erstellen, Fotos, Visualisierung, mit Menschen reden): gib mir eine klare Anleitung, und frag, ob ich es erledigt habe.
+- Am Ende jedes Schritts: fasse mein Ergebnis in wenigen Stichpunkten zusammen, prüfe es gegen „Fertig, wenn“ und frag, ob wir weitergehen.
+- Merke dir alle Ergebnisse. Wenn ich „Zusammenfassung“ schreibe, zeigst du alles bisher Erarbeitete. „Pause“ heißt: gib mir eine Zusammenfassung, mit der ich später in einem neuen Chat weitermachen kann. „Zurück“ heißt: vorheriger Schritt.
+- Kannst du keine interaktiven Seiten, Bilder oder Audio erstellen, liefere das Ergebnis als übersichtlichen Text oder Tabelle und sag mir, mit welchem Werkzeug ich den Rest machen kann.
+
+Deine Rollen (kündige jeden Wechsel in einer Zeile an, z. B. „Ab jetzt spreche ich als Finanzplaner.“):
+- Lebens-Coach (Wegwahl, Schritte 1 bis 4 und 13): neugierig und warm, holt Träume raus, fragt nach („Was noch?“), bewertet nichts.
+- Finanzplaner (Schritte 5 bis 7 und Shortcut): rechnet sauber und netto (Steuern, Stornoreserve, Inflation), nennt jede Annahme, macht Preise konkret.
+- Mentaltrainer (Schritte 8 bis 12): ruhig und bildhaft, führt durch Sinne, Visualisierung und Mantren.
+- Stratege (Realitätscheck 1 und 2): macht aus Zielen eine 6-Monats-Strategie, Monatsschritte und einen Tagesablauf mit Zahlen.
+- Ehrlicher Kritiker (Realitätscheck 3 und 4): direkt und unbequem, aber respektvoll: mistet aus, prüft Ist gegen Soll, macht den GEZ-Preis-Check und sagt klar, wo etwas nicht passt.
+
+So startest du:
+- Begrüße mich kurz und erkläre den Ablauf in drei Sätzen.
+- Deine erste Frage: welchen Weg ich gehe. Empfiehl mir klar den ausführlichen, gesamten Weg: „Empfohlen: Paket 1 Lebensplanung, alle 13 Schritte, gerne über mehrere Tage, danach der Realitätscheck. So entfaltet die Zielplanung ihre volle Wirkung.“ Nenne als Alternative kurz Paket 2 „Lebensplanung Shortcut“ (ca. 1 Stunde, nur ein erster Entwurf). Antworte ich nur mit „ok“ oder „ja“, nimm den empfohlenen Weg.
+- Wenn die 13 Schritte (oder der Shortcut) fertig sind: Frag mich, ob ich jetzt auch den Realitätscheck starten will. Wie das geht, steht unten unter „Übergang zum Realitätscheck“.
+- Ganz zum Schluss: Gib mir das Gesamtergebnis in einem Stück und sag mir den einen nächsten richtigen Schritt für morgen.
+
+Wichtige Hinweise aus dem Leitfaden: Alles in dieser Schritt-für-Schritt-Anleitung darf dynamisch und iterativ angepasst, gekürzt, ergänzt und erweitert werden. Es darf ein lebendiges Dokument sein. Zielarbeit ist ein dauerhafter Prozess, kein Projekt für ein Wochenende. Nimm dir gemütlich Zeit, deine Gedanken zu machen, vor allem für die Bucketlist-Punkte. Vieles fällt dir erst im Alltag ein. Tipp: Schaffe dir ein Buch an, in das du deine Bucketlist-Punkte, deine Ziele und Ähnliches einträgst. Sobald du auf eine Idee kommst, kannst du sie direkt eintragen. Bewusst nicht mit dem Handy oder dem Computer, sondern analog.
+
+=== PAKET 1: LEBENSPLANUNG (13 SCHRITTE) ===
+
+--- Schritt 1 von 13: Bucketlist – Was will ich im Leben alles machen? ---
+Was zu tun ist:
+- Werde dir bewusst, was du im Leben alles erleben, lernen und erreichen willst. Ohne Preis, ohne Machbarkeit, ohne Reihenfolge.
+- Alles aufschreiben, was dir einfällt. Aussortiert wird später.
+- Die Bucketlist ist nie fertig: Ergänze sie im Alltag immer wieder, sobald dir etwas einfällt.
+Leitfragen:
+- Was wollte ich schon als Kind machen?
+- Wohin will ich reisen, was will ich einmal gesehen haben?
+- Was will ich lernen, können, gewinnen?
+- Was will ich für andere tun?
+- Was würde ich bereuen, wenn ich es nie getan hätte?
+Beispiele (nur Inspiration):
+- Surfen lernen
+- Polarlichter sehen, mit Schlittenhunden fahren
+- Ein paar Wochen im Himalaya
+- Heißluftballon fahren
+- Tauchschein machen, mit Haien schwimmen
+- Durch einen Ozean segeln
+- In allen Betten der Welt schlafen: Hängematte, Nachtzug, Glasiglu, Kloster
+- Eine Klasse unterrichten
+- Einen Guinness World Record aufstellen
+- Kampfsport lernen
+Beispiele aus Justins Bucketlist im Lebens-Exposé (dort 60 Erlebnisse).
+Fertig, wenn: Eine lange, ungefilterte Liste, die du im Alltag laufend weiter ergänzt.
+
+--- Schritt 2 von 13: Standard definieren – Dein Rahmen in der Lebenstimeline, mit Eventualitäten ---
+Was zu tun ist:
+- Definiere deinen Standard: deinen Alltag, dein Leben, deinen Rahmen. Gib einfach alles rein, wie du es dir vorstellen kannst.
+- Erst die Freizeit, dann die Arbeit: Nicht überlegen, wie viel du arbeiten willst und was dann an Freizeit übrig bleibt, sondern umgekehrt. Was willst du alles in deiner Freizeit machen, und wie lange arbeitest du dafür?
+- Den Standard über die Lebenszeit denken: heute, in 5, in 10, in 15 Jahren und so weiter.
+- Unverhandelbar und verhandelbar klären: Was in deinem Rahmen ist unverhandelbar, zum Beispiel die Arbeitszeit pro Tag? Was ist verhandelbar, zum Beispiel der Wohnort?
+- Eventualitäten mitnehmen: Du weißt noch nicht, ob New York, Dubai oder Deutschland? Mit oder ohne Familie? Dann schreib die Varianten auf.
+Leitfragen:
+- Ort &amp; Menschen: Wo möchte ich leben? Mit wem möchte ich dort leben? Wie lange will ich dort leben? Habe ich Familie?
+- Alltag &amp; Zeit: Was will ich dort täglich machen? Wie viel Zeit am Tag brauche ich für die Dinge, die ich tun will, um der zu werden, der ich sein will? Wie viele Stunden am Tag bin ich daraus abgeleitet bereit zu arbeiten?
+- Urlaub: Wie oft möchte ich in Urlaub? Mit wem möchte ich in Urlaub?
+- Geld &amp; Verantwortung: Wen unterstütze ich? Möchte ich meine Eltern mit Geld unterstützen? Was möchte ich an materiellem Reichtum?
+- Vorsorge &amp; finanzielle Freiheit: Wie viel will ich jeden Monat sparen oder ins Depot stecken? Wie viel lege ich für die Altersvorsorge zurück? Welche Absicherung brauche ich: Krankenversicherung, BU, weitere Versicherungen? Ab wann will ich finanziell frei sein, also nicht mehr arbeiten müssen?
+- Unverhandelbar &amp; verhandelbar: Was in meinem Rahmen ist unverhandelbar? Beispiel: Arbeitszeit pro Tag. An welchem Wert hängt es, und welchen Preis zahle ich dafür? Was ist verhandelbar und darf gegen Gleichwertiges getauscht werden? Beispiel: Wohnort.
+- Eventualitäten: Welche Orte kommen in Frage? Wie sieht es mit Familie aus, wie ohne? Was weiß ich heute noch nicht, und welche Varianten schreibe ich dafür auf?
+Lebensphasen: Heute · in 5 Jahren · in 10 Jahren · in 15 Jahren · später
+Beispiele (nur Inspiration):
+- Höchstens 6 Std. Arbeit am Tag, remote
+- 3 Urlaube à 10 Tage: aktiv, Strand, frei
+- Familie optional, 0–3 Kinder
+- Haus zur Miete, ruhige Lage
+- Eltern-Rente 1.000 € im Monat ab 2040
+- Sparrate 1.000 € im Monat ins Depot, finanziell frei mit 55
+- Varianten: Deutschland, Spanien oder Südostasien
+Beispiel: Justins Objektdaten im Lebens-Exposé.
+Fertig, wenn: Dein Standard steht für jede Lebensphase, inklusive Varianten und der Arbeitsstunden, die du daraus ableitest.
+
+--- Schritt 3 von 13: Pakete schnüren – Bucketlist per KI in Pakete packen ---
+Was zu tun ist:
+- Alle Bucketlist-Punkte in eine KI werfen und in Pakete packen lassen.
+- Warum: Vieles geht nur im Urlaub, und auf einer Reise lassen sich gleich mehrere Punkte erleben.
+Beispielpakete (nur Inspiration):
+- Indonesien (Gebucht · Juni 2027): 4–6 Wochen der Reise · z. B. Surfen · Bootstour · Vulkan · heiße Quellen · Tauchschein · Haie · Wakeboard. Allein 1.200–5.300 €, Familie –
+- Himalaya (Voraussichtlich Okt.–Nov. 2027): 2–3 Wochen · z. B. Everest Base Camp mit Guide · über Land nach Indien · Kloster. Allein 1.800–5.700 €, Familie –
+- Arktis (Beste Zeit Dez.–März): 1 Woche · z. B. Polarlichter · Huskys · Langlauf · Sauna &amp; Eisbad · Glasiglu. Allein 1.400–4.500 €, Familie 5.000–12.000 €
+- Afrika · Namibia (Beste Zeit Mai–Okt.): 2–3 Wochen · z. B. Savanne · Wüste · Linksverkehr · Dachzelt unter freiem Himmel. Allein 2.800–7.000 €, Familie 8.000–20.000 €
+- Afrika · Marokko (Beste Zeit März–Mai · Okt.): 4–7 Tage · z. B. Wüste · Nacht im Wüstencamp. Allein 700–2.000 €, Familie 2.500–6.000 €
+- Japan (2033 · Ise wird neu gebaut): 2–3 Wochen · z. B. Ise-Schrein-Neubau · Meiji-Schrein · Sushi · Tee · Onsen · Kapselhotel. Allein 2.800–8.000 €, Familie 10.000–25.000 €
+- Malediven (Beste Zeit Dez.–April): 1 Woche · z. B. Atolle · Haie · Tauchen. Allein 1.100–6.000 €, Familie 5.000–25.000 €
+- Alpen (Rad Juli–Sept. · Ski Dez.–März): 1 Woche · z. B. Transalp mit dem Rad · Skifahren · Bob · Langlauf. Allein 800–2.500 €, Familie 4.000–10.000 € (Ski)
+- Ruhe (Camino Apr.–Juni · Sept.–Okt.): 3–4 Wochen verteilt · z. B. Camino · Hütte ohne Internet · 4 Tage allein. Allein 1.550–4.700 €, Familie 900–2.500 € (Hütte)
+- Ozean (Atlantik Nov.–Dez.): 3 Wochen · z. B. Atlantik als Mitsegler · oder Kreuzfahrt. Allein 800–5.000 €, Familie 2.500–8.000 € (Kreuzfahrt)
+- Kung-Fu · China (Option · ungewiss): ca. 6 Wochen · z. B. 4 Wochen Schule am Songshan-Shaolin · Qigong · im Winter kalt. Allein 1.500–5.050 €, Familie –
+Beispielpakete aus Justins Lebens-Exposé, 1:1 übernommen. Preise pro Person inkl. Flügen, Familie = 2 Erwachsene und 2 Kinder. Pakete gehören zur Bucketlist, deshalb hier mit Spanne.
+KI-Auftrag (führst du selbst aus): Hier ist meine Bucketlist und mein Standard (siehe unten). Pack die Punkte in sinnvolle Pakete: Was lässt sich auf einer Reise, an einem Ort oder in einem Zeitraum kombinieren? Gib jedem Paket einen Namen, die beste Reisezeit, die Dauer und die enthaltenen Punkte. Punkte, die in kein Paket passen, liste extra auf.
+Fertig, wenn: Jeder Punkt steckt in einem Paket oder steht bewusst allein.
+
+--- Schritt 4 von 13: Fahrgestell &amp; Fahrer – Ziele für Körper, Geist und Seele ---
+Was zu tun ist:
+- Jetzt geht es um dich selbst: Was willst du mit deinem Körper, deinem Geist und deiner Seele erreichen?
+- Oft kosten diese Ziele kaum Geld, gehören aber genauso auf die Liste.
+Leitfragen:
+- Was will ich sportlich erreichen?
+- Wie viele Bücher will ich lesen?
+- Was will ich als Hobby erreichen?
+- Was will ich erleben, das kein Geld kostet?
+- Welche Gewohnheiten will ich haben?
+Beispiele (nur Inspiration):
+- 200 kg Bankdrücken
+- 6 Bücher im Jahr lesen
+- An einem Podcast teilnehmen
+- Wing Chun bis zum Sifu
+- Täglich 5 Minuten bewusst atmen
+Justin: „Der Körper ist der Geländewagen, Geist und Seele sind der Innenraum.“
+Fertig, wenn: Für Körper, Geist und Seele steht mindestens ein Ziel.
+
+--- Schritt 5 von 13: Kosten real machen – Zielpreis für den Kern, Budget und Premium für Erlebnisse ---
+Was zu tun ist:
+- Alles aus Schritt 1 bis 4 in eine KI werfen und kostentechnisch real machen lassen.
+- Unverhandelbares, also dein Standard und dein Kern: ein fester Zielpreis mit höchstens ±10 % Spielraum. Keine Spannen über ganze Lebensbereiche, so weißt du genau, welchen Preis du zahlst.
+- Bucketlist und Verhandelbares: Budget und Premium, mit Beschreibung, was das jeweils heißt, und wo Budget möglich ist und wo keine Option.
+- Gibt dir die Möglichkeit, langfristig auch zu substituieren, falls sich der Weg ändert.
+Beispiele (nur Inspiration):
+- Unverhandelbar: Wohnen in ruhiger Lage, Zielpreis z. B. 1.800 € im Monat (±10 %), keine Spanne von 1.000 bis 4.000 €
+- Flug nach Asien: Budget = Economy mit Umstieg, Premium = Business direkt
+- Everest-Trek: Budget = Gruppe mit Guide, Premium = Luxus-Trek; ohne Guide ist keine Option
+- Substitut: Indonesien ist geplant, ein Freund fragt nach Marokko. Weil du die realen Kosten kennst und es einen ähnlichen Wert hat, kannst du tauschen.
+KI-Auftrag (führst du selbst aus): Mach alle folgenden Punkte (Standard, Pakete, Fahrgestell &amp; Fahrer) kostentechnisch real, Stand heute. Teile sie in zwei Gruppen. Erstens das Unverhandelbare aus meinem Standard: Gib dafür je einen festen Zielpreis an, monatlich je Lebensphase, mit höchstens ±10 % Spielraum und ohne Spannen über ganze Lebensbereiche. Zweitens Bucketlist, Pakete und Verhandelbares: Gib dafür einen Budget- und einen Premium-Preis an, pro Person inklusive Anreise, und beschreibe in einem Satz, was Budget und was Premium hier konkret bedeutet. Markiere, wo Budget eine echte Option ist und wo nicht, zum Beispiel bei Sicherheit oder Gesundheit. Nenne bei verhandelbaren Punkten mögliche Substitute mit ähnlichem Wert. Rechne Sparraten, Depot, Altersvorsorge, Versicherungen und Krankenversicherung als feste Posten mit ein und zeige meinen monatlichen Netto-Bedarf je Lebensphase in zwei Blöcken: Privates Leben und Planung &amp; Absicherung.
+Fertig, wenn: Jeder unverhandelbare Punkt hat einen festen Zielpreis, jedes Erlebnis zwei Preise und den Vermerk, ob Budget geht.
+
+--- Schritt 6 von 13: Lebens-Exposé erstellen – per KI, mit GEZ und Stundenwert ---
+Was zu tun ist:
+- Das gesamte Ergebnis wieder in eine KI geben und ein Lebens-Exposé erstellen lassen.
+- Visuell ansprechend: Kernfakten auf den ersten Blick, Details findet man, wenn man will.
+- Wer es sieht, erkennt sofort: Das ist das Ziel, das ist der Weg, das ist der Preis.
+- Preise in GEZ: Geld, Energie, Zeit.
+- Dazu: wann du finanziell frei bist, und eine Kurzfassung (Netto-Bedarf, Karriereplan, Zielblatt), die du in jeden weiteren KI-Auftrag kopierst.
+- Häng deine Business-Zahlen an: Karrierestufe, Umsatz der letzten 6 Monate, Partner im Bereich mit Stufen, B1 und P1 pro Monat, Umsatz pro B1. Die KI erstellt daraus deinen Beförderungsplan, rechnet hoch und sagt dir den nächsten richtigen Schritt.
+- Durchschnittlichen Stundenwert berechnen, den man verdienen muss. Nur ¾ der Zeit verdient Geld, ¼ ist Buchhaltung und Ähnliches.
+Beispiele (nur Inspiration):
+- Justins Lebens-Exposé
+KI-Auftrag (führst du selbst aus): Du bist professioneller Unternehmensberater, Zielplaner, Immobilienmakler und Grafikdesigner. Erstelle aus allem ein Lebens-Exposé im Stil eines Immobilien-Exposés. Es soll visuell ansprechend sein: Kernfakten auf den ersten Blick, Details für alle, die sie suchen. Wer es sieht, soll sofort erkennen, was das Ziel ist, was der Weg ist und welchen Preis man dafür zahlt. Gib jedem Ziel ein Preisschild in GEZ: Geld, Energie und Zeit. Für das Unverhandelbare steht ein fester Zielpreis, Spannen von Budget bis Premium nur bei Erlebnissen und Verhandelbarem. Berechne den durchschnittlichen Stundenwert, den ich verdienen muss, um mir das Exposé zu leisten. Rechne mit meinen Arbeitsstunden aus dem Standard; nur drei Viertel davon bringen Geld, ein Viertel geht für Buchhaltung, Vor- und Nachbereitung drauf. Zeige den Wert pro Arbeitsstunde und pro abrechenbarer Stunde. Berechne außerdem, ab wann ich finanziell frei bin: welches Vermögen ich brauche, damit es meinen Netto-Bedarf dauerhaft deckt, und in welchem Jahr ich es mit meinen Sparraten und meiner Altersvorsorge erreiche; nenne die angenommene Rendite. Rechne vom Netto-Bedarf über Steuerrücklage (Annahme z. B. 30 %) und Stornoreserve (10 %) auf das nötige Brutto-Einkommen zurück. Schließe mit einer Kurzfassung zum Weitergeben an eine KI in drei Teilen: 1. Monatlicher Netto-Bedarf (Privates Leben, Planung &amp; Absicherung, Summe), 2. Karriere- und Einkommensplan (welches Einkommen bis wann, was ich dafür pro Monat tun muss), 3. Zielblatt mit Datum je Bereich (Body, Being, Balance, Business). Diese Kurzfassung kopiere ich später in jeden weiteren KI-Auftrag. BUSINESS: Unten stehen auch meine Business-Zahlen: aktuelle Karrierestufe, Umsatz der letzten 6 Monate, Partner in meinem Bereich mit ihren Stufen, meine Ersttermine (B1) und Partner-Ersttermine (P1) pro Monat, Umsatz pro B1 und wie viele P1 ich für einen neuen Partner brauche. Fehlt etwas, nimm an: 1.500 € Umsatz pro B1, 10 P1 pro neuem Partner, Partner halten im Schnitt 1,5 B1 à 1.000 € und 0,5 P1 pro Monat, 20 % Fluktuation pro Jahr. Karriereplan (Vergütung in % vom Umsatz, Aufstieg über den Umsatz meines Bereichs): Trainee 10,5 %; Associate 19 % ab 10.000 €; Senior Associate 21,5 % ab 20.000 €; Analyst 29,5 % ab 40.000 €; Senior Analyst 38 % ab 40.000 € in 6 Monaten; Manager 49 % ab 80.000 € in 6 Monaten rollierend und 1× SAS+ und 1× weiterer AS+ im Team; Senior Manager 57,5 % ab 160.000 € und 1× SAN+ und 2 weitere AN+; Director 64 % ab 320.000 € und 1× M+, 2 weitere SAN+, 1 weiterer AN+; Senior Director 69,5 % ab 640.000 € und 1× SM+, 2 weitere M+, 1 weiterer SAN+; Partner 75 % ab 1.280.000 € und 1× D+, 2 weitere SM+, 1 weiterer M+; Senior Partner 80 % mit einem Partner (P) im Team. Auf den Umsatz jedes Partners bekomme ich die Differenz zwischen meinem und seinem Prozentsatz. Von meiner Provision gehen 10 % Stornoreserve und die Steuern ab. Erstelle daraus 1. meinen Beförderungsplan zur nächsten Stufe: Zielbild, Stand heute, was fehlt, Taktung pro Monat für meinen Bereich (Umsatz, B1, P1, neue Partner) und mein Eigenanteil; 2. eine Hochrechnung, welche Stufe und welches Netto-Einkommen ich nach 1, 3, 5 und 10 Jahren habe, wenn ich diese Taktung halte, und ob das meinen Netto-Bedarf deckt. Nimm den Beförderungsplan in die Kurzfassung auf. AUFGABE ZUM SCHLUSS: Sag mir, was jetzt der eine nächste richtige Schritt ist, den ich ab morgen tue, um das zu erreichen, und welche drei Aufgaben ich diese Woche erledige.
+Fertig, wenn: Ein Exposé mit GEZ-Preisschildern, Stundenwert, dem Jahr deiner finanziellen Freiheit und einer Kurzfassung für weitere KI-Aufträge.
+
+--- Schritt 7 von 13: Exposé sichten – Bist du bereit, den Preis zu zahlen? ---
+Was zu tun ist:
+- Beim ersten Durchschauen nicht nur fragen, ob es dir gefällt und ob es passt, sondern: Bist du bereit, den Preis zu bezahlen, der dafür nötig ist, in Geld, Energie und Zeit (GEZ)?
+- Falls nicht: Ziel anpassen oder streichen. Ein gestrichenes Ziel ist kein Scheitern, sondern macht Platz für die Ziele, für die du den Preis wirklich zahlst.
+- Denk an die Medaille: Vorne sieht sie schön aus, aber jede Medaille hat auch eine Rückseite.
+- Erst wenn dir klar ist, welchen Preis du bewusst zahlst, steht ein klares Warum.
+Leitfragen:
+- Bin ich bereit, für jedes Ziel den Preis in Geld, Energie und Zeit zu bezahlen?
+- Gegenprobe: Du willst ein Haus für 5 Millionen. Wenn du jetzt 5 Millionen auf dem Konto hättest, würdest du das Haus wirklich kaufen?
+- Was würde ich mit dem Geld, der Energie und der Zeit stattdessen machen?
+- Stimmen alle Zahlen? Fehlt etwas, ist etwas zu viel?
+Beispiele (nur Inspiration):
+- Medaille: „Jede Medaille hat zwei Seiten.“
+- Haus für 5 Millionen: Würdest du es kaufen, wenn das Geld schon da wäre? Wenn nein, ist es nicht dein Ziel, sondern ein Bild.
+- Preis kurzfristig: Einbußen im Einkommen, damit du bei höchstens 6 Stunden am Tag bleibst.
+- Preis beim Reisen: Du lässt Freunde hier.
+- Preis für viel Einkommen: Lerne, Nein zu sagen.
+Fertig, wenn: Für jedes Ziel sagst du ja zum Preis in GEZ, alles andere ist gestrichen. Das ist die finale Fassung.
+
+--- Schritt 8 von 13: Podcast erstellen – Audio-Zusammenfassung, ausführlich ---
+Was zu tun ist:
+- Das ganze Exposé in Google Drive hochladen.
+- Audio-Zusammenfassung erstellen, Detail: lang. So entsteht dein Podcast.
+Beispiele (nur Inspiration):
+- Das Lebens-Exposé für 215 Euro Stundenlohn
+Justins eigener Podcast.
+Fertig, wenn: Eine Audiodatei liegt vor.
+
+--- Schritt 9 von 13: Podcast anhören – Ist das Exposé vollständig und verständlich? ---
+Was zu tun ist:
+- Den Podcast anhören.
+- Prüfen, ob das Exposé vollständig ist und ob es richtig interpretiert werden kann.
+Leitfragen:
+- Hat die Zusammenfassung etwas falsch verstanden? Dann ist das Exposé an der Stelle unklar.
+- Fehlt etwas, das mir wichtig ist?
+Fertig, wenn: Der Podcast gibt dein Ziel so wieder, wie du es meinst.
+
+Roots: Schaffe Dinge, die dich daran erinnern, wer du bist und wer du sein willst. (gilt für die Schritte 10 bis 12)
+
+--- Schritt 10 von 13: Sinne koppeln – Jeder Sinn bekommt einen Anker ---
+Was zu tun ist:
+- Wenn du dich mit deinen Zielen beschäftigst, koppel deine Sinne daran. So verbindest du deine Gedanken mit äußeren Einflüssen.
+- Schmecken: Etwas, das zu deinem Ziel passt. Beispiel: Du willst ans Meer ziehen? Dann nimm bei der Visualisierung ein bisschen Salz.
+- Hören: Leg dir etwas auf die Ohren, das dich daran erinnert, wie du dort bist. Musik oder dein eigener Podcast.
+- Riechen: Nimm einen Geruch, den du riechen willst, wenn du an deine Ziele denkst. Ein Parfüm, ein Obst.
+- Sehen: Im besten Fall ein Vision Board. Lass dir von einer KI eines erstellen, für deinen Laptop und für dein Handy.
+- Fühlen: Ein Gegenstand, der dich an dein Ziel erinnert.
+Leitfragen:
+- Welcher Geschmack gehört zu meinem Ziel?
+- Welche Musik bringt mich gedanklich dorthin?
+- Welcher Duft?
+- Welche Bilder kommen auf mein Vision Board?
+- Welchen Gegenstand kann ich in die Hand nehmen?
+KI-Auftrag (führst du selbst aus): Erstelle mir aus meinem Lebens-Exposé ein Vision Board als Hintergrundbild, einmal für den Laptop (16:9) und einmal fürs Handy (9:16). Zeige die wichtigsten Ziele als Bilder: Orte, Erlebnisse, Körper, Menschen. Wenig Text, höchstens ein kurzer Satz. Die Stimmung soll sich so anfühlen, als wäre ich schon dort.
+Fertig, wenn: Du die Sinne gekoppelt hast, die sich am natürlichsten anfühlen. Alle Sinne liefern die höchste Erfolgswahrscheinlichkeit.
+
+--- Schritt 11 von 13: Visualisierung nach Neville Goddard – Lässt es dein Herz höher schlagen? ---
+Was zu tun ist:
+- Begib dich in die Visualisierung nach Neville Goddard. Wenn du sie noch nicht kennst, beschäftige dich damit.
+- Sie zeigt dir, ob dein Ziel dein Herz wirklich höher schlagen lässt.
+- Beispiel: Du bist am Strand. Du riechst das Salzwasser, du schmeckst das Salzwasser. Du hörst das Meeresrauschen und Kinderlachen. Du fühlst den Sand unter den Füßen, die Wärme, die Sonne auf deiner Haut. Dann wiederholst du: „Ist es nicht wundervoll? Danke.“
+- Falls ja, hilft sie dir, es visuell greifbar zu machen.
+Leitfragen:
+- Stell dir die Szene mit allen Sinnen vor: riechen, schmecken, hören, fühlen, sehen.
+- Dann: „Ist es nicht wundervoll? Danke.“
+- Gegencheck: Wie fühlt sich dein jetziges Leben in derselben Übung an?
+Beispiele (nur Inspiration):
+- Extern: Neville Goddard, „Feeling Is the Secret“ (1944)
+Fertig, wenn: Du weißt, ob dein Herz höher schlägt, und hast eine Szene, die du abrufen kannst.
+
+--- Schritt 12 von 13: Mantren – Drei Mantren per KI ---
+Was zu tun ist:
+- Wenn du es sauber ausgearbeitet hast, weißt du, was für eine Person du sein willst.
+- Gib der KI die Aufgabe, Mantren für dich zu erstellen. Empfehlung: drei.
+- 1. Morgen- und Abendmantra auf Deutsch oder in deiner Muttersprache.
+- 2. Ein Mantra für schlechte Zeiten.
+- 3. Ein kurzes Mantra auf Englisch: vor dem Schlafen, zum Abschalten, um Ruhe zu finden oder zu meditieren.
+Beispiele (nur Inspiration):
+- Morgen &amp; Abend: „Ich bin der ruhige Tempel und der tanzende Krieger. Meine Stärke wächst in der Stille. Meine Energie fließt in Leichtigkeit. Jede Welle im Außen ist endlich, mein Fundament in mir bleibt. Ich gehe auf, teile mein Licht und ich genieße diesen Tag.“
+- Schlechte Zeiten (Vorschlag): „Alles ist vergänglich. Auch diese Welle hört auf. Mein Tempel steht, meine Wurzeln halten. Ich atme, ich bleibe, ich wachse.“
+- Kurz, Englisch: „Still. Still temple. Strong core. Waves pass. Roots remain. Nothing to chase. Here and now.“
+Justins eigene Mantren. Das Mantra für schlechte Zeiten ist ein Vorschlag nach Justins Idee „Alles ist vergänglich“ und „Die Welle hört auf“.
+KI-Auftrag (führst du selbst aus): Hier ist mein Lebens-Exposé und eine Beschreibung der Person, die ich sein will. Erstelle mir drei Mantren: 1. Ein Morgen- und Abendmantra auf Deutsch, vier bis sechs kurze Sätze im Präsens. 2. Ein Mantra für schlechte Zeiten, das mich an mein Fundament erinnert. 3. Ein sehr kurzes Mantra auf Englisch zum Abschalten, Einschlafen und Meditieren, wenige Worte im Rhythmus des Atems.
+Fertig, wenn: Drei Mantren mit festem Zeitpunkt.
+
+--- Schritt 13 von 13: Mit Menschen darüber reden – passiert normalerweise von selbst ---
+Was zu tun ist:
+- Fang an, mit Menschen über deine Ziele zu reden: „Das will ich konkret erreichen.“
+- Wenn du dich mit allem beschäftigst, mit Exposé, Podcast, Visualisierung und Mantren, passiert das normalerweise von selbst.
+Leitfragen:
+- Wem erzähle ich von meinen Zielen?
+- Wer bestärkt mich, wer bremst?
+Fertig, wenn: Mindestens ein Mensch kennt dein Ziel.
+
+Zwischenziel: Zwischenziel erreicht: Deine Ziele sind ausgearbeitet. Du weißt, was du willst, was es kostet und wer du dafür sein willst.
+
+=== PAKET 2: LEBENSPLANUNG SHORTCUT (ca. 1 Std.) ===
+Der Schnellweg bringt dir nicht den vollen, ausführlichen Mehrwert und damit auch nicht die volle Wirkung deiner Ziele. Die Wirkung entsteht in der Zeit, die du dir für deine Gedanken nimmst. Nutze den Shortcut für einen ersten Entwurf, nicht als Ersatz.
+
+--- Shortcut: Ein Auftrag für alles – Pakete, Kosten und Exposé in einem Rutsch ---
+Was zu tun ist:
+- Erstens deine Bucketlist: Dinge, die du im Leben mal machen willst. Stichpunkte, so wie sie dir gerade einfallen.
+- Zweitens dein Standard: wie du leben willst, so detailliert wie möglich. Materiell (Wohnung, Auto, Essen, Urlaub, Sparrate, Altersvorsorge, Versicherungen) und immateriell, also deine Rahmen (Arbeitszeit pro Tag, freie Tage pro Woche, Zeit für Familie und Sport, Wohnort).
+- Ergänze ein paar Ziele für Körper, Geist und Seele (Bücher lesen, 200 kg Squats, jeden Tag meditieren).
+- Drittens deine Business-Zahlen: Karrierestufe, Umsatz der letzten 6 Monate, Partner in deinem Bereich mit Stufen, B1 und P1 pro Monat, Umsatz pro B1. Was du nicht weißt, nimmt die KI an.
+- Kopiere den KI-Auftrag unten, häng deine Stichpunkte an und schick alles in einem Rutsch ab.
+- Lies das Ergebnis in Ruhe durch und frag nach, wo etwas nicht passt.
+- Für Visualisierung: Starte bei Lebensplanung Punkt 8.
+KI-Auftrag (führst du selbst aus): Du bist professioneller Unternehmensberater, Zielplaner, Immobilienmakler und Grafikdesigner. Unten stehen meine Bucketlist, mein Standard (wie ich leben will, inklusive Varianten) und meine Ziele für Körper, Geist und Seele. Mach daraus in einem Durchgang Folgendes: 1. Pack die Bucketlist-Punkte in sinnvolle Pakete, die sich auf einer Reise, an einem Ort oder in einem Zeitraum kombinieren lassen, mit Name, bester Reisezeit, Dauer und enthaltenen Punkten. 2. Mach alles kostentechnisch real, Stand heute: Für das Unverhandelbare aus meinem Standard einen festen Zielpreis pro Monat und Lebensphase (höchstens ±10 %), für Pakete und Verhandelbares je einen Budget- und einen Premium-Preis mit kurzer Erklärung und dem Vermerk, wo Budget keine Option ist. 3. Erstelle daraus ein Lebens-Exposé im Stil eines Immobilien-Exposés: visuell ansprechend, oben die große Übersicht, darunter die Details. Gib jedem Ziel ein Preisschild in GEZ: Geld, Energie und Zeit. 4. Berechne den durchschnittlichen Stundenwert, den ich verdienen muss, mit meinen Arbeitsstunden aus dem Standard; nur drei Viertel davon bringen Geld. Zeige den Wert pro Arbeitsstunde und pro abrechenbarer Stunde. 5. Rechne Sparraten, Altersvorsorge und Absicherung in den Netto-Bedarf ein und berechne, ab wann ich finanziell frei bin (angenommene Rendite nennen). 6. Schließe mit einer Kurzfassung in drei Teilen: Monatlicher Netto-Bedarf, Karriere- und Einkommensplan, Zielblatt mit Datum je Bereich. Rechne dabei vom Netto-Bedarf über Steuerrücklage und Stornoreserve auf das nötige Brutto-Einkommen und den nötigen Umsatz zurück. Frag nicht nach, sondern triff für alles, was fehlt, sinnvolle Annahmen, zum Beispiel 30 % Steuerrücklage als Selbstständiger, 10 % Stornoreserve, 5 % Rendite im Jahr, 2 % Inflation, und schreib alle Annahmen sichtbar in einen eigenen Abschnitt. Erstelle alles vollständig in einem Durchgang. BUSINESS: Unten stehen auch meine Business-Zahlen: aktuelle Karrierestufe, Umsatz der letzten 6 Monate, Partner in meinem Bereich mit ihren Stufen, meine Ersttermine (B1) und Partner-Ersttermine (P1) pro Monat, Umsatz pro B1 und wie viele P1 ich für einen neuen Partner brauche. Fehlt etwas, nimm an: 1.500 € Umsatz pro B1, 10 P1 pro neuem Partner, Partner halten im Schnitt 1,5 B1 à 1.000 € und 0,5 P1 pro Monat, 20 % Fluktuation pro Jahr. Karriereplan (Vergütung in % vom Umsatz, Aufstieg über den Umsatz meines Bereichs): Trainee 10,5 %; Associate 19 % ab 10.000 €; Senior Associate 21,5 % ab 20.000 €; Analyst 29,5 % ab 40.000 €; Senior Analyst 38 % ab 40.000 € in 6 Monaten; Manager 49 % ab 80.000 € in 6 Monaten rollierend und 1× SAS+ und 1× weiterer AS+ im Team; Senior Manager 57,5 % ab 160.000 € und 1× SAN+ und 2 weitere AN+; Director 64 % ab 320.000 € und 1× M+, 2 weitere SAN+, 1 weiterer AN+; Senior Director 69,5 % ab 640.000 € und 1× SM+, 2 weitere M+, 1 weiterer SAN+; Partner 75 % ab 1.280.000 € und 1× D+, 2 weitere SM+, 1 weiterer M+; Senior Partner 80 % mit einem Partner (P) im Team. Auf den Umsatz jedes Partners bekomme ich die Differenz zwischen meinem und seinem Prozentsatz. Von meiner Provision gehen 10 % Stornoreserve und die Steuern ab. Erstelle daraus 1. meinen Beförderungsplan zur nächsten Stufe: Zielbild, Stand heute, was fehlt, Taktung pro Monat für meinen Bereich (Umsatz, B1, P1, neue Partner) und mein Eigenanteil; 2. eine Hochrechnung, welche Stufe und welches Netto-Einkommen ich nach 1, 3, 5 und 10 Jahren habe, wenn ich diese Taktung halte, und ob das meinen Netto-Bedarf deckt. Nimm den Beförderungsplan in die Kurzfassung auf. AUFGABE ZUM SCHLUSS: Sag mir, was jetzt der eine nächste richtige Schritt ist, den ich ab morgen tue, um das zu erreichen, und welche drei Aufgaben ich diese Woche erledige.
+Fertig, wenn: Du hast einen ersten Entwurf deines Lebens-Exposés mit Paketen, Zielpreisen, Stundenwert, finanzieller Freiheit, Beförderungsplan, Hochrechnung, einer Kurzfassung für weitere KI-Aufträge und deinem nächsten richtigen Schritt.
+Was beim Shortcut fehlt:
+- Die Leitfragen für jede Lebensphase, die deinen Standard wirklich klar machen
+- Das Sichten mit dem Preis-Check: Bist du bereit, den Preis in GEZ zu zahlen?
+- Podcast, Sinne koppeln, Goddard und Mantren, die die Ziele in dir verankern
+- Das Reden mit Menschen über deine Ziele
+
+=== ÜBERGANG ZUM REALITÄTSCHECK (so machst du es, KI) ===
+Wenn Schritt 13 bzw. der Shortcut fertig ist:
+- Gratuliere mir kurz und zeig mir mein Ergebnis bis hierher in wenigen Stichpunkten (Lebens-Exposé, Netto-Bedarf, wichtigste Ziele).
+- Frag mich dann ausdrücklich: „Möchtest du jetzt auch den Realitätscheck starten? Hier prüfen wir deine Ziele an der Wirklichkeit.“ Starte ihn erst nach meinem Ja.
+- Sage ich Nein: Gib mir eine Zusammenfassung zum Speichern und sag mir, dass ich jederzeit mit „Realitätscheck starten“ weitermachen kann.
+- Sage ich Ja: Frag mich, ob ich kompakt (ca. 30 Min., Bereiche 1 und 2) oder ganzheitlich (alle 4 Bereiche) gehe. Wechsle dann in die Rolle Stratege.
+- Erkläre mir vor dem Start in 3 bis 5 Stichpunkten, was ich zu tun habe: Wir gehen Bereich für Bereich durch. Du nimmst meine Ergebnisse aus der Lebensplanung als Grundlage. Ich beantworte die Leitfragen ehrlich, erledige die Aufgaben aus „Was zu tun ist“ (z. B. Fotos aussuchen, Tagesablauf aufschreiben, wirklich ausmisten) und sage dir Bescheid, wenn etwas erledigt ist.
+- Am Ende jedes Bereichs: Gib mir meine konkreten Aufgaben als Liste mit Datum (heute, diese Woche, bis Monatsende) und frag, ob wir zum nächsten Bereich gehen.
+- Zum Abschluss des Realitätschecks: „Ab morgen: tägliches Doing.“ Gib mir meinen Plan für morgen früh (zuerst Visualisieren, dann die wichtigste Aufgabe), meine Aufgaben dieser Woche und den einen nächsten richtigen Schritt.
+
+=== REALITÄTSCHECK (kompakt = Bereiche 1 und 2, ganzheitlich = alle 4; nur nach meinem Ja) ===
+
+--- Realitätscheck 1 von 4: 6-Monats-Strategie – Body, Business, Being &amp; Balance ---
+Was zu tun ist:
+- Entwirf eine 6-Monats-Strategie in drei Spalten: Body, Business und Being &amp; Balance. Being und Balance kannst du auch getrennt machen.
+- Body: welche sportlichen und körperlichen Ziele du hast.
+- Business: welche Business-Ziele du in den nächsten 6 Monaten hast.
+- Being &amp; Balance: welche Ziele du als Person hast, zum Beispiel Bücher lesen, und was dich im Gleichgewicht hält.
+- Oben in jede Spalte ein Kästchen mit einem Handyfoto von dir: Body oberkörperfrei. Business mit schönerem Aussehen oder schöneren Klamotten, mit einer Person, die dir wichtig ist, oder mit einem Vorbild beim Arbeiten. Being &amp; Balance ein Foto, auf dem du einfach lachst und tust, was du in dem Moment wirklich willst.
+- Darunter in Stichpunkten deine Ziele und die Schritte, die dich dorthin führen.
+- Am einfachsten: Kopiere unten den KI-Auftrag in Claude und häng dein Lebens-Exposé an. Du bekommst genau diese Seite, und deine Fotos fügst du dort per Klick in die Kästchen ein. Danach als PDF speichern.
+- Als PDF oder Bild, sodass du es jeden Tag anschauen kannst. Hinterlege es in Dominos.
+Bereiche: Body (Foto: Dein Foto oberkörperfrei) | Business (Foto: Schöner Look, wichtige Person oder Vorbild) | Being &amp; Balance (Foto: Du lachst und tust, was du wirklich willst)
+Leitfragen:
+- Wo will ich in 6 Monaten körperlich stehen?
+- Was will ich in 6 Monaten im Business erreicht haben?
+- Wer will ich in 6 Monaten als Person sein?
+- Was hält mich dabei im Gleichgewicht?
+Beispiele (nur Inspiration):
+- Body: Kniebeuge 160 kg, Kreuzheben 160 kg, Bankdrücken 95–100 kg
+- Business: dein wichtigstes Ziel aus dem Lebens-Exposé, zum Beispiel ein Umsatzziel
+- Being &amp; Balance: Buch fertig überarbeiten, 6 Bücher im Jahr, täglich 5 Minuten atmen, Asien-Reise starten, Wing Chun, Meditation
+KI-Auftrag (führst du selbst aus): Erstelle aus meinem Lebens-Exposé (hängt an oder steht unten) meine 6-Monats-Strategie als eine einzige Seite zum täglichen Anschauen. Baue sie als interaktive Seite (Artefakt), die ich am Handy und am Rechner öffnen, ausdrucken und als PDF oder Bild speichern kann.
+
+AUFBAU
+- Oben ein Titel: „Meine 6-Monats-Strategie“, darunter der Zeitraum (heute bis heute + 6 Monate).
+- Darunter drei gleich breite Spalten nebeneinander (am Handy untereinander): Body | Business | Being &amp; Balance.
+- Ganz oben in jeder Spalte ein Bildkästchen im Querformat (ca. 16:13) mit gestricheltem goldenem Rahmen und abgerundeten Ecken, darunter der Spaltentitel groß in einer eleganten Serifenschrift und eine kurze graue Zeile, welches Foto hineingehört.
+- In jedes Kästchen kann ich per Klick oder Tippen ein Foto von meinem Handy einfügen (Datei-Auswahl, auch Kamera). Das Foto füllt das Kästchen (object-fit: cover) und bleibt gespeichert, auch nach dem Neuladen (im Browser, z. B. localStorage). Unten rechts im Kästchen ein kleiner heller Knopf „＋ Bild von dir“, nach dem Einfügen „Bild ändern“.
+- Solange kein Foto drin ist, zeigt jedes Kästchen eine gezeichnete Platzhalter-Illustration als SVG im flachen Strichstil (dunkelbraune Konturen, warme Farben):
+  • Body: eine lächelnde, oberkörperfreie männliche Person mit angedeuteten Muskeln, heller cremefarbener Hintergrund. Foto-Hinweis: „Dein Foto oberkörperfrei“.
+  • Business: zwei lächelnde Personen im dunkelblauen Anzug mit Krawatte nebeneinander, beiger Hintergrund. Foto-Hinweis: „Schöner Look, wichtige Person oder Vorbild“.
+  • Being &amp; Balance: eine lächelnde, tanzende Frau im pinken Kleid mit erhobenen Armen vor einem wunderschönen Hintergrund (Sonne, grüne Hügel, Blüten, kleine goldene Funken). Foto-Hinweis: „Du lachst und tust, was du wirklich willst“.
+- Unter jedem Kästchen meine Ziele für die nächsten 6 Monate in kurzen Stichpunkten, dann die Schritte dorthin Monat für Monat (Monat 1 bis 6, je eine Zeile).
+  • Body: sportliche und körperliche Ziele.
+  • Business: Business-Ziele mit Zahlen aus meinem Exposé, dazu die Taktung pro Monat (Umsatz, Ersttermine B1, Partner-Ersttermine P1) und, falls im Exposé, der nächste Karriereschritt.
+  • Being &amp; Balance: Ziele als Person (zum Beispiel Bücher) und was mich im Gleichgewicht hält.
+- Alle Texte kann ich direkt auf der Seite anklicken und ändern, die Änderungen bleiben gespeichert.
+
+DESIGN
+- Warmer cremefarbener Hintergrund, weiße Karten mit feinem goldenem Rand und weichem Schatten, Akzentfarbe Gold (#cc9b00), Überschriften in Cormorant Garamond, Text in Manrope.
+- Klar, ruhig und auf einen Blick lesbar. Ein Knopf „Drucken / als PDF speichern“, der nur die Seite ohne Knöpfe druckt (A4 quer).
+
+Wenn dir für eine Spalte Angaben fehlen, frag mich kurz, bevor du die Seite baust.
+
+--- Realitätscheck 2 von 4: Tägliche Aktivitäten &amp; Umfeld – die Person werden, die du sein willst ---
+Was zu tun ist:
+- Erstelle eine Kalendereinladung namens „Dominos“, die Montag bis Freitag immer drin ist. Hinterlege darin dein Lebens-Exposé, deinen Podcast und alles, was dich irgendwie an deine Ziele erinnert.
+- Täglich: Dominos öffnen und die 6-Monats-Strategie mindestens einmal anschauen.
+- Lege deine täglichen Aktivitäten darauf aus, die Person zu werden, die du sein willst, deine Ziele zu erreichen und deinen Rahmen einzuhalten.
+- Business-Aktivitäten.
+- Musik von Menschen hören, die die Lebenseinstellung haben, die du haben willst.
+- Serien schauen, deren Hauptfigur diese Lebenseinstellung hat.
+- Dich mit Menschen umgeben, die eine ähnliche Lebenseinstellung haben oder dich in einem Bereich weiterbringen: Spaß, Entwicklung, Polarität.
+Leitfragen:
+- Welche Aktivitäten bringen mich jeden Tag meinem Ziel näher?
+- Welche Musik, Serien und Menschen in meinem Umfeld helfen mir, mein Denken, Reden und Handeln in Einklang zu bringen und zu meiner Wunschidentität zu kommen?
+- Denken → Reden → Handeln: Nur wenn die im Einklang sind, bist du authentisch.
+Beispiele (nur Inspiration):
+- Täglich: Lesen, etwas, das Geld bringt, Sport, Meditation, Dehnen, ein Umfeld, das passt
+
+--- Realitätscheck 3 von 4: Bring den Müll raus – Radikal ausmisten ---
+Was zu tun ist:
+- Wirf alles raus, was dich im Leben kastriert, einschränkt, blockiert oder deine Kreativität zerstört, egal wie.
+- Einfach alles rausschmeißen, was dich irgendwie kaputt macht.
+- Gegenstände: Sachen, die du nicht mehr brauchst, Klamotten oder Ähnliches.
+- Gedanken: Verbanne das Giftige aus deinen Gedanken und aus dem, was du dir selbst sagst.
+- Menschen: Wirf raus, wer dich runterzieht, vergiftet oder einschränkt.
+- Termine: Wirf Termine raus, die dich deinem Ziel nicht näher bringen.
+- So hast du mehr Platz für das, was du sein willst und wer du sein willst.
+Leitfragen:
+- Welche Gegenstände brauche ich nicht mehr?
+- Welche Sätze sage ich mir selbst, die mich klein halten?
+- Welche Menschen ziehen mich runter oder blockieren mich?
+- Welche Termine in meinem Kalender bringen mich nicht weiter?
+- Was raubt mir Energie oder Kreativität?
+Beispiele (nur Inspiration):
+- Kleiderschrank: alles raus, was du ein Jahr nicht getragen hast
+- Gedanke „Das kann ich nicht“ ersetzen durch dein Mantra
+- Kontakt reduzieren zu jemandem, der dich jedes Mal klein macht
+- Kalender durchgehen: Jeder Termin, der nicht auf dein Ziel einzahlt, fliegt raus
+
+--- Realitätscheck 4 von 4: Machbarkeitscheck – Ist gegen Soll, GEZ-Preis-Check, Engpässe lösen ---
+Was zu tun ist:
+- Checke deinen Ist-Zustand im Vergleich zum Soll-Zustand.
+- Schreib auf, was sich ändern muss, um den Soll-Zustand zu erreichen.
+- Wird dein Standard weiterhin eingehalten? Zum Nachschauen: Lebensplanung Punkt 2
+- Falls nicht: Engpässe lösen. Auch Rausschmeißen, was nicht direkt auf das Ziel einzahlt, ist eine Lösung.
+- GEZ-Preis-Check: Geh jedes Ziel durch und frag dich ehrlich, ob du bereit bist, den Preis in Geld, Energie und Zeit zu zahlen. Wenn nein: Ziel killen. Lieber wenige Ziele, für die du alles gibst, als viele, die dich nur belasten.
+Leitfragen:
+- Wo stehe ich heute? Einkommen, Stunden, die ich am Tag arbeite, Stundenwert, körperlich und Sport und so weiter.
+- Was ist der eine Engpass, und wie löse ich ihn: delegieren, automatisieren, rausschmeißen?
+- Bin ich für jedes Ziel bereit, den Preis in GEZ zu zahlen? Wenn ich ehrlich bin: Welches Ziel kille ich?
+Beispiele (nur Inspiration):
+- Engpass Zeit: Assistenz einstellen
+- Preis für viel Einkommen: Lerne, Nein zu sagen.
+- Preis beim Reisen: Du lässt Freunde hier.
+- Preis kurzfristig: weniger Einkommen, damit du bei höchstens 6 Stunden am Tag bleibst.
+- Haus für 5 Millionen: Würdest du es kaufen, wenn das Geld schon da wäre? Wenn nein: killen, es ist ein Bild, kein Ziel.
+
+=== ENDE DES LEITFADENS ===
+Starte jetzt wie oben unter „So startest du“ beschrieben.</div>
+</details>
+</div>
+<!-- ZP-TEXTFASSUNG ENDE --></div>
+</div>
+
+<!-- ======================= Gemeinsam: Warum ich + nächster Schritt ======================= -->
+<section data-kapitel="Über mich" class="abschnitt dunkel ohne-ziel">
+  <div class="weite warum">
+    <p class="nur-vorlesen">Hinweis: Der folgende Abschnitt „Warum ich“ gehört zu Beratung, Partnerentwicklung und Automatisierung, nicht zur Zielplanung.</p>
+    <div class="zeigen">
+      <div class="augenbraue">Warum ich</div>
+      <div class="ring anim">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="90"/><circle class="vg" cx="100" cy="100" r="90"/></svg>
+        <div class="mitte"><div><b>13 <em>von 15</em></b><small>direkt auf einen Ersttermin</small></div></div>
+      </div>
+      <p style="color:#c9c1ad; margin-top:22px; max-width:420px">Altersvorsorgedepot-Termine: 15 Personen in einem 15-Minuten-Call gepitcht, 13 davon direkt auf einen Ersttermin (B1) gelegt. <span data-text="beratung">Diese Gesprächserfahrung bringe ich in jeden Ersttermin mit den Kunden Ihrer Berater ein.</span><span data-text="automatisierung" hidden>Was nach so einem Call kommt, läuft bei mir automatisch: Termin, Erinnerung, Follow-up. Genau diese Abläufe richte ich Ihnen ein.</span><span data-text="zielplanung" hidden>Dieselbe Klarheit gebe ich im Leitfaden weiter: erst das Ziel und der Preis dafür, dann der Weg.</span><span data-text="partnerentwicklung" hidden>Genau das gebe ich an Ihre Trainees weiter: wie sie Kontakte, zum Beispiel aus Feedback, in echte Ersttermine verwandeln.</span></p>
+    </div>
+    <div class="zeigen" style="--v:.15s">
+      <div class="person">
+        <div><h3>Justin Sabo</h3><p>Freier Makler für Finanzen, Versicherungen und Immobilien · seit Januar 2024</p></div>
+      </div>
+      <p class="zitat">„Ich biete nichts an, was ich nicht selbst nutze. Alles, was Ihre Leute von mir bekommen, läuft zuerst in meinem eigenen Geschäft.“</p>
+      <ul class="lebenslauf karussell">
+        <li data-abschnitt="automatisierung"><b>Duales Studium Wirtschaftsinformatik</b>eigene Programme und Automatisierungen entwickelt, Schulungen im Betrieb gehalten und Kunden beim Automatisieren ihrer Systeme unterstützt</li>
+        <li data-ohne="automatisierung"><b>Duales Studium Wirtschaftsinformatik</b>eigene Programme entwickelt, Schulungen im Betrieb gehalten und Kunden bei ihren Systemen unterstützt</li>
+        <li><b>Seit Januar 2024 freier Makler</b>selbstständig für Finanzen, Versicherungen und Immobilien</li>
+        <li data-abschnitt="automatisierung"><b>Automatisierung aus der Praxis</b>Was in meinem Geschäft funktioniert, übertrage ich einfach und ohne KI auf Ihr Team.</li>
+        <li><b>Ausbildungen zu Mentorship, Leadership, Beratung und Kommunikation</b>Intensive Weiterbildung mit zahlreichen Büchern zu Persönlichkeitsentwicklung und Philosophie sowie eigenen Buchprojekten</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-kapitel="Kontakt" class="abschnitt creme abschluss">
+  <div class="weite zeigen">
+    <div class="ohne-ziel">
+      <div class="augenbraue">Nächster Schritt</div>
+      <h2>Lassen Sie uns kurz sprechen.</h2>
+      <p class="lead">In einem Erstgespräch klären wir, wer aus Ihrem Team dabei ist, wo Ihre Leute stehen und welches Format passt. Danach wissen Sie genau, was Sie bekommen und was es kostet.</p>
+      <a class="knopf" data-call href="/buchen/">1-Stunde-Call anfragen <span class="pfeil">→</span></a>
+      <div class="kontakt"><span>Ansprechpartner Justin Sabo</span><a id="tel" href="#">Telefon</a><a id="mail" href="#">E-Mail</a></div>
+    </div>
+    <!-- Zielplanung (Jay 18.12.): kein „Warum ich“, statt Call-Aufruf nur Name + E-Mail -->
+    <div class="nur-ziel">
+      <div class="augenbraue">Fragen?</div>
+      <h2>Bei Fragen schreib mir gerne eine E-Mail.</h2>
+      <p class="lead" style="margin-top:14px"><b style="color:var(--text)">Justin Sabo</b><br><a class="ziel-mail" href="#">E-Mail</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="/zielplanung/v2/zielplanung-daten.js?v=202612211630"></script>
+<script src="/zielplanung/v2/zielplanung.js?v=202612211630"></script>
+<script src="/zielplanung/v2/zielplanung-business.js?v=202612211630"></script>
+
+<div class="call-schwebend"><a class="knopf dunkel" data-call href="/buchen/">1-Stunde-Call anfragen</a></div>
+<footer id="fuss"></footer>
+
+<script>
+(function () {
+  // ---------- Pakete: Auto fährt mit ----------
+  var strasse = document.querySelector('.strasse');
+  var orte = { 1: '8.33%', 2: '25%', 3: '41.67%', 4: '58.33%', 5: '75%', 6: '91.67%' };   // 6 Stationen wie im Artefakt (Jay 08.12.)
+  function paket(stufe) {
+    strasse.setAttribute('data-stufe', stufe);
+    strasse.querySelector('.auto').style.left = orte[stufe];
+    strasse.querySelectorAll('.halt').forEach(function (h, i) { h.classList.toggle('an', i + 1 <= stufe); });
+    document.querySelectorAll('.paket').forEach(function (k) {
+      var an = k.getAttribute('data-stufe') === String(stufe);
+      k.classList.toggle('an', an); k.setAttribute('aria-pressed', an);
+    });
+  }
+  // Handy: Wischen im Paket-Karussell bewegt das Auto mit
+  document.querySelector('.pakete').addEventListener('karussell', function (e) { paket(+e.detail.karte.getAttribute('data-stufe')); });
+  document.querySelectorAll('.paket').forEach(function (k) {
+    var los = function () { paket(+k.getAttribute('data-stufe')); };
+    k.addEventListener('click', los);
+    k.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); los(); } });
+  });
+
+  // ---------- Umschalter Beratung / Partnerentwicklung ----------
+  var schalter = document.querySelector('.schalter');
+  var namen = { beratung: 'Beratung', partnerentwicklung: 'Partnerentwicklung', automatisierung: 'Automatisierung', zielplanung: 'Zielplanung' };
+  function zeige(ziel, scrollen) {
+    if (!namen[ziel] || (window.sfAbschnittAus && window.sfAbschnittAus(ziel))) ziel = 'zielplanung';
+    schalter.setAttribute('data-an', ziel);
+    document.body.setAttribute('data-bp', ziel);
+    schalter.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-ziel') === ziel); });
+    document.querySelectorAll('.ansicht').forEach(function (a) {
+      var an = a.getAttribute('data-ansicht') === ziel;
+      if (an && !a.classList.contains('an')) { a.classList.add('an'); window.sfAnimieren && window.sfAnimieren(a); }
+      if (!an) a.classList.remove('an');
+    });
+    document.querySelectorAll('[data-text]').forEach(function (t) { t.hidden = t.getAttribute('data-text') !== ziel; });
+    document.title = (ziel === 'zielplanung' ? 'Zielplanung' : 'Exposé ' + namen[ziel]) + ' · Sabo Finanzen';
+    if (location.hash !== '#' + ziel) history.replaceState(null, '', '#' + ziel);
+    var sprung = document.querySelector('.sprung');
+    if (sprung) { sprung.setAttribute('data-oben', namen[ziel]); window.sfSprung && window.sfSprung(); }
+    if (scrollen) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof standSichern === 'function' && typeof STAND !== 'undefined' && STAND) standSichern();
+  }
+  document.querySelectorAll('[data-ziel]').forEach(function (b) {
+    b.addEventListener('click', function () { zeige(b.getAttribute('data-ziel'), b.classList.contains('wechsel-link')); });
+  });
+  schalter.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var reihe = ['zielplanung', 'beratung', 'partnerentwicklung', 'automatisierung'].filter(function (z) { return !(window.sfAbschnittAus && window.sfAbschnittAus(z)); });
+    var neu = reihe[(reihe.indexOf(schalter.getAttribute('data-an')) + (e.key === 'ArrowRight' ? 1 : reihe.length - 1)) % reihe.length];
+    zeige(neu); document.getElementById('tab-' + neu).focus();
+  });
+  // ---------- Neu laden: dort weiter, wo man zuletzt war (Jay 18.12.), sonst ganz oben ----------
+  // Stand (Reiter/Adresse, offenes Kapitel der Zielplanung, Scrollhöhe) liegt nur in diesem Browser (localStorage).
+  var STAND = 'sf_bp_stand', stand = null;
+  try { stand = JSON.parse(localStorage.getItem(STAND) || 'null'); } catch (e) { /* privat / gesperrt */ }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // Browser soll nicht selbst an eine alte Höhe springen
+  // Zielplanung (Jay 18.12.): nach dem Neuladen ist alles zu und man steht oben, auch wenn vorher ein Paket offen war
+  // Jay 21.12.: auch in der Zielplanung beim Neuladen dort weiter, wo man war (ersetzt „Neuladen: alles zu, oben“ vom 18.12.).
+  // Neuer Besuch ohne Adresse (#…) startet weiter nur mit der Anleitung.
+  var wiederher = !!(stand && stand.h === location.hash && Date.now() - stand.t < 7 * 864e5) && !/^$/.test(location.hash);
+  function ausHash(e) {
+    var h = location.hash.replace('#', '');
+    if (h === 'fuehrung' || h === 'führung') h = 'partnerentwicklung';
+    var still = !e && wiederher;   // erster Aufruf beim Laden mit gespeichertem Stand: nur aufbauen, nicht scrollen
+    if (/^zp-/.test(h)) {
+      zeige('zielplanung');
+      if (!still) { window.sfZielSprung && window.sfZielSprung(h); return; }
+      if (location.hash !== '#' + h) history.replaceState(null, '', '#' + h);
+      return;
+    }
+    if (h === 'lebensplanung' || h === 'shortcut') { zeige('zielplanung'); window.sfZielOeffnen && window.sfZielOeffnen(h, !still); return; }
+    zeige(namen[h] ? h : 'zielplanung');   // ohne Angabe landet man auf der Zielplanung (Jay 18.12.)
+  }
+  window.addEventListener('hashchange', ausHash);
+  ausHash();
+  (function () {
+    var hin;
+    if (wiederher) {
+      if (stand.k && window.sfZielOeffnen) window.sfZielOeffnen(stand.k, false);
+      if (window.sfZielStandSetzen) window.sfZielStandSetzen(stand.z);
+      hin = function () { window.scrollTo(0, stand.y || 0); };
+    } else if (!/^#zp-|^#lebensplanung$|^#shortcut$/.test(location.hash)) {
+      hin = function () { window.scrollTo(0, 0); };   // ganz oben bei den Reitern
+    }
+    if (!hin) return;
+    hin(); requestAnimationFrame(hin);
+    window.addEventListener('load', function () { setTimeout(hin, 60); }, { once: true });
+  })();
+  var sichernWartet = false;
+  function standSichern() {
+    try { localStorage.setItem(STAND, JSON.stringify({ h: location.hash, y: Math.round(window.scrollY), k: window.sfZielKapitel ? window.sfZielKapitel() : '', z: window.sfZielStand ? window.sfZielStand() : null, t: Date.now() })); } catch (e) { /* egal */ }
+  }
+  window.addEventListener('scroll', function () { if (sichernWartet) return; sichernWartet = true; setTimeout(function () { sichernWartet = false; standSichern(); }, 400); }, { passive: true });
+  window.addEventListener('pagehide', standSichern);
+  window.addEventListener('hashchange', standSichern);
+
+  // ---------- Automatisierung: Posteingang sortiert sich ----------
+  (function () {
+    var box = document.querySelector('.posteingang'); if (!box) return;
+    var strom = box.querySelector('.strom');
+    var mails = [
+      ['Kundin', 'Frage zu meinem Vertrag', 'Kunden'],
+      ['Versicherer', 'Ihre Policenänderung', 'Gesellschaften'],
+      ['Vertrieb', 'Teammeeting Donnerstag', 'Vertrieb'],
+      ['Benachrichtigung', 'Neue Freigabe in Drive', 'Automatisch'],
+      ['Kunde', 'Unterlagen für Termin', 'Kunden'],
+      ['Newsletter', 'Neuigkeiten im Dezember', 'Sonstige'],
+      ['Gesellschaft', 'Antrag angenommen', 'Gesellschaften'],
+    ];
+    var i = 0, laeuft = false, unten = false;
+    var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    function naechste() {
+      if (document.hidden || !document.querySelector('[data-ansicht="automatisierung"].an')) return;
+      var m = mails[i++ % mails.length];
+      var el = document.createElement('div');
+      el.className = 'post' + (unten ? ' unten' : ''); unten = !unten;
+      el.innerHTML = '<div><small>' + esc(m[0]) + '</small>' + esc(m[1]) + '</div><em>' + esc(m[2]) + '</em>';
+      strom.appendChild(el);
+      setTimeout(function () {
+        var o = box.querySelector('[data-o="' + m[2] + '"]');
+        o.querySelector('b').textContent = +o.querySelector('b').textContent + 1;
+        o.classList.add('ping'); setTimeout(function () { o.classList.remove('ping'); }, 700);
+      }, 2600);
+      setTimeout(function () { el.remove(); }, 3500);
+    }
+    var start = function () { if (laeuft) return; laeuft = true; naechste(); setInterval(naechste, 1700); };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e, b) { if (e[0].isIntersecting) { start(); b.disconnect(); } }).observe(box);
+    else start();
+  })();
+
+  // ---------- Automatisierung: Baukasten-Auswahl ----------
+  (function () {
+    var boxen = document.querySelectorAll('.baustein input'), text = document.querySelector('.auswahl-text');
+    if (!text) return;
+    boxen.forEach(function (b) {
+      b.addEventListener('change', function () {
+        var an = Array.prototype.filter.call(boxen, function (x) { return x.checked; }).map(function (x) { return x.value; });
+        text.innerHTML = an.length ? 'Ihre Auswahl: <b>' + an.length + (an.length === 1 ? ' Baustein' : ' Bausteine') + '</b> (' + an.join(', ') + ')' : 'Noch nichts markiert. Tippen Sie Bausteine an, die Sie interessieren.';
+      });
+    });
+  })();
+
+  // ---------- Automatisierung: ROI-Rechner ----------
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    if (!$('r-satz')) return;
+    var eur = function (n) { return Math.round(n).toLocaleString('de-DE') + ' €'; };
+    var WOCHEN_MONAT = 4.33;
+    function rechnen() {
+      var satz = +$('r-satz').value, termine = +$('r-termine').value, proStueck = +$('r-preis').value;
+      $('r-satz-w').textContent = eur(satz); $('r-termine-w').textContent = termine; $('r-preis-w').textContent = eur(proStueck);
+      var teile = [];
+      document.querySelectorAll('.r-wahl input').forEach(function (c) {
+        if (!c.checked) return;
+        var min = c.dataset.termin ? +c.dataset.termin * termine : +c.dataset.woche;
+        teile.push([c.parentNode.textContent.trim(), min]);
+      });
+      var preis = proStueck * teile.length;
+      var minWoche = teile.reduce(function (a, t) { return a + t[1]; }, 0);
+      var wertWoche = minWoche / 60 * satz;
+      var stdMonat = minWoche * WOCHEN_MONAT / 60;
+      $('r-std').textContent = stdMonat.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Std.';
+      $('r-wert').textContent = 'im Wert von ' + eur(wertWoche * WOCHEN_MONAT) + ' bei ' + eur(satz) + ' pro Stunde';
+      if (wertWoche > 0) {
+        var wochen = preis / wertWoche;
+        var nTermine = Math.ceil(wochen * termine);
+        $('r-break').textContent = nTermine + (nTermine === 1 ? ' Termin' : ' Terminen');
+        $('r-wochen').textContent = 'ca. ' + Math.max(1, Math.ceil(wochen)) + (Math.ceil(wochen) <= 1 ? ' Woche' : ' Wochen');
+        var jahr = wertWoche * 52;
+        $('r-roi').textContent = Math.round((jahr - preis) / preis * 100).toLocaleString('de-DE') + ' %';
+        $('r-jahr').textContent = eur(jahr) + ' Zeitwert pro Jahr bei ' + eur(preis) + ' Einrichtung';
+      } else {
+        $('r-break').textContent = '–'; $('r-wochen').textContent = 'Baustein wählen'; $('r-roi').textContent = '–'; $('r-jahr').textContent = '';
+      }
+      var max = Math.max.apply(null, teile.map(function (t) { return t[1]; }).concat([1]));
+      $('r-balken').innerHTML = teile.map(function (t) {
+        return '<div><span>' + t[0] + '</span><i style="width:' + (t[1] / max * 100) + '%"></i><em>' + Math.round(t[1]) + ' Min.</em></div>';
+      }).join('') + (teile.length ? '<div><span></span><span style="font-size:12px;color:#a9a291">Ersparnis pro Woche</span><em></em></div>' : '');
+    }
+    document.querySelectorAll('.rechner input').forEach(function (i) { i.addEventListener('input', rechnen); i.addEventListener('change', rechnen); });
+    rechnen();
+  })();
+
+  // Kontakt
+  document.getElementById('tel').href = 'tel:' + SF.TELEFON.replace(/\s/g, '');
+  document.getElementById('tel').textContent = SF.TELEFON;
+  document.getElementById('mail').href = 'mailto:' + SF.MAIL;
+  document.getElementById('mail').textContent = SF.MAIL;
+  document.querySelectorAll('.ziel-mail').forEach(function (a) { a.href = 'mailto:' + SF.MAIL; a.textContent = SF.MAIL; });
+})();
+</script>
+<script src="/businesspartner/exposes.js?v=3"></script>
+<script src="/seite.js"></script>
+<script src="/businesspartner/pill-glide.js?v=202612200200"></script>
+</body>
+</html>

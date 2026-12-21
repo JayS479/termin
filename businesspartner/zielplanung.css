@@ -896,3 +896,56 @@ html.zp-lp-vor #zp-lebensplanung:not([hidden]) ~ .weite { display: none !importa
 /* Nach „Start“ (Stufe 2) sind Hinweis, Zeit und Tipp weg (Jay 21.12.) */
 #zp-lebensplanung-inhalt.zp-stufe-2 .zp-hinweise { display: none !important; }
 body.zp-voll #zp-lebensplanung-inhalt .zp-hinweise { display: grid !important; }
+
+/* ================= Zielplanung als Seiten (Jay 21.12., zielplanung-seiten.js, nur live: html.zp-assistent) ================= */
+html.zp-assistent body[data-bp="zielplanung"] [data-st]:not(.zp-st-an) { display: none !important; }
+html.zp-assistent body[data-bp="zielplanung"] .sprung, html.zp-assistent .zp-ein-prompt { display: none !important; }
+html.zp-assistent .zp-anl-tipp { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; font-weight: 700; font-size: 15px; color: var(--gold-text, #9a7300); }
+html.zp-assistent[data-zp-station="start"] .zp-anl-tipp span { display: inline-block; animation: zp-tipp 1.6s ease-in-out infinite; }
+html.zp-assistent[data-zp-station="start"] .zp-anleitung li button { animation: zp-anl-puls 2.4s ease-in-out infinite; }
+html.zp-assistent[data-zp-station="start"] .zp-anleitung li:nth-child(2) button { animation-delay: .3s; }
+html.zp-assistent[data-zp-station="start"] .zp-anleitung li:nth-child(3) button { animation-delay: .6s; }
+/* Schritte: immer offen, kein Zuklappen, kein „Alle einklappen“ */
+html.zp-assistent .zp-schritt .zp-auf { pointer-events: none; cursor: default; }
+html.zp-assistent .zp-schritt .zp-auf-pf, html.zp-assistent [data-alle-zu] { display: none !important; }
+html.zp-assistent .zp-schritte { margin-top: 18px !important; }
+/* Jede Seite füllt mindestens den Bildschirm, damit „Weiter“ unten sitzt und die Landschaft frei bleibt */
+html.zp-assistent body[data-bp="zielplanung"] #zielplanung { min-height: 60vh; }
+/* Leiste oben: Übersicht-Knopf + „Schritt 3 von 13“ */
+.zp-zur-uebersicht { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; flex: none; background: #15130e; color: #f3eee0; font: 700 13.5px/1 var(--sans); border-radius: 999px; padding: 9px 14px; cursor: pointer; transition: background .2s; }
+.zp-zur-uebersicht:hover, .zp-zur-uebersicht:focus-visible { background: #2c2819; }
+.zp-zur-uebersicht:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.zp-hier { flex: none; font: 800 13.5px/1 var(--sans); color: var(--gold-text, #9a7300); white-space: nowrap; }
+html:not(.zp-assistent) .zp-zur-uebersicht, html:not(.zp-assistent) .zp-hier { display: none; }
+html.zp-assistent [data-fortschritt] { gap: 12px; }
+@media (max-width: 620px) {
+  html.zp-assistent [data-fortschritt] .balken, html.zp-assistent [data-fortschritt] [data-zuruecksetzen] { display: none; }
+  html.zp-assistent [data-fortschritt] .zp-naechster b { font-size: 12.5px; }
+}
+/* Zurück / Weiter unter jeder Seite */
+.zp-seitennav { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; max-width: var(--weite, 1080px); margin: 34px auto 70px; padding: 0 clamp(16px, 4vw, 40px); }
+.zp-seitennav[hidden], .zp-seitennav [hidden] { display: none !important; }
+html:not(.zp-assistent) .zp-seitennav { display: none !important; }
+.zp-sn-zurueck { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; background: rgba(253, 250, 242, .92); color: var(--text); border: 1px solid var(--rand); font: 700 15px/1 var(--sans); border-radius: 999px; padding: 14px 20px; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.zp-sn-zurueck:hover, .zp-sn-zurueck:focus-visible { background: #fff7de; }
+.zp-sn-weiter { margin-left: auto; font-size: 16px; padding: 16px 26px; box-shadow: 0 10px 30px rgba(204, 155, 0, .3); }
+.zp-sn-weiter .pfeil { display: inline-block; animation: zp-runter 1.8s ease-in-out infinite; }
+@keyframes zp-runter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@media (max-width: 560px) { .zp-sn-weiter { width: 100%; justify-content: center; order: -1; } .zp-sn-zurueck { width: 100%; justify-content: center; } }
+/* Übergang: alter Inhalt gleitet weg, neuer kommt (vorwärts von unten, zurück von oben) */
+html.zp-raus body[data-bp="zielplanung"] .zp-st-an, html.zp-raus .zp-seitennav { transition: transform .38s cubic-bezier(.5, 0, .9, .4), opacity .34s ease-in; opacity: 0; }
+html.zp-raus.zp-vor body[data-bp="zielplanung"] .zp-st-an, html.zp-raus.zp-vor .zp-seitennav { transform: translateY(-14vh); }
+html.zp-raus.zp-zurueck body[data-bp="zielplanung"] .zp-st-an, html.zp-raus.zp-zurueck .zp-seitennav { transform: translateY(14vh); }
+html.zp-rein.zp-vor body[data-bp="zielplanung"] .zp-st-an, html.zp-rein.zp-vor .zp-seitennav { animation: zp-rein-vor .7s cubic-bezier(.15, .7, .2, 1) both; }
+html.zp-rein.zp-zurueck body[data-bp="zielplanung"] .zp-st-an, html.zp-rein.zp-zurueck .zp-seitennav { animation: zp-rein-zurueck .7s cubic-bezier(.15, .7, .2, 1) both; }
+@keyframes zp-rein-vor { from { opacity: 0; transform: translateY(22vh); } to { opacity: 1; transform: none; } }
+@keyframes zp-rein-zurueck { from { opacity: 0; transform: translateY(-22vh); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html.zp-raus .zp-st-an, html.zp-rein .zp-st-an, .zp-sn-weiter .pfeil { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; } }
+/* Übersichtsseite mit allen 13 Kacheln auch am Handy (Jay 21.12.) */
+html.zp-assistent #zp-lebensplanung .zp-uebersicht.zp-st-an { display: grid !important; }
+@media (max-width: 620px) {
+  html.zp-assistent [data-fortschritt] .zp-naechster b { display: none; }
+  html.zp-assistent [data-fortschritt] .zp-naechster { margin-left: auto; }
+  html.zp-assistent [data-fortschritt] { gap: 10px; }
+}
+html.zp-assistent[data-zp-station="lp"] .zp-zur-uebersicht, html.zp-assistent[data-zp-station="lp-uebersicht"] .zp-zur-uebersicht { display: none; }
