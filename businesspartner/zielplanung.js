@@ -170,6 +170,12 @@
     { b: 'muelltonne', z: ['koffer', 'muelltonne', 'baum'], f: farbe(4), g: 'linear-gradient(160deg, #dff3e4, #fdf6dc)' },
     { b: 'waage', z: ['fernglas', 'waage', 'wegweiser'], f: farbe(8), g: 'linear-gradient(160deg, #e6e3fb, #fdf0e2)' }
   ];
+  // Seiten-Modus (Jay 21.12.): jeder Bereich eine eigene Seite → Bereich von außen setzen
+  window.sfZielRc = function (i) {
+    var sek = document.getElementById('zp-realitaet');
+    if (sek.classList.contains('zu')) { sek.classList.remove('zu'); sek.classList.add('offen'); document.documentElement.classList.add('zp-rc-offen'); }
+    rsel = i; rmodus = 'ganz'; realitaet(); fortschritt();
+  };
   var dekoBild = function (n, k) { return '<img class="' + (k || '') + '" src="/bilder/ziele/deko-' + n + '.svg" alt="" loading="lazy">'; };
   function realitaet() {
     var s = A.t2[rsel], id = 'r' + (rsel + 1), w = RWELT[rsel] || RWELT[0];
@@ -597,6 +603,7 @@
       setTimeout(function () { gk.classList.add('fertig'); txt.textContent = '✓ Frei, Paket kompakt startet'; }, dauer);
       setTimeout(function () {
         gk.classList.remove('laedt', 'fertig');
+        if (window.zpSeiten) { sek.classList.remove('zu'); document.documentElement.classList.add('zp-rc-offen'); window.zpSeiten.geh('r1'); return; }   // Seiten-Modus: nach der Grenze Seite für Seite in die Tiefe
         sek.classList.remove('zu'); document.documentElement.classList.add('zp-rc-offen'); rsel = 0; rmodus = document.querySelector('[data-rmodus]') ? 'kompakt' : 'ganz'; realitaet(); fortschritt();
         window.sfAnimieren && window.sfAnimieren(sek);
         window.sfZielLand && window.sfZielLand();
