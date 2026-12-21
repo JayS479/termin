@@ -32,14 +32,15 @@ const INFOS = {
     "„Anmelden“ klicken, der Browser öffnet sich, mit demselben Konto bestätigen.",
     "Zurück in der App: Links siehst du deine Chats und „Projekte“. Ab jetzt arbeitest du hier."
   ], tipp: "Mac meldet „App aus dem Internet“? Auf „Öffnen“ klicken. Ohne App geht alles auch im Browser auf claude.ai." },
-  "Zusätzlich Skills installieren (empfohlen)": { s: [
-    "Weiter unten auf der Seite den Abschnitt „Skills für Claude“ aufklappen (oder auf „Zur Skill-Anleitung“ klicken).",
-    "Knopf „Skill-Prompt kopieren“ drücken.",
-    "In Claude einen neuen Chat öffnen, mit Strg + V (Mac: Cmd + V) einfügen, Enter.",
-    "Claude prüft die Skills und zeigt dir eine Tabelle. Steht überall „SAFE“, schreib „go“.",
-    "Claude sagt dir, falls du einen Schalter umlegen oder eine Datei hochladen musst. Einfach den Anweisungen folgen.",
+  "Optional: Skills integrieren": { s: [
+    "Hier den Knopf „Skill-Prompt kopieren“ drücken.",
+    "In Claude einen neuen Chat öffnen (nicht im Projekt nötig, Skills gelten für alle Projekte).",
+    "Mit Strg + V (Mac: Cmd + V) einfügen und Enter drücken.",
+    "Claude erklärt kurz, was es tut, und fragt „Soll ich loslegen?“. Schreib „go“.",
+    "Claude prüft jeden Skill mit dem Sicherheits-Scanner und zeigt dir am Ende eine Tabelle. Steht dort „eingerichtet: ja“, bist du fertig.",
+    "Gibt Claude dir ZIP-Dateien zum Herunterladen: links unten auf deinen Namen → „Einstellungen“ → „Fähigkeiten“ (Capabilities) → bei Skills „Hochladen“ → ZIP auswählen → Schalter an. Für jede ZIP-Datei einmal.",
     "Hier abhaken."
-  ], tipp: "In Claude Free werden Skills unter Einstellungen → Fähigkeiten (Capabilities) → Skills hochgeladen. Claude erklärt dir das im Chat Schritt für Schritt." },
+  ], tipp: "Willst du keine Skills, lass den Schritt einfach weg. Alles auf der Seite funktioniert auch ohne." },
   "Kündigen nicht vergessen": { s: [
     "Jetzt gleich im Handy-Kalender einen Termin ca. 5 Wochen vor der Abgabe anlegen: „Claude kündigen“.",
     "An dem Tag: Claude öffnen → links unten auf deinen Namen → „Einstellungen“ (Settings).",

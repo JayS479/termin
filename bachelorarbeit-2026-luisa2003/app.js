@@ -153,7 +153,7 @@ function renderLatex() {
   const L = LATEX[S.tab]; $('#lnote').textContent = L.note;
   const abo = ABO[S.pkg];
   $('#abo').hidden = !abo;
-  if (abo) $('#aboListe').innerHTML = abo.map((s, i) => { const id = 'abo' + S.pkg + i, ok = S.latex[id]; return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="${esc(s.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span>${infoKnopf(s.t, s.t)}${s.link ? `<a class="kihilfe" href="${s.link}">${esc(s.linkT)}</a>` : ''}</div></li>`; }).join('');
+  if (abo) $('#aboListe').innerHTML = abo.map((s, i) => { const id = 'abo' + S.pkg + i, ok = S.latex[id]; return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="${esc(s.t)} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span>${s.kopie ? `<div class="copyrow"><button class="btn" data-copy="${s.kopie}">${esc(s.kopieT || 'Kopieren')}</button></div>` : ''}${infoKnopf(s.t, s.t)}${s.link ? `<a class="kihilfe" href="${s.link}">${esc(s.linkT)}</a>` : ''}</div></li>`; }).join('');
   $('#lsteps').innerHTML = L.steps.map((s, i) => {
     const id = S.tab + i, ok = S.latex[id];
     return `<li class="${ok ? 'ok' : ''}"><button class="hak" data-l="${id}" aria-label="Schritt ${i + 1} abhaken" aria-pressed="${!!ok}">✓</button><div class="t"><strong>Schritt ${i + 1}</strong><span>${esc(s)}</span>${infoKnopf('latex-' + S.tab + '-' + i, 'Schritt ' + (i + 1))}<a class="kihilfe" href="#lp-${kiPrompt(s)}">🤖 Mit KI helfen lassen ↓</a></div>${s.startsWith('Vorlage herunterladen') ? `<a class="btn petrol dl" href="${VORLAGE_ZIP}" download>⬇ Download</a>` : ''}</li>`;
@@ -348,7 +348,7 @@ const KLAPP = [
   { id: 'latex', nr: '2', t: 'LaTeX einrichten', d: () => 'Deine KI und die Vorlage in Overleaf · ca. 15 Min.' },
   { id: 'einrichtung', nr: '2b', t: 'Tools einrichten', d: () => S.gate ? 'Schranke offen ✓' : 'Grenzkontrolle: einmal alles bereitlegen' },
   { id: 'weg', nr: '3', t: 'Dein Arbeitsweg', d: () => '13 Stationen bis zur Abgabe' },
-  { id: 'skills', nr: '★', t: 'Skills für Claude', d: () => 'Bonus: geprüfte Zusatz-Anleitungen' }
+  { id: 'skills', nr: '★', t: 'Mehr zu den Skills', d: () => 'Was die geprüften Skills können (einrichten geht oben bei „Deine KI einrichten“)' }
 ];
 function klappSync() {
   if (!S.klapp) S.klapp = {};
