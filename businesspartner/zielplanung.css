@@ -864,3 +864,35 @@ html.zp-start .zp-anleitung li:nth-child(2) button { animation-delay: .3s; }
 html.zp-start .zp-anleitung li:nth-child(3) button { animation-delay: .6s; }
 @keyframes zp-anl-puls { 0%, 100% { box-shadow: 0 0 0 0 rgba(227, 185, 60, 0); } 50% { box-shadow: 0 0 0 3px rgba(227, 185, 60, .45); } }
 @media (prefers-reduced-motion: reduce) { html.zp-start .zp-anl-tipp span, html.zp-start .zp-anleitung li button { animation: none; } }
+
+/* Jay 21.12.: Paket 1 häppchenweise. Stufe 0 = nur Fortschritt + Hinweis/Zeit/Tipp + „Gelesen“,
+   Stufe 1 = zusätzlich Übersicht 1–13 + „Start“, Stufe 2 = Schritte (wie bisher). Backup v1 ist immer Stufe 2. */
+.zp-stufe-knopf { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 8px auto 40px; text-align: center; }
+.zp-stufe-knopf .knopf { min-width: 220px; justify-content: center; font-size: 17px; padding: 16px 34px; box-shadow: 0 10px 30px rgba(204, 155, 0, .28); }
+.zp-stufe-knopf small { color: var(--grau); font-size: 14px; }
+.zp-start-feld { margin-top: 28px; padding: 26px 20px; background: rgba(253, 250, 242, .9); border: 2px dashed var(--gold-hell, #e8cf7a); border-radius: 22px; max-width: 560px; }
+.zp-start-feld .knopf { animation: zp-anl-puls 2.4s ease-in-out infinite; }
+#zp-lebensplanung-inhalt.zp-stufe-0 .zp-uebersicht, #zp-lebensplanung-inhalt.zp-stufe-0 .zp-start-feld,
+#zp-lebensplanung-inhalt.zp-stufe-0 .zp-schritte, #zp-lebensplanung-inhalt.zp-stufe-0 .zp-zwischen, #zp-lebensplanung-inhalt.zp-stufe-0 .zp-fragen,
+#zp-lebensplanung-inhalt.zp-stufe-1 .zp-gelesen, #zp-lebensplanung-inhalt.zp-stufe-1 .zp-schritte,
+#zp-lebensplanung-inhalt.zp-stufe-1 .zp-zwischen, #zp-lebensplanung-inhalt.zp-stufe-1 .zp-fragen,
+#zp-lebensplanung-inhalt.zp-stufe-2 .zp-gelesen, #zp-lebensplanung-inhalt.zp-stufe-2 .zp-start-feld,
+#zp-lebensplanung-inhalt.zp-stufe-0 [data-alle-zu], #zp-lebensplanung-inhalt.zp-stufe-1 [data-alle-zu] { display: none !important; }
+#zp-lebensplanung-inhalt.zp-stufe-0 .zp-hinweise { margin-bottom: 28px; }
+/* Solange Paket 1 noch nicht gestartet ist: nichts darunter (Realitätscheck, KI-Box) */
+html.zp-lp-vor #zp-lebensplanung:not([hidden]) ~ #zp-realitaet-kapitel,
+html.zp-lp-vor #zp-lebensplanung:not([hidden]) ~ .weite { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .zp-start-feld .knopf { animation: none; } }
+
+/* Paket-1-Karte mit zweitem Knopf (Jay 21.12.) */
+.zp-weg-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.zp-weg-knoepfe .los { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--text); font-weight: 700; border-radius: 999px; padding: 12px 20px; cursor: pointer; transition: background .2s; }
+.zp-weg-knoepfe .los:focus-visible, .zp-weg-prompt:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.zp-weg-prompt { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; background: #fff; color: var(--text); font-weight: 700; border-radius: 999px; padding: 12px 20px; cursor: pointer; transition: background .2s, transform .2s; }
+.zp-weg-prompt:hover { background: #fff7de; }
+.zp-weg-prompt.ok { background: #e6f4e8; color: #2f6b3e; }
+.zp-weg-knoepfe .zp-ki-status { flex-basis: 100%; color: #fff; font-size: 13.5px; font-weight: 600; min-height: 0; }
+.zp-weg-knoepfe .zp-ki-status:empty { display: none; }
+/* Nach „Start“ (Stufe 2) sind Hinweis, Zeit und Tipp weg (Jay 21.12.) */
+#zp-lebensplanung-inhalt.zp-stufe-2 .zp-hinweise { display: none !important; }
+body.zp-voll #zp-lebensplanung-inhalt .zp-hinweise { display: grid !important; }

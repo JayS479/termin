@@ -85,12 +85,14 @@
 
   var lp = document.getElementById('zp-lebensplanung-inhalt');
   lp.innerHTML =
-    '<div class="zp-fortschritt" data-fortschritt><button type="button" class="zp-naechster" data-naechster title="Zum ersten offenen Schritt"><b></b><span aria-hidden="true">→</span></button><div class="balken"><i></i></div><button type="button" class="zp-alle-zu" data-alle-zu hidden><span aria-hidden="true">▴</span> Alle einklappen</button><button type="button" data-zuruecksetzen>Zurücksetzen</button></div>' +
+    '<div class="zp-fortschritt" data-fortschritt><button type="button" class="zp-naechster" data-naechster title="Weiter, wo du warst"><b></b><span aria-hidden="true">→</span></button><div class="balken"><i></i></div><button type="button" class="zp-alle-zu" data-alle-zu hidden><span aria-hidden="true">▴</span> Alle einklappen</button><button type="button" data-zuruecksetzen>Zurücksetzen</button></div>' +
     '<div class="zp-hinweise">' +
       '<div class="zeigen breit"><span class="sym" aria-hidden="true">⚠️</span><h4>Hinweis</h4><p>' + esc(A.hinweis) + '</p></div>' +
       '<div class="zeigen" style="--v:.1s"><span class="sym" aria-hidden="true">⏳</span><h4>Zeit</h4><p>' + esc(A.zeit) + '</p></div>' +
       '<div class="zeigen" style="--v:.2s"><span class="sym" aria-hidden="true">📖</span><h4>Tipp</h4><p>' + esc(A.tipp) + '</p></div>' +
     '</div>' +
+    // Jay 21.12.: Häppchenweise (ADHS). Erst nur Fortschritt + Hinweis/Zeit/Tipp → „Gelesen“ → Übersicht 1–13 + „Start“ → Schritte, Schritt 1 offen
+    (window.ZP_AUSFUEHRLICH ? '' : '<div class="zp-stufe-knopf zp-gelesen"><button type="button" class="knopf" data-zp-gelesen>Gelesen <span class="pfeil">✓</span></button></div>') +
     // Ausführliche Version 1.0 (Backup /zielplanung/v1/): Intro-Text bleibt
     (window.ZP_AUSFUEHRLICH ? '<div class="zp-glas"><div class="augenbraue">Teil 1 · Zielausarbeitung</div><h2 style="margin-bottom:10px">Dreizehn Schritte, von oben nach unten.</h2>' +
       '<p class="lead" style="margin-bottom:26px">Vom ersten Wunsch bis zum Gespräch mit anderen. Wo eine KI hilft, steht der Auftrag zum Kopieren dabei. Hak ab, was erledigt ist.</p></div>' : '') +
@@ -100,11 +102,24 @@
       '<a class="x" href="#zp-zwischen"><b>★</b><div><span>Zwischenziel</span><small>Ziele ausgearbeitet</small></div></a>' +
       '<a class="x" href="#zp-realitaet"><b>→</b><div><span>Realitätscheck</span><small>' + A.t2.map(function (x) { return esc(x.t); }).join(' · ') + '</small></div></a>' +
     '</nav>' +
+    (window.ZP_AUSFUEHRLICH ? '' : '<div class="zp-stufe-knopf zp-start-feld"><button type="button" class="knopf" data-zp-start>Start <span class="pfeil">→</span></button><small>Los geht es mit Schritt 1: ' + esc(A.t1[0].t) + '</small></div>') +
     '<div class="zp-schritte" style="margin-top:56px"><span class="fuellung" aria-hidden="true"></span>' + A.t1.map(schritt).join('') + '</div>' +
     '<div class="zp-zwischen zeigen" id="zp-zwischen"><img class="zp-bildikon" src="/bilder/ziele/deko-gipfel.svg" alt="" loading="lazy"><b>★</b><p>' + esc(A.zwischen) + '</p></div>' +
     // Statt Call-Kasten (Jay 18.12.): bei Fragen einfach eine E-Mail
     '<div class="zp-call zp-fragen zeigen"><div><h4>Hast du Fragen?</h4><p>Dann schreib mir gerne eine E-Mail.</p></div><a class="knopf hell ziel-mail" href="mailto:' + ((window.SF && SF.MAIL) || 'justin.sabo@koenigswege.com') + '">✉ ' + ((window.SF && SF.MAIL) || 'justin.sabo@koenigswege.com') + '</a></div>';
 
+
+  // ---------- Stufen der Lebensplanung (Jay 21.12.): 0 = nur Hinweise, 1 = Übersicht + Start, 2 = Schritte ----------
+  var lpStufe = window.ZP_AUSFUEHRLICH ? 2 : 0;
+  function stufeSetzen(n) {
+    lpStufe = Math.max(lpStufe, n);
+    lp.classList.remove('zp-stufe-0', 'zp-stufe-1', 'zp-stufe-2'); lp.classList.add('zp-stufe-' + lpStufe);
+    document.documentElement.classList.toggle('zp-lp-vor', lpStufe < 2);
+    window.sfAnimieren && window.sfAnimieren(lp);
+    window.sfZielLand && window.sfZielLand();
+  }
+  stufeSetzen(lpStufe);
+  window.sfZielLpStufe = function () { return lpStufe; };
 
   // Gezeichnete Platzhalter für die Foto-Kästchen der 6-Monats-Strategie
   var ZP_SKIZZE = {
@@ -243,12 +258,14 @@
       a: !document.documentElement.classList.contains('zp-start'),
       s: [].map.call(wurzel.querySelectorAll('.zp-schritt[id]:not(.zu)'), function (a) { return a.id; }),
       g: !!(rcs && !rcs.classList.contains('zu')),
-      m: rmodus
+      m: rmodus,
+      l: lpStufe
     };
   };
   window.sfZielStandSetzen = function (z) {
     if (!z) return;
     if (z.a) zpAufklappen();
+    if (z.l) stufeSetzen(z.l);
     (z.s || []).forEach(function (id) { var a = document.getElementById(id); if (a && a.classList.contains('zu')) schrittAuf(a, true, true); });
     var rcs = document.getElementById('zp-realitaet');
     if (z.g && rcs && rcs.classList.contains('zu')) {
@@ -293,6 +310,8 @@
   function springe(id) {
     var el = document.getElementById(id); if (!el) return;
     zpAufklappen();
+    // Sprung in die Schritte (oder bei offener Lebensplanung weiter nach unten, z. B. Kachel Realitätscheck) = Paket 1 gestartet
+    if (!el.closest('.zp-hinweise, [data-fortschritt]') && (lp.contains(el) || (!document.getElementById('zp-lebensplanung').hidden && el.closest('#zp-realitaet-kapitel, .zp-ki')))) stufeSetzen(2);
     if (el.classList.contains('zp-schritt') && el.classList.contains('zu')) schrittAuf(el, true);
     var k = el.closest('.zp-kapitel');
     if (k && k.hidden) oeffnen(k.getAttribute('data-kapitel-name').split(' ')[0], false);
@@ -491,6 +510,7 @@
       }
       return;
     }
+    if (e.target.closest('[data-zp-kopieren]')) return;   // „oder Prompt kopieren“ auf der Paket-1-Karte öffnet nicht
     var b = e.target.closest('[data-zp-oeffnen]');
     if (!b || wurzel.contains(b)) return;
     oeffnen(b.getAttribute('data-zp-oeffnen'));
@@ -536,11 +556,22 @@
     if (gh) { rsel = +gh.getAttribute('data-gehe'); if (rsel > 1) rmodus = 'ganz'; realitaet(); fortschritt(); springe('zp-rdetail'); return; }
     // Fortschritt antippen → zum ersten Schritt, der noch nicht erledigt ist (Jay 18.12.)
     if (e.target.closest('[data-naechster]')) {
-      var offenIdx = -1;
-      A.t1.some(function (_, i) { if (!stand.erledigt['a' + (i + 1)]) { offenIdx = i; return true; } return false; });
-      springe(offenIdx < 0 ? 'zp-zwischen' : 'zp-a' + (offenIdx + 1));
+      // Jay 21.12.: weiter dort, wo man war = Schritt nach dem letzten (höchsten) erledigten; alle erledigt → Schritt 13
+      var letzter = 0;
+      A.t1.forEach(function (_, i) { if (stand.erledigt['a' + (i + 1)]) letzter = i + 1; });
+      var nr = Math.min(letzter + 1, A.t1.length);
+      stufeSetzen(2);
+      springe('zp-a' + nr);
       return;
     }
+    if (e.target.closest('[data-zp-gelesen]')) {
+      stufeSetzen(1);
+      var ziel1 = lp.querySelector(window.matchMedia('(max-width: 760px)').matches ? '.zp-start-feld' : '.zp-uebersicht');
+      var kopf1 = (document.getElementById('kopf') || {}).offsetHeight || 0, fs1 = lp.querySelector('[data-fortschritt]');
+      setTimeout(function () { window.scrollTo({ top: Math.max(0, ziel1.getBoundingClientRect().top + window.scrollY - kopf1 - (fs1 ? fs1.offsetHeight : 0) - 36), behavior: ruhig ? 'auto' : 'smooth' }); }, 30);
+      return;
+    }
+    if (e.target.closest('[data-zp-start]')) { stufeSetzen(2); springe('zp-a1'); return; }
     var mk = e.target.closest('[data-mehr]');
     if (mk) { var ar = mk.closest('.zp-schritt'); var auf = !ar.classList.contains('mehr-offen'); ar.classList.toggle('mehr-offen', auf); mk.setAttribute('aria-expanded', auf); mk.firstChild.textContent = auf ? 'Leitfragen ausblenden ' : 'Leitfragen zeigen '; return; }
     // Grenzkontrolle: Schranke hoch, Ampel grün, dann geht der Weg weiter (Paket kompakt, 6-Monats-Strategie)
