@@ -235,6 +235,28 @@
   }
   window.sfZielOeffnen = oeffnen;
   window.sfZielKapitel = function () { var k = wurzel.querySelector('.zp-kapitel:not([hidden])'); return k ? k.getAttribute('data-kapitel-name').split(' ')[0] : ''; };
+  // Neuladen (Jay 21.12.): man landet dort, wo man stehen geblieben ist. index.html speichert diesen Stand mit (sf_bp_stand.z)
+  // und stellt ihn beim Laden wieder her: aufgeklappt?, offene Schritte, Grenze passiert?
+  window.sfZielStand = function () {
+    var rcs = document.getElementById('zp-realitaet');
+    return {
+      a: !document.documentElement.classList.contains('zp-start'),
+      s: [].map.call(wurzel.querySelectorAll('.zp-schritt[id]:not(.zu)'), function (a) { return a.id; }),
+      g: !!(rcs && !rcs.classList.contains('zu')),
+      m: rmodus
+    };
+  };
+  window.sfZielStandSetzen = function (z) {
+    if (!z) return;
+    if (z.a) zpAufklappen();
+    (z.s || []).forEach(function (id) { var a = document.getElementById(id); if (a && a.classList.contains('zu')) schrittAuf(a, true, true); });
+    var rcs = document.getElementById('zp-realitaet');
+    if (z.g && rcs && rcs.classList.contains('zu')) {
+      rcs.classList.add('offen'); rcs.classList.remove('zu'); document.documentElement.classList.add('zp-rc-offen');
+      rsel = 0; rmodus = z.m || (document.querySelector('[data-rmodus]') ? 'kompakt' : 'ganz'); realitaet(); fortschritt();
+    }
+    window.sfZielLand && window.sfZielLand();
+  };
   function schrittAuf(art, auf, still) {
     if (!art || !art.classList.contains('zp-schritt')) return;
     // Der angeklickte Schritt bleibt beim Umklappen an seiner Stelle am Bildschirm (Jay 18.12.): Schließt sich ein Schritt
