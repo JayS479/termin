@@ -206,7 +206,19 @@
 
   // ---------- Kapitel öffnen / schließen ----------
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Jay 21.12.: Anfangs ist nur die Anleitung sichtbar (html.zp-start). Jeder Weg in die Inhalte klappt den Rest auf.
+  function zpAufklappen() {
+    var h = document.documentElement;
+    if (!h.classList.contains('zp-start')) return;
+    h.classList.remove('zp-start');
+    window.sfAnimieren && document.querySelectorAll('.zp-wege-oben, .zp-strasse, .zp-ein-prompt, #zielplanung').forEach(function (el) { window.sfAnimieren(el); });
+    window.sfSprung && window.sfSprung();
+    window.sfZielLand && window.sfZielLand();
+    window.dispatchEvent(new Event('resize'));
+  }
+  window.sfZielAufklappen = zpAufklappen;
   function oeffnen(name, scrollen) {
+    zpAufklappen();
     var ziel = null;
     wurzel.querySelectorAll('.zp-kapitel').forEach(function (k) {
       // data-kapitel-name kann mehrere Namen haben: Realitätscheck gehört zu beiden Wegen
@@ -223,6 +235,28 @@
   }
   window.sfZielOeffnen = oeffnen;
   window.sfZielKapitel = function () { var k = wurzel.querySelector('.zp-kapitel:not([hidden])'); return k ? k.getAttribute('data-kapitel-name').split(' ')[0] : ''; };
+  // Neuladen (Jay 21.12.): man landet dort, wo man stehen geblieben ist. index.html speichert diesen Stand mit (sf_bp_stand.z)
+  // und stellt ihn beim Laden wieder her: aufgeklappt?, offene Schritte, Grenze passiert?
+  window.sfZielStand = function () {
+    var rcs = document.getElementById('zp-realitaet');
+    return {
+      a: !document.documentElement.classList.contains('zp-start'),
+      s: [].map.call(wurzel.querySelectorAll('.zp-schritt[id]:not(.zu)'), function (a) { return a.id; }),
+      g: !!(rcs && !rcs.classList.contains('zu')),
+      m: rmodus
+    };
+  };
+  window.sfZielStandSetzen = function (z) {
+    if (!z) return;
+    if (z.a) zpAufklappen();
+    (z.s || []).forEach(function (id) { var a = document.getElementById(id); if (a && a.classList.contains('zu')) schrittAuf(a, true, true); });
+    var rcs = document.getElementById('zp-realitaet');
+    if (z.g && rcs && rcs.classList.contains('zu')) {
+      rcs.classList.add('offen'); rcs.classList.remove('zu'); document.documentElement.classList.add('zp-rc-offen');
+      rsel = 0; rmodus = z.m || (document.querySelector('[data-rmodus]') ? 'kompakt' : 'ganz'); realitaet(); fortschritt();
+    }
+    window.sfZielLand && window.sfZielLand();
+  };
   function schrittAuf(art, auf, still) {
     if (!art || !art.classList.contains('zp-schritt')) return;
     // Der angeklickte Schritt bleibt beim Umklappen an seiner Stelle am Bildschirm (Jay 18.12.): Schließt sich ein Schritt
@@ -258,6 +292,7 @@
   }
   function springe(id) {
     var el = document.getElementById(id); if (!el) return;
+    zpAufklappen();
     if (el.classList.contains('zp-schritt') && el.classList.contains('zu')) schrittAuf(el, true);
     var k = el.closest('.zp-kapitel');
     if (k && k.hidden) oeffnen(k.getAttribute('data-kapitel-name').split(' ')[0], false);
@@ -446,6 +481,7 @@
     if (sp) { springe(sp.getAttribute('data-zp-sprung')); return; }
     // Anleitung Schritt 1 (Jay 19.12.): runter, bis Paket 1 (und am Laptop Paket 2) oben am Bildschirmrand steht, Realitätscheck darunter
     if (e.target.closest('[data-zp-wege]')) {
+      zpAufklappen();
       var wg = document.getElementById('zp-wege');
       if (wg) {
         // Handy: Kopfzeile verschwindet beim Runterscrollen → nur kleiner Abstand

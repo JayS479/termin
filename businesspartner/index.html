@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="zp-start">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/schriften/schriften.css">
 <link rel="stylesheet" href="/stil.css">
 <link rel="stylesheet" href="/businesspartner/exposes.css?v=2">
-<link rel="stylesheet" href="/businesspartner/zielplanung.css?v=202612200200">
+<link rel="stylesheet" href="/businesspartner/zielplanung.css?v=202612211545">
 <script src="/konfig.js"></script>
 <style>
   /* ---------- Umschalter ---------- */
@@ -413,14 +413,16 @@
     <div class="ansicht an" data-ansicht="zielplanung">
       <!-- Jay 18.12.: kein Text mehr, nur die zwei Pakete -->
       <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Zielplanung: wähle ein Paket</h1>
-      <!-- Kurze Anleitung vor den zwei Wegen (Jay 18.12.): was auf einen zukommt -->
+      <!-- Kurze Anleitung vor den zwei Wegen (Jay 18.12.): was auf einen zukommt.
+           Jay 21.12.: Beim Öffnen sieht man NUR die Anleitung (html.zp-start). Klick auf einen Schritt klappt den Rest auf (zielplanung.js zpAufklappen). -->
       <section class="zp-anleitung zeigen" aria-labelledby="zp-anleitung-titel">
         <h2 id="zp-anleitung-titel"><span class="zp-anl-gross">Anleitung</span><span class="zp-anl-unter">Erst das Leben planen, dann den Alltag danach ausrichten.</span></h2>
         <ol>
           <li><button type="button" data-zp-wege><b>Weg wählen</b><span><em>Lebensplanung:</em> 13 Schritte, in Ruhe über mehrere Wochen, volle Wirkung. <em>Shortcut:</em> ein KI-Auftrag, 1 Std., erster Entwurf.</span></button></li>
-          <li><b>Schritte abarbeiten</b><span>Jeder Schritt: was zu tun ist, Beispiele, Leitfragen und fertige KI-Aufträge zum Kopieren. Haken und Notizen bleiben nur in deinem Browser.</span></li>
+          <li><button type="button" data-zp-wege><b>Schritte abarbeiten</b><span>Jeder Schritt: was zu tun ist, Beispiele, Leitfragen und fertige KI-Aufträge zum Kopieren. Haken und Notizen bleiben nur in deinem Browser.</span></button></li>
           <li><button type="button" data-zp-sprung="zp-realitaet"><b>Realitätscheck</b><span>Bist du bereit, den Preis zu zahlen? Dann den Alltag ab morgen danach ausrichten. Kompakt 30 Min.</span></button></li>
         </ol>
+        <p class="zp-anl-tipp" aria-hidden="true"><span>☝️</span> Tippe auf einen Schritt, dann geht es los.</p>
         <p class="zp-anleitung-du">Du brauchst: ein Notizbuch, eine KI wie Claude und ehrliche Antworten.</p>
         <div class="zp-ein-prompt">
           <span class="zp-ein-prompt-ikon" aria-hidden="true">✦</span>
@@ -1526,9 +1528,9 @@ Starte jetzt wie oben unter „So startest du“ beschrieben.</div>
 </section>
 </main>
 
-<script src="/businesspartner/zielplanung-daten.js?v=202612200200"></script>
-<script src="/businesspartner/zielplanung.js?v=202612200200"></script>
-<script src="/businesspartner/zielplanung-business.js?v=202612200200"></script>
+<script src="/businesspartner/zielplanung-daten.js?v=202612211545"></script>
+<script src="/businesspartner/zielplanung.js?v=202612211545"></script>
+<script src="/businesspartner/zielplanung-business.js?v=202612211545"></script>
 
 <div class="call-schwebend"><a class="knopf dunkel" data-call href="/buchen/">1-Stunde-Call anfragen</a></div>
 <footer id="fuss"></footer>
@@ -1591,9 +1593,9 @@ Starte jetzt wie oben unter „So startest du“ beschrieben.</div>
   try { stand = JSON.parse(localStorage.getItem(STAND) || 'null'); } catch (e) { /* privat / gesperrt */ }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // Browser soll nicht selbst an eine alte Höhe springen
   // Zielplanung (Jay 18.12.): nach dem Neuladen ist alles zu und man steht oben, auch wenn vorher ein Paket offen war
-  var neuGeladen = ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type === 'reload';
-  if (neuGeladen && /^#(zp-|lebensplanung$|shortcut$)/.test(location.hash)) history.replaceState(null, '', '#zielplanung');
-  var wiederher = !!(stand && stand.h === location.hash && Date.now() - stand.t < 7 * 864e5) && !/^#(zielplanung|zp-|lebensplanung$|shortcut$)|^$/.test(location.hash);
+  // Jay 21.12.: auch in der Zielplanung beim Neuladen dort weiter, wo man war (ersetzt „Neuladen: alles zu, oben“ vom 18.12.).
+  // Neuer Besuch ohne Adresse (#…) startet weiter nur mit der Anleitung.
+  var wiederher = !!(stand && stand.h === location.hash && Date.now() - stand.t < 7 * 864e5) && !/^$/.test(location.hash);
   function ausHash(e) {
     var h = location.hash.replace('#', '');
     if (h === 'fuehrung' || h === 'führung') h = 'partnerentwicklung';
@@ -1613,6 +1615,7 @@ Starte jetzt wie oben unter „So startest du“ beschrieben.</div>
     var hin;
     if (wiederher) {
       if (stand.k && window.sfZielOeffnen) window.sfZielOeffnen(stand.k, false);
+      if (window.sfZielStandSetzen) window.sfZielStandSetzen(stand.z);
       hin = function () { window.scrollTo(0, stand.y || 0); };
     } else if (!/^#zp-|^#lebensplanung$|^#shortcut$/.test(location.hash)) {
       hin = function () { window.scrollTo(0, 0); };   // ganz oben bei den Reitern
@@ -1623,7 +1626,7 @@ Starte jetzt wie oben unter „So startest du“ beschrieben.</div>
   })();
   var sichernWartet = false;
   function standSichern() {
-    try { localStorage.setItem(STAND, JSON.stringify({ h: location.hash, y: Math.round(window.scrollY), k: window.sfZielKapitel ? window.sfZielKapitel() : '', t: Date.now() })); } catch (e) { /* egal */ }
+    try { localStorage.setItem(STAND, JSON.stringify({ h: location.hash, y: Math.round(window.scrollY), k: window.sfZielKapitel ? window.sfZielKapitel() : '', z: window.sfZielStand ? window.sfZielStand() : null, t: Date.now() })); } catch (e) { /* egal */ }
   }
   window.addEventListener('scroll', function () { if (sichernWartet) return; sichernWartet = true; setTimeout(function () { sichernWartet = false; standSichern(); }, 400); }, { passive: true });
   window.addEventListener('pagehide', standSichern);
