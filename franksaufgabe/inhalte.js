@@ -13,14 +13,15 @@ window.AUFGABEN = {
     'dubletten': { datei: '', alt: 'Thronblick: Dublettenprüfung' },
     'liste-zuordnen': { datei: 'bilder/liste-zuordnen.png', alt: 'Thronblick-Tabelle mit aufgeklapptem Listen-Menü in der Spalte „Liste“, Namen geschwärzt' }
   },
+  alleKnopf: 'Ganzer Schritt ist erledigt',
   fragen: [
-    { t: 'Sind alle deine Telefonkontakte schon in Thronblick?', ja: 2, nein: 1 },
-    { t: 'Hast du alle Telefonkontakte schon als VCF-Datei exportiert?',
-      ja: { start: 'vorlage', ohne: ['handy'], antwort: 'Super, die Datei hast du schon. Du überträgst sie jetzt in die Importvorlage.' },
+    { t: 'Sind alle deine Telefonkontakte schon in Thronblick?', erledigt: ['handy', 'vorlage', 'import'], ja: 2, nein: 1 },
+    { t: 'Hast du alle Telefonkontakte schon als VCF-Datei exportiert?', erledigt: ['handy'],
+      ja: { start: 'vorlage', antwort: 'Super, die Datei hast du schon. Du überträgst sie jetzt in die Importvorlage.' },
       nein: { start: 'handy', antwort: 'Dann beginnst du ganz vorne und holst zuerst deine Telefonkontakte.' } },
-    { t: 'Hast du auch Instagram, Familie, Schule, Arbeit und Vereine schon komplett ergänzt?',
-      ja: { start: 'listen', ohne: ['handy', 'vorlage', 'import', 'erweitern'], antwort: 'Stark, deine Basis steht. Jetzt markierst du jede Person.' },
-      nein: { start: 'erweitern', ohne: ['handy', 'vorlage', 'import'], antwort: 'Die Telefonkontakte sind drin. Jetzt holst du alle dazu, die nicht im Handy stehen.' } }
+    { t: 'Hast du auch Instagram, Familie, Schule, Arbeit und Vereine schon komplett ergänzt?', erledigt: ['erweitern'],
+      ja: { start: 'listen', antwort: 'Stark, deine Basis steht. Jetzt markierst du jede Person.' },
+      nein: { start: 'erweitern', antwort: 'Die Telefonkontakte sind drin. Jetzt holst du alle dazu, die nicht im Handy stehen.' } }
   ],
   stationen: [
     { id: 'handy', titel: 'iPhone-Kontakte als VCF-Datei exportieren', kurz: 'Am Ende hast du eine Datei mit allen Kontakten.', bild: 'fernglas', farbe: '#b8452f',
