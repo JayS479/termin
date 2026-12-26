@@ -39,7 +39,7 @@ window.AUFGABEN = {
           { t: 'Setze bei einem Kontakt das Häkchen und wähle oben in der Auswahl „Alle“.' },
           { t: 'Klicke oben rechts auf die drei Punkte, dann auf „Exportieren“ und wähle „Google CSV“.' }] },
         { titel: 'Vorlage vorbereiten', teile: [
-          { t: 'Lade in Thronblick in der Netzwerkanalyse oben rechts die Importvorlage herunter.', d: 'Öffne sie und deine CSV-Datei in Google Sheets.', foto: 'vorlage-laden', download: { datei: '', t: 'Importvorlage laden' } },
+          { t: 'Lade hier die leere Importvorlage herunter.', d: 'Öffne sie und deine CSV-Datei in Google Sheets. Die Vorlage findest du auch in Thronblick in der Netzwerkanalyse oben rechts.', foto: 'vorlage-laden', download: { datei: 'dateien/Importvorlage-Netzwerkanalyse.xlsx', t: 'Importvorlage laden' } },
           { t: 'Stelle die Spalte „Bemerkung“ auf „Nur Text“.', d: 'Dort kommen die Telefonnummern hinein. Sonst verschwinden das Plus oder die Null am Anfang.' }] },
         { titel: 'Vorlage ausfüllen', text: 'Diese Spalten füllst du aus:', html: `<dl class="merke">
           <div><dt>Name</dt><dd>Vor- und Nachname zusammen in eine Zelle</dd></div>
