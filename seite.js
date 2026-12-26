@@ -78,7 +78,8 @@
   window.sfKarussell = function (bereich) {
     (bereich || document).querySelectorAll('.karussell:not([data-karussell])').forEach(function (k) {
       k.setAttribute('data-karussell', '1');
-      var kinder = Array.prototype.slice.call(k.children), n = kinder.length;
+      // Nur sichtbare Karten zählen: im Live sind manche ausgeblendet (data-abschnitt / data-ohne)
+      var kinder = Array.prototype.filter.call(k.children, function (el) { return getComputedStyle(el).display !== 'none'; }), n = kinder.length;
       if (n < 2) return;
       var leiste = document.createElement('div');
       leiste.className = 'karussell-leiste';
