@@ -10,7 +10,8 @@ window.AUFGABEN = {
     'vorlage-laden': { datei: '', alt: 'Thronblick, Netzwerkanalyse: Importvorlage oben rechts herunterladen' },
     'vorlage-ausgefuellt': { datei: '', alt: 'Importvorlage mit Beispielpersonen ab Zeile 5' },
     'import': { datei: '', alt: 'Thronblick, Netzwerkanalyse: Datei importieren' },
-    'dubletten': { datei: '', alt: 'Thronblick: Dublettenprüfung' }
+    'dubletten': { datei: '', alt: 'Thronblick: Dublettenprüfung' },
+    'liste-zuordnen': { datei: 'bilder/liste-zuordnen.png', alt: 'Thronblick-Tabelle mit aufgeklapptem Listen-Menü in der Spalte „Liste“, Namen geschwärzt' }
   },
   fragen: [
     { t: 'Sind alle deine Telefonkontakte schon in Thronblick?', ja: 2, nein: 1 },
@@ -98,29 +99,28 @@ window.AUFGABEN = {
           { t: '<b>Altersvorsorgedepot</b>', d: 'Die neue geförderte Altersvorsorge könnte passen, siehe unten', kopie: 'Altersvorsorgedepot' },
           { t: '<b>Events</b>', d: 'Du würdest sie zu einem Event einladen', kopie: 'Events' }],
           html: `<details class="mehr"><summary>Wer ist fürs Altersvorsorgedepot interessant?</summary><div>Es startet am 1. Januar 2027. Gefördert werden unter anderem Angestellte, Azubis, Beamte und neu auch Selbstständige. Besonders spannend sind Eltern mit Kindergeld (bis zu 300 Euro Zulage pro Kind und Jahr) und Menschen unter 25 (einmalig 200 Euro Bonus). Wer schon eine volle Altersrente bezieht, bekommt keine Förderung.<p class="quellen">Quelle: <a href="https://www.biallo.de/altersvorsorge/ratgeber/altersvorsorgedepot-2027-die-wichtigsten-fragen-und-antworten/" target="_blank" rel="noopener">biallo.de, Stand 16.10.2026</a></p></div></details>` },
-        { titel: 'Teil 2: Geh deine Kontakte von oben nach unten durch', text: 'Beantworte bei jeder Person die vier Fragen. Klicke dann in ihrer Zeile in der Spalte „Liste“ auf den kleinen Pfeil und wähle die Listen aus. Beim Filtern kannst du die Listen kombinieren.',
+        { titel: 'Teil 2: Geh deine Kontakte von oben nach unten durch', text: 'Beantworte bei jeder Person die vier Fragen. Klicke dann in ihrer Zeile in der Spalte „Liste“ auf den kleinen Pfeil und wähle die Listen aus. Beim Filtern kannst du die Listen kombinieren.', foto: 'liste-zuordnen',
           html: `<dl class="merke">
             <div><dt>Frage 1</dt><dd>Hast du eine Nummer, brauchst du hier keine Liste.</dd></div>
-            <div><dt>Frage 2</dt><dd>Wähle genau eine Liste.</dd></div>
+            <div><dt>Frage 2</dt><dd>Wähle mindestens eine Liste.</dd></div>
             <div><dt>Fragen 3 und 4</dt><dd>Mehrere Listen sind erlaubt. Jemand kann Kunde und Partner zugleich sein.</dd></div>
             <div><dt>Tempo</dt><dd>Höchstens 20 Sekunden pro Person. Das erste Bauchgefühl zählt.</dd></div>
             <div><dt>Priorität</dt><dd>1 ist hoch, 2 ist mittel, 3 ist niedrig. Gib die 1 nur Menschen, zu denen du einen guten Draht hast.</dd></div>
             <div><dt>30er-Listen</dt><dd>Die festen 30er-Listen in Thronblick pflegst du nicht. Nur wenn du bei jemandem sofort denkst „die Person auf jeden Fall“, pack sie direkt hinein.</dd></div></dl>
             <p class="achtung"><b>Noch nicht anklicken:</b> Kundenstrategie und Partnerstrategie. Thronblick legt sonst sofort eine Aufgabe an, die heute fällig ist.</p>` },
-        { teile: [
-          { t: 'Ich habe bei jeder Person die vier Fragen beantwortet.' },
-          { t: 'Ich habe jeder Person eine Priorität gegeben.' }] }] },
+        { teile: [{ t: 'Ich bin alle Kontakte durchgegangen und habe die vier Fragen beantwortet.' }] },
+        { titel: 'Du bist fertig, wenn du alles abhaken kannst', teile: [
+          { t: 'Alle Handykontakte sind in Thronblick.' },
+          { t: 'Social Media, die 5 Kreise, deine Stationen und „Von Person zu Person“ aus Schritt 4 sind durchgegangen.' },
+          { t: 'Dubletten sind zusammengelegt.' },
+          { t: 'Jede Person ist in mindestens einer Liste aus Frage 2.' },
+          { t: 'Jede Person hat eine Priorität.' },
+          { t: 'Du bist auf den Call mit Justin vorbereitet.' }] }] },
 
-    { id: 'pruefen', titel: 'Fehlende Kontaktdaten besorgen und prüfen', kurz: 'Lücken schließen und alles einmal kontrollieren.', bild: 'gipfel', farbe: '#7347b8',
-      intro: 'Öffne die Listen „Nummer fehlt“ und „Kontaktdaten fehlen“. Frag über Instagram, LinkedIn oder gemeinsame Freunde nach. Sobald du die Nummer hast, trägst du sie ein und nimmst die Person aus der Liste.',
-      bloecke: [{ titel: 'Du bist fertig, wenn du alles abhaken kannst', teile: [
-        { t: 'Alle Handykontakte sind in Thronblick.' },
-        { t: 'Social Media, die 5 Kreise, deine Stationen und „Von Person zu Person“ aus Schritt 4 sind durchgegangen.' },
-        { t: 'Dubletten sind zusammengelegt.' },
-        { t: 'Jede Person ist in genau einer Liste aus Frage 2.' },
-        { t: 'Jede Person, die du ansprechen willst, ist in „Kunden“, „Partner“ oder beiden.' },
-        { t: 'Altersvorsorgedepot und Events sind markiert.' },
-        { t: 'Jede Person hat eine Priorität.' },
-        { t: 'Du hast Jay Bescheid gegeben, dass deine Liste steht.', d: '<a href="https://wa.me/491607942633?text=Hi%20Jay%2C%20meine%20Netzwerkanalyse%20in%20Thronblick%20steht." target="_blank" rel="noopener">Jay per WhatsApp schreiben</a>' }] }] }
+    { id: 'kontaktdaten', spaeter: true, titel: 'Fehlende Kontaktdaten besorgen und prüfen', kurz: 'Prio 2: Das machst du, wenn Schritt 1 bis 5 stehen.', bild: 'gipfel', farbe: '#7347b8',
+      intro: 'Öffne die Listen „Nummer fehlt“ und „Kontaktdaten fehlen“. Frag über Instagram, LinkedIn oder gemeinsame Freunde nach.',
+      bloecke: [{ teile: [
+        { t: 'Ich habe bei allen aus den beiden Listen nachgefragt.' },
+        { t: 'Neue Nummern sind eingetragen, und die Person ist aus der Liste genommen.' }] }] }
   ]
 };

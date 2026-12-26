@@ -5,8 +5,8 @@
    AUFGABEN = {
      key, fragen?: [{ t, ja: ZIEL, nein: ZIEL }],   ZIEL = Nummer der nächsten Frage (0, 1, 2 …) oder { start, ohne: [ids], antwort }
      fotos?: { name: { datei, alt } },              leere datei = Platz ist vorgesehen, sichtbar nur mit ?plaetze=1 in der Adresse
-     stationen: [{ id, titel, kurz, bild, farbe, intro?, bloecke: [{ titel?, text?, teile?: [{ t, d?, kopie?, foto?, download?: { datei, t } }], html?, art? }],
-                   quellen?, notiz? }]
+     stationen: [{ id, titel, kurz, bild, farbe, intro?, bloecke: [{ titel?, text?, foto?, teile?: [{ t, d?, kopie?, foto?, download?: { datei, t } }], html?, art? }],
+                   quellen?, notiz?, spaeter? }]   spaeter = kommt nach dem Ziel, zählt nicht zum Fortschritt
    }
    Erweiterungen (optional) hängen sich an window.AufgabenApp: bloecke[art], gesperrt(st), vor(st), nachRender(). */
 (() => {
@@ -33,7 +33,7 @@ const einstieg = () => A.fragen ? pfad().ergebnis : null;
 const egal = st => { const e = einstieg(); return !!(e && e.ohne && e.ohne.includes(st.id)); };
 const offen = st => teile(st).filter(k => !S.hak[k]).length;
 const fertig = st => offen(st) === 0;
-const aktive = () => A.stationen.filter(st => !egal(st));
+const aktive = () => A.stationen.filter(st => !egal(st) && !st.spaeter);
 const naechste = () => aktive().find(st => !fertig(st) && !App.gesperrt(st));
 Object.assign(App, { teile, offen, fertig, egal, aktive, naechste });
 
@@ -51,7 +51,7 @@ function foto(n) {
   return plaetze ? `<span class="foto platz">Platz für Screenshot „${n}“: ${esc(f.alt)}</span>` : '';
 }
 function blockHtml(st, b, bi, jetzt) {
-  let h = (b.titel ? `<h4>${b.titel}</h4>` : '') + (b.text ? `<p>${b.text}</p>` : '');
+  let h = (b.titel ? `<h4>${b.titel}</h4>` : '') + (b.text ? `<p>${b.text}</p>` : '') + (b.foto ? foto(b.foto) : '');
   if (b.art) h += App.bloecke[b.art](st, b, bi);
   else if (b.teile) h += `<ul class="haken">${b.teile.map((t, i) => {
     const k = `${st.id}-${bi}-${i}`, ok = !!S.hak[k];
@@ -63,7 +63,7 @@ function stationHtml(st, i, neu) {
   const zu = App.gesperrt(st), auf = S.auf === st.id && !zu, e = egal(st), ok = fertig(st), n = teile(st).length, o = offen(st);
   const jetzt = teile(st).find(k => !S.hak[k]);
   const stand = zu ? 'Noch gesperrt' : ok ? 'Erledigt' : e ? 'Hast du schon, kannst du überspringen' : o < n ? `${n - o} von ${n} erledigt` : st.kurz;
-  const danach = aktive().filter(x => x !== st && !fertig(x))[0];
+  const danach = st.spaeter ? null : aktive().filter(x => x !== st && !fertig(x))[0];
   return App.vor(st) + `<article class="st ${auf ? 'auf' : ''} ${auf && neu ? 'neu' : ''} ${ok ? 'ok' : e ? 'egal' : ''} ${zu ? 'zu' : ''}" id="st-${st.id}" style="--c:${st.farbe}">
   <button class="st-kopf" data-auf="${st.id}" aria-expanded="${auf}" ${zu ? 'disabled' : ''}><span class="nr">${ok ? '✓' : i + 1}</span>
     <span><h3>${st.titel}</h3><small>${stand}</small></span><img src="${bild(st.bild)}" alt=""><span class="pf"></span></button>
