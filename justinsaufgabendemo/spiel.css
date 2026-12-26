@@ -1,0 +1,71 @@
+/* Spiel-Demo: Welt, Anzeige, Karten, Stempel. Rest kommt aus /aufgaben/stil.css. */
+.welt { margin-top: 20px; border-radius: 24px; overflow: hidden; box-shadow: var(--schatten); background: var(--nacht); }
+.welt-lauf { overflow-x: auto; scrollbar-width: none; background: #cfe7ee; }
+.welt-lauf::-webkit-scrollbar { display: none; }
+#welt { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { #welt { width: auto; height: 300px; aspect-ratio: 1600 / 460; } }
+#welt .nebel { transition: opacity 1.4s; }
+#welt text { font-family: var(--sans); font-weight: 700; }
+#figur .bein { transform-box: fill-box; transform-origin: 50% 0; }
+#figur.geht .bein { animation: bein .42s ease-in-out infinite alternate; } #figur.geht .bein.b { animation-direction: alternate-reverse; }
+#figur.geht .koerper { animation: huepf .21s ease-in-out infinite alternate; }
+@keyframes bein { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes huepf { to { transform: translateY(-3px); } }
+.hud { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 24px; align-items: center; padding: 16px 22px; color: #f3eee0; }
+.hud-l b { display: block; font: 500 28px/1.1 var(--serif); color: #fff; }
+.hud-l span { font-size: 14px; color: var(--gold-hell); }
+.hud .bar { background: #3a362b; height: 14px; }
+.hud small { display: block; font-size: 14px; margin-top: 6px; color: #ddd6c4; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .hud { grid-template-columns: 1fr; padding: 16px; } }
+
+.figur-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; margin-top: 14px; align-items: end; }
+@media (max-width: 560px) { .figur-form { grid-template-columns: 1fr; } }
+.figur-form label, .figur-form legend { font-weight: 700; } .figur-form input[type=text] { margin-top: 6px; }
+.figur-form fieldset { border: 0; padding: 0; margin: 0; }
+.farben { display: flex; gap: 10px; margin-top: 6px; }
+.farben button { width: 48px; height: 48px; border-radius: 50%; border: 4px solid #fff; background: var(--f); box-shadow: 0 0 0 1px #b9b09a; }
+.farben button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--text); }
+
+.level-kopf { display: flex; align-items: center; gap: 16px; background: #1b1d3c; color: #fff; border-radius: 20px; padding: 14px 20px; margin-top: 18px; box-shadow: var(--schatten); }
+.level-kopf:first-child { margin-top: 0; }
+.level-kopf b { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #e3b93c; color: #f3dc9a; font: 600 28px/1 var(--serif); }
+.level-kopf h2 { font-size: 29px; } .level-kopf p { font-size: 15px; line-height: 1.45; color: #d5d6ea; }
+.level-kopf.zu { background: #5d5b52; } .level-kopf.zu b { border-color: #a9a597; color: #e3dfd0; } .level-kopf.zu p { color: #ece8db; }
+.art { display: inline-block; font: 700 13px/1 var(--sans); border-radius: 999px; padding: 6px 11px; margin-bottom: 10px; background: #dff0e2; color: #17602f; }
+.art.business { background: #dfe7f8; color: #234a8c; }
+.st.zu { opacity: .86; }
+
+.karten { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
+.karten button { position: relative; aspect-ratio: 5 / 7; border: 0; border-radius: 14px; padding: 10px; background: #1b1d3c; color: #f3dc9a; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px #1b1d3c, inset 0 0 0 7.5px #e3b93c, 0 4px 12px rgba(40, 30, 0, .2); transition: transform .2s; display: grid; place-content: center; justify-items: center; font-weight: 700; font-size: 14px; }
+.karten button:hover { transform: translateY(-4px) rotate(-1deg); }
+.karten button span.plus { font: 500 40px/1 var(--serif); }
+.karten button.da { background: #fffdf6; color: var(--k); box-shadow: inset 0 0 0 1px var(--rand), 0 4px 12px rgba(40, 30, 0, .2); }
+.karten button.da.frisch { animation: wenden .6s ease; }
+@keyframes wenden { from { transform: rotateY(90deg) scale(.9); } }
+.karten .ecke { position: absolute; left: 10px; top: 8px; font: 600 22px/1 var(--serif); text-align: center; }
+.karten .ecke.u { left: auto; top: auto; right: 10px; bottom: 8px; transform: rotate(180deg); }
+.karten .gross { font-size: 40px; line-height: 1; font-family: Georgia, serif; }
+.karten .wer { color: var(--text); margin-top: 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 700px) { .karten .ecke.u { display: none; } }
+
+.stempel { display: flex; flex-wrap: wrap; gap: 12px; }
+.stempel button { width: 92px; height: 92px; border-radius: 50%; border: 2px dashed #a39a83; background: #fff; font-weight: 700; font-size: 13px; line-height: 1.25; color: var(--grau); display: grid; place-content: center; }
+.stempel button b { font: 600 28px/1 var(--serif); color: var(--text); }
+.stempel button:hover { border-color: var(--text); }
+.stempel button[aria-pressed=true] { border: 3px solid var(--gruen); background: #e6f4e9; color: #17602f; transform: rotate(-7deg); }
+.stempel button[aria-pressed=true] b { color: #17602f; }
+
+dialog.feier { width: min(480px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); border: 0; border-radius: 26px; padding: 34px 28px 28px; background: #fdfaf2; color: var(--text); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); text-align: center; }
+dialog.feier::backdrop { background: rgba(21, 19, 14, .6); }
+.feier > :not(.konfetti) { position: relative; z-index: 1; }
+.feier h2 { font-size: 38px; } .feier p { margin: 10px 0 20px; color: var(--grau); }
+.feier-nr { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 16px; background: #1b1d3c; border: 4px solid #e3b93c; color: #f3dc9a; font: 600 52px/1 var(--serif); animation: plopp .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes plopp { from { transform: scale(.3); } }
+.karte-dlg { text-align: left !important; } .karte-dlg h2 { font-size: 32px; margin-bottom: 8px; } .karte-dlg label { display: block; font-weight: 700; margin: 14px 0 6px; }
+.karte-dlg .fuss { margin-top: 0; }
+.konfetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.konfetti i { position: absolute; top: -14px; width: 9px; height: 14px; border-radius: 2px; animation: fall 2.4s linear both; }
+@keyframes fall { to { transform: translateY(620px) rotate(640deg); opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .konfetti { display: none; } }

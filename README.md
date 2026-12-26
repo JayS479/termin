@@ -23,6 +23,8 @@ Portalseite von Sabo Finanzen (statisch, GitHub Pages).
 | `/muster/` | Muster-Portal zum Testen: Login an, führt in den Muster-Partnerbereich (nur für Jay) |
 | `/admin/` | Steuerzentrale (nur Justin): Mail-Automatik-Admin im Vollbild; `/admin/portal/`, `/admin/kalender/`, `/admin/schwaerzen/` für die anderen Reiter. Ziele in `konfig.js` (`STEUERZENTRALE`) |
 | `/systeme/` | „Meine Systeme“ (nur Justin) im Vollbild. Ziel in `konfig.js` (`SYSTEME`) |
+| `/franksaufgabe/` | Schritt-für-Schritt-Seite mit den Reitern „Aufgabe“ und „Zielplanung“ (noindex, nirgends verlinkt). Texte: `franksaufgabe/inhalte.js`, Aussehen und Logik: `aufgaben/` |
+| `/justinsaufgabendemo/` | Demo: Aufgaben als kleines Spiel mit Leveln (noindex, nirgends verlinkt). Aufgaben: `justinsaufgabendemo/inhalte.js` |
 
 **Wichtig:** Ruft jemand `/` mit Parametern auf (`?p=…`, `?t=…`, `?art=…`, `?portal=1` …), zeigt die Seite wie früher nur das Buchungstool im Vollbild und reicht den kompletten Query-String durch. Alle Links aus Mails und alle Partner-Links funktionieren deshalb unverändert.
 

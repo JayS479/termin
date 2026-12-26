@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Franks Aufgaben</title>
+<link rel="icon" href="/bilder/favicon.png">
+<link rel="stylesheet" href="/schriften/schriften.css">
+<link rel="stylesheet" href="/aufgaben/stil.css?v=1">
+</head>
+<body>
+<header class="kopf"><div class="wrap">
+  <span class="marke"><img src="/bilder/ziele/deko-kompass.svg" alt="">Franks Aufgaben</span>
+  <span class="pille" id="standPille" title="Fortschritt Netzwerkanalyse">0 %</span>
+</div></header>
+
+<main class="wrap">
+  <div class="start">
+    <div class="reiter" role="tablist" aria-label="Deine Aufgaben">
+      <button role="tab" id="r-aufgabe" aria-controls="aufgabe" aria-selected="true" data-reiter="aufgabe">Aufgabe<small>Netzwerkanalyse</small></button>
+      <button role="tab" id="r-zielplanung" aria-controls="zielplanung" aria-selected="false" data-reiter="zielplanung">Zielplanung<small id="zpStand">Deine Ziele</small></button>
+    </div>
+  </div>
+
+  <div id="aufgabe" role="tabpanel" aria-labelledby="r-aufgabe">
+    <section class="held">
+      <div>
+        <h1>Deine Netzwerkanalyse in Thronblick</h1>
+        <p>Am Ende stehen alle Menschen, die du kennst, in Thronblick, und jede Person ist so markiert, dass du sie in Sekunden filtern kannst.</p>
+        <p>Bewerte beim Sammeln noch niemanden, das kommt erst in Schritt 5.</p>
+        <button class="btn" id="weiter">Loslegen</button>
+      </div>
+      <img src="/bilder/ziele/deko-wegweiser.svg" alt="">
+    </section>
+
+    <section class="tafel" id="einstieg">
+      <h2>Wo stehst du gerade?</h2>
+      <p>Beantworte kurz die Fragen, dann springst du direkt zu deinem Schritt.</p>
+      <div id="fragen"></div>
+      <div id="antwort" aria-live="polite"></div>
+      <p class="quellen">Sieht Thronblick an einer Stelle anders aus als hier beschrieben? Dann schreib Jay kurz.</p>
+    </section>
+
+    <div class="leiste"><span id="stand"></span><div class="bar"><i id="balken"></i></div></div>
+    <section class="stationen" id="stationen" aria-label="Schritte"></section>
+
+    <section class="ziel" id="ziel" hidden>
+      <h2>Geschafft, deine Liste steht!</h2>
+      <p>Alle Menschen, die du kennst, sind in Thronblick und markiert. Als Nächstes kommt deine Zielplanung. Fehlende Kontaktdaten (Schritt 6) holst du danach.</p>
+      <button class="btn" data-reiter="zielplanung">Weiter zur Zielplanung</button>
+    </section>
+  </div>
+
+  <div id="zielplanung" role="tabpanel" aria-labelledby="r-zielplanung" hidden>
+    <section class="held">
+      <div>
+        <h1>Deine Zielplanung</h1>
+        <p>Arbeite in Ruhe aus, was du wirklich willst. Die Zielplanung führt dich in 13 Schritten durch, und du kannst sie über mehrere Tage verteilen.</p>
+        <p>Sie öffnet sich in einem neuen Tab. Du kannst direkt damit anfangen, auch wenn deine Netzwerkanalyse noch läuft.</p>
+        <a class="btn" href="/businesspartner/#zielplanung" target="_blank" rel="noopener">Zur Zielplanung springen</a>
+        <label class="selbst"><input type="checkbox" id="zpFertig">Meine Ziele sind ausgearbeitet</label>
+      </div>
+      <img src="/bilder/ziele/deko-gipfel.svg" alt="">
+    </section>
+  </div>
+</main>
+
+<footer class="fusszeile"><p>Dein Stand wird automatisch in diesem Browser gespeichert. Nutze am besten immer dasselbe Gerät.<br>
+<a href="https://sabo-finanzen.de/impressum/">Impressum</a> · <a href="https://sabo-finanzen.de/datenschutzerklarung/">Datenschutz</a></p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="inhalte.js?v=1"></script>
+<script src="/aufgaben/app.js?v=1"></script>
+<script src="reiter.js?v=1"></script>
+</body>
+</html>
