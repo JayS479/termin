@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dein Weg · Demo</title>
+<link rel="icon" href="/bilder/favicon.png">
+<link rel="stylesheet" href="/schriften/schriften.css">
+<link rel="stylesheet" href="/aufgaben/stil.css?v=1">
+<link rel="stylesheet" href="spiel.css?v=1">
+</head>
+<body>
+<header class="kopf"><div class="wrap">
+  <span class="marke"><img src="/bilder/ziele/deko-kompass.svg" alt="">Dein Weg</span>
+  <span class="pille" id="levelPille"></span>
+</div></header>
+
+<main class="wrap">
+  <section class="welt" aria-label="Spielwelt">
+    <div class="welt-lauf" id="weltLauf"><svg id="welt" viewBox="0 0 1600 460" role="img" aria-labelledby="weltTitel"></svg></div>
+    <div class="hud">
+      <div class="hud-l"><b id="hudLevel"></b><span id="hudName"></span></div>
+      <div class="hud-m"><div class="bar"><i id="xpBalken"></i></div><small id="xpText"></small></div>
+      <button class="btn" id="weiter"></button>
+    </div>
+  </section>
+
+  <section class="tafel" id="figurwahl">
+    <h2>Wer geht los?</h2>
+    <p>Gib deiner Figur einen Namen und eine Farbe. Du löst Aufgaben im echten Leben, und deine Figur läuft den Weg mit.</p>
+    <div class="figur-form">
+      <label for="spielname">Name<input type="text" id="spielname" maxlength="20" autocomplete="off"></label>
+      <fieldset><legend>Farbe</legend><div class="farben" id="farben"></div></fieldset>
+    </div>
+  </section>
+
+  <div class="leiste"><span id="stand"></span><div class="bar"><i id="balken"></i></div></div>
+  <section class="stationen" id="stationen" aria-label="Aufgaben"></section>
+
+  <section class="ziel" id="ziel" hidden>
+    <h2>Du stehst auf dem Gipfel!</h2>
+    <p>Du hast zugehört, dich gezeigt, Gewohnheiten aufgebaut und dich etwas getraut. Genau diese vier Dinge brauchst du auch im Business, jeden Tag.</p>
+  </section>
+
+  <section class="tafel demo">
+    <h2>Nur in der Demo</h2>
+    <p>Zum Vorführen: Aufgaben überspringen oder von vorne beginnen.</p>
+    <div class="fuss"><button class="btn hell" id="vorspulen">Aktuelle Aufgabe als erledigt zeigen</button><button class="btn hell" id="neustart">Von vorne beginnen</button></div>
+  </section>
+</main>
+
+<dialog class="feier" id="feier" aria-labelledby="feierT"><div class="konfetti" aria-hidden="true"></div>
+  <span class="feier-nr" id="feierNr"></span><h2 id="feierT"></h2><p id="feierP"></p><button class="btn" id="feierOk">Weiterlaufen</button></dialog>
+<dialog class="feier karte-dlg" id="karteDlg" aria-labelledby="karteT"><form method="dialog" id="karteForm">
+  <h2 id="karteT"></h2>
+  <label for="kName">Mit wem hast du gespielt?</label><input type="text" id="kName" maxlength="24" autocomplete="off" required>
+  <label for="kStory">Welche Geschichte bleibt dir im Kopf?</label><textarea id="kStory" maxlength="400"></textarea>
+  <p class="quellen">Bleibt nur in diesem Browser, es wird nichts verschickt.</p>
+  <div class="fuss"><button class="btn gruen" value="ok">Karte einsammeln</button><button class="btn hell" type="button" id="kWeg">Karte leeren</button><button class="btn hell" type="button" id="kZu">Schließen</button></div>
+</form></dialog>
+
+<footer class="fusszeile"><p>Demo. Dein Stand wird automatisch in diesem Browser gespeichert.<br>
+<a href="https://sabo-finanzen.de/impressum/">Impressum</a> · <a href="https://sabo-finanzen.de/datenschutzerklarung/">Datenschutz</a></p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="inhalte.js?v=1"></script>
+<script src="/aufgaben/app.js?v=1"></script>
+<script src="spiel.js?v=1"></script>
+</body>
+</html>
