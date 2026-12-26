@@ -209,6 +209,20 @@
     });
   })();
 
+  // ---------- Knöpfe im Kopf („So läuft es ab“, „Der Weg: 6 Stationen“): zum Abschnitt gleiten ----------
+  // Ohne Adresswechsel: ein unbekanntes #… würde sonst den Reiter wechseln (Jay 26.12.).
+  document.querySelectorAll('.held .knoepfe a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var ziel = document.getElementById(a.getAttribute('href').slice(1));
+      if (!ziel) return;
+      e.preventDefault();
+      // Handy: die Sprungleiste klebt oben, darunter soll die Überschrift stehen. Laptop: die Kopfzeile.
+      var sprung = document.querySelector('.sprung'), leistenHoehe = sprung ? sprung.offsetHeight : 0;
+      var abstand = leistenHoehe || (parseInt(getComputedStyle(wurzel).getPropertyValue('--kopf'), 10) || 68);
+      window.scrollTo({ top: ziel.getBoundingClientRect().top + window.scrollY - abstand + 2, behavior: ruhig ? 'auto' : 'smooth' });
+    });
+  });
+
   // ---------- Kapitel-Leiste (Laptop) ----------
   var leiste = document.createElement('nav');
   leiste.className = 'bb-leiste';
