@@ -603,7 +603,7 @@
       setTimeout(function () { gk.classList.add('fertig'); txt.textContent = '✓ Frei, Paket kompakt startet'; }, dauer);
       setTimeout(function () {
         gk.classList.remove('laedt', 'fertig');
-        if (window.zpSeiten) { sek.classList.remove('zu'); document.documentElement.classList.add('zp-rc-offen'); window.zpSeiten.geh('r1'); return; }   // Seiten-Modus: nach der Grenze Seite für Seite in die Tiefe
+        if (window.zpSeiten) { sek.classList.remove('zu'); document.documentElement.classList.add('zp-rc-offen'); window.zpSeiten.geh('rc'); return; }   // Seiten-Modus (Jay 28.12.: erst Übersicht mit Paketen): nach der Grenze Seite für Seite in die Tiefe
         sek.classList.remove('zu'); document.documentElement.classList.add('zp-rc-offen'); rsel = 0; rmodus = document.querySelector('[data-rmodus]') ? 'kompakt' : 'ganz'; realitaet(); fortschritt();
         window.sfAnimieren && window.sfAnimieren(sek);
         window.sfZielLand && window.sfZielLand();
