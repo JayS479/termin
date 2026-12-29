@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Garys KI-Wegweiser · KI im Rathaus</title>
+<meta name="description" content="Schritt für Schritt lernen, wie man eine KI sicher im Rathaus-Alltag nutzt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23cc9b00'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='Georgia' fill='%23fff'%3EKI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/schriften/schriften.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="#start"><i></i><span>Garys KI-Wegweiser</span></a>
+    <button class="hilfeknopf" id="phOeffnen" aria-haspopup="dialog">💬 Auftrag bauen</button>
+    <a class="paketpill" id="paketpill" href="#pakete" title="Zu den Wegen">Noch kein Weg gewählt</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap reiterzeile"><nav class="schalter" aria-label="Seiten">
+  <a href="./" class="an" aria-current="page">KI-Wegweiser<small>Vom ersten Satz zur Routine</small></a>
+  <a href="anleitung/">Anleitung<small>So nutzt du die Seite</small></a>
+</nav></div>
+
+<!-- ================= Start ================= -->
+<section class="start" id="start">
+  <div class="wrap">
+    <div class="schritt0">
+      <div class="s0-nr">0</div>
+      <div class="s0-t"><p class="ueber">Ganz zuerst · 2 Minuten</p><h2>Was darf in die KI?</h2>
+        <p>Servus Gary! Du kannst hier nichts kaputt machen. Nur diese eine Regel musst du kennen: Was morgen in der Zeitung stehen dürfte, darf hinein.</p>
+        <div class="ampelreihe">
+          <div style="--c:#3ddc84"><strong>Grün: rein damit</strong><span>Öffentliches und Allgemeines: Reden, Einladungen, veröffentlichte Vorlagen, Ideen, Erklärungen.</span></div>
+          <div style="--c:#ffc933"><strong>Gelb: erst fragen</strong><span>Internes ohne Personen: Entwürfe, Planungen, Mails ans Team. Nur mit einer vom Rathaus freigegebenen KI.</span></div>
+          <div style="--c:#ff6a5a"><strong>Rot: niemals</strong><span>Namen und Daten von Bürgern, Personalsachen, Nichtöffentliches, Vergaben, Passwörter.</span></div>
+        </div>
+        <details class="mehr"><summary>Warum ist das so wichtig?</summary><p>Eine KI läuft nicht auf deinem Rechner. Was du eintippst, geht über das Internet an die Firma dahinter. Bei einem Kochrezept ist das egal. Bei Bürgerdaten gelten Datenschutz und Verschwiegenheit, und die gelten für dich im Amt besonders. „Rot“ kann nur euer Datenschutz für eine bestimmte, geprüfte Anwendung freigeben.</p></details>
+      </div>
+    </div>
+
+    <div class="drei">
+      <a href="#pakete" data-ziel="karten"><svg class="ik" viewBox="0 0 54 54" aria-hidden="true"><rect x="6" y="14" width="42" height="30" rx="5" fill="#fff" stroke="#8a6a00" stroke-width="2"/><path d="M6 22h42" stroke="#8a6a00" stroke-width="2"/><circle cx="16" cy="33" r="4" fill="#2f9e5b"/><circle cx="27" cy="33" r="4" fill="#f07b22"/><circle cx="38" cy="33" r="4" fill="#7b55d9"/></svg>
+        <b class="n" style="color:var(--p2)">1</b><strong>Weg wählen</strong>
+        <span>Kostenlos ausprobieren, Claude Pro oder die KI vom Rathaus. Ein Klick, der Rest passt sich an.</span><span class="los">Zu den Wegen ↓</span></a>
+      <a href="#erster-chat">
+        <svg class="ik" viewBox="0 0 54 54" aria-hidden="true"><rect x="10" y="6" width="34" height="42" rx="4" fill="#fff" stroke="#8a6a00" stroke-width="2"/><path d="M17 16h20M17 23h20M17 30h14" stroke="#138a8a" stroke-width="2.5" stroke-linecap="round"/><path d="M30 38l4 4 8-9" stroke="#22b05a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <b class="n" style="color:var(--petrol)">2</b><strong>Loslegen und absichern</strong>
+        <span>Dein erster Chat in 10 Minuten, danach einmal sicher einstellen. Dann geht die Schranke auf.</span><span class="los">Zum ersten Chat ↓</span></a>
+      <a href="#weg" data-ziel="st-reden">
+        <svg class="ik" viewBox="0 0 54 54" aria-hidden="true"><path d="M8 46 C 20 40, 16 28, 28 26 S 40 14, 46 8" fill="none" stroke="#e4d8bb" stroke-width="8" stroke-linecap="round"/><path d="M8 46 C 20 40, 16 28, 28 26 S 40 14, 46 8" fill="none" stroke="#8a6a00" stroke-width="2" stroke-dasharray="4 4"/><path d="M44 4v12M44 4h8l-3 3 3 3h-8" fill="#cc9b00" stroke="#8a6a00" stroke-width="1.5"/></svg>
+        <b class="n" style="color:var(--p3)">3</b><strong>Weg gehen</strong>
+        <span>12 kurze Stationen aus deinem Alltag: Mails, Reden, Sitzungen, Presse. Jede mit fertigem Text zum Kopieren.</span><span class="los">Zum Arbeitsweg ↓</span></a>
+    </div>
+
+    <div class="hinweis"><span class="sym">🤝</span><div><small>Spielregel Nr. 1</small>Die KI macht den Entwurf, du triffst die Entscheidung. Zahlen, Namen, Paragrafen und Zitate prüfst du immer selbst.</div></div>
+    <div class="brauchst"><span>💻 PC oder Handy reicht</span><span>⏱️ Eine Station dauert 10 bis 20 Minuten</span><span>🧠 Kein Vorwissen nötig</span><span>💾 Deine Haken speichert dieser Browser</span></div>
+  </div>
+</section>
+
+<!-- ================= Wege ================= -->
+<section class="pakete" id="pakete">
+  <div class="wrap">
+    <div class="titelkarte"><p class="ueber">Schritt 1 · Entscheidung</p><h2>Wähle deinen Weg</h2><p>Unsicher? Nimm „Kostenlos starten“. Wechseln geht jederzeit.</p></div>
+    <div class="karten" id="karten"></div>
+    <details class="vgl"><summary>Alle Wege vergleichen ▾</summary><div class="tab" id="vgl"></div></details>
+  </div>
+</section>
+
+<div class="wege" aria-hidden="true"><svg id="wege3" viewBox="0 0 1000 210" preserveAspectRatio="none"></svg></div>
+<a class="knoten" href="#erster-chat" id="knoten"><span class="kreis">KI</span><span><small>Alle drei Wege führen hierher</small><strong>Dein erster Chat</strong><span class="dauer">ca. 10 Min.</span></span></a>
+
+<!-- ================= Erster Chat ================= -->
+<section class="wrap" id="erster-chat">
+  <div class="panel">
+    <p class="ueber">Schritt 2 · Einfach ausprobieren</p>
+    <h2>Dein erster Chat</h2>
+    <p class="lead">Wähl dein Gerät und hak einen Schritt nach dem anderen ab. Geübt wird mit <b>Claude</b>. ChatGPT, Gemini oder Copilot funktionieren sehr ähnlich.</p>
+    <div class="tabs" role="tablist" id="ltabs"></div>
+    <p class="note" id="lnote"></p>
+    <ol class="check" id="lsteps"></ol>
+    <div class="karteW" style="margin-top:18px">
+      <h4>Texte zum Kopieren</h4>
+      <p class="note" style="margin-top:0">„Kopieren“ drücken, in Claude einfügen. Was in [ECKIGEN KLAMMERN] steht, ersetzt du durch deine Angaben.</p>
+      <div id="startPrompts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Grenzkontrolle ================= -->
+<div class="zurSchranke" aria-hidden="true"></div>
+<section class="wrap grenze" id="einrichtung">
+  <svg class="szene" id="szene" viewBox="0 0 1100 470" role="img" aria-label="Grenzkontrolle mit Ampel und Schranke: sicher einrichten">
+    <defs>
+      <linearGradient id="nacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1d3c"/><stop offset=".55" stop-color="#3b3f78"/><stop offset="1" stop-color="#e9a96b"/></linearGradient>
+      <linearGradient id="strasse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c99f"/><stop offset="1" stop-color="#f1e4c3"/></linearGradient>
+    </defs>
+    <rect width="1100" height="310" fill="url(#nacht)"/>
+    <g fill="#fff"><circle class="stern" cx="90" cy="50" r="2"/><circle class="stern" cx="210" cy="110" r="1.5" style="animation-delay:.6s"/><circle class="stern" cx="330" cy="40" r="2" style="animation-delay:1.2s"/><circle class="stern" cx="470" cy="90" r="1.4"/><circle class="stern" cx="640" cy="30" r="2" style="animation-delay:.9s"/><circle class="stern" cx="760" cy="120" r="1.5" style="animation-delay:1.8s"/><circle class="stern" cx="1010" cy="70" r="2" style="animation-delay:.3s"/><circle class="stern" cx="1060" cy="150" r="1.3"/></g>
+    <path d="M880 70 a34 34 0 1 0 30 52 a28 28 0 1 1 -30 -52z" fill="#fff3c4"/>
+    <path d="M0 260 Q140 200 300 245 T620 225 T1100 240 V310 H0Z" fill="#4a4f86"/>
+    <path d="M0 290 Q220 250 460 280 T1100 272 V310 H0Z" fill="#5d6aa0"/>
+    <rect y="304" width="1100" height="166" fill="#6f8f5c"/>
+    <path d="M478 304 L622 304 L770 470 L330 470Z" fill="url(#strasse)"/>
+    <path d="M550 314 V334 M550 354 V380 M550 400 V430 M550 450 V470" stroke="#cc9b00" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(70 230)"><rect x="-4" y="0" width="8" height="110" fill="#6b4f2a"/><path d="M4 8 h70 l12 11 -12 11 h-70z" fill="#7fc3f0" stroke="#3b2a18" stroke-width="2"/><path d="M-4 40 h-50 l-10 10 10 10 h50z" fill="#ffd25e" stroke="#3b2a18" stroke-width="2"/><path d="M4 70 h56 l10 10 -10 10 h-56z" fill="#f28b82" stroke="#3b2a18" stroke-width="2"/></g>
+    <g transform="translate(240 270)"><rect x="0" y="40" width="130" height="126" rx="6" fill="#fffaf0" stroke="#3b2a18" stroke-width="4"/><path d="M-14 46 L65 -2 L144 46Z" fill="#5b8fd6" stroke="#3b2a18" stroke-width="4"/><rect x="10" y="24" width="110" height="26" rx="6" fill="#ffd25e" stroke="#3b2a18" stroke-width="3"/><text x="65" y="43" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="11.5" fill="#3b2a18">EINRICHTUNG</text><rect x="16" y="70" width="44" height="38" fill="#ffe9a8" stroke="#3b2a18" stroke-width="3"/><path d="M38 70v38M16 89h44" stroke="#3b2a18" stroke-width="2"/><rect x="80" y="90" width="32" height="76" fill="#a8603a" stroke="#3b2a18" stroke-width="3"/></g>
+    <rect x="528" y="306" width="24" height="126" rx="6" fill="#6b7280" stroke="#2b2f38" stroke-width="3"/>
+    <g class="arm"><rect x="540" y="392" width="300" height="22" rx="11" fill="#fff" stroke="#2b2f38" stroke-width="3"/><g fill="#e2493b"><rect x="575" y="395" width="34" height="16"/><rect x="645" y="395" width="34" height="16"/><rect x="715" y="395" width="34" height="16"/><rect x="785" y="395" width="34" height="16"/></g><circle cx="540" cy="403" r="12" fill="#2b2f38"/></g>
+    <g transform="translate(570 226)"><rect x="22" y="96" width="8" height="70" fill="#2b2f38"/><rect width="52" height="100" rx="12" fill="#2b2f38"/><circle class="lr" cx="26" cy="30" r="15" fill="#ff4d3d"/><circle class="lg" cx="26" cy="70" r="15" fill="#1f4a2e"/></g>
+    <g transform="translate(900 290)"><rect x="-4" y="40" width="8" height="100" fill="#6b4f2a"/><rect x="-86" y="0" width="172" height="54" rx="10" fill="#2a3566" stroke="#cc9b00" stroke-width="2"/><text y="23" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="14" fill="#ffd864">SICHER STARTEN</text><text y="42" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" fill="#fff">ca. 20 Min.</text></g>
+    <g transform="translate(1000 410)"><path d="M-36 40 L0 -10 L36 40Z" fill="#f2b33d" stroke="#3b2a18" stroke-width="3"/><path d="M0 -10 L-9 40 H9Z" fill="#c9861a"/><circle cx="58" cy="34" r="9" fill="#ff7a2f"/><path d="M58 18 q9 9 0 20 q-9 -11 0 -20" fill="#ffd23f"/></g>
+  </svg>
+  <div class="panel">
+    <div class="ueberkarte">
+      <p class="ueber">Grenzkontrolle · einmal, dann nie wieder</p>
+      <h2 id="einrT">Halt! Erst absichern</h2>
+      <p id="einrL"></p>
+    </div>
+    <div class="fort"><span id="einrZ">0 / 0</span><div class="bar"><i id="einrB"></i></div></div>
+    <div id="einrListe"></div>
+    <div class="oeffnen"><button class="btn gruen fortschritt" id="schranke">Schranke öffnen →</button><span class="note" id="schrHinweis"></span></div>
+  </div>
+</section>
+
+<!-- ================= Arbeitsweg ================= -->
+<section class="weg zu" id="weg">
+  <div class="wrap">
+    <div class="titelkarte"><p class="ueber">Schritt 3 · 12 Stationen</p><h2>Dein Arbeitsweg</h2><p>Eine Station pro Tag genügt. Klick auf eine Station, um sie aufzuklappen.</p></div>
+    <div class="zuHinweis">🚧 Noch gesperrt: Öffne zuerst oben die Schranke bei „Sicher einrichten“.</div>
+    <div class="gesperrt">
+      <div class="sticky"><button class="naechste" id="naechste" title="Zur nächsten offenen Station"><b id="stZ"></b><span aria-hidden="true">→</span></button><div class="bar"><i id="stB"></i></div><button class="mini" id="allezu" hidden>▴ Alle einklappen</button></div>
+      <div class="modus">
+        <h3>Womit arbeitest du gerade?</h3>
+        <div class="note">Die Texte zum Kopieren passen sich an. Unsicher? Dann „Eigenes Konto“ lassen.</div>
+        <div class="mwahl" id="mwahl">
+          <button data-m="b" aria-pressed="true"><strong>Eigenes Konto</strong><span>Nur Grünes: Öffentliches und Allgemeines, keine Namen.</span></button>
+          <button data-m="a" aria-pressed="false"><strong>Vom Rathaus freigegeben</strong><span>Grün und Gelb, soweit IT und Datenschutz es erlaubt haben.</span></button>
+        </div>
+      </div>
+      <nav class="uebersicht" id="uebersicht" aria-label="Alle Stationen"></nav>
+      <div class="stationen" id="stationen"></div>
+      <div class="zielband"><b>★</b><p>Ziel erreicht: Du gibst klare Aufträge, prüfst die Ergebnisse und weißt, was im Rathaus bleibt. Mehr braucht es nicht.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Wörterbuch ================= -->
+<section class="skills" id="woerterbuch">
+  <div class="wrap">
+    <div class="titelkarte"><p class="ueber">Dein Dolmetscher</p><h2>KI-Deutsch, Deutsch-KI</h2><p>12 Wörter, die dir begegnen werden, übersetzt ins Rathaus.</p></div>
+    <div class="sk-grid" id="woerter" style="margin-top:0"></div>
+  </div>
+</section>
+</main>
+
+<footer class="minifuss"><p class="note">Stand Dezember 2026 · Preise und Menüs ändern sich · Ersetzt keine Rechtsberatung und nicht die Regeln deines Rathauses · Haken und Notizen bleiben nur in diesem Browser.<br><a href="https://sabo-finanzen.de/impressum/">Impressum</a> · <a href="https://sabo-finanzen.de/datenschutzerklarung/">Datenschutz</a></p></footer>
+
+<button class="topbtn allesZu" id="allesZu" hidden><i>▴</i>Alles einklappen</button>
+<button class="topbtn" id="nachOben"><i>↑</i>Nach oben</button>
+<div class="speicherinfo" aria-hidden="true"><i></i><span>Automatisch gespeichert</span></div>
+<dialog class="ph infodlg" id="infoDlg" aria-labelledby="infoT">
+  <div class="ph-kopf"><h2 id="infoT">So geht's</h2><button class="ph-zu" id="infoZu" aria-label="Schließen">✕</button></div>
+  <ol class="sogehts info-schritte" id="infoS"></ol>
+  <p class="note info-tipp" id="infoTipp" hidden></p>
+  <div class="copyrow"><button class="btn" id="infoOk">Verstanden ✓</button></div>
+</dialog>
+<dialog class="ph" id="ph" aria-labelledby="phTitel">
+  <div class="ph-kopf"><h2 id="phTitel">Auftrag bauen</h2><button class="ph-zu" id="phZu" aria-label="Schließen">✕</button></div>
+  <p class="lead">Füll aus, was dir einfällt. Unten entsteht der fertige Auftrag für die KI. Bitte keine Namen von Bürgern eintragen.</p>
+  <div class="ph-form" id="phForm"></div>
+  <div class="ph-vorschau"><div class="ph-vk"><strong>Dein fertiger Auftrag</strong><span class="note" id="phFehlt"></span></div><pre id="phText"></pre>
+  <div class="copyrow"><button class="btn" id="phKopie">Auftrag kopieren</button><button class="btn hell" id="phLeer">Felder leeren</button></div></div>
+  <details class="ph-bsp"><summary>Beispiel ansehen</summary><pre id="phBsp"></pre></details>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="inhalte.js?v=1"></script>
+<script src="infos.js?v=1"></script>
+<script src="welt.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
