@@ -27,6 +27,8 @@ var SF = {
     portal: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbzvh3MKr4IZ522yXozyjEmViZobEhAd02vyzC5xHeCqNFCV-3k3wTcL8Iv3dO_J-exz/exec?admin=1',
     kalender: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbzRn9D9dm2UdNMt8VR3NBKI5swdJaEYRiEWxCjlMQ6UjC9t6UOjuR4_6z4UBgRTl_tn/exec',
     schwaerzen: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycby4vE8xWOgoqGylrAzzjL_QPPupmat9PYUWJw4Uxs4SYg_9vdKDz5vNPrwd__PgvU8bCw/exec?schwaerzen=1',
+    // Knopf „Sofort bearbeiten“ in der Mail „Bitte Notizen ausfüllen“ (/admin/sofort/?doc=…)
+    sofort: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycby4vE8xWOgoqGylrAzzjL_QPPupmat9PYUWJw4Uxs4SYg_9vdKDz5vNPrwd__PgvU8bCw/exec?sofort=1',
     // Steuerzentrale des Muster-Partnerbereichs (/admin/muster/). Der Muster-Partnerbereich selbst: /muster/partnerbereich/
     muster: 'https://script.google.com/a/macros/koenigswege.com/s/AKfycbxv6HJ2bGX-lTO9Ijscr7jLiwpB4k5vA1_j9diq4HPVk_tUzgwOgNKKfxOxQkBDap4_lg/exec?admin=1',
     // Steuerzentrale des Demo-Partnerbereichs (/admin/demo/). Leer, bis die Demo bereitgestellt ist.
