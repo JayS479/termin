@@ -21,7 +21,7 @@ Portalseite von Sabo Finanzen (statisch, GitHub Pages).
 | `/login/` | Login: zurzeit gesperrt (`LOGIN_AN: false` in `konfig.js`), zeigt nur „Demo-Version ansehen“ |
 | `/bereich/` | Demo: Bereich für Businesspartner mit Beispieldaten (Beratung, Partnerentwicklung, Automatisierung) |
 | `/muster/` | Muster-Portal zum Testen: Login an, führt in den Muster-Partnerbereich (nur für Jay) |
-| `/admin/` | Steuerzentrale (nur Justin): Mail-Automatik-Admin im Vollbild; `/admin/portal/`, `/admin/kalender/`, `/admin/schwaerzen/` für die anderen Reiter. Ziele in `konfig.js` (`STEUERZENTRALE`) |
+| `/admin/` | Steuerzentrale (nur Justin): Mail-Automatik-Admin im Vollbild; `/admin/portal/`, `/admin/kalender/`, `/admin/schwaerzen/` für die anderen Reiter, `/admin/sofort/` für den Knopf „Sofort bearbeiten“ in der Notizen-Mail. Ziele in `konfig.js` (`STEUERZENTRALE`) |
 | `/systeme/` | „Meine Systeme“ (nur Justin) im Vollbild. Ziel in `konfig.js` (`SYSTEME`) |
 | `/franksaufgabe/` | Schritt-für-Schritt-Seite mit den Reitern „Aufgabe“ und „Zielplanung“ (noindex, nirgends verlinkt). Texte: `franksaufgabe/inhalte.js`, Aussehen und Logik: `aufgaben/` |
 | `/dongary-2026-ki-nutzung/` | KI-Wegweiser: KI-Einstieg Schritt für Schritt (noindex, nirgends verlinkt). Texte: `inhalte.js` und `infos.js` im Ordner |
